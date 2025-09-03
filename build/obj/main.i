@@ -3486,6 +3486,11 @@ static void init_48M_clock(void)
 
     while ((((oscctrl_registers_t*)0x40001000)->OSCCTRL_STATUS & (((uint32_t)(0x1)) << ((uint32_t)(24)))) == 0);
 
+    uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+
+    ((oscctrl_registers_t*)0x40001000)->OSCCTRL_DFLLVAL = ((((uint32_t)(0x3F)) << ((uint32_t)(10))) & (((uint32_t)((uint32_t)calibCoarse)) << ((uint32_t)(10)))) | ((((uint32_t)(0x3FF)) << ((uint32_t)(0))) & (((uint32_t)((uint32_t)512U)) << ((uint32_t)(0))));
+    while ((((oscctrl_registers_t*)0x40001000)->OSCCTRL_STATUS & (((uint32_t)(0x1)) << ((uint32_t)(24)))) == 0);
+
 
 
     ((oscctrl_registers_t*)0x40001000)->OSCCTRL_DFLLCTRL =
@@ -3540,10 +3545,6 @@ int main(void)
         SYSTICK_DelayMs(1000);
         ((port_registers_t*)0x40003000)->GROUP[0].PORT_OUT = 0x03;
         SYSTICK_DelayMs(1000);
-
-        uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
-        uint8_t temp = 0;
-        temp = calibCoarse;
     }
     return 0;
 }

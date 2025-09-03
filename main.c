@@ -15,6 +15,11 @@ static void init_48M_clock(void)
     // Step 4: Wait for DFLL to be ready
     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 
+    uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+
+    OSCCTRL_REGS->OSCCTRL_DFLLVAL = OSCCTRL_DFLLVAL_COARSE((uint32_t)calibCoarse) | OSCCTRL_DFLLVAL_FINE((uint32_t)512U);
+    while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+
 
     // Step 3: Enable DFLL in open-loop mode
     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 

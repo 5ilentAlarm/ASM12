@@ -30,12 +30,14 @@ init_48M_clock:
 .LFB88:
 	.loc 1 8 1
 	.cfi_startproc
-	@ args = 0, pretend = 0, frame = 0
+	@ args = 0, pretend = 0, frame = 8
 	@ frame_needed = 1, uses_anonymous_args = 0
 	push	{r7, lr}	@
 	.cfi_def_cfa_offset 8
 	.cfi_offset 7, -8
 	.cfi_offset 14, -4
+	sub	sp, sp, #8	@,,
+	.cfi_def_cfa_offset 16
 	add	r7, sp, #0	@,,
 	.cfi_def_cfa_register 7
 @ main.c:9:     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
@@ -44,8 +46,8 @@ init_48M_clock:
 	movt	r3, 16384	@ _1,
 @ main.c:9:     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
 	.loc 1 9 51
-	movs	r2, #2	@ tmp133,
-	str	r2, [r3, #32]	@ tmp133, _1->SUPC_VREGPLL
+	movs	r2, #2	@ tmp145,
+	str	r2, [r3, #32]	@ tmp145, _1->SUPC_VREGPLL
 @ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 	.loc 1 10 11
 	nop	
@@ -57,8 +59,8 @@ init_48M_clock:
 	ldr	r2, [r3, #16]	@ _3, _2->OSCCTRL_STATUS
 @ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 	.loc 1 10 64 discriminator 1
-	movs	r3, #128	@ tmp148,
-	lsls	r3, r3, #17	@ tmp134, tmp148,
+	movs	r3, #128	@ tmp169,
+	lsls	r3, r3, #17	@ tmp146, tmp169,
 	ands	r3, r2	@ _4, _3
 @ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 	.loc 1 10 107 discriminator 1
@@ -68,16 +70,16 @@ init_48M_clock:
 	.loc 1 13 39
 	movw	r3, #4096	@ _5,
 	movt	r3, 16384	@ _5,
-	ldrh	r3, [r3, #48]	@ tmp136,
-	uxth	r2, r3	@ _6, tmp136
+	ldrh	r3, [r3, #48]	@ tmp148,
+	uxth	r2, r3	@ _6, tmp148
 	movw	r3, #4096	@ _7,
 	movt	r3, 16384	@ _7,
 @ main.c:13:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL &= ~OSCCTRL_DFLLCTRL_ONDEMAND_Msk;
 	.loc 1 13 58
-	movs	r1, #128	@ tmp138,
-	bics	r2, r1	@ tmp137, tmp138
-	uxth	r2, r2	@ _8, tmp137
-	strh	r2, [r3, #48]	@ tmp139, _7->OSCCTRL_DFLLCTRL
+	movs	r1, #128	@ tmp150,
+	bics	r2, r1	@ tmp149, tmp150
+	uxth	r2, r2	@ _8, tmp149
+	strh	r2, [r3, #48]	@ tmp151, _7->OSCCTRL_DFLLCTRL
 @ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 	.loc 1 16 11
 	nop	
@@ -89,70 +91,128 @@ init_48M_clock:
 	ldr	r2, [r3, #16]	@ _10, _9->OSCCTRL_STATUS
 @ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 	.loc 1 16 64 discriminator 1
-	movs	r3, #128	@ tmp147,
-	lsls	r3, r3, #17	@ tmp140, tmp147,
+	movs	r3, #128	@ tmp168,
+	lsls	r3, r3, #17	@ tmp152, tmp168,
 	ands	r3, r2	@ _11, _10
 @ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 	.loc 1 16 107 discriminator 1
 	cmp	r3, #0	@ _11
 	beq	.L3		@,
-@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+@ main.c:18:     uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+	.loc 1 18 39
+	movw	r3, #24608	@ _12,
+	movt	r3, 128	@ _12,
+	ldr	r3, [r3]	@ _13, *_12
+@ main.c:18:     uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+	.loc 1 18 64
+	lsrs	r3, r3, #25	@ _14, _13,
+@ main.c:18:     uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+	.loc 1 18 27
+	uxtb	r2, r3	@ _15, _14
+@ main.c:18:     uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+	.loc 1 18 13
+	adds	r3, r7, #7	@ tmp153,,
+	movs	r1, #63	@ tmp155,
+	ands	r2, r1	@ tmp154, tmp155
+	strb	r2, [r3]	@ tmp156, calibCoarse
+@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLVAL = OSCCTRL_DFLLVAL_COARSE((uint32_t)calibCoarse) | OSCCTRL_DFLLVAL_FINE((uint32_t)512U);
+	.loc 1 20 105
+	adds	r3, r7, #7	@ tmp157,,
+	ldrb	r3, [r3]	@ _16, calibCoarse
+@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLVAL = OSCCTRL_DFLLVAL_COARSE((uint32_t)calibCoarse) | OSCCTRL_DFLLVAL_FINE((uint32_t)512U);
+	.loc 1 20 140
+	lsls	r3, r3, #10	@ _17, _16,
+@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLVAL = OSCCTRL_DFLLVAL_COARSE((uint32_t)calibCoarse) | OSCCTRL_DFLLVAL_FINE((uint32_t)512U);
+	.loc 1 20 101
+	lsls	r3, r3, #16	@ tmp158, _17,
+	lsrs	r2, r3, #16	@ _18, tmp158,
+@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLVAL = OSCCTRL_DFLLVAL_COARSE((uint32_t)calibCoarse) | OSCCTRL_DFLLVAL_FINE((uint32_t)512U);
 	.loc 1 20 39
-	movw	r3, #4096	@ _12,
-	movt	r3, 16384	@ _12,
-@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
-	.loc 1 20 58
-	movs	r2, #2	@ tmp141,
-	strh	r2, [r3, #48]	@ tmp142, _12->OSCCTRL_DFLLCTRL
-@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
-	.loc 1 24 11
+	movw	r3, #4096	@ _19,
+	movt	r3, 16384	@ _19,
+@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLVAL = OSCCTRL_DFLLVAL_COARSE((uint32_t)calibCoarse) | OSCCTRL_DFLLVAL_FINE((uint32_t)512U);
+	.loc 1 20 162
+	movw	r1, #512	@ tmp159,
+	orrs	r2, r1	@ _20, tmp159
+@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLVAL = OSCCTRL_DFLLVAL_COARSE((uint32_t)calibCoarse) | OSCCTRL_DFLLVAL_FINE((uint32_t)512U);
+	.loc 1 20 57
+	str	r2, [r3, #52]	@ _20, _19->OSCCTRL_DFLLVAL
+@ main.c:21:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 21 11
 	nop	
 .L4:
-@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
-	.loc 1 24 47 discriminator 1
-	movw	r3, #4096	@ _13,
-	movt	r3, 16384	@ _13,
-	ldr	r2, [r3, #16]	@ _14, _13->OSCCTRL_STATUS
-@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
-	.loc 1 24 64 discriminator 1
-	movs	r3, #128	@ tmp146,
-	lsls	r3, r3, #17	@ tmp143, tmp146,
-	ands	r3, r2	@ _15, _14
-@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
-	.loc 1 24 107 discriminator 1
-	cmp	r3, #0	@ _15
+@ main.c:21:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 21 47 discriminator 1
+	movw	r3, #4096	@ _21,
+	movt	r3, 16384	@ _21,
+	ldr	r2, [r3, #16]	@ _22, _21->OSCCTRL_STATUS
+@ main.c:21:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 21 64 discriminator 1
+	movs	r3, #128	@ tmp167,
+	lsls	r3, r3, #17	@ tmp160, tmp167,
+	ands	r3, r2	@ _23, _22
+@ main.c:21:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 21 107 discriminator 1
+	cmp	r3, #0	@ _23
 	beq	.L4		@,
-@ main.c:27:     GCLK_REGS->GCLK_GENCTRL[0] = 
-	.loc 1 27 36
-	movw	r3, #7168	@ _16,
-	movt	r3, 16384	@ _16,
-@ main.c:27:     GCLK_REGS->GCLK_GENCTRL[0] = 
-	.loc 1 27 54
-	movw	r2, #263	@ tmp144,
-	movt	r2, 1	@ tmp144,
-	str	r2, [r3, #32]	@ tmp144, _16->GCLK_GENCTRL[0]
-@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
-	.loc 1 32 11
+@ main.c:25:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+	.loc 1 25 39
+	movw	r3, #4096	@ _24,
+	movt	r3, 16384	@ _24,
+@ main.c:25:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+	.loc 1 25 58
+	movs	r2, #2	@ tmp161,
+	strh	r2, [r3, #48]	@ tmp162, _24->OSCCTRL_DFLLCTRL
+@ main.c:29:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 29 11
 	nop	
 .L5:
-@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
-	.loc 1 32 44 discriminator 1
-	movw	r3, #7168	@ _17,
-	movt	r3, 16384	@ _17,
-	ldr	r3, [r3, #4]	@ _18, _17->GCLK_SYNCBUSY
-@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
-	.loc 1 32 60 discriminator 1
-	movs	r2, #4	@ tmp145,
-	ands	r3, r2	@ _19, tmp145
-@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
-	.loc 1 32 12 discriminator 1
-	cmp	r3, #0	@ _19
-	bne	.L5		@,
-@ main.c:36: }
-	.loc 1 36 1
+@ main.c:29:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 29 47 discriminator 1
+	movw	r3, #4096	@ _25,
+	movt	r3, 16384	@ _25,
+	ldr	r2, [r3, #16]	@ _26, _25->OSCCTRL_STATUS
+@ main.c:29:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 29 64 discriminator 1
+	movs	r3, #128	@ tmp166,
+	lsls	r3, r3, #17	@ tmp163, tmp166,
+	ands	r3, r2	@ _27, _26
+@ main.c:29:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 29 107 discriminator 1
+	cmp	r3, #0	@ _27
+	beq	.L5		@,
+@ main.c:32:     GCLK_REGS->GCLK_GENCTRL[0] = 
+	.loc 1 32 36
+	movw	r3, #7168	@ _28,
+	movt	r3, 16384	@ _28,
+@ main.c:32:     GCLK_REGS->GCLK_GENCTRL[0] = 
+	.loc 1 32 54
+	movw	r2, #263	@ tmp164,
+	movt	r2, 1	@ tmp164,
+	str	r2, [r3, #32]	@ tmp164, _28->GCLK_GENCTRL[0]
+@ main.c:37:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+	.loc 1 37 11
+	nop	
+.L6:
+@ main.c:37:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+	.loc 1 37 44 discriminator 1
+	movw	r3, #7168	@ _29,
+	movt	r3, 16384	@ _29,
+	ldr	r3, [r3, #4]	@ _30, _29->GCLK_SYNCBUSY
+@ main.c:37:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+	.loc 1 37 60 discriminator 1
+	movs	r2, #4	@ tmp165,
+	ands	r3, r2	@ _31, tmp165
+@ main.c:37:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+	.loc 1 37 12 discriminator 1
+	cmp	r3, #0	@ _31
+	bne	.L6		@,
+@ main.c:41: }
+	.loc 1 41 1
 	nop	
 	nop	
 	mov	sp, r7	@,
+	add	sp, sp, #8	@,,
 	@ sp needed	@
 	pop	{r7, pc}
 	.cfi_endproc
@@ -166,7 +226,7 @@ init_48M_clock:
 	.type	initialize_led, %function
 initialize_led:
 .LFB89:
-	.loc 1 39 1
+	.loc 1 44 1
 	.cfi_startproc
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 1, uses_anonymous_args = 0
@@ -176,100 +236,100 @@ initialize_led:
 	.cfi_offset 14, -4
 	add	r7, sp, #0	@,,
 	.cfi_def_cfa_register 7
-@ main.c:40:     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
-	.loc 1 40 5
+@ main.c:45:     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
+	.loc 1 45 5
 	movs	r0, #2	@,
 	bl	PM_ConfigurePerformanceLevel		@
-@ main.c:43:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
-	.loc 1 43 39
+@ main.c:48:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
+	.loc 1 48 39
 	movw	r3, #4096	@ _1,
 	movt	r3, 16384	@ _1,
 	ldrb	r3, [r3, #24]	@ tmp131,
 	uxtb	r2, r3	@ _2, tmp131
 	movw	r3, #4096	@ _3,
 	movt	r3, 16384	@ _3,
-@ main.c:43:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
-	.loc 1 43 60
+@ main.c:48:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
+	.loc 1 48 60
 	movs	r1, #12	@ tmp133,
 	orrs	r2, r1	@ tmp132, tmp133
 	uxtb	r2, r2	@ _4, tmp132
 	strb	r2, [r3, #24]	@ tmp134, _3->OSCCTRL_OSC16MCTRL
-@ main.c:45:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
-	.loc 1 45 36
+@ main.c:50:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
+	.loc 1 50 36
 	movw	r3, #12288	@ _5,
 	movt	r3, 16384	@ _5,
-@ main.c:45:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
-	.loc 1 45 56
+@ main.c:50:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
+	.loc 1 50 56
 	movs	r2, #3	@ tmp135,
 	str	r2, [r3]	@ tmp135, _5->GROUP[0].PORT_DIR
-@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-	.loc 1 46 36
+@ main.c:51:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+	.loc 1 51 36
 	movw	r3, #12288	@ _6,
 	movt	r3, 16384	@ _6,
-@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-	.loc 1 46 58
+@ main.c:51:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+	.loc 1 51 58
 	movs	r2, #64	@ tmp136,
 	ldrb	r3, [r3, r2]	@ tmp138,
 	uxtb	r2, r3	@ _7, tmp138
-@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-	.loc 1 46 36
+@ main.c:51:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+	.loc 1 51 36
 	movw	r3, #12288	@ _8,
 	movt	r3, 16384	@ _8,
-@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-	.loc 1 46 62
+@ main.c:51:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+	.loc 1 51 62
 	movs	r1, #64	@ tmp140,
 	orrs	r2, r1	@ tmp139, tmp140
 	uxtb	r1, r2	@ _9, tmp139
 	movs	r2, #64	@ tmp141,
 	strb	r1, [r3, r2]	@ tmp142, _8->GROUP[0].PORT_PINCFG[0]
-@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-	.loc 1 47 36
+@ main.c:52:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+	.loc 1 52 36
 	movw	r3, #12288	@ _10,
 	movt	r3, 16384	@ _10,
-@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-	.loc 1 47 58
+@ main.c:52:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+	.loc 1 52 58
 	movs	r2, #65	@ tmp143,
 	ldrb	r3, [r3, r2]	@ tmp145,
 	uxtb	r2, r3	@ _11, tmp145
-@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-	.loc 1 47 36
+@ main.c:52:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+	.loc 1 52 36
 	movw	r3, #12288	@ _12,
 	movt	r3, 16384	@ _12,
-@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-	.loc 1 47 62
+@ main.c:52:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+	.loc 1 52 62
 	movs	r1, #64	@ tmp147,
 	orrs	r2, r1	@ tmp146, tmp147
 	uxtb	r1, r2	@ _13, tmp146
 	movs	r2, #65	@ tmp148,
 	strb	r1, [r3, r2]	@ tmp149, _12->GROUP[0].PORT_PINCFG[1]
-@ main.c:48:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
-	.loc 1 48 36
+@ main.c:53:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+	.loc 1 53 36
 	movw	r3, #12288	@ _14,
 	movt	r3, 16384	@ _14,
-@ main.c:48:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
-	.loc 1 48 60
+@ main.c:53:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+	.loc 1 53 60
 	movs	r2, #48	@ tmp150,
 	movs	r1, #0	@ tmp151,
 	strb	r1, [r3, r2]	@ tmp152, _14->GROUP[0].PORT_PMUX[0]
-@ main.c:49:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
-	.loc 1 49 36
+@ main.c:54:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
+	.loc 1 54 36
 	movw	r3, #12288	@ _15,
 	movt	r3, 16384	@ _15,
-@ main.c:49:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
-	.loc 1 49 60
+@ main.c:54:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
+	.loc 1 54 60
 	movs	r2, #49	@ tmp153,
 	movs	r1, #0	@ tmp154,
 	strb	r1, [r3, r2]	@ tmp155, _15->GROUP[0].PORT_PMUX[1]
-@ main.c:50:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 50 36
+@ main.c:55:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+	.loc 1 55 36
 	movw	r3, #12288	@ _16,
 	movt	r3, 16384	@ _16,
-@ main.c:50:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 50 56
+@ main.c:55:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+	.loc 1 55 56
 	movs	r2, #3	@ tmp156,
 	str	r2, [r3, #16]	@ tmp156, _16->GROUP[0].PORT_OUT
-@ main.c:51: }
-	.loc 1 51 1
+@ main.c:56: }
+	.loc 1 56 1
 	nop	
 	mov	sp, r7	@,
 	@ sp needed	@
@@ -286,97 +346,65 @@ initialize_led:
 	.type	main, %function
 main:
 .LFB90:
-	.loc 1 54 1
+	.loc 1 59 1
 	.cfi_startproc
-	@ args = 0, pretend = 0, frame = 8
+	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 1, uses_anonymous_args = 0
 	push	{r7, lr}	@
 	.cfi_def_cfa_offset 8
 	.cfi_offset 7, -8
 	.cfi_offset 14, -4
-	sub	sp, sp, #8	@,,
-	.cfi_def_cfa_offset 16
 	add	r7, sp, #0	@,,
 	.cfi_def_cfa_register 7
-@ main.c:55:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
-	.loc 1 55 39
+@ main.c:60:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+	.loc 1 60 39
 	movw	r3, #16384	@ _1,
 	movt	r3, 16640	@ _1,
-@ main.c:55:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
-	.loc 1 55 55
-	movs	r2, #6	@ tmp122,
-	str	r2, [r3, #4]	@ tmp122, _1->NVMCTRL_CTRLB
-@ main.c:56:     init_48M_clock();
-	.loc 1 56 5
+@ main.c:60:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+	.loc 1 60 55
+	movs	r2, #6	@ tmp118,
+	str	r2, [r3, #4]	@ tmp118, _1->NVMCTRL_CTRLB
+@ main.c:61:     init_48M_clock();
+	.loc 1 61 5
 	bl	init_48M_clock		@
-@ main.c:58:     SYSTICK_TimerInitialize();
-	.loc 1 58 5
+@ main.c:63:     SYSTICK_TimerInitialize();
+	.loc 1 63 5
 	bl	SYSTICK_TimerInitialize		@
-@ main.c:59:     SYSTICK_TimerStart();
-	.loc 1 59 5
-	bl	SYSTICK_TimerStart		@
-@ main.c:64:     initialize_led();
+@ main.c:64:     SYSTICK_TimerStart();
 	.loc 1 64 5
+	bl	SYSTICK_TimerStart		@
+@ main.c:69:     initialize_led();
+	.loc 1 69 5
 	bl	initialize_led		@
-.L8:
-.LBB2:
-@ main.c:68:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-	.loc 1 68 40
+.L9:
+@ main.c:73:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+	.loc 1 73 40
 	movw	r3, #12288	@ _2,
 	movt	r3, 16384	@ _2,
-@ main.c:68:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-	.loc 1 68 60
-	movs	r2, #0	@ tmp123,
-	str	r2, [r3, #16]	@ tmp123, _2->GROUP[0].PORT_OUT
-@ main.c:69:         SYSTICK_DelayMs(1000);
-	.loc 1 69 9
+@ main.c:73:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+	.loc 1 73 60
+	movs	r2, #0	@ tmp119,
+	str	r2, [r3, #16]	@ tmp119, _2->GROUP[0].PORT_OUT
+@ main.c:74:         SYSTICK_DelayMs(1000);
+	.loc 1 74 9
 	movw	r0, #1000	@,
 	bl	SYSTICK_DelayMs		@
-@ main.c:70:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 70 40
+@ main.c:75:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+	.loc 1 75 40
 	movw	r3, #12288	@ _3,
 	movt	r3, 16384	@ _3,
-@ main.c:70:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 70 60
-	movs	r2, #3	@ tmp124,
-	str	r2, [r3, #16]	@ tmp124, _3->GROUP[0].PORT_OUT
-@ main.c:71:         SYSTICK_DelayMs(1000);
-	.loc 1 71 9
+@ main.c:75:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+	.loc 1 75 60
+	movs	r2, #3	@ tmp120,
+	str	r2, [r3, #16]	@ tmp120, _3->GROUP[0].PORT_OUT
+@ main.c:76:         SYSTICK_DelayMs(1000);
+	.loc 1 76 9 discriminator 1
 	movw	r0, #1000	@,
 	bl	SYSTICK_DelayMs		@
-@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
-	.loc 1 73 43
-	movw	r3, #24608	@ _4,
-	movt	r3, 128	@ _4,
-	ldr	r3, [r3]	@ _5, *_4
-@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
-	.loc 1 73 68
-	lsrs	r3, r3, #25	@ _6, _5,
-@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
-	.loc 1 73 31
-	uxtb	r2, r3	@ _7, _6
-@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
-	.loc 1 73 17
-	adds	r3, r7, #7	@ tmp125,,
-	movs	r1, #63	@ tmp127,
-	ands	r2, r1	@ tmp126, tmp127
-	strb	r2, [r3]	@ tmp128, calibCoarse
-@ main.c:74:         uint8_t temp = 0;
-	.loc 1 74 17
-	adds	r3, r7, #6	@ tmp129,,
-	movs	r2, #0	@ tmp130,
-	strb	r2, [r3]	@ tmp131, temp
-@ main.c:75:         temp = calibCoarse;
-	.loc 1 75 14 discriminator 1
-	adds	r3, r7, #6	@ tmp132,,
-	adds	r2, r7, #7	@ tmp133,,
-	ldrb	r2, [r2]	@ tmp134, calibCoarse
-	strb	r2, [r3]	@ tmp134, temp
-.LBE2:
-@ main.c:67:     {
-	.loc 1 67 5
+@ main.c:73:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+	.loc 1 73 60
 	nop	
-	b	.L8		@
+	b	.L9		@
 	.cfi_endproc
 .LFE90:
 	.size	main, .-main
@@ -392,16 +420,16 @@ main:
 	.file 9 "driver/plib_systick.h"
 	.section	.debug_info,"",%progbits
 .Ldebug_info0:
-	.4byte	0x870
+	.4byte	0x857
 	.2byte	0x5
 	.byte	0x1
 	.byte	0x4
 	.4byte	.Ldebug_abbrev0
-	.uleb128 0xf
-	.4byte	.LASF105
+	.uleb128 0xe
+	.4byte	.LASF101
 	.byte	0xc
-	.4byte	.LASF106
-	.4byte	.LASF107
+	.4byte	.LASF102
+	.4byte	.LASF103
 	.4byte	.LLRL0
 	.4byte	0
 	.4byte	.Ldebug_line0
@@ -467,7 +495,7 @@ main:
 	.byte	0x8
 	.byte	0x7
 	.4byte	.LASF10
-	.uleb128 0x10
+	.uleb128 0xf
 	.byte	0x4
 	.byte	0x5
 	.ascii	"int\000"
@@ -569,7 +597,7 @@ main:
 	.4byte	0x176
 	.uleb128 0x2
 	.4byte	0x186
-	.uleb128 0x11
+	.uleb128 0x10
 	.2byte	0x10c
 	.byte	0x3
 	.byte	0xcf
@@ -1223,7 +1251,7 @@ main:
 	.byte	0x6
 	.2byte	0x162
 	.4byte	0x595
-	.uleb128 0x12
+	.uleb128 0x11
 	.2byte	0x180
 	.byte	0x6
 	.2byte	0x167
@@ -1341,7 +1369,7 @@ main:
 	.byte	0x1
 	.byte	0x8
 	.4byte	.LASF94
-	.uleb128 0x13
+	.uleb128 0x12
 	.byte	0x7
 	.byte	0x1
 	.4byte	0x58
@@ -1362,8 +1390,8 @@ main:
 	.byte	0x56
 	.byte	0x2
 	.4byte	0x7ae
-	.uleb128 0x14
-	.4byte	.LASF108
+	.uleb128 0x13
+	.4byte	.LASF104
 	.byte	0x9
 	.byte	0x56
 	.byte	0x6
@@ -1377,8 +1405,8 @@ main:
 	.uleb128 0xd
 	.4byte	.LASF99
 	.byte	0x4e
-	.uleb128 0x15
-	.4byte	.LASF109
+	.uleb128 0x14
+	.4byte	.LASF105
 	.byte	0x8
 	.byte	0x58
 	.byte	0x5
@@ -1391,47 +1419,27 @@ main:
 	.byte	0x1
 	.byte	0x2
 	.4byte	.LASF100
-	.uleb128 0x16
-	.4byte	.LASF110
+	.uleb128 0x15
+	.4byte	.LASF106
 	.byte	0x1
-	.byte	0x35
+	.byte	0x3a
 	.byte	0x5
 	.4byte	0xa0
 	.4byte	.LFB90
 	.4byte	.LFE90-.LFB90
 	.uleb128 0x1
 	.byte	0x9c
-	.4byte	0x84f
-	.uleb128 0x17
-	.4byte	.LBB2
-	.4byte	.LBE2-.LBB2
-	.uleb128 0xe
-	.4byte	.LASF101
-	.byte	0x49
-	.4byte	0x42
-	.uleb128 0x2
-	.byte	0x91
-	.sleb128 -9
-	.uleb128 0xe
-	.4byte	.LASF102
-	.byte	0x4a
-	.4byte	0x42
-	.uleb128 0x2
-	.byte	0x91
-	.sleb128 -10
-	.byte	0
-	.byte	0
-	.uleb128 0x18
-	.4byte	.LASF103
+	.uleb128 0x16
+	.4byte	.LASF107
 	.byte	0x1
-	.byte	0x26
+	.byte	0x2b
 	.byte	0xd
 	.4byte	.LFB89
 	.4byte	.LFE89-.LFB89
 	.uleb128 0x1
 	.byte	0x9c
-	.uleb128 0x19
-	.4byte	.LASF104
+	.uleb128 0x17
+	.4byte	.LASF108
 	.byte	0x1
 	.byte	0x7
 	.byte	0xd
@@ -1439,6 +1447,16 @@ main:
 	.4byte	.LFE88-.LFB88
 	.uleb128 0x1
 	.byte	0x9c
+	.uleb128 0x18
+	.4byte	.LASF109
+	.byte	0x1
+	.byte	0x12
+	.byte	0xd
+	.4byte	0x42
+	.uleb128 0x2
+	.byte	0x91
+	.sleb128 -9
+	.byte	0
 	.byte	0
 	.section	.debug_abbrev,"",%progbits
 .Ldebug_abbrev0:
@@ -1605,25 +1623,6 @@ main:
 	.byte	0
 	.byte	0
 	.uleb128 0xe
-	.uleb128 0x34
-	.byte	0
-	.uleb128 0x3
-	.uleb128 0xe
-	.uleb128 0x3a
-	.uleb128 0x21
-	.sleb128 1
-	.uleb128 0x3b
-	.uleb128 0xb
-	.uleb128 0x39
-	.uleb128 0x21
-	.sleb128 17
-	.uleb128 0x49
-	.uleb128 0x13
-	.uleb128 0x2
-	.uleb128 0x18
-	.byte	0
-	.byte	0
-	.uleb128 0xf
 	.uleb128 0x11
 	.byte	0x1
 	.uleb128 0x25
@@ -1642,7 +1641,7 @@ main:
 	.uleb128 0x17
 	.byte	0
 	.byte	0
-	.uleb128 0x10
+	.uleb128 0xf
 	.uleb128 0x24
 	.byte	0
 	.uleb128 0xb
@@ -1653,6 +1652,21 @@ main:
 	.uleb128 0x8
 	.byte	0
 	.byte	0
+	.uleb128 0x10
+	.uleb128 0x13
+	.byte	0x1
+	.uleb128 0xb
+	.uleb128 0x5
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
 	.uleb128 0x11
 	.uleb128 0x13
 	.byte	0x1
@@ -1661,7 +1675,7 @@ main:
 	.uleb128 0x3a
 	.uleb128 0xb
 	.uleb128 0x3b
-	.uleb128 0xb
+	.uleb128 0x5
 	.uleb128 0x39
 	.uleb128 0xb
 	.uleb128 0x1
@@ -1669,21 +1683,6 @@ main:
 	.byte	0
 	.byte	0
 	.uleb128 0x12
-	.uleb128 0x13
-	.byte	0x1
-	.uleb128 0xb
-	.uleb128 0x5
-	.uleb128 0x3a
-	.uleb128 0xb
-	.uleb128 0x3b
-	.uleb128 0x5
-	.uleb128 0x39
-	.uleb128 0xb
-	.uleb128 0x1
-	.uleb128 0x13
-	.byte	0
-	.byte	0
-	.uleb128 0x13
 	.uleb128 0x4
 	.byte	0x1
 	.uleb128 0x3e
@@ -1698,6 +1697,27 @@ main:
 	.uleb128 0xb
 	.uleb128 0x39
 	.uleb128 0xb
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x13
+	.uleb128 0x2e
+	.byte	0x1
+	.uleb128 0x3f
+	.uleb128 0x19
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
+	.uleb128 0x27
+	.uleb128 0x19
+	.uleb128 0x3c
+	.uleb128 0x19
 	.uleb128 0x1
 	.uleb128 0x13
 	.byte	0
@@ -1717,6 +1737,8 @@ main:
 	.uleb128 0xb
 	.uleb128 0x27
 	.uleb128 0x19
+	.uleb128 0x49
+	.uleb128 0x13
 	.uleb128 0x3c
 	.uleb128 0x19
 	.uleb128 0x1
@@ -1725,7 +1747,7 @@ main:
 	.byte	0
 	.uleb128 0x15
 	.uleb128 0x2e
-	.byte	0x1
+	.byte	0
 	.uleb128 0x3f
 	.uleb128 0x19
 	.uleb128 0x3
@@ -1740,17 +1762,19 @@ main:
 	.uleb128 0x19
 	.uleb128 0x49
 	.uleb128 0x13
-	.uleb128 0x3c
-	.uleb128 0x19
+	.uleb128 0x11
 	.uleb128 0x1
-	.uleb128 0x13
+	.uleb128 0x12
+	.uleb128 0x6
+	.uleb128 0x40
+	.uleb128 0x18
+	.uleb128 0x7c
+	.uleb128 0x19
 	.byte	0
 	.byte	0
 	.uleb128 0x16
 	.uleb128 0x2e
-	.byte	0x1
-	.uleb128 0x3f
-	.uleb128 0x19
+	.byte	0
 	.uleb128 0x3
 	.uleb128 0xe
 	.uleb128 0x3a
@@ -1761,8 +1785,6 @@ main:
 	.uleb128 0xb
 	.uleb128 0x27
 	.uleb128 0x19
-	.uleb128 0x49
-	.uleb128 0x13
 	.uleb128 0x11
 	.uleb128 0x1
 	.uleb128 0x12
@@ -1771,45 +1793,11 @@ main:
 	.uleb128 0x18
 	.uleb128 0x7c
 	.uleb128 0x19
-	.uleb128 0x1
-	.uleb128 0x13
 	.byte	0
 	.byte	0
 	.uleb128 0x17
-	.uleb128 0xb
+	.uleb128 0x2e
 	.byte	0x1
-	.uleb128 0x11
-	.uleb128 0x1
-	.uleb128 0x12
-	.uleb128 0x6
-	.byte	0
-	.byte	0
-	.uleb128 0x18
-	.uleb128 0x2e
-	.byte	0
-	.uleb128 0x3
-	.uleb128 0xe
-	.uleb128 0x3a
-	.uleb128 0xb
-	.uleb128 0x3b
-	.uleb128 0xb
-	.uleb128 0x39
-	.uleb128 0xb
-	.uleb128 0x27
-	.uleb128 0x19
-	.uleb128 0x11
-	.uleb128 0x1
-	.uleb128 0x12
-	.uleb128 0x6
-	.uleb128 0x40
-	.uleb128 0x18
-	.uleb128 0x7c
-	.uleb128 0x19
-	.byte	0
-	.byte	0
-	.uleb128 0x19
-	.uleb128 0x2e
-	.byte	0
 	.uleb128 0x3
 	.uleb128 0xe
 	.uleb128 0x3a
@@ -1828,6 +1816,23 @@ main:
 	.uleb128 0x18
 	.uleb128 0x7a
 	.uleb128 0x19
+	.byte	0
+	.byte	0
+	.uleb128 0x18
+	.uleb128 0x34
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2
+	.uleb128 0x18
 	.byte	0
 	.byte	0
 	.byte	0
@@ -1884,11 +1889,9 @@ main:
 	.ascii	"OSCCTRL_DFLLMUL\000"
 .LASF74:
 	.ascii	"PORT_OUTTGL\000"
-.LASF102:
-	.ascii	"temp\000"
 .LASF37:
 	.ascii	"NVMCTRL_SECCTRL\000"
-.LASF104:
+.LASF108:
 	.ascii	"init_48M_clock\000"
 .LASF19:
 	.ascii	"gclk_registers_t\000"
@@ -1898,7 +1901,7 @@ main:
 	.ascii	"SUPC_VREGPLL\000"
 .LASF97:
 	.ascii	"PLCFG_PLSEL\000"
-.LASF110:
+.LASF106:
 	.ascii	"main\000"
 .LASF95:
 	.ascii	"PLCFG_PLSEL0\000"
@@ -1912,7 +1915,7 @@ main:
 	.ascii	"NVMCTRL_SULCK\000"
 .LASF1:
 	.ascii	"short int\000"
-.LASF105:
+.LASF101:
 	.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
 	.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
 	.ascii	"nction-sections -fdata-sections\000"
@@ -1940,7 +1943,7 @@ main:
 	.ascii	"OSCCTRL_DFLLULPCTRL\000"
 .LASF64:
 	.ascii	"Reserved9\000"
-.LASF101:
+.LASF109:
 	.ascii	"calibCoarse\000"
 .LASF80:
 	.ascii	"PORT_PINCFG\000"
@@ -1958,13 +1961,13 @@ main:
 	.ascii	"OSCCTRL_DPLLSYNCBUSY\000"
 .LASF3:
 	.ascii	"long long int\000"
-.LASF103:
+.LASF107:
 	.ascii	"initialize_led\000"
 .LASF30:
 	.ascii	"NVMCTRL_STATUS\000"
 .LASF2:
 	.ascii	"long int\000"
-.LASF107:
+.LASF103:
 	.ascii	"/home/sebastian/projects/ASM-60\000"
 .LASF88:
 	.ascii	"SUPC_BOD33\000"
@@ -2052,7 +2055,7 @@ main:
 	.ascii	"SUPC_EVCTRL\000"
 .LASF35:
 	.ascii	"NVMCTRL_PARAM\000"
-.LASF106:
+.LASF102:
 	.ascii	"main.c\000"
 .LASF9:
 	.ascii	"long unsigned int\000"
@@ -2086,11 +2089,11 @@ main:
 	.ascii	"SYSTICK_TimerStart\000"
 .LASF21:
 	.ascii	"NVMCTRL_CTRLB\000"
-.LASF108:
+.LASF104:
 	.ascii	"SYSTICK_DelayMs\000"
 .LASF45:
 	.ascii	"OSCCTRL_STATUS\000"
-.LASF109:
+.LASF105:
 	.ascii	"PM_ConfigurePerformanceLevel\000"
 .LASF60:
 	.ascii	"OSCCTRL_DPLLRATIO\000"
