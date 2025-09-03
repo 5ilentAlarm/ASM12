@@ -498,8 +498,8 @@ ARM GAS  build/obj/driver/plib_systick.s 			page 1
  377              	@ driver/plib_systick.c:93:     return (SYSTICK_FREQ);
   93:driver/plib_systick.c ****     return (SYSTICK_FREQ);
  378              		.loc 1 93 12
- 379 0004 42F20043 		movw	r3, #9216	@ _1,
- 380 0008 C0F2F403 		movt	r3, 244	@ _1,
+ 379 0004 46F60043 		movw	r3, #27648	@ _1,
+ 380 0008 C0F2DC23 		movt	r3, 732	@ _1,
  381              	@ driver/plib_systick.c:94: }
   94:driver/plib_systick.c **** }
  382              		.loc 1 94 1
@@ -560,2021 +560,2020 @@ ARM GAS  build/obj/driver/plib_systick.s 			page 1
  103:driver/plib_systick.c ****    /* Calculate the count for the given delay */
  104:driver/plib_systick.c ****    delayCount=(SYSTICK_FREQ/1000U)*delay_ms;
  426              		.loc 1 104 14
- 427 001a 7A68     		ldr	r2, [r7, #4]	@ tmp124, delay_ms
- 428 001c 1300     		movs	r3, r2	@ tmp125, tmp124
- 429 001e 5B01     		lsls	r3, r3, #5	@ tmp125, tmp125,
- 430 0020 9B1A     		subs	r3, r3, r2	@ tmp125, tmp125, tmp124
- 431 0022 9B00     		lsls	r3, r3, #2	@ tmp125, tmp125,
- 432 0024 9B18     		adds	r3, r3, r2	@ tmp125, tmp125, tmp124
- 433 0026 DB01     		lsls	r3, r3, #7	@ tmp126, tmp125,
- 434 0028 FB60     		str	r3, [r7, #12]	@ tmp125, delayCount
- 435              	@ driver/plib_systick.c:106:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
+ 427 001a 7B68     		ldr	r3, [r7, #4]	@ tmp125, delay_ms
+ 428 001c 4BF68032 		movw	r2, #48000	@ tmp126,
+ 429 0020 5343     		muls	r3, r2	@ tmp124, tmp126
+ 430 0022 FB60     		str	r3, [r7, #12]	@ tmp124, delayCount
+ 431              	@ driver/plib_systick.c:106:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
  105:driver/plib_systick.c **** 
  106:driver/plib_systick.c ****    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE_Msk)
- 436              		.loc 1 106 55
- 437 002a 4EF21003 		movw	r3, #57360	@ _3,
- 438 002e CEF20003 		movt	r3, 57344	@ _3,
- 439 0032 1B68     		ldr	r3, [r3]	@ _4, _3->CTRL
+ 432              		.loc 1 106 55
+ 433 0024 4EF21003 		movw	r3, #57360	@ _3,
+ 434 0028 CEF20003 		movt	r3, 57344	@ _3,
+ 435 002c 1B68     		ldr	r3, [r3]	@ _4, _3->CTRL
+ 436              	@ driver/plib_systick.c:106:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
+ 437              		.loc 1 106 62
+ 438 002e 0122     		movs	r2, #1	@ tmp127,
+ 439 0030 1340     		ands	r3, r2	@ _5, tmp127
  440              	@ driver/plib_systick.c:106:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
- 441              		.loc 1 106 62
- 442 0034 0122     		movs	r2, #1	@ tmp127,
- 443 0036 1340     		ands	r3, r2	@ _5, tmp127
- 444              	@ driver/plib_systick.c:106:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
- 445              		.loc 1 106 6
- 446 0038 012B     		cmp	r3, #1	@ _5,
- 447 003a 24D1     		bne	.L17		@,
- 448              	@ driver/plib_systick.c:108:        oldCount = SysTick->VAL;
+ 441              		.loc 1 106 6
+ 442 0032 012B     		cmp	r3, #1	@ _5,
+ 443 0034 24D1     		bne	.L17		@,
+ 444              	@ driver/plib_systick.c:108:        oldCount = SysTick->VAL;
  107:driver/plib_systick.c ****    {
  108:driver/plib_systick.c ****        oldCount = SysTick->VAL;
- 449              		.loc 1 108 66
- 450 003c 4EF21003 		movw	r3, #57360	@ _6,
- 451 0040 CEF20003 		movt	r3, 57344	@ _6,
- 452              	@ driver/plib_systick.c:108:        oldCount = SysTick->VAL;
- 453              		.loc 1 108 17
- 454 0044 9B68     		ldr	r3, [r3, #8]	@ tmp128, _6->VAL
- 455 0046 7B61     		str	r3, [r7, #20]	@ tmp128, oldCount
- 456              	@ driver/plib_systick.c:110:        while (elapsedCount < delayCount)
+ 445              		.loc 1 108 66
+ 446 0036 4EF21003 		movw	r3, #57360	@ _6,
+ 447 003a CEF20003 		movt	r3, 57344	@ _6,
+ 448              	@ driver/plib_systick.c:108:        oldCount = SysTick->VAL;
+ 449              		.loc 1 108 17
+ 450 003e 9B68     		ldr	r3, [r3, #8]	@ tmp128, _6->VAL
+ 451 0040 7B61     		str	r3, [r7, #20]	@ tmp128, oldCount
+ 452              	@ driver/plib_systick.c:110:        while (elapsedCount < delayCount)
  109:driver/plib_systick.c **** 
  110:driver/plib_systick.c ****        while (elapsedCount < delayCount)
- 457              		.loc 1 110 14
- 458 0048 19E0     		b	.L14		@
+ 453              		.loc 1 110 14
+ 454 0042 19E0     		b	.L14		@
+ 455              	.L16:
+ 456              	@ driver/plib_systick.c:112:            newCount = SysTick->VAL;
+ 111:driver/plib_systick.c ****        {
+ 112:driver/plib_systick.c ****            newCount = SysTick->VAL;
 ARM GAS  build/obj/driver/plib_systick.s 			page 11
 
 
- 459              	.L16:
+ 457              		.loc 1 112 70
+ 458 0044 4EF21003 		movw	r3, #57360	@ _7,
+ 459 0048 CEF20003 		movt	r3, 57344	@ _7,
  460              	@ driver/plib_systick.c:112:            newCount = SysTick->VAL;
- 111:driver/plib_systick.c ****        {
- 112:driver/plib_systick.c ****            newCount = SysTick->VAL;
- 461              		.loc 1 112 70
- 462 004a 4EF21003 		movw	r3, #57360	@ _7,
- 463 004e CEF20003 		movt	r3, 57344	@ _7,
- 464              	@ driver/plib_systick.c:112:            newCount = SysTick->VAL;
- 465              		.loc 1 112 21
- 466 0052 9B68     		ldr	r3, [r3, #8]	@ tmp129, _7->VAL
- 467 0054 BB60     		str	r3, [r7, #8]	@ tmp129, newCount
- 468              	@ driver/plib_systick.c:113:            deltaCount = oldCount - newCount;
+ 461              		.loc 1 112 21
+ 462 004c 9B68     		ldr	r3, [r3, #8]	@ tmp129, _7->VAL
+ 463 004e BB60     		str	r3, [r7, #8]	@ tmp129, newCount
+ 464              	@ driver/plib_systick.c:113:            deltaCount = oldCount - newCount;
  113:driver/plib_systick.c ****            deltaCount = oldCount - newCount;
- 469              		.loc 1 113 23
- 470 0056 7A69     		ldr	r2, [r7, #20]	@ tmp131, oldCount
- 471 0058 BB68     		ldr	r3, [r7, #8]	@ tmp132, newCount
- 472 005a D31A     		subs	r3, r2, r3	@ tmp130, tmp131, tmp132
- 473 005c BB61     		str	r3, [r7, #24]	@ tmp130, deltaCount
- 474              	@ driver/plib_systick.c:115:            if(newCount > oldCount)
+ 465              		.loc 1 113 23
+ 466 0050 7A69     		ldr	r2, [r7, #20]	@ tmp131, oldCount
+ 467 0052 BB68     		ldr	r3, [r7, #8]	@ tmp132, newCount
+ 468 0054 D31A     		subs	r3, r2, r3	@ tmp130, tmp131, tmp132
+ 469 0056 BB61     		str	r3, [r7, #24]	@ tmp130, deltaCount
+ 470              	@ driver/plib_systick.c:115:            if(newCount > oldCount)
  114:driver/plib_systick.c **** 
  115:driver/plib_systick.c ****            if(newCount > oldCount)
- 475              		.loc 1 115 14
- 476 005e BA68     		ldr	r2, [r7, #8]	@ tmp133, newCount
- 477 0060 7B69     		ldr	r3, [r7, #20]	@ tmp134, oldCount
- 478 0062 9A42     		cmp	r2, r3	@ tmp133, tmp134
- 479 0064 05D9     		bls	.L15		@,
- 480              	@ driver/plib_systick.c:117:                deltaCount = period - newCount + oldCount;
+ 471              		.loc 1 115 14
+ 472 0058 BA68     		ldr	r2, [r7, #8]	@ tmp133, newCount
+ 473 005a 7B69     		ldr	r3, [r7, #20]	@ tmp134, oldCount
+ 474 005c 9A42     		cmp	r2, r3	@ tmp133, tmp134
+ 475 005e 05D9     		bls	.L15		@,
+ 476              	@ driver/plib_systick.c:117:                deltaCount = period - newCount + oldCount;
  116:driver/plib_systick.c ****            {
  117:driver/plib_systick.c ****                deltaCount = period - newCount + oldCount;
- 481              		.loc 1 117 36
- 482 0066 3A69     		ldr	r2, [r7, #16]	@ tmp135, period
- 483 0068 BB68     		ldr	r3, [r7, #8]	@ tmp136, newCount
- 484 006a D31A     		subs	r3, r2, r3	@ _8, tmp135, tmp136
- 485              	@ driver/plib_systick.c:117:                deltaCount = period - newCount + oldCount;
- 486              		.loc 1 117 27
- 487 006c 7A69     		ldr	r2, [r7, #20]	@ tmp138, oldCount
- 488 006e D318     		adds	r3, r2, r3	@ tmp137, tmp138, _8
- 489 0070 BB61     		str	r3, [r7, #24]	@ tmp137, deltaCount
- 490              	.L15:
- 491              	@ driver/plib_systick.c:120:            oldCount = newCount;
+ 477              		.loc 1 117 36
+ 478 0060 3A69     		ldr	r2, [r7, #16]	@ tmp135, period
+ 479 0062 BB68     		ldr	r3, [r7, #8]	@ tmp136, newCount
+ 480 0064 D31A     		subs	r3, r2, r3	@ _8, tmp135, tmp136
+ 481              	@ driver/plib_systick.c:117:                deltaCount = period - newCount + oldCount;
+ 482              		.loc 1 117 27
+ 483 0066 7A69     		ldr	r2, [r7, #20]	@ tmp138, oldCount
+ 484 0068 D318     		adds	r3, r2, r3	@ tmp137, tmp138, _8
+ 485 006a BB61     		str	r3, [r7, #24]	@ tmp137, deltaCount
+ 486              	.L15:
+ 487              	@ driver/plib_systick.c:120:            oldCount = newCount;
  118:driver/plib_systick.c ****            }
  119:driver/plib_systick.c **** 
  120:driver/plib_systick.c ****            oldCount = newCount;
- 492              		.loc 1 120 21
- 493 0072 BB68     		ldr	r3, [r7, #8]	@ tmp139, newCount
- 494 0074 7B61     		str	r3, [r7, #20]	@ tmp139, oldCount
- 495              	@ driver/plib_systick.c:121:            elapsedCount = elapsedCount + deltaCount;
+ 488              		.loc 1 120 21
+ 489 006c BB68     		ldr	r3, [r7, #8]	@ tmp139, newCount
+ 490 006e 7B61     		str	r3, [r7, #20]	@ tmp139, oldCount
+ 491              	@ driver/plib_systick.c:121:            elapsedCount = elapsedCount + deltaCount;
  121:driver/plib_systick.c ****            elapsedCount = elapsedCount + deltaCount;
- 496              		.loc 1 121 25
- 497 0076 FA69     		ldr	r2, [r7, #28]	@ tmp141, elapsedCount
- 498 0078 BB69     		ldr	r3, [r7, #24]	@ tmp142, deltaCount
- 499 007a D318     		adds	r3, r2, r3	@ tmp140, tmp141, tmp142
- 500 007c FB61     		str	r3, [r7, #28]	@ tmp140, elapsedCount
- 501              	.L14:
- 502              	@ driver/plib_systick.c:110:        while (elapsedCount < delayCount)
+ 492              		.loc 1 121 25
+ 493 0070 FA69     		ldr	r2, [r7, #28]	@ tmp141, elapsedCount
+ 494 0072 BB69     		ldr	r3, [r7, #24]	@ tmp142, deltaCount
+ 495 0074 D318     		adds	r3, r2, r3	@ tmp140, tmp141, tmp142
+ 496 0076 FB61     		str	r3, [r7, #28]	@ tmp140, elapsedCount
+ 497              	.L14:
+ 498              	@ driver/plib_systick.c:110:        while (elapsedCount < delayCount)
  110:driver/plib_systick.c ****        {
- 503              		.loc 1 110 28
+ 499              		.loc 1 110 28
+ 500 0078 FA69     		ldr	r2, [r7, #28]	@ tmp143, elapsedCount
+ 501 007a FB68     		ldr	r3, [r7, #12]	@ tmp144, delayCount
+ 502 007c 9A42     		cmp	r2, r3	@ tmp143, tmp144
+ 503 007e E1D3     		bcc	.L16		@,
 ARM GAS  build/obj/driver/plib_systick.s 			page 12
 
 
- 504 007e FA69     		ldr	r2, [r7, #28]	@ tmp143, elapsedCount
- 505 0080 FB68     		ldr	r3, [r7, #12]	@ tmp144, delayCount
- 506 0082 9A42     		cmp	r2, r3	@ tmp143, tmp144
- 507 0084 E1D3     		bcc	.L16		@,
- 508              	.L17:
- 509              	@ driver/plib_systick.c:124: }
+ 504              	.L17:
+ 505              	@ driver/plib_systick.c:124: }
  122:driver/plib_systick.c ****        }
  123:driver/plib_systick.c ****    }
  124:driver/plib_systick.c **** }
- 510              		.loc 1 124 1
- 511 0086 C046     		nop	
- 512 0088 BD46     		mov	sp, r7	@,
- 513 008a 08B0     		add	sp, sp, #32	@,,
- 514              		@ sp needed	@
- 515 008c 80BD     		pop	{r7, pc}
- 516              		.cfi_endproc
- 517              	.LFE88:
- 518              		.size	SYSTICK_DelayMs, .-SYSTICK_DelayMs
- 519              		.section	.text.SYSTICK_DelayUs,"ax",%progbits
- 520              		.align	1
- 521              		.global	SYSTICK_DelayUs
- 522              		.syntax unified
- 523              		.code	16
- 524              		.thumb_func
- 525              		.type	SYSTICK_DelayUs, %function
- 526              	SYSTICK_DelayUs:
- 527              	.LFB89:
+ 506              		.loc 1 124 1
+ 507 0080 C046     		nop	
+ 508 0082 BD46     		mov	sp, r7	@,
+ 509 0084 08B0     		add	sp, sp, #32	@,,
+ 510              		@ sp needed	@
+ 511 0086 80BD     		pop	{r7, pc}
+ 512              		.cfi_endproc
+ 513              	.LFE88:
+ 514              		.size	SYSTICK_DelayMs, .-SYSTICK_DelayMs
+ 515              		.section	.text.SYSTICK_DelayUs,"ax",%progbits
+ 516              		.align	1
+ 517              		.global	SYSTICK_DelayUs
+ 518              		.syntax unified
+ 519              		.code	16
+ 520              		.thumb_func
+ 521              		.type	SYSTICK_DelayUs, %function
+ 522              	SYSTICK_DelayUs:
+ 523              	.LFB89:
  125:driver/plib_systick.c **** 
  126:driver/plib_systick.c **** void SYSTICK_DelayUs ( uint32_t delay_us)
  127:driver/plib_systick.c **** {
- 528              		.loc 1 127 1
- 529              		.cfi_startproc
- 530              		@ args = 0, pretend = 0, frame = 32
- 531              		@ frame_needed = 1, uses_anonymous_args = 0
- 532 0000 80B5     		push	{r7, lr}	@
- 533              		.cfi_def_cfa_offset 8
- 534              		.cfi_offset 7, -8
- 535              		.cfi_offset 14, -4
- 536 0002 88B0     		sub	sp, sp, #32	@,,
- 537              		.cfi_def_cfa_offset 40
- 538 0004 00AF     		add	r7, sp, #0	@,,
- 539              		.cfi_def_cfa_register 7
- 540 0006 7860     		str	r0, [r7, #4]	@ delay_us, delay_us
- 541              	@ driver/plib_systick.c:128:    uint32_t elapsedCount=0U, delayCount;
+ 524              		.loc 1 127 1
+ 525              		.cfi_startproc
+ 526              		@ args = 0, pretend = 0, frame = 32
+ 527              		@ frame_needed = 1, uses_anonymous_args = 0
+ 528 0000 80B5     		push	{r7, lr}	@
+ 529              		.cfi_def_cfa_offset 8
+ 530              		.cfi_offset 7, -8
+ 531              		.cfi_offset 14, -4
+ 532 0002 88B0     		sub	sp, sp, #32	@,,
+ 533              		.cfi_def_cfa_offset 40
+ 534 0004 00AF     		add	r7, sp, #0	@,,
+ 535              		.cfi_def_cfa_register 7
+ 536 0006 7860     		str	r0, [r7, #4]	@ delay_us, delay_us
+ 537              	@ driver/plib_systick.c:128:    uint32_t elapsedCount=0U, delayCount;
  128:driver/plib_systick.c ****    uint32_t elapsedCount=0U, delayCount;
- 542              		.loc 1 128 13
- 543 0008 0023     		movs	r3, #0	@ tmp122,
- 544 000a FB61     		str	r3, [r7, #28]	@ tmp122, elapsedCount
- 545              	@ driver/plib_systick.c:131:    period = SysTick->LOAD + 1U;
+ 538              		.loc 1 128 13
+ 539 0008 0023     		movs	r3, #0	@ tmp122,
+ 540 000a FB61     		str	r3, [r7, #28]	@ tmp122, elapsedCount
+ 541              	@ driver/plib_systick.c:131:    period = SysTick->LOAD + 1U;
  129:driver/plib_systick.c ****    uint32_t deltaCount, oldCount, newCount, period;
  130:driver/plib_systick.c **** 
  131:driver/plib_systick.c ****    period = SysTick->LOAD + 1U;
- 546              		.loc 1 131 60
- 547 000c 4EF21003 		movw	r3, #57360	@ _1,
- 548 0010 CEF20003 		movt	r3, 57344	@ _1,
- 549 0014 5B68     		ldr	r3, [r3, #4]	@ _2, _1->LOAD
- 550              	@ driver/plib_systick.c:131:    period = SysTick->LOAD + 1U;
+ 542              		.loc 1 131 60
+ 543 000c 4EF21003 		movw	r3, #57360	@ _1,
+ 544 0010 CEF20003 		movt	r3, 57344	@ _1,
+ 545 0014 5B68     		ldr	r3, [r3, #4]	@ _2, _1->LOAD
+ 546              	@ driver/plib_systick.c:131:    period = SysTick->LOAD + 1U;
+ 547              		.loc 1 131 11
+ 548 0016 0133     		adds	r3, r3, #1	@ tmp123,
+ 549 0018 3B61     		str	r3, [r7, #16]	@ tmp123, period
+ 550              	@ driver/plib_systick.c:134:    delayCount=(SYSTICK_FREQ/1000000U)*delay_us;
 ARM GAS  build/obj/driver/plib_systick.s 			page 13
 
 
- 551              		.loc 1 131 11
- 552 0016 0133     		adds	r3, r3, #1	@ tmp123,
- 553 0018 3B61     		str	r3, [r7, #16]	@ tmp123, period
- 554              	@ driver/plib_systick.c:134:    delayCount=(SYSTICK_FREQ/1000000U)*delay_us;
  132:driver/plib_systick.c **** 
  133:driver/plib_systick.c ****     /* Calculate the count for the given delay */
  134:driver/plib_systick.c ****    delayCount=(SYSTICK_FREQ/1000000U)*delay_us;
- 555              		.loc 1 134 14
- 556 001a 7B68     		ldr	r3, [r7, #4]	@ tmp125, delay_us
- 557 001c 1B01     		lsls	r3, r3, #4	@ tmp124, tmp125,
- 558 001e FB60     		str	r3, [r7, #12]	@ tmp124, delayCount
- 559              	@ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
+ 551              		.loc 1 134 14
+ 552 001a 7A68     		ldr	r2, [r7, #4]	@ tmp124, delay_us
+ 553 001c 1300     		movs	r3, r2	@ tmp125, tmp124
+ 554 001e 5B00     		lsls	r3, r3, #1	@ tmp125, tmp125,
+ 555 0020 9B18     		adds	r3, r3, r2	@ tmp125, tmp125, tmp124
+ 556 0022 1B01     		lsls	r3, r3, #4	@ tmp126, tmp125,
+ 557 0024 FB60     		str	r3, [r7, #12]	@ tmp125, delayCount
+ 558              	@ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
  135:driver/plib_systick.c **** 
  136:driver/plib_systick.c ****    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE_Msk)
- 560              		.loc 1 136 55
- 561 0020 4EF21003 		movw	r3, #57360	@ _3,
- 562 0024 CEF20003 		movt	r3, 57344	@ _3,
- 563 0028 1B68     		ldr	r3, [r3]	@ _4, _3->CTRL
- 564              	@ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
- 565              		.loc 1 136 62
- 566 002a 0122     		movs	r2, #1	@ tmp126,
- 567 002c 1340     		ands	r3, r2	@ _5, tmp126
- 568              	@ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
- 569              		.loc 1 136 6
- 570 002e 012B     		cmp	r3, #1	@ _5,
- 571 0030 24D1     		bne	.L23		@,
- 572              	@ driver/plib_systick.c:138:        oldCount = SysTick->VAL;
+ 559              		.loc 1 136 55
+ 560 0026 4EF21003 		movw	r3, #57360	@ _3,
+ 561 002a CEF20003 		movt	r3, 57344	@ _3,
+ 562 002e 1B68     		ldr	r3, [r3]	@ _4, _3->CTRL
+ 563              	@ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
+ 564              		.loc 1 136 62
+ 565 0030 0122     		movs	r2, #1	@ tmp127,
+ 566 0032 1340     		ands	r3, r2	@ _5, tmp127
+ 567              	@ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE
+ 568              		.loc 1 136 6
+ 569 0034 012B     		cmp	r3, #1	@ _5,
+ 570 0036 24D1     		bne	.L23		@,
+ 571              	@ driver/plib_systick.c:138:        oldCount = SysTick->VAL;
  137:driver/plib_systick.c ****    {
  138:driver/plib_systick.c ****        oldCount = SysTick->VAL;
- 573              		.loc 1 138 66
- 574 0032 4EF21003 		movw	r3, #57360	@ _6,
- 575 0036 CEF20003 		movt	r3, 57344	@ _6,
- 576              	@ driver/plib_systick.c:138:        oldCount = SysTick->VAL;
- 577              		.loc 1 138 17
- 578 003a 9B68     		ldr	r3, [r3, #8]	@ tmp127, _6->VAL
- 579 003c 7B61     		str	r3, [r7, #20]	@ tmp127, oldCount
- 580              	@ driver/plib_systick.c:140:        while (elapsedCount < delayCount)
+ 572              		.loc 1 138 66
+ 573 0038 4EF21003 		movw	r3, #57360	@ _6,
+ 574 003c CEF20003 		movt	r3, 57344	@ _6,
+ 575              	@ driver/plib_systick.c:138:        oldCount = SysTick->VAL;
+ 576              		.loc 1 138 17
+ 577 0040 9B68     		ldr	r3, [r3, #8]	@ tmp128, _6->VAL
+ 578 0042 7B61     		str	r3, [r7, #20]	@ tmp128, oldCount
+ 579              	@ driver/plib_systick.c:140:        while (elapsedCount < delayCount)
  139:driver/plib_systick.c **** 
  140:driver/plib_systick.c ****        while (elapsedCount < delayCount)
- 581              		.loc 1 140 14
- 582 003e 19E0     		b	.L20		@
- 583              	.L22:
- 584              	@ driver/plib_systick.c:142:            newCount = SysTick->VAL;
+ 580              		.loc 1 140 14
+ 581 0044 19E0     		b	.L20		@
+ 582              	.L22:
+ 583              	@ driver/plib_systick.c:142:            newCount = SysTick->VAL;
  141:driver/plib_systick.c ****        {
  142:driver/plib_systick.c ****            newCount = SysTick->VAL;
- 585              		.loc 1 142 70
- 586 0040 4EF21003 		movw	r3, #57360	@ _7,
- 587 0044 CEF20003 		movt	r3, 57344	@ _7,
- 588              	@ driver/plib_systick.c:142:            newCount = SysTick->VAL;
- 589              		.loc 1 142 21
- 590 0048 9B68     		ldr	r3, [r3, #8]	@ tmp128, _7->VAL
- 591 004a BB60     		str	r3, [r7, #8]	@ tmp128, newCount
- 592              	@ driver/plib_systick.c:143:            deltaCount = oldCount - newCount;
+ 584              		.loc 1 142 70
+ 585 0046 4EF21003 		movw	r3, #57360	@ _7,
+ 586 004a CEF20003 		movt	r3, 57344	@ _7,
+ 587              	@ driver/plib_systick.c:142:            newCount = SysTick->VAL;
+ 588              		.loc 1 142 21
+ 589 004e 9B68     		ldr	r3, [r3, #8]	@ tmp129, _7->VAL
+ 590 0050 BB60     		str	r3, [r7, #8]	@ tmp129, newCount
+ 591              	@ driver/plib_systick.c:143:            deltaCount = oldCount - newCount;
  143:driver/plib_systick.c ****            deltaCount = oldCount - newCount;
- 593              		.loc 1 143 23
- 594 004c 7A69     		ldr	r2, [r7, #20]	@ tmp130, oldCount
- 595 004e BB68     		ldr	r3, [r7, #8]	@ tmp131, newCount
+ 592              		.loc 1 143 23
+ 593 0052 7A69     		ldr	r2, [r7, #20]	@ tmp131, oldCount
+ 594 0054 BB68     		ldr	r3, [r7, #8]	@ tmp132, newCount
+ 595 0056 D31A     		subs	r3, r2, r3	@ tmp130, tmp131, tmp132
 ARM GAS  build/obj/driver/plib_systick.s 			page 14
 
 
- 596 0050 D31A     		subs	r3, r2, r3	@ tmp129, tmp130, tmp131
- 597 0052 BB61     		str	r3, [r7, #24]	@ tmp129, deltaCount
- 598              	@ driver/plib_systick.c:145:            if(newCount > oldCount)
+ 596 0058 BB61     		str	r3, [r7, #24]	@ tmp130, deltaCount
+ 597              	@ driver/plib_systick.c:145:            if(newCount > oldCount)
  144:driver/plib_systick.c **** 
  145:driver/plib_systick.c ****            if(newCount > oldCount)
- 599              		.loc 1 145 14
- 600 0054 BA68     		ldr	r2, [r7, #8]	@ tmp132, newCount
- 601 0056 7B69     		ldr	r3, [r7, #20]	@ tmp133, oldCount
- 602 0058 9A42     		cmp	r2, r3	@ tmp132, tmp133
- 603 005a 05D9     		bls	.L21		@,
- 604              	@ driver/plib_systick.c:147:                deltaCount = period - newCount + oldCount;
+ 598              		.loc 1 145 14
+ 599 005a BA68     		ldr	r2, [r7, #8]	@ tmp133, newCount
+ 600 005c 7B69     		ldr	r3, [r7, #20]	@ tmp134, oldCount
+ 601 005e 9A42     		cmp	r2, r3	@ tmp133, tmp134
+ 602 0060 05D9     		bls	.L21		@,
+ 603              	@ driver/plib_systick.c:147:                deltaCount = period - newCount + oldCount;
  146:driver/plib_systick.c ****            {
  147:driver/plib_systick.c ****                deltaCount = period - newCount + oldCount;
- 605              		.loc 1 147 36
- 606 005c 3A69     		ldr	r2, [r7, #16]	@ tmp134, period
- 607 005e BB68     		ldr	r3, [r7, #8]	@ tmp135, newCount
- 608 0060 D31A     		subs	r3, r2, r3	@ _8, tmp134, tmp135
- 609              	@ driver/plib_systick.c:147:                deltaCount = period - newCount + oldCount;
- 610              		.loc 1 147 27
- 611 0062 7A69     		ldr	r2, [r7, #20]	@ tmp137, oldCount
- 612 0064 D318     		adds	r3, r2, r3	@ tmp136, tmp137, _8
- 613 0066 BB61     		str	r3, [r7, #24]	@ tmp136, deltaCount
- 614              	.L21:
- 615              	@ driver/plib_systick.c:150:            oldCount = newCount;
+ 604              		.loc 1 147 36
+ 605 0062 3A69     		ldr	r2, [r7, #16]	@ tmp135, period
+ 606 0064 BB68     		ldr	r3, [r7, #8]	@ tmp136, newCount
+ 607 0066 D31A     		subs	r3, r2, r3	@ _8, tmp135, tmp136
+ 608              	@ driver/plib_systick.c:147:                deltaCount = period - newCount + oldCount;
+ 609              		.loc 1 147 27
+ 610 0068 7A69     		ldr	r2, [r7, #20]	@ tmp138, oldCount
+ 611 006a D318     		adds	r3, r2, r3	@ tmp137, tmp138, _8
+ 612 006c BB61     		str	r3, [r7, #24]	@ tmp137, deltaCount
+ 613              	.L21:
+ 614              	@ driver/plib_systick.c:150:            oldCount = newCount;
  148:driver/plib_systick.c ****            }
  149:driver/plib_systick.c **** 
  150:driver/plib_systick.c ****            oldCount = newCount;
- 616              		.loc 1 150 21
- 617 0068 BB68     		ldr	r3, [r7, #8]	@ tmp138, newCount
- 618 006a 7B61     		str	r3, [r7, #20]	@ tmp138, oldCount
- 619              	@ driver/plib_systick.c:151:            elapsedCount = elapsedCount + deltaCount;
+ 615              		.loc 1 150 21
+ 616 006e BB68     		ldr	r3, [r7, #8]	@ tmp139, newCount
+ 617 0070 7B61     		str	r3, [r7, #20]	@ tmp139, oldCount
+ 618              	@ driver/plib_systick.c:151:            elapsedCount = elapsedCount + deltaCount;
  151:driver/plib_systick.c ****            elapsedCount = elapsedCount + deltaCount;
- 620              		.loc 1 151 25
- 621 006c FA69     		ldr	r2, [r7, #28]	@ tmp140, elapsedCount
- 622 006e BB69     		ldr	r3, [r7, #24]	@ tmp141, deltaCount
- 623 0070 D318     		adds	r3, r2, r3	@ tmp139, tmp140, tmp141
- 624 0072 FB61     		str	r3, [r7, #28]	@ tmp139, elapsedCount
- 625              	.L20:
- 626              	@ driver/plib_systick.c:140:        while (elapsedCount < delayCount)
+ 619              		.loc 1 151 25
+ 620 0072 FA69     		ldr	r2, [r7, #28]	@ tmp141, elapsedCount
+ 621 0074 BB69     		ldr	r3, [r7, #24]	@ tmp142, deltaCount
+ 622 0076 D318     		adds	r3, r2, r3	@ tmp140, tmp141, tmp142
+ 623 0078 FB61     		str	r3, [r7, #28]	@ tmp140, elapsedCount
+ 624              	.L20:
+ 625              	@ driver/plib_systick.c:140:        while (elapsedCount < delayCount)
  140:driver/plib_systick.c ****        {
- 627              		.loc 1 140 28
- 628 0074 FA69     		ldr	r2, [r7, #28]	@ tmp142, elapsedCount
- 629 0076 FB68     		ldr	r3, [r7, #12]	@ tmp143, delayCount
- 630 0078 9A42     		cmp	r2, r3	@ tmp142, tmp143
- 631 007a E1D3     		bcc	.L22		@,
- 632              	.L23:
- 633              	@ driver/plib_systick.c:154: }
+ 626              		.loc 1 140 28
+ 627 007a FA69     		ldr	r2, [r7, #28]	@ tmp143, elapsedCount
+ 628 007c FB68     		ldr	r3, [r7, #12]	@ tmp144, delayCount
+ 629 007e 9A42     		cmp	r2, r3	@ tmp143, tmp144
+ 630 0080 E1D3     		bcc	.L22		@,
+ 631              	.L23:
+ 632              	@ driver/plib_systick.c:154: }
  152:driver/plib_systick.c ****        }
  153:driver/plib_systick.c ****    }
  154:driver/plib_systick.c **** }
- 634              		.loc 1 154 1
- 635 007c C046     		nop	
- 636 007e BD46     		mov	sp, r7	@,
- 637 0080 08B0     		add	sp, sp, #32	@,,
- 638              		@ sp needed	@
- 639 0082 80BD     		pop	{r7, pc}
- 640              		.cfi_endproc
+ 633              		.loc 1 154 1
+ 634 0082 C046     		nop	
+ 635 0084 BD46     		mov	sp, r7	@,
+ 636 0086 08B0     		add	sp, sp, #32	@,,
+ 637              		@ sp needed	@
+ 638 0088 80BD     		pop	{r7, pc}
+ 639              		.cfi_endproc
+ 640              	.LFE89:
 ARM GAS  build/obj/driver/plib_systick.s 			page 15
 
 
- 641              	.LFE89:
- 642              		.size	SYSTICK_DelayUs, .-SYSTICK_DelayUs
- 643              		.section	.text.SYSTICK_GetTickCounter,"ax",%progbits
- 644              		.align	1
- 645              		.global	SYSTICK_GetTickCounter
- 646              		.syntax unified
- 647              		.code	16
- 648              		.thumb_func
- 649              		.type	SYSTICK_GetTickCounter, %function
- 650              	SYSTICK_GetTickCounter:
- 651              	.LFB90:
+ 641              		.size	SYSTICK_DelayUs, .-SYSTICK_DelayUs
+ 642              		.section	.text.SYSTICK_GetTickCounter,"ax",%progbits
+ 643              		.align	1
+ 644              		.global	SYSTICK_GetTickCounter
+ 645              		.syntax unified
+ 646              		.code	16
+ 647              		.thumb_func
+ 648              		.type	SYSTICK_GetTickCounter, %function
+ 649              	SYSTICK_GetTickCounter:
+ 650              	.LFB90:
  155:driver/plib_systick.c **** 
  156:driver/plib_systick.c **** 
  157:driver/plib_systick.c **** 
  158:driver/plib_systick.c **** uint32_t SYSTICK_GetTickCounter(void)
  159:driver/plib_systick.c **** {
- 652              		.loc 1 159 1
- 653              		.cfi_startproc
- 654              		@ args = 0, pretend = 0, frame = 0
- 655              		@ frame_needed = 1, uses_anonymous_args = 0
- 656 0000 80B5     		push	{r7, lr}	@
- 657              		.cfi_def_cfa_offset 8
- 658              		.cfi_offset 7, -8
- 659              		.cfi_offset 14, -4
- 660 0002 00AF     		add	r7, sp, #0	@,,
- 661              		.cfi_def_cfa_register 7
- 662              	@ driver/plib_systick.c:160:     return systick.tickCounter;
+ 651              		.loc 1 159 1
+ 652              		.cfi_startproc
+ 653              		@ args = 0, pretend = 0, frame = 0
+ 654              		@ frame_needed = 1, uses_anonymous_args = 0
+ 655 0000 80B5     		push	{r7, lr}	@
+ 656              		.cfi_def_cfa_offset 8
+ 657              		.cfi_offset 7, -8
+ 658              		.cfi_offset 14, -4
+ 659 0002 00AF     		add	r7, sp, #0	@,,
+ 660              		.cfi_def_cfa_register 7
+ 661              	@ driver/plib_systick.c:160:     return systick.tickCounter;
  160:driver/plib_systick.c ****     return systick.tickCounter;
- 663              		.loc 1 160 19
- 664 0004 40F20003 		movw	r3, #:lower16:systick	@ tmp116,
- 665 0008 C0F20003 		movt	r3, #:upper16:systick	@ tmp116,
- 666 000c 9B68     		ldr	r3, [r3, #8]	@ _2, systick.tickCounter
- 667              	@ driver/plib_systick.c:161: }
+ 662              		.loc 1 160 19
+ 663 0004 40F20003 		movw	r3, #:lower16:systick	@ tmp116,
+ 664 0008 C0F20003 		movt	r3, #:upper16:systick	@ tmp116,
+ 665 000c 9B68     		ldr	r3, [r3, #8]	@ _2, systick.tickCounter
+ 666              	@ driver/plib_systick.c:161: }
  161:driver/plib_systick.c **** }
- 668              		.loc 1 161 1
- 669 000e 1800     		movs	r0, r3	@, <retval>
- 670 0010 BD46     		mov	sp, r7	@,
- 671              		@ sp needed	@
- 672 0012 80BD     		pop	{r7, pc}
- 673              		.cfi_endproc
- 674              	.LFE90:
- 675              		.size	SYSTICK_GetTickCounter, .-SYSTICK_GetTickCounter
- 676              		.section	.text.SYSTICK_StartTimeOut,"ax",%progbits
- 677              		.align	1
- 678              		.global	SYSTICK_StartTimeOut
- 679              		.syntax unified
- 680              		.code	16
- 681              		.thumb_func
- 682              		.type	SYSTICK_StartTimeOut, %function
- 683              	SYSTICK_StartTimeOut:
- 684              	.LFB91:
+ 667              		.loc 1 161 1
+ 668 000e 1800     		movs	r0, r3	@, <retval>
+ 669 0010 BD46     		mov	sp, r7	@,
+ 670              		@ sp needed	@
+ 671 0012 80BD     		pop	{r7, pc}
+ 672              		.cfi_endproc
+ 673              	.LFE90:
+ 674              		.size	SYSTICK_GetTickCounter, .-SYSTICK_GetTickCounter
+ 675              		.section	.text.SYSTICK_StartTimeOut,"ax",%progbits
+ 676              		.align	1
+ 677              		.global	SYSTICK_StartTimeOut
+ 678              		.syntax unified
+ 679              		.code	16
+ 680              		.thumb_func
+ 681              		.type	SYSTICK_StartTimeOut, %function
+ 682              	SYSTICK_StartTimeOut:
+ 683              	.LFB91:
  162:driver/plib_systick.c **** 
  163:driver/plib_systick.c **** void SYSTICK_StartTimeOut (SYSTICK_TIMEOUT* timeout, uint32_t delay_ms)
  164:driver/plib_systick.c **** {
- 685              		.loc 1 164 1
- 686              		.cfi_startproc
- 687              		@ args = 0, pretend = 0, frame = 8
+ 684              		.loc 1 164 1
+ 685              		.cfi_startproc
+ 686              		@ args = 0, pretend = 0, frame = 8
+ 687              		@ frame_needed = 1, uses_anonymous_args = 0
 ARM GAS  build/obj/driver/plib_systick.s 			page 16
 
 
- 688              		@ frame_needed = 1, uses_anonymous_args = 0
- 689 0000 80B5     		push	{r7, lr}	@
- 690              		.cfi_def_cfa_offset 8
- 691              		.cfi_offset 7, -8
- 692              		.cfi_offset 14, -4
- 693 0002 82B0     		sub	sp, sp, #8	@,,
- 694              		.cfi_def_cfa_offset 16
- 695 0004 00AF     		add	r7, sp, #0	@,,
- 696              		.cfi_def_cfa_register 7
- 697 0006 7860     		str	r0, [r7, #4]	@ timeout, timeout
- 698 0008 3960     		str	r1, [r7]	@ delay_ms, delay_ms
- 699              	@ driver/plib_systick.c:165:     timeout->start = SYSTICK_GetTickCounter();
+ 688 0000 80B5     		push	{r7, lr}	@
+ 689              		.cfi_def_cfa_offset 8
+ 690              		.cfi_offset 7, -8
+ 691              		.cfi_offset 14, -4
+ 692 0002 82B0     		sub	sp, sp, #8	@,,
+ 693              		.cfi_def_cfa_offset 16
+ 694 0004 00AF     		add	r7, sp, #0	@,,
+ 695              		.cfi_def_cfa_register 7
+ 696 0006 7860     		str	r0, [r7, #4]	@ timeout, timeout
+ 697 0008 3960     		str	r1, [r7]	@ delay_ms, delay_ms
+ 698              	@ driver/plib_systick.c:165:     timeout->start = SYSTICK_GetTickCounter();
  165:driver/plib_systick.c ****     timeout->start = SYSTICK_GetTickCounter();
- 700              		.loc 1 165 22
- 701 000a FFF7FEFF 		bl	SYSTICK_GetTickCounter		@
- 702 000e 0200     		movs	r2, r0	@ _1,
- 703              	@ driver/plib_systick.c:165:     timeout->start = SYSTICK_GetTickCounter();
- 704              		.loc 1 165 20 discriminator 1
- 705 0010 7B68     		ldr	r3, [r7, #4]	@ tmp117, timeout
- 706 0012 1A60     		str	r2, [r3]	@ _1, timeout_6(D)->start
- 707              	@ driver/plib_systick.c:166:     timeout->count = (delay_ms*1000U)/SYSTICK_INTERRUPT_PERIOD_IN_US;
+ 699              		.loc 1 165 22
+ 700 000a FFF7FEFF 		bl	SYSTICK_GetTickCounter		@
+ 701 000e 0200     		movs	r2, r0	@ _1,
+ 702              	@ driver/plib_systick.c:165:     timeout->start = SYSTICK_GetTickCounter();
+ 703              		.loc 1 165 20 discriminator 1
+ 704 0010 7B68     		ldr	r3, [r7, #4]	@ tmp117, timeout
+ 705 0012 1A60     		str	r2, [r3]	@ _1, timeout_6(D)->start
+ 706              	@ driver/plib_systick.c:166:     timeout->count = (delay_ms*1000U)/SYSTICK_INTERRUPT_PERIOD_IN_US;
  166:driver/plib_systick.c ****     timeout->count = (delay_ms*1000U)/SYSTICK_INTERRUPT_PERIOD_IN_US;
- 708              		.loc 1 166 31
- 709 0014 3A68     		ldr	r2, [r7]	@ tmp118, delay_ms
- 710 0016 1300     		movs	r3, r2	@ tmp119, tmp118
- 711 0018 5B01     		lsls	r3, r3, #5	@ tmp119, tmp119,
- 712 001a 9B1A     		subs	r3, r3, r2	@ tmp119, tmp119, tmp118
- 713 001c 9B00     		lsls	r3, r3, #2	@ tmp119, tmp119,
- 714 001e 9B18     		adds	r3, r3, r2	@ tmp119, tmp119, tmp118
- 715 0020 DB00     		lsls	r3, r3, #3	@ tmp120, tmp119,
- 716 0022 1A00     		movs	r2, r3	@ _2, tmp119
- 717              	@ driver/plib_systick.c:166:     timeout->count = (delay_ms*1000U)/SYSTICK_INTERRUPT_PERIOD_IN_US;
- 718              		.loc 1 166 38
- 719 0024 40F2E833 		movw	r3, #1000	@ tmp121,
- 720 0028 B2FBF3F2 		udiv	r2, r2, r3	@ _3, _2, tmp121
- 721              	@ driver/plib_systick.c:166:     timeout->count = (delay_ms*1000U)/SYSTICK_INTERRUPT_PERIOD_IN_US;
- 722              		.loc 1 166 20
- 723 002c 7B68     		ldr	r3, [r7, #4]	@ tmp122, timeout
- 724 002e 5A60     		str	r2, [r3, #4]	@ _3, timeout_6(D)->count
- 725              	@ driver/plib_systick.c:167: }
+ 707              		.loc 1 166 31
+ 708 0014 3A68     		ldr	r2, [r7]	@ tmp118, delay_ms
+ 709 0016 1300     		movs	r3, r2	@ tmp119, tmp118
+ 710 0018 5B01     		lsls	r3, r3, #5	@ tmp119, tmp119,
+ 711 001a 9B1A     		subs	r3, r3, r2	@ tmp119, tmp119, tmp118
+ 712 001c 9B00     		lsls	r3, r3, #2	@ tmp119, tmp119,
+ 713 001e 9B18     		adds	r3, r3, r2	@ tmp119, tmp119, tmp118
+ 714 0020 DB00     		lsls	r3, r3, #3	@ tmp120, tmp119,
+ 715 0022 1A00     		movs	r2, r3	@ _2, tmp119
+ 716              	@ driver/plib_systick.c:166:     timeout->count = (delay_ms*1000U)/SYSTICK_INTERRUPT_PERIOD_IN_US;
+ 717              		.loc 1 166 38
+ 718 0024 40F2E833 		movw	r3, #1000	@ tmp121,
+ 719 0028 B2FBF3F2 		udiv	r2, r2, r3	@ _3, _2, tmp121
+ 720              	@ driver/plib_systick.c:166:     timeout->count = (delay_ms*1000U)/SYSTICK_INTERRUPT_PERIOD_IN_US;
+ 721              		.loc 1 166 20
+ 722 002c 7B68     		ldr	r3, [r7, #4]	@ tmp122, timeout
+ 723 002e 5A60     		str	r2, [r3, #4]	@ _3, timeout_6(D)->count
+ 724              	@ driver/plib_systick.c:167: }
  167:driver/plib_systick.c **** }
- 726              		.loc 1 167 1
- 727 0030 C046     		nop	
- 728 0032 BD46     		mov	sp, r7	@,
- 729 0034 02B0     		add	sp, sp, #8	@,,
- 730              		@ sp needed	@
- 731 0036 80BD     		pop	{r7, pc}
- 732              		.cfi_endproc
- 733              	.LFE91:
- 734              		.size	SYSTICK_StartTimeOut, .-SYSTICK_StartTimeOut
- 735              		.section	.text.SYSTICK_ResetTimeOut,"ax",%progbits
- 736              		.align	1
- 737              		.global	SYSTICK_ResetTimeOut
- 738              		.syntax unified
- 739              		.code	16
- 740              		.thumb_func
- 741              		.type	SYSTICK_ResetTimeOut, %function
+ 725              		.loc 1 167 1
+ 726 0030 C046     		nop	
+ 727 0032 BD46     		mov	sp, r7	@,
+ 728 0034 02B0     		add	sp, sp, #8	@,,
+ 729              		@ sp needed	@
+ 730 0036 80BD     		pop	{r7, pc}
+ 731              		.cfi_endproc
+ 732              	.LFE91:
+ 733              		.size	SYSTICK_StartTimeOut, .-SYSTICK_StartTimeOut
+ 734              		.section	.text.SYSTICK_ResetTimeOut,"ax",%progbits
+ 735              		.align	1
+ 736              		.global	SYSTICK_ResetTimeOut
+ 737              		.syntax unified
+ 738              		.code	16
+ 739              		.thumb_func
+ 740              		.type	SYSTICK_ResetTimeOut, %function
+ 741              	SYSTICK_ResetTimeOut:
 ARM GAS  build/obj/driver/plib_systick.s 			page 17
 
 
- 742              	SYSTICK_ResetTimeOut:
- 743              	.LFB92:
+ 742              	.LFB92:
  168:driver/plib_systick.c **** 
  169:driver/plib_systick.c **** void SYSTICK_ResetTimeOut (SYSTICK_TIMEOUT* timeout)
  170:driver/plib_systick.c **** {
- 744              		.loc 1 170 1
- 745              		.cfi_startproc
- 746              		@ args = 0, pretend = 0, frame = 8
- 747              		@ frame_needed = 1, uses_anonymous_args = 0
- 748 0000 80B5     		push	{r7, lr}	@
- 749              		.cfi_def_cfa_offset 8
- 750              		.cfi_offset 7, -8
- 751              		.cfi_offset 14, -4
- 752 0002 82B0     		sub	sp, sp, #8	@,,
- 753              		.cfi_def_cfa_offset 16
- 754 0004 00AF     		add	r7, sp, #0	@,,
- 755              		.cfi_def_cfa_register 7
- 756 0006 7860     		str	r0, [r7, #4]	@ timeout, timeout
- 757              	@ driver/plib_systick.c:171:     timeout->start = SYSTICK_GetTickCounter();
+ 743              		.loc 1 170 1
+ 744              		.cfi_startproc
+ 745              		@ args = 0, pretend = 0, frame = 8
+ 746              		@ frame_needed = 1, uses_anonymous_args = 0
+ 747 0000 80B5     		push	{r7, lr}	@
+ 748              		.cfi_def_cfa_offset 8
+ 749              		.cfi_offset 7, -8
+ 750              		.cfi_offset 14, -4
+ 751 0002 82B0     		sub	sp, sp, #8	@,,
+ 752              		.cfi_def_cfa_offset 16
+ 753 0004 00AF     		add	r7, sp, #0	@,,
+ 754              		.cfi_def_cfa_register 7
+ 755 0006 7860     		str	r0, [r7, #4]	@ timeout, timeout
+ 756              	@ driver/plib_systick.c:171:     timeout->start = SYSTICK_GetTickCounter();
  171:driver/plib_systick.c ****     timeout->start = SYSTICK_GetTickCounter();
- 758              		.loc 1 171 22
- 759 0008 FFF7FEFF 		bl	SYSTICK_GetTickCounter		@
- 760 000c 0200     		movs	r2, r0	@ _1,
- 761              	@ driver/plib_systick.c:171:     timeout->start = SYSTICK_GetTickCounter();
- 762              		.loc 1 171 20 discriminator 1
- 763 000e 7B68     		ldr	r3, [r7, #4]	@ tmp115, timeout
- 764 0010 1A60     		str	r2, [r3]	@ _1, timeout_4(D)->start
- 765              	@ driver/plib_systick.c:172: }
+ 757              		.loc 1 171 22
+ 758 0008 FFF7FEFF 		bl	SYSTICK_GetTickCounter		@
+ 759 000c 0200     		movs	r2, r0	@ _1,
+ 760              	@ driver/plib_systick.c:171:     timeout->start = SYSTICK_GetTickCounter();
+ 761              		.loc 1 171 20 discriminator 1
+ 762 000e 7B68     		ldr	r3, [r7, #4]	@ tmp115, timeout
+ 763 0010 1A60     		str	r2, [r3]	@ _1, timeout_4(D)->start
+ 764              	@ driver/plib_systick.c:172: }
  172:driver/plib_systick.c **** }
- 766              		.loc 1 172 1
- 767 0012 C046     		nop	
- 768 0014 BD46     		mov	sp, r7	@,
- 769 0016 02B0     		add	sp, sp, #8	@,,
- 770              		@ sp needed	@
- 771 0018 80BD     		pop	{r7, pc}
- 772              		.cfi_endproc
- 773              	.LFE92:
- 774              		.size	SYSTICK_ResetTimeOut, .-SYSTICK_ResetTimeOut
- 775              		.section	.text.SYSTICK_IsTimeoutReached,"ax",%progbits
- 776              		.align	1
- 777              		.global	SYSTICK_IsTimeoutReached
- 778              		.syntax unified
- 779              		.code	16
- 780              		.thumb_func
- 781              		.type	SYSTICK_IsTimeoutReached, %function
- 782              	SYSTICK_IsTimeoutReached:
- 783              	.LFB93:
+ 765              		.loc 1 172 1
+ 766 0012 C046     		nop	
+ 767 0014 BD46     		mov	sp, r7	@,
+ 768 0016 02B0     		add	sp, sp, #8	@,,
+ 769              		@ sp needed	@
+ 770 0018 80BD     		pop	{r7, pc}
+ 771              		.cfi_endproc
+ 772              	.LFE92:
+ 773              		.size	SYSTICK_ResetTimeOut, .-SYSTICK_ResetTimeOut
+ 774              		.section	.text.SYSTICK_IsTimeoutReached,"ax",%progbits
+ 775              		.align	1
+ 776              		.global	SYSTICK_IsTimeoutReached
+ 777              		.syntax unified
+ 778              		.code	16
+ 779              		.thumb_func
+ 780              		.type	SYSTICK_IsTimeoutReached, %function
+ 781              	SYSTICK_IsTimeoutReached:
+ 782              	.LFB93:
  173:driver/plib_systick.c **** 
  174:driver/plib_systick.c **** bool SYSTICK_IsTimeoutReached (SYSTICK_TIMEOUT* timeout)
  175:driver/plib_systick.c **** {
- 784              		.loc 1 175 1
- 785              		.cfi_startproc
- 786              		@ args = 0, pretend = 0, frame = 16
- 787              		@ frame_needed = 1, uses_anonymous_args = 0
- 788 0000 90B5     		push	{r4, r7, lr}	@
- 789              		.cfi_def_cfa_offset 12
- 790              		.cfi_offset 4, -12
+ 783              		.loc 1 175 1
+ 784              		.cfi_startproc
+ 785              		@ args = 0, pretend = 0, frame = 16
+ 786              		@ frame_needed = 1, uses_anonymous_args = 0
+ 787 0000 90B5     		push	{r4, r7, lr}	@
+ 788              		.cfi_def_cfa_offset 12
+ 789              		.cfi_offset 4, -12
+ 790              		.cfi_offset 7, -8
 ARM GAS  build/obj/driver/plib_systick.s 			page 18
 
 
- 791              		.cfi_offset 7, -8
- 792              		.cfi_offset 14, -4
- 793 0002 85B0     		sub	sp, sp, #20	@,,
- 794              		.cfi_def_cfa_offset 32
- 795 0004 00AF     		add	r7, sp, #0	@,,
- 796              		.cfi_def_cfa_register 7
- 797 0006 7860     		str	r0, [r7, #4]	@ timeout, timeout
- 798              	@ driver/plib_systick.c:176:     bool valTimeout  = true;
+ 791              		.cfi_offset 14, -4
+ 792 0002 85B0     		sub	sp, sp, #20	@,,
+ 793              		.cfi_def_cfa_offset 32
+ 794 0004 00AF     		add	r7, sp, #0	@,,
+ 795              		.cfi_def_cfa_register 7
+ 796 0006 7860     		str	r0, [r7, #4]	@ timeout, timeout
+ 797              	@ driver/plib_systick.c:176:     bool valTimeout  = true;
  176:driver/plib_systick.c ****     bool valTimeout  = true;
- 799              		.loc 1 176 9
- 800 0008 0F24     		movs	r4, #15	@ tmp131,
- 801 000a 3B19     		adds	r3, r7, r4	@ tmp120,, tmp131
- 802 000c 0122     		movs	r2, #1	@ tmp121,
- 803 000e 1A70     		strb	r2, [r3]	@ tmp122, valTimeout
- 804              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
+ 798              		.loc 1 176 9
+ 799 0008 0F24     		movs	r4, #15	@ tmp131,
+ 800 000a 3B19     		adds	r3, r7, r4	@ tmp120,, tmp131
+ 801 000c 0122     		movs	r2, #1	@ tmp121,
+ 802 000e 1A70     		strb	r2, [r3]	@ tmp122, valTimeout
+ 803              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
  177:driver/plib_systick.c ****     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
- 805              		.loc 1 177 10
- 806 0010 FFF7FEFF 		bl	SYSTICK_GetTickCounter		@
- 807 0014 0200     		movs	r2, r0	@ _1,
- 808              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
- 809              		.loc 1 177 44 discriminator 1
- 810 0016 7B68     		ldr	r3, [r7, #4]	@ tmp123, timeout
- 811 0018 1B68     		ldr	r3, [r3]	@ _2, timeout_9(D)->start
- 812              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
- 813              		.loc 1 177 35 discriminator 1
- 814 001a D21A     		subs	r2, r2, r3	@ _3, _1, _2
- 815              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
- 816              		.loc 1 177 62 discriminator 1
- 817 001c 7B68     		ldr	r3, [r7, #4]	@ tmp124, timeout
- 818 001e 5B68     		ldr	r3, [r3, #4]	@ _4, timeout_9(D)->count
- 819              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
- 820              		.loc 1 177 8 discriminator 1
- 821 0020 9A42     		cmp	r2, r3	@ _3, _4
- 822 0022 02D2     		bcs	.L29		@,
- 823              	@ driver/plib_systick.c:179:         valTimeout = false;
+ 804              		.loc 1 177 10
+ 805 0010 FFF7FEFF 		bl	SYSTICK_GetTickCounter		@
+ 806 0014 0200     		movs	r2, r0	@ _1,
+ 807              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
+ 808              		.loc 1 177 44 discriminator 1
+ 809 0016 7B68     		ldr	r3, [r7, #4]	@ tmp123, timeout
+ 810 0018 1B68     		ldr	r3, [r3]	@ _2, timeout_9(D)->start
+ 811              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
+ 812              		.loc 1 177 35 discriminator 1
+ 813 001a D21A     		subs	r2, r2, r3	@ _3, _1, _2
+ 814              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
+ 815              		.loc 1 177 62 discriminator 1
+ 816 001c 7B68     		ldr	r3, [r7, #4]	@ tmp124, timeout
+ 817 001e 5B68     		ldr	r3, [r3, #4]	@ _4, timeout_9(D)->count
+ 818              	@ driver/plib_systick.c:177:     if ((SYSTICK_GetTickCounter() - timeout->start) < timeout->count)
+ 819              		.loc 1 177 8 discriminator 1
+ 820 0020 9A42     		cmp	r2, r3	@ _3, _4
+ 821 0022 02D2     		bcs	.L29		@,
+ 822              	@ driver/plib_systick.c:179:         valTimeout = false;
  178:driver/plib_systick.c ****     {
  179:driver/plib_systick.c ****         valTimeout = false;
- 824              		.loc 1 179 20
- 825 0024 3B19     		adds	r3, r7, r4	@ tmp125,, tmp132
- 826 0026 0022     		movs	r2, #0	@ tmp126,
- 827 0028 1A70     		strb	r2, [r3]	@ tmp127, valTimeout
- 828              	.L29:
- 829              	@ driver/plib_systick.c:182:     return valTimeout;
+ 823              		.loc 1 179 20
+ 824 0024 3B19     		adds	r3, r7, r4	@ tmp125,, tmp132
+ 825 0026 0022     		movs	r2, #0	@ tmp126,
+ 826 0028 1A70     		strb	r2, [r3]	@ tmp127, valTimeout
+ 827              	.L29:
+ 828              	@ driver/plib_systick.c:182:     return valTimeout;
  180:driver/plib_systick.c ****     }
  181:driver/plib_systick.c **** 
  182:driver/plib_systick.c ****     return valTimeout;
- 830              		.loc 1 182 12
- 831 002a 0F23     		movs	r3, #15	@ tmp133,
- 832 002c FB18     		adds	r3, r7, r3	@ tmp128,, tmp133
- 833 002e 1B78     		ldrb	r3, [r3]	@ _11, valTimeout
- 834              	@ driver/plib_systick.c:184: }
+ 829              		.loc 1 182 12
+ 830 002a 0F23     		movs	r3, #15	@ tmp133,
+ 831 002c FB18     		adds	r3, r7, r3	@ tmp128,, tmp133
+ 832 002e 1B78     		ldrb	r3, [r3]	@ _11, valTimeout
+ 833              	@ driver/plib_systick.c:184: }
  183:driver/plib_systick.c **** 
  184:driver/plib_systick.c **** }
- 835              		.loc 1 184 1
- 836 0030 1800     		movs	r0, r3	@, <retval>
- 837 0032 BD46     		mov	sp, r7	@,
- 838 0034 05B0     		add	sp, sp, #20	@,,
+ 834              		.loc 1 184 1
+ 835 0030 1800     		movs	r0, r3	@, <retval>
+ 836 0032 BD46     		mov	sp, r7	@,
+ 837 0034 05B0     		add	sp, sp, #20	@,,
+ 838              		@ sp needed	@
 ARM GAS  build/obj/driver/plib_systick.s 			page 19
 
 
- 839              		@ sp needed	@
- 840 0036 90BD     		pop	{r4, r7, pc}
- 841              		.cfi_endproc
- 842              	.LFE93:
- 843              		.size	SYSTICK_IsTimeoutReached, .-SYSTICK_IsTimeoutReached
- 844              		.section	.text.SYSTICK_TimerCallbackSet,"ax",%progbits
- 845              		.align	1
- 846              		.global	SYSTICK_TimerCallbackSet
- 847              		.syntax unified
- 848              		.code	16
- 849              		.thumb_func
- 850              		.type	SYSTICK_TimerCallbackSet, %function
- 851              	SYSTICK_TimerCallbackSet:
- 852              	.LFB94:
+ 839 0036 90BD     		pop	{r4, r7, pc}
+ 840              		.cfi_endproc
+ 841              	.LFE93:
+ 842              		.size	SYSTICK_IsTimeoutReached, .-SYSTICK_IsTimeoutReached
+ 843              		.section	.text.SYSTICK_TimerCallbackSet,"ax",%progbits
+ 844              		.align	1
+ 845              		.global	SYSTICK_TimerCallbackSet
+ 846              		.syntax unified
+ 847              		.code	16
+ 848              		.thumb_func
+ 849              		.type	SYSTICK_TimerCallbackSet, %function
+ 850              	SYSTICK_TimerCallbackSet:
+ 851              	.LFB94:
  185:driver/plib_systick.c **** void SYSTICK_TimerCallbackSet ( SYSTICK_CALLBACK callback, uintptr_t context )
  186:driver/plib_systick.c **** {
- 853              		.loc 1 186 1
- 854              		.cfi_startproc
- 855              		@ args = 0, pretend = 0, frame = 8
- 856              		@ frame_needed = 1, uses_anonymous_args = 0
- 857 0000 80B5     		push	{r7, lr}	@
- 858              		.cfi_def_cfa_offset 8
- 859              		.cfi_offset 7, -8
- 860              		.cfi_offset 14, -4
- 861 0002 82B0     		sub	sp, sp, #8	@,,
- 862              		.cfi_def_cfa_offset 16
- 863 0004 00AF     		add	r7, sp, #0	@,,
- 864              		.cfi_def_cfa_register 7
- 865 0006 7860     		str	r0, [r7, #4]	@ callback, callback
- 866 0008 3960     		str	r1, [r7]	@ context, context
- 867              	@ driver/plib_systick.c:187:    systick.callback = callback;
+ 852              		.loc 1 186 1
+ 853              		.cfi_startproc
+ 854              		@ args = 0, pretend = 0, frame = 8
+ 855              		@ frame_needed = 1, uses_anonymous_args = 0
+ 856 0000 80B5     		push	{r7, lr}	@
+ 857              		.cfi_def_cfa_offset 8
+ 858              		.cfi_offset 7, -8
+ 859              		.cfi_offset 14, -4
+ 860 0002 82B0     		sub	sp, sp, #8	@,,
+ 861              		.cfi_def_cfa_offset 16
+ 862 0004 00AF     		add	r7, sp, #0	@,,
+ 863              		.cfi_def_cfa_register 7
+ 864 0006 7860     		str	r0, [r7, #4]	@ callback, callback
+ 865 0008 3960     		str	r1, [r7]	@ context, context
+ 866              	@ driver/plib_systick.c:187:    systick.callback = callback;
  187:driver/plib_systick.c ****    systick.callback = callback;
- 868              		.loc 1 187 21
- 869 000a 40F20003 		movw	r3, #:lower16:systick	@ tmp114,
- 870 000e C0F20003 		movt	r3, #:upper16:systick	@ tmp114,
- 871 0012 7A68     		ldr	r2, [r7, #4]	@ tmp115, callback
- 872 0014 1A60     		str	r2, [r3]	@ tmp115, systick.callback
- 873              	@ driver/plib_systick.c:188:    systick.context = context;
+ 867              		.loc 1 187 21
+ 868 000a 40F20003 		movw	r3, #:lower16:systick	@ tmp114,
+ 869 000e C0F20003 		movt	r3, #:upper16:systick	@ tmp114,
+ 870 0012 7A68     		ldr	r2, [r7, #4]	@ tmp115, callback
+ 871 0014 1A60     		str	r2, [r3]	@ tmp115, systick.callback
+ 872              	@ driver/plib_systick.c:188:    systick.context = context;
  188:driver/plib_systick.c ****    systick.context = context;
- 874              		.loc 1 188 20
- 875 0016 40F20003 		movw	r3, #:lower16:systick	@ tmp116,
- 876 001a C0F20003 		movt	r3, #:upper16:systick	@ tmp116,
- 877 001e 3A68     		ldr	r2, [r7]	@ tmp117, context
- 878 0020 5A60     		str	r2, [r3, #4]	@ tmp117, systick.context
- 879              	@ driver/plib_systick.c:189: }
+ 873              		.loc 1 188 20
+ 874 0016 40F20003 		movw	r3, #:lower16:systick	@ tmp116,
+ 875 001a C0F20003 		movt	r3, #:upper16:systick	@ tmp116,
+ 876 001e 3A68     		ldr	r2, [r7]	@ tmp117, context
+ 877 0020 5A60     		str	r2, [r3, #4]	@ tmp117, systick.context
+ 878              	@ driver/plib_systick.c:189: }
  189:driver/plib_systick.c **** }
- 880              		.loc 1 189 1
- 881 0022 C046     		nop	
- 882 0024 BD46     		mov	sp, r7	@,
- 883 0026 02B0     		add	sp, sp, #8	@,,
- 884              		@ sp needed	@
- 885 0028 80BD     		pop	{r7, pc}
- 886              		.cfi_endproc
- 887              	.LFE94:
- 888              		.size	SYSTICK_TimerCallbackSet, .-SYSTICK_TimerCallbackSet
- 889              		.section	.text.SysTick_Handler,"ax",%progbits
- 890              		.align	1
+ 879              		.loc 1 189 1
+ 880 0022 C046     		nop	
+ 881 0024 BD46     		mov	sp, r7	@,
+ 882 0026 02B0     		add	sp, sp, #8	@,,
+ 883              		@ sp needed	@
+ 884 0028 80BD     		pop	{r7, pc}
+ 885              		.cfi_endproc
+ 886              	.LFE94:
+ 887              		.size	SYSTICK_TimerCallbackSet, .-SYSTICK_TimerCallbackSet
+ 888              		.section	.text.SysTick_Handler,"ax",%progbits
+ 889              		.align	1
+ 890              		.global	SysTick_Handler
 ARM GAS  build/obj/driver/plib_systick.s 			page 20
 
 
- 891              		.global	SysTick_Handler
- 892              		.syntax unified
- 893              		.code	16
- 894              		.thumb_func
- 895              		.type	SysTick_Handler, %function
- 896              	SysTick_Handler:
- 897              	.LFB95:
+ 891              		.syntax unified
+ 892              		.code	16
+ 893              		.thumb_func
+ 894              		.type	SysTick_Handler, %function
+ 895              	SysTick_Handler:
+ 896              	.LFB95:
  190:driver/plib_systick.c **** 
  191:driver/plib_systick.c **** void __attribute__((used)) SysTick_Handler(void)
  192:driver/plib_systick.c **** {
- 898              		.loc 1 192 1
- 899              		.cfi_startproc
- 900              		@ args = 0, pretend = 0, frame = 8
- 901              		@ frame_needed = 1, uses_anonymous_args = 0
- 902 0000 80B5     		push	{r7, lr}	@
- 903              		.cfi_def_cfa_offset 8
- 904              		.cfi_offset 7, -8
- 905              		.cfi_offset 14, -4
- 906 0002 82B0     		sub	sp, sp, #8	@,,
- 907              		.cfi_def_cfa_offset 16
- 908 0004 00AF     		add	r7, sp, #0	@,,
- 909              		.cfi_def_cfa_register 7
- 910              	@ driver/plib_systick.c:194:    uintptr_t context = systick.context;
+ 897              		.loc 1 192 1
+ 898              		.cfi_startproc
+ 899              		@ args = 0, pretend = 0, frame = 8
+ 900              		@ frame_needed = 1, uses_anonymous_args = 0
+ 901 0000 80B5     		push	{r7, lr}	@
+ 902              		.cfi_def_cfa_offset 8
+ 903              		.cfi_offset 7, -8
+ 904              		.cfi_offset 14, -4
+ 905 0002 82B0     		sub	sp, sp, #8	@,,
+ 906              		.cfi_def_cfa_offset 16
+ 907 0004 00AF     		add	r7, sp, #0	@,,
+ 908              		.cfi_def_cfa_register 7
+ 909              	@ driver/plib_systick.c:194:    uintptr_t context = systick.context;
  193:driver/plib_systick.c ****    /* Additional temporary variable used to prevent MISRA violations (Rule 13.x) */
  194:driver/plib_systick.c ****    uintptr_t context = systick.context;
- 911              		.loc 1 194 14
- 912 0006 40F20003 		movw	r3, #:lower16:systick	@ tmp120,
- 913 000a C0F20003 		movt	r3, #:upper16:systick	@ tmp120,
- 914 000e 5B68     		ldr	r3, [r3, #4]	@ tmp121, systick.context
- 915 0010 7B60     		str	r3, [r7, #4]	@ tmp121, context
- 916              	@ driver/plib_systick.c:197:    (void)SysTick->CTRL;
+ 910              		.loc 1 194 14
+ 911 0006 40F20003 		movw	r3, #:lower16:systick	@ tmp120,
+ 912 000a C0F20003 		movt	r3, #:upper16:systick	@ tmp120,
+ 913 000e 5B68     		ldr	r3, [r3, #4]	@ tmp121, systick.context
+ 914 0010 7B60     		str	r3, [r7, #4]	@ tmp121, context
+ 915              	@ driver/plib_systick.c:197:    (void)SysTick->CTRL;
  195:driver/plib_systick.c **** 
  196:driver/plib_systick.c ****    /* Reading control register clears the count flag */
  197:driver/plib_systick.c ****    (void)SysTick->CTRL;
- 917              		.loc 1 197 57
- 918 0012 4EF21003 		movw	r3, #57360	@ _1,
- 919 0016 CEF20003 		movt	r3, 57344	@ _1,
- 920              	@ driver/plib_systick.c:197:    (void)SysTick->CTRL;
- 921              		.loc 1 197 4
- 922 001a 1B68     		ldr	r3, [r3]	@ vol.0_9, _1->CTRL
- 923              	@ driver/plib_systick.c:199:    systick.tickCounter++;
+ 916              		.loc 1 197 57
+ 917 0012 4EF21003 		movw	r3, #57360	@ _1,
+ 918 0016 CEF20003 		movt	r3, 57344	@ _1,
+ 919              	@ driver/plib_systick.c:197:    (void)SysTick->CTRL;
+ 920              		.loc 1 197 4
+ 921 001a 1B68     		ldr	r3, [r3]	@ vol.0_9, _1->CTRL
+ 922              	@ driver/plib_systick.c:199:    systick.tickCounter++;
  198:driver/plib_systick.c **** 
  199:driver/plib_systick.c ****    systick.tickCounter++;
- 924              		.loc 1 199 11
- 925 001c 40F20003 		movw	r3, #:lower16:systick	@ tmp122,
- 926 0020 C0F20003 		movt	r3, #:upper16:systick	@ tmp122,
- 927 0024 9B68     		ldr	r3, [r3, #8]	@ _2, systick.tickCounter
- 928              	@ driver/plib_systick.c:199:    systick.tickCounter++;
- 929              		.loc 1 199 23
- 930 0026 5A1C     		adds	r2, r3, #1	@ _3, _2,
- 931 0028 40F20003 		movw	r3, #:lower16:systick	@ tmp123,
- 932 002c C0F20003 		movt	r3, #:upper16:systick	@ tmp123,
- 933 0030 9A60     		str	r2, [r3, #8]	@ _3, systick.tickCounter
- 934              	@ driver/plib_systick.c:200:    if(systick.callback != NULL)
+ 923              		.loc 1 199 11
+ 924 001c 40F20003 		movw	r3, #:lower16:systick	@ tmp122,
+ 925 0020 C0F20003 		movt	r3, #:upper16:systick	@ tmp122,
+ 926 0024 9B68     		ldr	r3, [r3, #8]	@ _2, systick.tickCounter
+ 927              	@ driver/plib_systick.c:199:    systick.tickCounter++;
+ 928              		.loc 1 199 23
+ 929 0026 5A1C     		adds	r2, r3, #1	@ _3, _2,
+ 930 0028 40F20003 		movw	r3, #:lower16:systick	@ tmp123,
+ 931 002c C0F20003 		movt	r3, #:upper16:systick	@ tmp123,
+ 932 0030 9A60     		str	r2, [r3, #8]	@ _3, systick.tickCounter
+ 933              	@ driver/plib_systick.c:200:    if(systick.callback != NULL)
  200:driver/plib_systick.c ****    if(systick.callback != NULL)
- 935              		.loc 1 200 14
- 936 0032 40F20003 		movw	r3, #:lower16:systick	@ tmp124,
+ 934              		.loc 1 200 14
+ 935 0032 40F20003 		movw	r3, #:lower16:systick	@ tmp124,
+ 936 0036 C0F20003 		movt	r3, #:upper16:systick	@ tmp124,
 ARM GAS  build/obj/driver/plib_systick.s 			page 21
 
 
- 937 0036 C0F20003 		movt	r3, #:upper16:systick	@ tmp124,
- 938 003a 1B68     		ldr	r3, [r3]	@ _4, systick.callback
- 939              	@ driver/plib_systick.c:200:    if(systick.callback != NULL)
- 940              		.loc 1 200 6
- 941 003c 3BB1     		cbz	r3, .L34	@ _4,
- 942              	@ driver/plib_systick.c:202:        systick.callback(context);
+ 937 003a 1B68     		ldr	r3, [r3]	@ _4, systick.callback
+ 938              	@ driver/plib_systick.c:200:    if(systick.callback != NULL)
+ 939              		.loc 1 200 6
+ 940 003c 3BB1     		cbz	r3, .L34	@ _4,
+ 941              	@ driver/plib_systick.c:202:        systick.callback(context);
  201:driver/plib_systick.c ****    {
  202:driver/plib_systick.c ****        systick.callback(context);
- 943              		.loc 1 202 15
- 944 003e 40F20003 		movw	r3, #:lower16:systick	@ tmp125,
- 945 0042 C0F20003 		movt	r3, #:upper16:systick	@ tmp125,
- 946 0046 1B68     		ldr	r3, [r3]	@ _5, systick.callback
- 947              	@ driver/plib_systick.c:202:        systick.callback(context);
- 948              		.loc 1 202 8
- 949 0048 7A68     		ldr	r2, [r7, #4]	@ tmp126, context
- 950 004a 1000     		movs	r0, r2	@, tmp126
- 951 004c 9847     		blx	r3		@ _5
- 952              	.LVL0:
- 953              	.L34:
- 954              	@ driver/plib_systick.c:204: }
+ 942              		.loc 1 202 15
+ 943 003e 40F20003 		movw	r3, #:lower16:systick	@ tmp125,
+ 944 0042 C0F20003 		movt	r3, #:upper16:systick	@ tmp125,
+ 945 0046 1B68     		ldr	r3, [r3]	@ _5, systick.callback
+ 946              	@ driver/plib_systick.c:202:        systick.callback(context);
+ 947              		.loc 1 202 8
+ 948 0048 7A68     		ldr	r2, [r7, #4]	@ tmp126, context
+ 949 004a 1000     		movs	r0, r2	@, tmp126
+ 950 004c 9847     		blx	r3		@ _5
+ 951              	.LVL0:
+ 952              	.L34:
+ 953              	@ driver/plib_systick.c:204: }
  203:driver/plib_systick.c ****    }
  204:driver/plib_systick.c **** }
- 955              		.loc 1 204 1
- 956 004e C046     		nop	
- 957 0050 BD46     		mov	sp, r7	@,
- 958 0052 02B0     		add	sp, sp, #8	@,,
- 959              		@ sp needed	@
- 960 0054 80BD     		pop	{r7, pc}
- 961              		.cfi_endproc
- 962              	.LFE95:
- 963              		.size	SysTick_Handler, .-SysTick_Handler
- 964              		.text
- 965              	.Letext0:
- 966              		.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
- 967              		.file 3 "CMSIS/core_cm23.h"
- 968              		.file 4 "driver/plib_systick.h"
- 969              		.section	.debug_info,"",%progbits
- 970              	.Ldebug_info0:
- 971 0000 04040000 		.4byte	0x404
- 972 0004 0500     		.2byte	0x5
- 973 0006 01       		.byte	0x1
- 974 0007 04       		.byte	0x4
- 975 0008 00000000 		.4byte	.Ldebug_abbrev0
- 976 000c 0E       		.uleb128 0xe
- 977 000d 45010000 		.4byte	.LASF51
- 978 0011 0C       		.byte	0xc
- 979 0012 AD020000 		.4byte	.LASF52
- 980 0016 39030000 		.4byte	.LASF53
- 981 001a 0C000000 		.4byte	.LLRL0
- 982 001e 00000000 		.4byte	0
- 983 0022 00000000 		.4byte	.Ldebug_line0
- 984 0026 02       		.uleb128 0x2
- 985 0027 01       		.byte	0x1
- 986 0028 06       		.byte	0x6
- 987 0029 70030000 		.4byte	.LASF0
- 988 002d 02       		.uleb128 0x2
- 989 002e 02       		.byte	0x2
+ 954              		.loc 1 204 1
+ 955 004e C046     		nop	
+ 956 0050 BD46     		mov	sp, r7	@,
+ 957 0052 02B0     		add	sp, sp, #8	@,,
+ 958              		@ sp needed	@
+ 959 0054 80BD     		pop	{r7, pc}
+ 960              		.cfi_endproc
+ 961              	.LFE95:
+ 962              		.size	SysTick_Handler, .-SysTick_Handler
+ 963              		.text
+ 964              	.Letext0:
+ 965              		.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
+ 966              		.file 3 "CMSIS/core_cm23.h"
+ 967              		.file 4 "driver/plib_systick.h"
+ 968              		.section	.debug_info,"",%progbits
+ 969              	.Ldebug_info0:
+ 970 0000 04040000 		.4byte	0x404
+ 971 0004 0500     		.2byte	0x5
+ 972 0006 01       		.byte	0x1
+ 973 0007 04       		.byte	0x4
+ 974 0008 00000000 		.4byte	.Ldebug_abbrev0
+ 975 000c 0E       		.uleb128 0xe
+ 976 000d 45010000 		.4byte	.LASF51
+ 977 0011 0C       		.byte	0xc
+ 978 0012 AD020000 		.4byte	.LASF52
+ 979 0016 39030000 		.4byte	.LASF53
+ 980 001a 0C000000 		.4byte	.LLRL0
+ 981 001e 00000000 		.4byte	0
+ 982 0022 00000000 		.4byte	.Ldebug_line0
+ 983 0026 02       		.uleb128 0x2
+ 984 0027 01       		.byte	0x1
+ 985 0028 06       		.byte	0x6
+ 986 0029 70030000 		.4byte	.LASF0
+ 987 002d 02       		.uleb128 0x2
+ 988 002e 02       		.byte	0x2
+ 989 002f 05       		.byte	0x5
 ARM GAS  build/obj/driver/plib_systick.s 			page 22
 
 
- 990 002f 05       		.byte	0x5
- 991 0030 0B020000 		.4byte	.LASF1
- 992 0034 02       		.uleb128 0x2
- 993 0035 04       		.byte	0x4
- 994 0036 05       		.byte	0x5
- 995 0037 2B030000 		.4byte	.LASF2
- 996 003b 02       		.uleb128 0x2
- 997 003c 08       		.byte	0x8
- 998 003d 05       		.byte	0x5
- 999 003e C3020000 		.4byte	.LASF3
- 1000 0042 02       		.uleb128 0x2
- 1001 0043 01       		.byte	0x1
- 1002 0044 08       		.byte	0x8
- 1003 0045 D9000000 		.4byte	.LASF4
- 1004 0049 02       		.uleb128 0x2
- 1005 004a 02       		.byte	0x2
- 1006 004b 07       		.byte	0x7
- 1007 004c 02010000 		.4byte	.LASF5
- 1008 0050 04       		.uleb128 0x4
- 1009 0051 22030000 		.4byte	.LASF9
- 1010 0055 02       		.byte	0x2
- 1011 0056 34       		.byte	0x34
- 1012 0057 1B       		.byte	0x1b
- 1013 0058 66000000 		.4byte	0x66
- 1014 005c 0B       		.uleb128 0xb
- 1015 005d 50000000 		.4byte	0x50
- 1016 0061 0F       		.uleb128 0xf
- 1017 0062 5C000000 		.4byte	0x5c
- 1018 0066 02       		.uleb128 0x2
- 1019 0067 04       		.byte	0x4
- 1020 0068 07       		.byte	0x7
- 1021 0069 F0000000 		.4byte	.LASF6
- 1022 006d 02       		.uleb128 0x2
- 1023 006e 08       		.byte	0x8
- 1024 006f 07       		.byte	0x7
- 1025 0070 C2000000 		.4byte	.LASF7
- 1026 0074 10       		.uleb128 0x10
- 1027 0075 04       		.byte	0x4
- 1028 0076 05       		.byte	0x5
- 1029 0077 696E7400 		.ascii	"int\000"
- 1030 007b 02       		.uleb128 0x2
- 1031 007c 04       		.byte	0x4
- 1032 007d 07       		.byte	0x7
- 1033 007e 96000000 		.4byte	.LASF8
- 1034 0082 04       		.uleb128 0x4
- 1035 0083 5D000000 		.4byte	.LASF10
- 1036 0087 02       		.byte	0x2
- 1037 0088 56       		.byte	0x56
- 1038 0089 16       		.byte	0x16
- 1039 008a 7B000000 		.4byte	0x7b
- 1040 008e 11       		.uleb128 0x11
- 1041 008f 10       		.byte	0x10
- 1042 0090 03       		.byte	0x3
- 1043 0091 3002     		.2byte	0x230
- 1044 0093 09       		.byte	0x9
- 1045 0094 CE000000 		.4byte	0xce
- 1046 0098 09       		.uleb128 0x9
+ 990 0030 0B020000 		.4byte	.LASF1
+ 991 0034 02       		.uleb128 0x2
+ 992 0035 04       		.byte	0x4
+ 993 0036 05       		.byte	0x5
+ 994 0037 2B030000 		.4byte	.LASF2
+ 995 003b 02       		.uleb128 0x2
+ 996 003c 08       		.byte	0x8
+ 997 003d 05       		.byte	0x5
+ 998 003e C3020000 		.4byte	.LASF3
+ 999 0042 02       		.uleb128 0x2
+ 1000 0043 01       		.byte	0x1
+ 1001 0044 08       		.byte	0x8
+ 1002 0045 D9000000 		.4byte	.LASF4
+ 1003 0049 02       		.uleb128 0x2
+ 1004 004a 02       		.byte	0x2
+ 1005 004b 07       		.byte	0x7
+ 1006 004c 02010000 		.4byte	.LASF5
+ 1007 0050 04       		.uleb128 0x4
+ 1008 0051 22030000 		.4byte	.LASF9
+ 1009 0055 02       		.byte	0x2
+ 1010 0056 34       		.byte	0x34
+ 1011 0057 1B       		.byte	0x1b
+ 1012 0058 66000000 		.4byte	0x66
+ 1013 005c 0B       		.uleb128 0xb
+ 1014 005d 50000000 		.4byte	0x50
+ 1015 0061 0F       		.uleb128 0xf
+ 1016 0062 5C000000 		.4byte	0x5c
+ 1017 0066 02       		.uleb128 0x2
+ 1018 0067 04       		.byte	0x4
+ 1019 0068 07       		.byte	0x7
+ 1020 0069 F0000000 		.4byte	.LASF6
+ 1021 006d 02       		.uleb128 0x2
+ 1022 006e 08       		.byte	0x8
+ 1023 006f 07       		.byte	0x7
+ 1024 0070 C2000000 		.4byte	.LASF7
+ 1025 0074 10       		.uleb128 0x10
+ 1026 0075 04       		.byte	0x4
+ 1027 0076 05       		.byte	0x5
+ 1028 0077 696E7400 		.ascii	"int\000"
+ 1029 007b 02       		.uleb128 0x2
+ 1030 007c 04       		.byte	0x4
+ 1031 007d 07       		.byte	0x7
+ 1032 007e 96000000 		.4byte	.LASF8
+ 1033 0082 04       		.uleb128 0x4
+ 1034 0083 5D000000 		.4byte	.LASF10
+ 1035 0087 02       		.byte	0x2
+ 1036 0088 56       		.byte	0x56
+ 1037 0089 16       		.byte	0x16
+ 1038 008a 7B000000 		.4byte	0x7b
+ 1039 008e 11       		.uleb128 0x11
+ 1040 008f 10       		.byte	0x10
+ 1041 0090 03       		.byte	0x3
+ 1042 0091 3002     		.2byte	0x230
+ 1043 0093 09       		.byte	0x9
+ 1044 0094 CE000000 		.4byte	0xce
+ 1045 0098 09       		.uleb128 0x9
+ 1046 0099 34030000 		.4byte	.LASF11
 ARM GAS  build/obj/driver/plib_systick.s 			page 23
 
 
- 1047 0099 34030000 		.4byte	.LASF11
- 1048 009d 3202     		.2byte	0x232
- 1049 009f 15       		.byte	0x15
- 1050 00a0 5C000000 		.4byte	0x5c
- 1051 00a4 00       		.byte	0
- 1052 00a5 09       		.uleb128 0x9
- 1053 00a6 97020000 		.4byte	.LASF12
- 1054 00aa 3302     		.2byte	0x233
- 1055 00ac 15       		.byte	0x15
- 1056 00ad 5C000000 		.4byte	0x5c
- 1057 00b1 04       		.byte	0x4
- 1058 00b2 12       		.uleb128 0x12
- 1059 00b3 56414C00 		.ascii	"VAL\000"
- 1060 00b7 03       		.byte	0x3
- 1061 00b8 3402     		.2byte	0x234
- 1062 00ba 15       		.byte	0x15
- 1063 00bb 5C000000 		.4byte	0x5c
- 1064 00bf 08       		.byte	0x8
- 1065 00c0 09       		.uleb128 0x9
- 1066 00c1 1E010000 		.4byte	.LASF13
- 1067 00c5 3502     		.2byte	0x235
- 1068 00c7 1B       		.byte	0x1b
- 1069 00c8 61000000 		.4byte	0x61
- 1070 00cc 0C       		.byte	0xc
- 1071 00cd 00       		.byte	0
- 1072 00ce 13       		.uleb128 0x13
- 1073 00cf 8A020000 		.4byte	.LASF14
- 1074 00d3 03       		.byte	0x3
- 1075 00d4 3602     		.2byte	0x236
- 1076 00d6 03       		.byte	0x3
- 1077 00d7 8E000000 		.4byte	0x8e
- 1078 00db 02       		.uleb128 0x2
- 1079 00dc 01       		.byte	0x1
- 1080 00dd 08       		.byte	0x8
- 1081 00de E1020000 		.4byte	.LASF15
- 1082 00e2 04       		.uleb128 0x4
- 1083 00e3 0B000000 		.4byte	.LASF16
- 1084 00e7 04       		.byte	0x4
- 1085 00e8 3E       		.byte	0x3e
- 1086 00e9 10       		.byte	0x10
- 1087 00ea EE000000 		.4byte	0xee
- 1088 00ee 0C       		.uleb128 0xc
- 1089 00ef F3000000 		.4byte	0xf3
- 1090 00f3 14       		.uleb128 0x14
- 1091 00f4 FE000000 		.4byte	0xfe
- 1092 00f8 15       		.uleb128 0x15
- 1093 00f9 82000000 		.4byte	0x82
- 1094 00fd 00       		.byte	0
- 1095 00fe 0D       		.uleb128 0xd
- 1096 00ff 08       		.byte	0x8
- 1097 0100 41       		.byte	0x41
- 1098 0101 1E010000 		.4byte	0x11e
- 1099 0105 05       		.uleb128 0x5
- 1100 0106 90000000 		.4byte	.LASF17
- 1101 010a 43       		.byte	0x43
- 1102 010b 0E       		.byte	0xe
- 1103 010c 50000000 		.4byte	0x50
+ 1047 009d 3202     		.2byte	0x232
+ 1048 009f 15       		.byte	0x15
+ 1049 00a0 5C000000 		.4byte	0x5c
+ 1050 00a4 00       		.byte	0
+ 1051 00a5 09       		.uleb128 0x9
+ 1052 00a6 97020000 		.4byte	.LASF12
+ 1053 00aa 3302     		.2byte	0x233
+ 1054 00ac 15       		.byte	0x15
+ 1055 00ad 5C000000 		.4byte	0x5c
+ 1056 00b1 04       		.byte	0x4
+ 1057 00b2 12       		.uleb128 0x12
+ 1058 00b3 56414C00 		.ascii	"VAL\000"
+ 1059 00b7 03       		.byte	0x3
+ 1060 00b8 3402     		.2byte	0x234
+ 1061 00ba 15       		.byte	0x15
+ 1062 00bb 5C000000 		.4byte	0x5c
+ 1063 00bf 08       		.byte	0x8
+ 1064 00c0 09       		.uleb128 0x9
+ 1065 00c1 1E010000 		.4byte	.LASF13
+ 1066 00c5 3502     		.2byte	0x235
+ 1067 00c7 1B       		.byte	0x1b
+ 1068 00c8 61000000 		.4byte	0x61
+ 1069 00cc 0C       		.byte	0xc
+ 1070 00cd 00       		.byte	0
+ 1071 00ce 13       		.uleb128 0x13
+ 1072 00cf 8A020000 		.4byte	.LASF14
+ 1073 00d3 03       		.byte	0x3
+ 1074 00d4 3602     		.2byte	0x236
+ 1075 00d6 03       		.byte	0x3
+ 1076 00d7 8E000000 		.4byte	0x8e
+ 1077 00db 02       		.uleb128 0x2
+ 1078 00dc 01       		.byte	0x1
+ 1079 00dd 08       		.byte	0x8
+ 1080 00de E1020000 		.4byte	.LASF15
+ 1081 00e2 04       		.uleb128 0x4
+ 1082 00e3 0B000000 		.4byte	.LASF16
+ 1083 00e7 04       		.byte	0x4
+ 1084 00e8 3E       		.byte	0x3e
+ 1085 00e9 10       		.byte	0x10
+ 1086 00ea EE000000 		.4byte	0xee
+ 1087 00ee 0C       		.uleb128 0xc
+ 1088 00ef F3000000 		.4byte	0xf3
+ 1089 00f3 14       		.uleb128 0x14
+ 1090 00f4 FE000000 		.4byte	0xfe
+ 1091 00f8 15       		.uleb128 0x15
+ 1092 00f9 82000000 		.4byte	0x82
+ 1093 00fd 00       		.byte	0
+ 1094 00fe 0D       		.uleb128 0xd
+ 1095 00ff 08       		.byte	0x8
+ 1096 0100 41       		.byte	0x41
+ 1097 0101 1E010000 		.4byte	0x11e
+ 1098 0105 05       		.uleb128 0x5
+ 1099 0106 90000000 		.4byte	.LASF17
+ 1100 010a 43       		.byte	0x43
+ 1101 010b 0E       		.byte	0xe
+ 1102 010c 50000000 		.4byte	0x50
+ 1103 0110 00       		.byte	0
 ARM GAS  build/obj/driver/plib_systick.s 			page 24
 
 
- 1104 0110 00       		.byte	0
- 1105 0111 05       		.uleb128 0x5
- 1106 0112 CB010000 		.4byte	.LASF18
- 1107 0116 44       		.byte	0x44
- 1108 0117 0E       		.byte	0xe
- 1109 0118 50000000 		.4byte	0x50
- 1110 011c 04       		.byte	0x4
- 1111 011d 00       		.byte	0
- 1112 011e 04       		.uleb128 0x4
- 1113 011f B2000000 		.4byte	.LASF19
- 1114 0123 04       		.byte	0x4
- 1115 0124 45       		.byte	0x45
- 1116 0125 02       		.byte	0x2
- 1117 0126 FE000000 		.4byte	0xfe
- 1118 012a 0D       		.uleb128 0xd
- 1119 012b 0C       		.byte	0xc
- 1120 012c 47       		.byte	0x47
- 1121 012d 56010000 		.4byte	0x156
- 1122 0131 05       		.uleb128 0x5
- 1123 0132 15010000 		.4byte	.LASF20
- 1124 0136 49       		.byte	0x49
- 1125 0137 15       		.byte	0x15
- 1126 0138 E2000000 		.4byte	0xe2
- 1127 013c 00       		.byte	0
- 1128 013d 05       		.uleb128 0x5
- 1129 013e AA000000 		.4byte	.LASF21
- 1130 0142 4A       		.byte	0x4a
- 1131 0143 0E       		.byte	0xe
- 1132 0144 82000000 		.4byte	0x82
- 1133 0148 04       		.byte	0x4
- 1134 0149 05       		.uleb128 0x5
- 1135 014a 24010000 		.4byte	.LASF22
- 1136 014e 4B       		.byte	0x4b
- 1137 014f 16       		.byte	0x16
- 1138 0150 5C000000 		.4byte	0x5c
- 1139 0154 08       		.byte	0x8
- 1140 0155 00       		.byte	0
- 1141 0156 04       		.uleb128 0x4
- 1142 0157 E9010000 		.4byte	.LASF23
- 1143 015b 04       		.byte	0x4
- 1144 015c 4C       		.byte	0x4c
- 1145 015d 03       		.byte	0x3
- 1146 015e 2A010000 		.4byte	0x12a
- 1147 0162 0B       		.uleb128 0xb
- 1148 0163 56010000 		.4byte	0x156
- 1149 0167 01       		.uleb128 0x1
- 1150 0168 A5020000 		.4byte	.LASF24
- 1151 016c 2D       		.byte	0x2d
- 1152 016d 20       		.byte	0x20
- 1153 016e 62010000 		.4byte	0x162
- 1154 0172 05       		.uleb128 0x5
- 1155 0173 03       		.byte	0x3
- 1156 0174 00000000 		.4byte	systick
- 1157 0178 0A       		.uleb128 0xa
- 1158 0179 80000000 		.4byte	.LASF25
- 1159 017d BF       		.byte	0xbf
- 1160 017e 1C       		.byte	0x1c
+ 1104 0111 05       		.uleb128 0x5
+ 1105 0112 CB010000 		.4byte	.LASF18
+ 1106 0116 44       		.byte	0x44
+ 1107 0117 0E       		.byte	0xe
+ 1108 0118 50000000 		.4byte	0x50
+ 1109 011c 04       		.byte	0x4
+ 1110 011d 00       		.byte	0
+ 1111 011e 04       		.uleb128 0x4
+ 1112 011f B2000000 		.4byte	.LASF19
+ 1113 0123 04       		.byte	0x4
+ 1114 0124 45       		.byte	0x45
+ 1115 0125 02       		.byte	0x2
+ 1116 0126 FE000000 		.4byte	0xfe
+ 1117 012a 0D       		.uleb128 0xd
+ 1118 012b 0C       		.byte	0xc
+ 1119 012c 47       		.byte	0x47
+ 1120 012d 56010000 		.4byte	0x156
+ 1121 0131 05       		.uleb128 0x5
+ 1122 0132 15010000 		.4byte	.LASF20
+ 1123 0136 49       		.byte	0x49
+ 1124 0137 15       		.byte	0x15
+ 1125 0138 E2000000 		.4byte	0xe2
+ 1126 013c 00       		.byte	0
+ 1127 013d 05       		.uleb128 0x5
+ 1128 013e AA000000 		.4byte	.LASF21
+ 1129 0142 4A       		.byte	0x4a
+ 1130 0143 0E       		.byte	0xe
+ 1131 0144 82000000 		.4byte	0x82
+ 1132 0148 04       		.byte	0x4
+ 1133 0149 05       		.uleb128 0x5
+ 1134 014a 24010000 		.4byte	.LASF22
+ 1135 014e 4B       		.byte	0x4b
+ 1136 014f 16       		.byte	0x16
+ 1137 0150 5C000000 		.4byte	0x5c
+ 1138 0154 08       		.byte	0x8
+ 1139 0155 00       		.byte	0
+ 1140 0156 04       		.uleb128 0x4
+ 1141 0157 E9010000 		.4byte	.LASF23
+ 1142 015b 04       		.byte	0x4
+ 1143 015c 4C       		.byte	0x4c
+ 1144 015d 03       		.byte	0x3
+ 1145 015e 2A010000 		.4byte	0x12a
+ 1146 0162 0B       		.uleb128 0xb
+ 1147 0163 56010000 		.4byte	0x156
+ 1148 0167 01       		.uleb128 0x1
+ 1149 0168 A5020000 		.4byte	.LASF24
+ 1150 016c 2D       		.byte	0x2d
+ 1151 016d 20       		.byte	0x20
+ 1152 016e 62010000 		.4byte	0x162
+ 1153 0172 05       		.uleb128 0x5
+ 1154 0173 03       		.byte	0x3
+ 1155 0174 00000000 		.4byte	systick
+ 1156 0178 0A       		.uleb128 0xa
+ 1157 0179 80000000 		.4byte	.LASF25
+ 1158 017d BF       		.byte	0xbf
+ 1159 017e 1C       		.byte	0x1c
+ 1160 017f 00000000 		.4byte	.LFB95
 ARM GAS  build/obj/driver/plib_systick.s 			page 25
 
 
- 1161 017f 00000000 		.4byte	.LFB95
- 1162 0183 56000000 		.4byte	.LFE95-.LFB95
- 1163 0187 01       		.uleb128 0x1
- 1164 0188 9C       		.byte	0x9c
- 1165 0189 9C010000 		.4byte	0x19c
- 1166 018d 01       		.uleb128 0x1
- 1167 018e AA000000 		.4byte	.LASF21
- 1168 0192 C2       		.byte	0xc2
- 1169 0193 0E       		.byte	0xe
- 1170 0194 82000000 		.4byte	0x82
- 1171 0198 02       		.uleb128 0x2
- 1172 0199 91       		.byte	0x91
- 1173 019a 74       		.sleb128 -12
- 1174 019b 00       		.byte	0
- 1175 019c 06       		.uleb128 0x6
- 1176 019d 67000000 		.4byte	.LASF26
- 1177 01a1 B9       		.byte	0xb9
- 1178 01a2 00000000 		.4byte	.LFB94
- 1179 01a6 2A000000 		.4byte	.LFE94-.LFB94
- 1180 01aa 01       		.uleb128 0x1
- 1181 01ab 9C       		.byte	0x9c
- 1182 01ac CD010000 		.4byte	0x1cd
- 1183 01b0 03       		.uleb128 0x3
- 1184 01b1 15010000 		.4byte	.LASF20
- 1185 01b5 B9       		.byte	0xb9
- 1186 01b6 32       		.byte	0x32
- 1187 01b7 E2000000 		.4byte	0xe2
- 1188 01bb 02       		.uleb128 0x2
- 1189 01bc 91       		.byte	0x91
- 1190 01bd 74       		.sleb128 -12
- 1191 01be 03       		.uleb128 0x3
- 1192 01bf AA000000 		.4byte	.LASF21
- 1193 01c3 B9       		.byte	0xb9
- 1194 01c4 46       		.byte	0x46
- 1195 01c5 82000000 		.4byte	0x82
- 1196 01c9 02       		.uleb128 0x2
- 1197 01ca 91       		.byte	0x91
- 1198 01cb 70       		.sleb128 -16
- 1199 01cc 00       		.byte	0
- 1200 01cd 16       		.uleb128 0x16
- 1201 01ce 3C000000 		.4byte	.LASF54
- 1202 01d2 01       		.byte	0x1
- 1203 01d3 AE       		.byte	0xae
- 1204 01d4 05       		.byte	0x5
- 1205 01d5 04020000 		.4byte	0x204
- 1206 01d9 00000000 		.4byte	.LFB93
- 1207 01dd 38000000 		.4byte	.LFE93-.LFB93
- 1208 01e1 01       		.uleb128 0x1
- 1209 01e2 9C       		.byte	0x9c
- 1210 01e3 04020000 		.4byte	0x204
- 1211 01e7 03       		.uleb128 0x3
- 1212 01e8 55000000 		.4byte	.LASF27
- 1213 01ec AE       		.byte	0xae
- 1214 01ed 30       		.byte	0x30
- 1215 01ee 0B020000 		.4byte	0x20b
- 1216 01f2 02       		.uleb128 0x2
- 1217 01f3 91       		.byte	0x91
+ 1161 0183 56000000 		.4byte	.LFE95-.LFB95
+ 1162 0187 01       		.uleb128 0x1
+ 1163 0188 9C       		.byte	0x9c
+ 1164 0189 9C010000 		.4byte	0x19c
+ 1165 018d 01       		.uleb128 0x1
+ 1166 018e AA000000 		.4byte	.LASF21
+ 1167 0192 C2       		.byte	0xc2
+ 1168 0193 0E       		.byte	0xe
+ 1169 0194 82000000 		.4byte	0x82
+ 1170 0198 02       		.uleb128 0x2
+ 1171 0199 91       		.byte	0x91
+ 1172 019a 74       		.sleb128 -12
+ 1173 019b 00       		.byte	0
+ 1174 019c 06       		.uleb128 0x6
+ 1175 019d 67000000 		.4byte	.LASF26
+ 1176 01a1 B9       		.byte	0xb9
+ 1177 01a2 00000000 		.4byte	.LFB94
+ 1178 01a6 2A000000 		.4byte	.LFE94-.LFB94
+ 1179 01aa 01       		.uleb128 0x1
+ 1180 01ab 9C       		.byte	0x9c
+ 1181 01ac CD010000 		.4byte	0x1cd
+ 1182 01b0 03       		.uleb128 0x3
+ 1183 01b1 15010000 		.4byte	.LASF20
+ 1184 01b5 B9       		.byte	0xb9
+ 1185 01b6 32       		.byte	0x32
+ 1186 01b7 E2000000 		.4byte	0xe2
+ 1187 01bb 02       		.uleb128 0x2
+ 1188 01bc 91       		.byte	0x91
+ 1189 01bd 74       		.sleb128 -12
+ 1190 01be 03       		.uleb128 0x3
+ 1191 01bf AA000000 		.4byte	.LASF21
+ 1192 01c3 B9       		.byte	0xb9
+ 1193 01c4 46       		.byte	0x46
+ 1194 01c5 82000000 		.4byte	0x82
+ 1195 01c9 02       		.uleb128 0x2
+ 1196 01ca 91       		.byte	0x91
+ 1197 01cb 70       		.sleb128 -16
+ 1198 01cc 00       		.byte	0
+ 1199 01cd 16       		.uleb128 0x16
+ 1200 01ce 3C000000 		.4byte	.LASF54
+ 1201 01d2 01       		.byte	0x1
+ 1202 01d3 AE       		.byte	0xae
+ 1203 01d4 05       		.byte	0x5
+ 1204 01d5 04020000 		.4byte	0x204
+ 1205 01d9 00000000 		.4byte	.LFB93
+ 1206 01dd 38000000 		.4byte	.LFE93-.LFB93
+ 1207 01e1 01       		.uleb128 0x1
+ 1208 01e2 9C       		.byte	0x9c
+ 1209 01e3 04020000 		.4byte	0x204
+ 1210 01e7 03       		.uleb128 0x3
+ 1211 01e8 55000000 		.4byte	.LASF27
+ 1212 01ec AE       		.byte	0xae
+ 1213 01ed 30       		.byte	0x30
+ 1214 01ee 0B020000 		.4byte	0x20b
+ 1215 01f2 02       		.uleb128 0x2
+ 1216 01f3 91       		.byte	0x91
+ 1217 01f4 64       		.sleb128 -28
 ARM GAS  build/obj/driver/plib_systick.s 			page 26
 
 
- 1218 01f4 64       		.sleb128 -28
- 1219 01f5 01       		.uleb128 0x1
- 1220 01f6 00000000 		.4byte	.LASF28
- 1221 01fa B0       		.byte	0xb0
- 1222 01fb 09       		.byte	0x9
- 1223 01fc 04020000 		.4byte	0x204
- 1224 0200 02       		.uleb128 0x2
- 1225 0201 91       		.byte	0x91
- 1226 0202 6F       		.sleb128 -17
- 1227 0203 00       		.byte	0
- 1228 0204 02       		.uleb128 0x2
- 1229 0205 01       		.byte	0x1
- 1230 0206 02       		.byte	0x2
- 1231 0207 8C030000 		.4byte	.LASF29
- 1232 020b 0C       		.uleb128 0xc
- 1233 020c 1E010000 		.4byte	0x11e
- 1234 0210 0A       		.uleb128 0xa
- 1235 0211 58020000 		.4byte	.LASF30
- 1236 0215 A9       		.byte	0xa9
- 1237 0216 06       		.byte	0x6
- 1238 0217 00000000 		.4byte	.LFB92
- 1239 021b 1A000000 		.4byte	.LFE92-.LFB92
- 1240 021f 01       		.uleb128 0x1
- 1241 0220 9C       		.byte	0x9c
- 1242 0221 34020000 		.4byte	0x234
- 1243 0225 03       		.uleb128 0x3
- 1244 0226 55000000 		.4byte	.LASF27
- 1245 022a A9       		.byte	0xa9
- 1246 022b 2D       		.byte	0x2d
- 1247 022c 0B020000 		.4byte	0x20b
- 1248 0230 02       		.uleb128 0x2
- 1249 0231 91       		.byte	0x91
- 1250 0232 74       		.sleb128 -12
- 1251 0233 00       		.byte	0
- 1252 0234 0A       		.uleb128 0xa
- 1253 0235 30010000 		.4byte	.LASF31
- 1254 0239 A3       		.byte	0xa3
- 1255 023a 06       		.byte	0x6
- 1256 023b 00000000 		.4byte	.LFB91
- 1257 023f 38000000 		.4byte	.LFE91-.LFB91
- 1258 0243 01       		.uleb128 0x1
- 1259 0244 9C       		.byte	0x9c
- 1260 0245 66020000 		.4byte	0x266
- 1261 0249 03       		.uleb128 0x3
- 1262 024a 55000000 		.4byte	.LASF27
- 1263 024e A3       		.byte	0xa3
- 1264 024f 2D       		.byte	0x2d
- 1265 0250 0B020000 		.4byte	0x20b
- 1266 0254 02       		.uleb128 0x2
- 1267 0255 91       		.byte	0x91
- 1268 0256 74       		.sleb128 -12
- 1269 0257 03       		.uleb128 0x3
- 1270 0258 E7000000 		.4byte	.LASF32
- 1271 025c A3       		.byte	0xa3
- 1272 025d 3F       		.byte	0x3f
- 1273 025e 50000000 		.4byte	0x50
- 1274 0262 02       		.uleb128 0x2
+ 1218 01f5 01       		.uleb128 0x1
+ 1219 01f6 00000000 		.4byte	.LASF28
+ 1220 01fa B0       		.byte	0xb0
+ 1221 01fb 09       		.byte	0x9
+ 1222 01fc 04020000 		.4byte	0x204
+ 1223 0200 02       		.uleb128 0x2
+ 1224 0201 91       		.byte	0x91
+ 1225 0202 6F       		.sleb128 -17
+ 1226 0203 00       		.byte	0
+ 1227 0204 02       		.uleb128 0x2
+ 1228 0205 01       		.byte	0x1
+ 1229 0206 02       		.byte	0x2
+ 1230 0207 8C030000 		.4byte	.LASF29
+ 1231 020b 0C       		.uleb128 0xc
+ 1232 020c 1E010000 		.4byte	0x11e
+ 1233 0210 0A       		.uleb128 0xa
+ 1234 0211 58020000 		.4byte	.LASF30
+ 1235 0215 A9       		.byte	0xa9
+ 1236 0216 06       		.byte	0x6
+ 1237 0217 00000000 		.4byte	.LFB92
+ 1238 021b 1A000000 		.4byte	.LFE92-.LFB92
+ 1239 021f 01       		.uleb128 0x1
+ 1240 0220 9C       		.byte	0x9c
+ 1241 0221 34020000 		.4byte	0x234
+ 1242 0225 03       		.uleb128 0x3
+ 1243 0226 55000000 		.4byte	.LASF27
+ 1244 022a A9       		.byte	0xa9
+ 1245 022b 2D       		.byte	0x2d
+ 1246 022c 0B020000 		.4byte	0x20b
+ 1247 0230 02       		.uleb128 0x2
+ 1248 0231 91       		.byte	0x91
+ 1249 0232 74       		.sleb128 -12
+ 1250 0233 00       		.byte	0
+ 1251 0234 0A       		.uleb128 0xa
+ 1252 0235 30010000 		.4byte	.LASF31
+ 1253 0239 A3       		.byte	0xa3
+ 1254 023a 06       		.byte	0x6
+ 1255 023b 00000000 		.4byte	.LFB91
+ 1256 023f 38000000 		.4byte	.LFE91-.LFB91
+ 1257 0243 01       		.uleb128 0x1
+ 1258 0244 9C       		.byte	0x9c
+ 1259 0245 66020000 		.4byte	0x266
+ 1260 0249 03       		.uleb128 0x3
+ 1261 024a 55000000 		.4byte	.LASF27
+ 1262 024e A3       		.byte	0xa3
+ 1263 024f 2D       		.byte	0x2d
+ 1264 0250 0B020000 		.4byte	0x20b
+ 1265 0254 02       		.uleb128 0x2
+ 1266 0255 91       		.byte	0x91
+ 1267 0256 74       		.sleb128 -12
+ 1268 0257 03       		.uleb128 0x3
+ 1269 0258 E7000000 		.4byte	.LASF32
+ 1270 025c A3       		.byte	0xa3
+ 1271 025d 3F       		.byte	0x3f
+ 1272 025e 50000000 		.4byte	0x50
+ 1273 0262 02       		.uleb128 0x2
+ 1274 0263 91       		.byte	0x91
 ARM GAS  build/obj/driver/plib_systick.s 			page 27
 
 
- 1275 0263 91       		.byte	0x91
- 1276 0264 70       		.sleb128 -16
- 1277 0265 00       		.byte	0
- 1278 0266 07       		.uleb128 0x7
- 1279 0267 15020000 		.4byte	.LASF42
- 1280 026b 9E       		.byte	0x9e
- 1281 026c 50000000 		.4byte	0x50
- 1282 0270 00000000 		.4byte	.LFB90
- 1283 0274 14000000 		.4byte	.LFE90-.LFB90
- 1284 0278 01       		.uleb128 0x1
- 1285 0279 9C       		.byte	0x9c
- 1286 027a 06       		.uleb128 0x6
- 1287 027b 7C030000 		.4byte	.LASF33
- 1288 027f 7E       		.byte	0x7e
- 1289 0280 00000000 		.4byte	.LFB89
- 1290 0284 84000000 		.4byte	.LFE89-.LFB89
- 1291 0288 01       		.uleb128 0x1
- 1292 0289 9C       		.byte	0x9c
- 1293 028a F1020000 		.4byte	0x2f1
- 1294 028e 03       		.uleb128 0x3
- 1295 028f 2C020000 		.4byte	.LASF34
- 1296 0293 7E       		.byte	0x7e
- 1297 0294 21       		.byte	0x21
- 1298 0295 50000000 		.4byte	0x50
- 1299 0299 02       		.uleb128 0x2
- 1300 029a 91       		.byte	0x91
- 1301 029b 5C       		.sleb128 -36
- 1302 029c 01       		.uleb128 0x1
- 1303 029d FB020000 		.4byte	.LASF35
- 1304 02a1 80       		.byte	0x80
- 1305 02a2 0D       		.byte	0xd
- 1306 02a3 50000000 		.4byte	0x50
- 1307 02a7 02       		.uleb128 0x2
- 1308 02a8 91       		.byte	0x91
- 1309 02a9 74       		.sleb128 -12
- 1310 02aa 01       		.uleb128 0x1
- 1311 02ab 35020000 		.4byte	.LASF36
- 1312 02af 80       		.byte	0x80
- 1313 02b0 1E       		.byte	0x1e
- 1314 02b1 50000000 		.4byte	0x50
- 1315 02b5 02       		.uleb128 0x2
- 1316 02b6 91       		.byte	0x91
- 1317 02b7 64       		.sleb128 -28
- 1318 02b8 01       		.uleb128 0x1
- 1319 02b9 7F020000 		.4byte	.LASF37
- 1320 02bd 81       		.byte	0x81
- 1321 02be 0D       		.byte	0xd
- 1322 02bf 50000000 		.4byte	0x50
- 1323 02c3 02       		.uleb128 0x2
- 1324 02c4 91       		.byte	0x91
- 1325 02c5 70       		.sleb128 -16
- 1326 02c6 01       		.uleb128 0x1
- 1327 02c7 33000000 		.4byte	.LASF38
- 1328 02cb 81       		.byte	0x81
- 1329 02cc 19       		.byte	0x19
- 1330 02cd 50000000 		.4byte	0x50
- 1331 02d1 02       		.uleb128 0x2
+ 1275 0264 70       		.sleb128 -16
+ 1276 0265 00       		.byte	0
+ 1277 0266 07       		.uleb128 0x7
+ 1278 0267 15020000 		.4byte	.LASF42
+ 1279 026b 9E       		.byte	0x9e
+ 1280 026c 50000000 		.4byte	0x50
+ 1281 0270 00000000 		.4byte	.LFB90
+ 1282 0274 14000000 		.4byte	.LFE90-.LFB90
+ 1283 0278 01       		.uleb128 0x1
+ 1284 0279 9C       		.byte	0x9c
+ 1285 027a 06       		.uleb128 0x6
+ 1286 027b 7C030000 		.4byte	.LASF33
+ 1287 027f 7E       		.byte	0x7e
+ 1288 0280 00000000 		.4byte	.LFB89
+ 1289 0284 8A000000 		.4byte	.LFE89-.LFB89
+ 1290 0288 01       		.uleb128 0x1
+ 1291 0289 9C       		.byte	0x9c
+ 1292 028a F1020000 		.4byte	0x2f1
+ 1293 028e 03       		.uleb128 0x3
+ 1294 028f 2C020000 		.4byte	.LASF34
+ 1295 0293 7E       		.byte	0x7e
+ 1296 0294 21       		.byte	0x21
+ 1297 0295 50000000 		.4byte	0x50
+ 1298 0299 02       		.uleb128 0x2
+ 1299 029a 91       		.byte	0x91
+ 1300 029b 5C       		.sleb128 -36
+ 1301 029c 01       		.uleb128 0x1
+ 1302 029d FB020000 		.4byte	.LASF35
+ 1303 02a1 80       		.byte	0x80
+ 1304 02a2 0D       		.byte	0xd
+ 1305 02a3 50000000 		.4byte	0x50
+ 1306 02a7 02       		.uleb128 0x2
+ 1307 02a8 91       		.byte	0x91
+ 1308 02a9 74       		.sleb128 -12
+ 1309 02aa 01       		.uleb128 0x1
+ 1310 02ab 35020000 		.4byte	.LASF36
+ 1311 02af 80       		.byte	0x80
+ 1312 02b0 1E       		.byte	0x1e
+ 1313 02b1 50000000 		.4byte	0x50
+ 1314 02b5 02       		.uleb128 0x2
+ 1315 02b6 91       		.byte	0x91
+ 1316 02b7 64       		.sleb128 -28
+ 1317 02b8 01       		.uleb128 0x1
+ 1318 02b9 7F020000 		.4byte	.LASF37
+ 1319 02bd 81       		.byte	0x81
+ 1320 02be 0D       		.byte	0xd
+ 1321 02bf 50000000 		.4byte	0x50
+ 1322 02c3 02       		.uleb128 0x2
+ 1323 02c4 91       		.byte	0x91
+ 1324 02c5 70       		.sleb128 -16
+ 1325 02c6 01       		.uleb128 0x1
+ 1326 02c7 33000000 		.4byte	.LASF38
+ 1327 02cb 81       		.byte	0x81
+ 1328 02cc 19       		.byte	0x19
+ 1329 02cd 50000000 		.4byte	0x50
+ 1330 02d1 02       		.uleb128 0x2
+ 1331 02d2 91       		.byte	0x91
 ARM GAS  build/obj/driver/plib_systick.s 			page 28
 
 
- 1332 02d2 91       		.byte	0x91
- 1333 02d3 6C       		.sleb128 -20
- 1334 02d4 01       		.uleb128 0x1
- 1335 02d5 9C020000 		.4byte	.LASF39
- 1336 02d9 81       		.byte	0x81
- 1337 02da 23       		.byte	0x23
- 1338 02db 50000000 		.4byte	0x50
- 1339 02df 02       		.uleb128 0x2
- 1340 02e0 91       		.byte	0x91
- 1341 02e1 60       		.sleb128 -32
- 1342 02e2 01       		.uleb128 0x1
- 1343 02e3 A3000000 		.4byte	.LASF40
- 1344 02e7 81       		.byte	0x81
- 1345 02e8 2D       		.byte	0x2d
- 1346 02e9 50000000 		.4byte	0x50
- 1347 02ed 02       		.uleb128 0x2
- 1348 02ee 91       		.byte	0x91
- 1349 02ef 68       		.sleb128 -24
- 1350 02f0 00       		.byte	0
- 1351 02f1 06       		.uleb128 0x6
- 1352 02f2 D1020000 		.4byte	.LASF41
- 1353 02f6 60       		.byte	0x60
- 1354 02f7 00000000 		.4byte	.LFB88
- 1355 02fb 8E000000 		.4byte	.LFE88-.LFB88
- 1356 02ff 01       		.uleb128 0x1
- 1357 0300 9C       		.byte	0x9c
- 1358 0301 68030000 		.4byte	0x368
- 1359 0305 03       		.uleb128 0x3
- 1360 0306 E7000000 		.4byte	.LASF32
- 1361 030a 60       		.byte	0x60
- 1362 030b 21       		.byte	0x21
- 1363 030c 50000000 		.4byte	0x50
- 1364 0310 02       		.uleb128 0x2
- 1365 0311 91       		.byte	0x91
- 1366 0312 5C       		.sleb128 -36
- 1367 0313 01       		.uleb128 0x1
- 1368 0314 FB020000 		.4byte	.LASF35
- 1369 0318 62       		.byte	0x62
- 1370 0319 0D       		.byte	0xd
- 1371 031a 50000000 		.4byte	0x50
- 1372 031e 02       		.uleb128 0x2
- 1373 031f 91       		.byte	0x91
- 1374 0320 74       		.sleb128 -12
- 1375 0321 01       		.uleb128 0x1
- 1376 0322 35020000 		.4byte	.LASF36
- 1377 0326 62       		.byte	0x62
- 1378 0327 1E       		.byte	0x1e
- 1379 0328 50000000 		.4byte	0x50
- 1380 032c 02       		.uleb128 0x2
- 1381 032d 91       		.byte	0x91
- 1382 032e 64       		.sleb128 -28
- 1383 032f 01       		.uleb128 0x1
- 1384 0330 7F020000 		.4byte	.LASF37
- 1385 0334 63       		.byte	0x63
- 1386 0335 0D       		.byte	0xd
- 1387 0336 50000000 		.4byte	0x50
- 1388 033a 02       		.uleb128 0x2
+ 1332 02d3 6C       		.sleb128 -20
+ 1333 02d4 01       		.uleb128 0x1
+ 1334 02d5 9C020000 		.4byte	.LASF39
+ 1335 02d9 81       		.byte	0x81
+ 1336 02da 23       		.byte	0x23
+ 1337 02db 50000000 		.4byte	0x50
+ 1338 02df 02       		.uleb128 0x2
+ 1339 02e0 91       		.byte	0x91
+ 1340 02e1 60       		.sleb128 -32
+ 1341 02e2 01       		.uleb128 0x1
+ 1342 02e3 A3000000 		.4byte	.LASF40
+ 1343 02e7 81       		.byte	0x81
+ 1344 02e8 2D       		.byte	0x2d
+ 1345 02e9 50000000 		.4byte	0x50
+ 1346 02ed 02       		.uleb128 0x2
+ 1347 02ee 91       		.byte	0x91
+ 1348 02ef 68       		.sleb128 -24
+ 1349 02f0 00       		.byte	0
+ 1350 02f1 06       		.uleb128 0x6
+ 1351 02f2 D1020000 		.4byte	.LASF41
+ 1352 02f6 60       		.byte	0x60
+ 1353 02f7 00000000 		.4byte	.LFB88
+ 1354 02fb 88000000 		.4byte	.LFE88-.LFB88
+ 1355 02ff 01       		.uleb128 0x1
+ 1356 0300 9C       		.byte	0x9c
+ 1357 0301 68030000 		.4byte	0x368
+ 1358 0305 03       		.uleb128 0x3
+ 1359 0306 E7000000 		.4byte	.LASF32
+ 1360 030a 60       		.byte	0x60
+ 1361 030b 21       		.byte	0x21
+ 1362 030c 50000000 		.4byte	0x50
+ 1363 0310 02       		.uleb128 0x2
+ 1364 0311 91       		.byte	0x91
+ 1365 0312 5C       		.sleb128 -36
+ 1366 0313 01       		.uleb128 0x1
+ 1367 0314 FB020000 		.4byte	.LASF35
+ 1368 0318 62       		.byte	0x62
+ 1369 0319 0D       		.byte	0xd
+ 1370 031a 50000000 		.4byte	0x50
+ 1371 031e 02       		.uleb128 0x2
+ 1372 031f 91       		.byte	0x91
+ 1373 0320 74       		.sleb128 -12
+ 1374 0321 01       		.uleb128 0x1
+ 1375 0322 35020000 		.4byte	.LASF36
+ 1376 0326 62       		.byte	0x62
+ 1377 0327 1E       		.byte	0x1e
+ 1378 0328 50000000 		.4byte	0x50
+ 1379 032c 02       		.uleb128 0x2
+ 1380 032d 91       		.byte	0x91
+ 1381 032e 64       		.sleb128 -28
+ 1382 032f 01       		.uleb128 0x1
+ 1383 0330 7F020000 		.4byte	.LASF37
+ 1384 0334 63       		.byte	0x63
+ 1385 0335 0D       		.byte	0xd
+ 1386 0336 50000000 		.4byte	0x50
+ 1387 033a 02       		.uleb128 0x2
+ 1388 033b 91       		.byte	0x91
 ARM GAS  build/obj/driver/plib_systick.s 			page 29
 
 
- 1389 033b 91       		.byte	0x91
- 1390 033c 70       		.sleb128 -16
- 1391 033d 01       		.uleb128 0x1
- 1392 033e 33000000 		.4byte	.LASF38
- 1393 0342 63       		.byte	0x63
- 1394 0343 19       		.byte	0x19
- 1395 0344 50000000 		.4byte	0x50
- 1396 0348 02       		.uleb128 0x2
- 1397 0349 91       		.byte	0x91
- 1398 034a 6C       		.sleb128 -20
- 1399 034b 01       		.uleb128 0x1
- 1400 034c 9C020000 		.4byte	.LASF39
- 1401 0350 63       		.byte	0x63
- 1402 0351 23       		.byte	0x23
- 1403 0352 50000000 		.4byte	0x50
- 1404 0356 02       		.uleb128 0x2
- 1405 0357 91       		.byte	0x91
- 1406 0358 60       		.sleb128 -32
- 1407 0359 01       		.uleb128 0x1
- 1408 035a A3000000 		.4byte	.LASF40
- 1409 035e 63       		.byte	0x63
- 1410 035f 2D       		.byte	0x2d
- 1411 0360 50000000 		.4byte	0x50
- 1412 0364 02       		.uleb128 0x2
- 1413 0365 91       		.byte	0x91
- 1414 0366 68       		.sleb128 -24
- 1415 0367 00       		.byte	0
- 1416 0368 07       		.uleb128 0x7
- 1417 0369 08030000 		.4byte	.LASF43
- 1418 036d 5B       		.byte	0x5b
- 1419 036e 50000000 		.4byte	0x50
- 1420 0372 00000000 		.4byte	.LFB87
- 1421 0376 12000000 		.4byte	.LFE87-.LFB87
- 1422 037a 01       		.uleb128 0x1
- 1423 037b 9C       		.byte	0x9c
- 1424 037c 07       		.uleb128 0x7
- 1425 037d 40020000 		.4byte	.LASF44
- 1426 0381 56       		.byte	0x56
- 1427 0382 50000000 		.4byte	0x50
- 1428 0386 00000000 		.4byte	.LFB86
- 1429 038a 14000000 		.4byte	.LFE86-.LFB86
- 1430 038e 01       		.uleb128 0x1
- 1431 038f 9C       		.byte	0x9c
- 1432 0390 07       		.uleb128 0x7
- 1433 0391 59030000 		.4byte	.LASF45
- 1434 0395 51       		.byte	0x51
- 1435 0396 50000000 		.4byte	0x50
- 1436 039a 00000000 		.4byte	.LFB85
- 1437 039e 14000000 		.4byte	.LFE85-.LFB85
- 1438 03a2 01       		.uleb128 0x1
- 1439 03a3 9C       		.byte	0x9c
- 1440 03a4 06       		.uleb128 0x6
- 1441 03a5 1C000000 		.4byte	.LASF46
- 1442 03a9 4C       		.byte	0x4c
- 1443 03aa 00000000 		.4byte	.LFB84
- 1444 03ae 1E000000 		.4byte	.LFE84-.LFB84
- 1445 03b2 01       		.uleb128 0x1
+ 1389 033c 70       		.sleb128 -16
+ 1390 033d 01       		.uleb128 0x1
+ 1391 033e 33000000 		.4byte	.LASF38
+ 1392 0342 63       		.byte	0x63
+ 1393 0343 19       		.byte	0x19
+ 1394 0344 50000000 		.4byte	0x50
+ 1395 0348 02       		.uleb128 0x2
+ 1396 0349 91       		.byte	0x91
+ 1397 034a 6C       		.sleb128 -20
+ 1398 034b 01       		.uleb128 0x1
+ 1399 034c 9C020000 		.4byte	.LASF39
+ 1400 0350 63       		.byte	0x63
+ 1401 0351 23       		.byte	0x23
+ 1402 0352 50000000 		.4byte	0x50
+ 1403 0356 02       		.uleb128 0x2
+ 1404 0357 91       		.byte	0x91
+ 1405 0358 60       		.sleb128 -32
+ 1406 0359 01       		.uleb128 0x1
+ 1407 035a A3000000 		.4byte	.LASF40
+ 1408 035e 63       		.byte	0x63
+ 1409 035f 2D       		.byte	0x2d
+ 1410 0360 50000000 		.4byte	0x50
+ 1411 0364 02       		.uleb128 0x2
+ 1412 0365 91       		.byte	0x91
+ 1413 0366 68       		.sleb128 -24
+ 1414 0367 00       		.byte	0
+ 1415 0368 07       		.uleb128 0x7
+ 1416 0369 08030000 		.4byte	.LASF43
+ 1417 036d 5B       		.byte	0x5b
+ 1418 036e 50000000 		.4byte	0x50
+ 1419 0372 00000000 		.4byte	.LFB87
+ 1420 0376 12000000 		.4byte	.LFE87-.LFB87
+ 1421 037a 01       		.uleb128 0x1
+ 1422 037b 9C       		.byte	0x9c
+ 1423 037c 07       		.uleb128 0x7
+ 1424 037d 40020000 		.4byte	.LASF44
+ 1425 0381 56       		.byte	0x56
+ 1426 0382 50000000 		.4byte	0x50
+ 1427 0386 00000000 		.4byte	.LFB86
+ 1428 038a 14000000 		.4byte	.LFE86-.LFB86
+ 1429 038e 01       		.uleb128 0x1
+ 1430 038f 9C       		.byte	0x9c
+ 1431 0390 07       		.uleb128 0x7
+ 1432 0391 59030000 		.4byte	.LASF45
+ 1433 0395 51       		.byte	0x51
+ 1434 0396 50000000 		.4byte	0x50
+ 1435 039a 00000000 		.4byte	.LFB85
+ 1436 039e 14000000 		.4byte	.LFE85-.LFB85
+ 1437 03a2 01       		.uleb128 0x1
+ 1438 03a3 9C       		.byte	0x9c
+ 1439 03a4 06       		.uleb128 0x6
+ 1440 03a5 1C000000 		.4byte	.LASF46
+ 1441 03a9 4C       		.byte	0x4c
+ 1442 03aa 00000000 		.4byte	.LFB84
+ 1443 03ae 1E000000 		.4byte	.LFE84-.LFB84
+ 1444 03b2 01       		.uleb128 0x1
+ 1445 03b3 9C       		.byte	0x9c
 ARM GAS  build/obj/driver/plib_systick.s 			page 30
 
 
- 1446 03b3 9C       		.byte	0x9c
- 1447 03b4 C7030000 		.4byte	0x3c7
- 1448 03b8 03       		.uleb128 0x3
- 1449 03b9 A3000000 		.4byte	.LASF40
- 1450 03bd 4C       		.byte	0x4c
- 1451 03be 28       		.byte	0x28
- 1452 03bf 50000000 		.4byte	0x50
- 1453 03c3 02       		.uleb128 0x2
- 1454 03c4 91       		.byte	0x91
- 1455 03c5 74       		.sleb128 -12
- 1456 03c6 00       		.byte	0
- 1457 03c7 08       		.uleb128 0x8
- 1458 03c8 6D020000 		.4byte	.LASF47
- 1459 03cc 47       		.byte	0x47
- 1460 03cd 00000000 		.4byte	.LFB83
- 1461 03d1 22000000 		.4byte	.LFE83-.LFB83
- 1462 03d5 01       		.uleb128 0x1
- 1463 03d6 9C       		.byte	0x9c
- 1464 03d7 08       		.uleb128 0x8
- 1465 03d8 F8010000 		.4byte	.LASF48
- 1466 03dc 41       		.byte	0x41
- 1467 03dd 00000000 		.4byte	.LFB82
- 1468 03e1 2E000000 		.4byte	.LFE82-.LFB82
- 1469 03e5 01       		.uleb128 0x1
- 1470 03e6 9C       		.byte	0x9c
- 1471 03e7 08       		.uleb128 0x8
- 1472 03e8 E6020000 		.4byte	.LASF49
- 1473 03ec 3A       		.byte	0x3a
- 1474 03ed 00000000 		.4byte	.LFB81
- 1475 03f1 46000000 		.4byte	.LFE81-.LFB81
- 1476 03f5 01       		.uleb128 0x1
- 1477 03f6 9C       		.byte	0x9c
- 1478 03f7 08       		.uleb128 0x8
- 1479 03f8 D1010000 		.4byte	.LASF50
- 1480 03fc 2F       		.byte	0x2f
- 1481 03fd 00000000 		.4byte	.LFB80
- 1482 0401 54000000 		.4byte	.LFE80-.LFB80
- 1483 0405 01       		.uleb128 0x1
- 1484 0406 9C       		.byte	0x9c
- 1485 0407 00       		.byte	0
- 1486              		.section	.debug_abbrev,"",%progbits
- 1487              	.Ldebug_abbrev0:
- 1488 0000 01       		.uleb128 0x1
- 1489 0001 34       		.uleb128 0x34
- 1490 0002 00       		.byte	0
- 1491 0003 03       		.uleb128 0x3
- 1492 0004 0E       		.uleb128 0xe
- 1493 0005 3A       		.uleb128 0x3a
- 1494 0006 21       		.uleb128 0x21
- 1495 0007 01       		.sleb128 1
- 1496 0008 3B       		.uleb128 0x3b
- 1497 0009 0B       		.uleb128 0xb
- 1498 000a 39       		.uleb128 0x39
- 1499 000b 0B       		.uleb128 0xb
- 1500 000c 49       		.uleb128 0x49
- 1501 000d 13       		.uleb128 0x13
- 1502 000e 02       		.uleb128 0x2
+ 1446 03b4 C7030000 		.4byte	0x3c7
+ 1447 03b8 03       		.uleb128 0x3
+ 1448 03b9 A3000000 		.4byte	.LASF40
+ 1449 03bd 4C       		.byte	0x4c
+ 1450 03be 28       		.byte	0x28
+ 1451 03bf 50000000 		.4byte	0x50
+ 1452 03c3 02       		.uleb128 0x2
+ 1453 03c4 91       		.byte	0x91
+ 1454 03c5 74       		.sleb128 -12
+ 1455 03c6 00       		.byte	0
+ 1456 03c7 08       		.uleb128 0x8
+ 1457 03c8 6D020000 		.4byte	.LASF47
+ 1458 03cc 47       		.byte	0x47
+ 1459 03cd 00000000 		.4byte	.LFB83
+ 1460 03d1 22000000 		.4byte	.LFE83-.LFB83
+ 1461 03d5 01       		.uleb128 0x1
+ 1462 03d6 9C       		.byte	0x9c
+ 1463 03d7 08       		.uleb128 0x8
+ 1464 03d8 F8010000 		.4byte	.LASF48
+ 1465 03dc 41       		.byte	0x41
+ 1466 03dd 00000000 		.4byte	.LFB82
+ 1467 03e1 2E000000 		.4byte	.LFE82-.LFB82
+ 1468 03e5 01       		.uleb128 0x1
+ 1469 03e6 9C       		.byte	0x9c
+ 1470 03e7 08       		.uleb128 0x8
+ 1471 03e8 E6020000 		.4byte	.LASF49
+ 1472 03ec 3A       		.byte	0x3a
+ 1473 03ed 00000000 		.4byte	.LFB81
+ 1474 03f1 46000000 		.4byte	.LFE81-.LFB81
+ 1475 03f5 01       		.uleb128 0x1
+ 1476 03f6 9C       		.byte	0x9c
+ 1477 03f7 08       		.uleb128 0x8
+ 1478 03f8 D1010000 		.4byte	.LASF50
+ 1479 03fc 2F       		.byte	0x2f
+ 1480 03fd 00000000 		.4byte	.LFB80
+ 1481 0401 54000000 		.4byte	.LFE80-.LFB80
+ 1482 0405 01       		.uleb128 0x1
+ 1483 0406 9C       		.byte	0x9c
+ 1484 0407 00       		.byte	0
+ 1485              		.section	.debug_abbrev,"",%progbits
+ 1486              	.Ldebug_abbrev0:
+ 1487 0000 01       		.uleb128 0x1
+ 1488 0001 34       		.uleb128 0x34
+ 1489 0002 00       		.byte	0
+ 1490 0003 03       		.uleb128 0x3
+ 1491 0004 0E       		.uleb128 0xe
+ 1492 0005 3A       		.uleb128 0x3a
+ 1493 0006 21       		.uleb128 0x21
+ 1494 0007 01       		.sleb128 1
+ 1495 0008 3B       		.uleb128 0x3b
+ 1496 0009 0B       		.uleb128 0xb
+ 1497 000a 39       		.uleb128 0x39
+ 1498 000b 0B       		.uleb128 0xb
+ 1499 000c 49       		.uleb128 0x49
+ 1500 000d 13       		.uleb128 0x13
+ 1501 000e 02       		.uleb128 0x2
+ 1502 000f 18       		.uleb128 0x18
 ARM GAS  build/obj/driver/plib_systick.s 			page 31
 
 
- 1503 000f 18       		.uleb128 0x18
- 1504 0010 00       		.byte	0
- 1505 0011 00       		.byte	0
- 1506 0012 02       		.uleb128 0x2
- 1507 0013 24       		.uleb128 0x24
- 1508 0014 00       		.byte	0
- 1509 0015 0B       		.uleb128 0xb
- 1510 0016 0B       		.uleb128 0xb
- 1511 0017 3E       		.uleb128 0x3e
- 1512 0018 0B       		.uleb128 0xb
- 1513 0019 03       		.uleb128 0x3
- 1514 001a 0E       		.uleb128 0xe
- 1515 001b 00       		.byte	0
- 1516 001c 00       		.byte	0
- 1517 001d 03       		.uleb128 0x3
- 1518 001e 05       		.uleb128 0x5
- 1519 001f 00       		.byte	0
- 1520 0020 03       		.uleb128 0x3
- 1521 0021 0E       		.uleb128 0xe
- 1522 0022 3A       		.uleb128 0x3a
- 1523 0023 21       		.uleb128 0x21
- 1524 0024 01       		.sleb128 1
- 1525 0025 3B       		.uleb128 0x3b
- 1526 0026 0B       		.uleb128 0xb
- 1527 0027 39       		.uleb128 0x39
- 1528 0028 0B       		.uleb128 0xb
- 1529 0029 49       		.uleb128 0x49
- 1530 002a 13       		.uleb128 0x13
- 1531 002b 02       		.uleb128 0x2
- 1532 002c 18       		.uleb128 0x18
- 1533 002d 00       		.byte	0
- 1534 002e 00       		.byte	0
- 1535 002f 04       		.uleb128 0x4
- 1536 0030 16       		.uleb128 0x16
- 1537 0031 00       		.byte	0
- 1538 0032 03       		.uleb128 0x3
- 1539 0033 0E       		.uleb128 0xe
- 1540 0034 3A       		.uleb128 0x3a
- 1541 0035 0B       		.uleb128 0xb
- 1542 0036 3B       		.uleb128 0x3b
- 1543 0037 0B       		.uleb128 0xb
- 1544 0038 39       		.uleb128 0x39
- 1545 0039 0B       		.uleb128 0xb
- 1546 003a 49       		.uleb128 0x49
- 1547 003b 13       		.uleb128 0x13
- 1548 003c 00       		.byte	0
- 1549 003d 00       		.byte	0
- 1550 003e 05       		.uleb128 0x5
- 1551 003f 0D       		.uleb128 0xd
- 1552 0040 00       		.byte	0
- 1553 0041 03       		.uleb128 0x3
- 1554 0042 0E       		.uleb128 0xe
- 1555 0043 3A       		.uleb128 0x3a
- 1556 0044 21       		.uleb128 0x21
- 1557 0045 04       		.sleb128 4
- 1558 0046 3B       		.uleb128 0x3b
- 1559 0047 0B       		.uleb128 0xb
+ 1503 0010 00       		.byte	0
+ 1504 0011 00       		.byte	0
+ 1505 0012 02       		.uleb128 0x2
+ 1506 0013 24       		.uleb128 0x24
+ 1507 0014 00       		.byte	0
+ 1508 0015 0B       		.uleb128 0xb
+ 1509 0016 0B       		.uleb128 0xb
+ 1510 0017 3E       		.uleb128 0x3e
+ 1511 0018 0B       		.uleb128 0xb
+ 1512 0019 03       		.uleb128 0x3
+ 1513 001a 0E       		.uleb128 0xe
+ 1514 001b 00       		.byte	0
+ 1515 001c 00       		.byte	0
+ 1516 001d 03       		.uleb128 0x3
+ 1517 001e 05       		.uleb128 0x5
+ 1518 001f 00       		.byte	0
+ 1519 0020 03       		.uleb128 0x3
+ 1520 0021 0E       		.uleb128 0xe
+ 1521 0022 3A       		.uleb128 0x3a
+ 1522 0023 21       		.uleb128 0x21
+ 1523 0024 01       		.sleb128 1
+ 1524 0025 3B       		.uleb128 0x3b
+ 1525 0026 0B       		.uleb128 0xb
+ 1526 0027 39       		.uleb128 0x39
+ 1527 0028 0B       		.uleb128 0xb
+ 1528 0029 49       		.uleb128 0x49
+ 1529 002a 13       		.uleb128 0x13
+ 1530 002b 02       		.uleb128 0x2
+ 1531 002c 18       		.uleb128 0x18
+ 1532 002d 00       		.byte	0
+ 1533 002e 00       		.byte	0
+ 1534 002f 04       		.uleb128 0x4
+ 1535 0030 16       		.uleb128 0x16
+ 1536 0031 00       		.byte	0
+ 1537 0032 03       		.uleb128 0x3
+ 1538 0033 0E       		.uleb128 0xe
+ 1539 0034 3A       		.uleb128 0x3a
+ 1540 0035 0B       		.uleb128 0xb
+ 1541 0036 3B       		.uleb128 0x3b
+ 1542 0037 0B       		.uleb128 0xb
+ 1543 0038 39       		.uleb128 0x39
+ 1544 0039 0B       		.uleb128 0xb
+ 1545 003a 49       		.uleb128 0x49
+ 1546 003b 13       		.uleb128 0x13
+ 1547 003c 00       		.byte	0
+ 1548 003d 00       		.byte	0
+ 1549 003e 05       		.uleb128 0x5
+ 1550 003f 0D       		.uleb128 0xd
+ 1551 0040 00       		.byte	0
+ 1552 0041 03       		.uleb128 0x3
+ 1553 0042 0E       		.uleb128 0xe
+ 1554 0043 3A       		.uleb128 0x3a
+ 1555 0044 21       		.uleb128 0x21
+ 1556 0045 04       		.sleb128 4
+ 1557 0046 3B       		.uleb128 0x3b
+ 1558 0047 0B       		.uleb128 0xb
+ 1559 0048 39       		.uleb128 0x39
 ARM GAS  build/obj/driver/plib_systick.s 			page 32
 
 
- 1560 0048 39       		.uleb128 0x39
- 1561 0049 0B       		.uleb128 0xb
- 1562 004a 49       		.uleb128 0x49
- 1563 004b 13       		.uleb128 0x13
- 1564 004c 38       		.uleb128 0x38
- 1565 004d 0B       		.uleb128 0xb
- 1566 004e 00       		.byte	0
- 1567 004f 00       		.byte	0
- 1568 0050 06       		.uleb128 0x6
- 1569 0051 2E       		.uleb128 0x2e
- 1570 0052 01       		.byte	0x1
- 1571 0053 3F       		.uleb128 0x3f
- 1572 0054 19       		.uleb128 0x19
- 1573 0055 03       		.uleb128 0x3
- 1574 0056 0E       		.uleb128 0xe
- 1575 0057 3A       		.uleb128 0x3a
- 1576 0058 21       		.uleb128 0x21
- 1577 0059 01       		.sleb128 1
- 1578 005a 3B       		.uleb128 0x3b
- 1579 005b 0B       		.uleb128 0xb
- 1580 005c 39       		.uleb128 0x39
- 1581 005d 21       		.uleb128 0x21
- 1582 005e 06       		.sleb128 6
- 1583 005f 27       		.uleb128 0x27
- 1584 0060 19       		.uleb128 0x19
- 1585 0061 11       		.uleb128 0x11
- 1586 0062 01       		.uleb128 0x1
- 1587 0063 12       		.uleb128 0x12
- 1588 0064 06       		.uleb128 0x6
- 1589 0065 40       		.uleb128 0x40
- 1590 0066 18       		.uleb128 0x18
- 1591 0067 7A       		.uleb128 0x7a
- 1592 0068 19       		.uleb128 0x19
- 1593 0069 01       		.uleb128 0x1
- 1594 006a 13       		.uleb128 0x13
- 1595 006b 00       		.byte	0
- 1596 006c 00       		.byte	0
- 1597 006d 07       		.uleb128 0x7
- 1598 006e 2E       		.uleb128 0x2e
- 1599 006f 00       		.byte	0
- 1600 0070 3F       		.uleb128 0x3f
- 1601 0071 19       		.uleb128 0x19
- 1602 0072 03       		.uleb128 0x3
- 1603 0073 0E       		.uleb128 0xe
- 1604 0074 3A       		.uleb128 0x3a
- 1605 0075 21       		.uleb128 0x21
- 1606 0076 01       		.sleb128 1
- 1607 0077 3B       		.uleb128 0x3b
- 1608 0078 0B       		.uleb128 0xb
- 1609 0079 39       		.uleb128 0x39
- 1610 007a 21       		.uleb128 0x21
- 1611 007b 0A       		.sleb128 10
- 1612 007c 27       		.uleb128 0x27
- 1613 007d 19       		.uleb128 0x19
- 1614 007e 49       		.uleb128 0x49
- 1615 007f 13       		.uleb128 0x13
- 1616 0080 11       		.uleb128 0x11
+ 1560 0049 0B       		.uleb128 0xb
+ 1561 004a 49       		.uleb128 0x49
+ 1562 004b 13       		.uleb128 0x13
+ 1563 004c 38       		.uleb128 0x38
+ 1564 004d 0B       		.uleb128 0xb
+ 1565 004e 00       		.byte	0
+ 1566 004f 00       		.byte	0
+ 1567 0050 06       		.uleb128 0x6
+ 1568 0051 2E       		.uleb128 0x2e
+ 1569 0052 01       		.byte	0x1
+ 1570 0053 3F       		.uleb128 0x3f
+ 1571 0054 19       		.uleb128 0x19
+ 1572 0055 03       		.uleb128 0x3
+ 1573 0056 0E       		.uleb128 0xe
+ 1574 0057 3A       		.uleb128 0x3a
+ 1575 0058 21       		.uleb128 0x21
+ 1576 0059 01       		.sleb128 1
+ 1577 005a 3B       		.uleb128 0x3b
+ 1578 005b 0B       		.uleb128 0xb
+ 1579 005c 39       		.uleb128 0x39
+ 1580 005d 21       		.uleb128 0x21
+ 1581 005e 06       		.sleb128 6
+ 1582 005f 27       		.uleb128 0x27
+ 1583 0060 19       		.uleb128 0x19
+ 1584 0061 11       		.uleb128 0x11
+ 1585 0062 01       		.uleb128 0x1
+ 1586 0063 12       		.uleb128 0x12
+ 1587 0064 06       		.uleb128 0x6
+ 1588 0065 40       		.uleb128 0x40
+ 1589 0066 18       		.uleb128 0x18
+ 1590 0067 7A       		.uleb128 0x7a
+ 1591 0068 19       		.uleb128 0x19
+ 1592 0069 01       		.uleb128 0x1
+ 1593 006a 13       		.uleb128 0x13
+ 1594 006b 00       		.byte	0
+ 1595 006c 00       		.byte	0
+ 1596 006d 07       		.uleb128 0x7
+ 1597 006e 2E       		.uleb128 0x2e
+ 1598 006f 00       		.byte	0
+ 1599 0070 3F       		.uleb128 0x3f
+ 1600 0071 19       		.uleb128 0x19
+ 1601 0072 03       		.uleb128 0x3
+ 1602 0073 0E       		.uleb128 0xe
+ 1603 0074 3A       		.uleb128 0x3a
+ 1604 0075 21       		.uleb128 0x21
+ 1605 0076 01       		.sleb128 1
+ 1606 0077 3B       		.uleb128 0x3b
+ 1607 0078 0B       		.uleb128 0xb
+ 1608 0079 39       		.uleb128 0x39
+ 1609 007a 21       		.uleb128 0x21
+ 1610 007b 0A       		.sleb128 10
+ 1611 007c 27       		.uleb128 0x27
+ 1612 007d 19       		.uleb128 0x19
+ 1613 007e 49       		.uleb128 0x49
+ 1614 007f 13       		.uleb128 0x13
+ 1615 0080 11       		.uleb128 0x11
+ 1616 0081 01       		.uleb128 0x1
 ARM GAS  build/obj/driver/plib_systick.s 			page 33
 
 
- 1617 0081 01       		.uleb128 0x1
- 1618 0082 12       		.uleb128 0x12
- 1619 0083 06       		.uleb128 0x6
- 1620 0084 40       		.uleb128 0x40
- 1621 0085 18       		.uleb128 0x18
- 1622 0086 7A       		.uleb128 0x7a
- 1623 0087 19       		.uleb128 0x19
- 1624 0088 00       		.byte	0
- 1625 0089 00       		.byte	0
- 1626 008a 08       		.uleb128 0x8
- 1627 008b 2E       		.uleb128 0x2e
- 1628 008c 00       		.byte	0
- 1629 008d 3F       		.uleb128 0x3f
- 1630 008e 19       		.uleb128 0x19
- 1631 008f 03       		.uleb128 0x3
- 1632 0090 0E       		.uleb128 0xe
- 1633 0091 3A       		.uleb128 0x3a
- 1634 0092 21       		.uleb128 0x21
- 1635 0093 01       		.sleb128 1
- 1636 0094 3B       		.uleb128 0x3b
- 1637 0095 0B       		.uleb128 0xb
- 1638 0096 39       		.uleb128 0x39
- 1639 0097 21       		.uleb128 0x21
- 1640 0098 06       		.sleb128 6
- 1641 0099 27       		.uleb128 0x27
- 1642 009a 19       		.uleb128 0x19
- 1643 009b 11       		.uleb128 0x11
- 1644 009c 01       		.uleb128 0x1
- 1645 009d 12       		.uleb128 0x12
- 1646 009e 06       		.uleb128 0x6
- 1647 009f 40       		.uleb128 0x40
- 1648 00a0 18       		.uleb128 0x18
- 1649 00a1 7A       		.uleb128 0x7a
- 1650 00a2 19       		.uleb128 0x19
- 1651 00a3 00       		.byte	0
- 1652 00a4 00       		.byte	0
- 1653 00a5 09       		.uleb128 0x9
- 1654 00a6 0D       		.uleb128 0xd
- 1655 00a7 00       		.byte	0
- 1656 00a8 03       		.uleb128 0x3
- 1657 00a9 0E       		.uleb128 0xe
- 1658 00aa 3A       		.uleb128 0x3a
- 1659 00ab 21       		.uleb128 0x21
- 1660 00ac 03       		.sleb128 3
- 1661 00ad 3B       		.uleb128 0x3b
- 1662 00ae 05       		.uleb128 0x5
- 1663 00af 39       		.uleb128 0x39
- 1664 00b0 0B       		.uleb128 0xb
- 1665 00b1 49       		.uleb128 0x49
- 1666 00b2 13       		.uleb128 0x13
- 1667 00b3 38       		.uleb128 0x38
- 1668 00b4 0B       		.uleb128 0xb
- 1669 00b5 00       		.byte	0
- 1670 00b6 00       		.byte	0
- 1671 00b7 0A       		.uleb128 0xa
- 1672 00b8 2E       		.uleb128 0x2e
- 1673 00b9 01       		.byte	0x1
+ 1617 0082 12       		.uleb128 0x12
+ 1618 0083 06       		.uleb128 0x6
+ 1619 0084 40       		.uleb128 0x40
+ 1620 0085 18       		.uleb128 0x18
+ 1621 0086 7A       		.uleb128 0x7a
+ 1622 0087 19       		.uleb128 0x19
+ 1623 0088 00       		.byte	0
+ 1624 0089 00       		.byte	0
+ 1625 008a 08       		.uleb128 0x8
+ 1626 008b 2E       		.uleb128 0x2e
+ 1627 008c 00       		.byte	0
+ 1628 008d 3F       		.uleb128 0x3f
+ 1629 008e 19       		.uleb128 0x19
+ 1630 008f 03       		.uleb128 0x3
+ 1631 0090 0E       		.uleb128 0xe
+ 1632 0091 3A       		.uleb128 0x3a
+ 1633 0092 21       		.uleb128 0x21
+ 1634 0093 01       		.sleb128 1
+ 1635 0094 3B       		.uleb128 0x3b
+ 1636 0095 0B       		.uleb128 0xb
+ 1637 0096 39       		.uleb128 0x39
+ 1638 0097 21       		.uleb128 0x21
+ 1639 0098 06       		.sleb128 6
+ 1640 0099 27       		.uleb128 0x27
+ 1641 009a 19       		.uleb128 0x19
+ 1642 009b 11       		.uleb128 0x11
+ 1643 009c 01       		.uleb128 0x1
+ 1644 009d 12       		.uleb128 0x12
+ 1645 009e 06       		.uleb128 0x6
+ 1646 009f 40       		.uleb128 0x40
+ 1647 00a0 18       		.uleb128 0x18
+ 1648 00a1 7A       		.uleb128 0x7a
+ 1649 00a2 19       		.uleb128 0x19
+ 1650 00a3 00       		.byte	0
+ 1651 00a4 00       		.byte	0
+ 1652 00a5 09       		.uleb128 0x9
+ 1653 00a6 0D       		.uleb128 0xd
+ 1654 00a7 00       		.byte	0
+ 1655 00a8 03       		.uleb128 0x3
+ 1656 00a9 0E       		.uleb128 0xe
+ 1657 00aa 3A       		.uleb128 0x3a
+ 1658 00ab 21       		.uleb128 0x21
+ 1659 00ac 03       		.sleb128 3
+ 1660 00ad 3B       		.uleb128 0x3b
+ 1661 00ae 05       		.uleb128 0x5
+ 1662 00af 39       		.uleb128 0x39
+ 1663 00b0 0B       		.uleb128 0xb
+ 1664 00b1 49       		.uleb128 0x49
+ 1665 00b2 13       		.uleb128 0x13
+ 1666 00b3 38       		.uleb128 0x38
+ 1667 00b4 0B       		.uleb128 0xb
+ 1668 00b5 00       		.byte	0
+ 1669 00b6 00       		.byte	0
+ 1670 00b7 0A       		.uleb128 0xa
+ 1671 00b8 2E       		.uleb128 0x2e
+ 1672 00b9 01       		.byte	0x1
+ 1673 00ba 3F       		.uleb128 0x3f
 ARM GAS  build/obj/driver/plib_systick.s 			page 34
 
 
- 1674 00ba 3F       		.uleb128 0x3f
- 1675 00bb 19       		.uleb128 0x19
- 1676 00bc 03       		.uleb128 0x3
- 1677 00bd 0E       		.uleb128 0xe
- 1678 00be 3A       		.uleb128 0x3a
- 1679 00bf 21       		.uleb128 0x21
- 1680 00c0 01       		.sleb128 1
- 1681 00c1 3B       		.uleb128 0x3b
- 1682 00c2 0B       		.uleb128 0xb
- 1683 00c3 39       		.uleb128 0x39
- 1684 00c4 0B       		.uleb128 0xb
- 1685 00c5 27       		.uleb128 0x27
- 1686 00c6 19       		.uleb128 0x19
- 1687 00c7 11       		.uleb128 0x11
- 1688 00c8 01       		.uleb128 0x1
- 1689 00c9 12       		.uleb128 0x12
- 1690 00ca 06       		.uleb128 0x6
- 1691 00cb 40       		.uleb128 0x40
- 1692 00cc 18       		.uleb128 0x18
- 1693 00cd 7C       		.uleb128 0x7c
- 1694 00ce 19       		.uleb128 0x19
- 1695 00cf 01       		.uleb128 0x1
- 1696 00d0 13       		.uleb128 0x13
- 1697 00d1 00       		.byte	0
- 1698 00d2 00       		.byte	0
- 1699 00d3 0B       		.uleb128 0xb
- 1700 00d4 35       		.uleb128 0x35
- 1701 00d5 00       		.byte	0
- 1702 00d6 49       		.uleb128 0x49
- 1703 00d7 13       		.uleb128 0x13
- 1704 00d8 00       		.byte	0
- 1705 00d9 00       		.byte	0
- 1706 00da 0C       		.uleb128 0xc
- 1707 00db 0F       		.uleb128 0xf
- 1708 00dc 00       		.byte	0
- 1709 00dd 0B       		.uleb128 0xb
- 1710 00de 21       		.uleb128 0x21
- 1711 00df 04       		.sleb128 4
- 1712 00e0 49       		.uleb128 0x49
- 1713 00e1 13       		.uleb128 0x13
- 1714 00e2 00       		.byte	0
- 1715 00e3 00       		.byte	0
- 1716 00e4 0D       		.uleb128 0xd
- 1717 00e5 13       		.uleb128 0x13
- 1718 00e6 01       		.byte	0x1
- 1719 00e7 0B       		.uleb128 0xb
- 1720 00e8 0B       		.uleb128 0xb
- 1721 00e9 3A       		.uleb128 0x3a
- 1722 00ea 21       		.uleb128 0x21
- 1723 00eb 04       		.sleb128 4
- 1724 00ec 3B       		.uleb128 0x3b
- 1725 00ed 0B       		.uleb128 0xb
- 1726 00ee 39       		.uleb128 0x39
- 1727 00ef 21       		.uleb128 0x21
- 1728 00f0 09       		.sleb128 9
- 1729 00f1 01       		.uleb128 0x1
- 1730 00f2 13       		.uleb128 0x13
+ 1674 00bb 19       		.uleb128 0x19
+ 1675 00bc 03       		.uleb128 0x3
+ 1676 00bd 0E       		.uleb128 0xe
+ 1677 00be 3A       		.uleb128 0x3a
+ 1678 00bf 21       		.uleb128 0x21
+ 1679 00c0 01       		.sleb128 1
+ 1680 00c1 3B       		.uleb128 0x3b
+ 1681 00c2 0B       		.uleb128 0xb
+ 1682 00c3 39       		.uleb128 0x39
+ 1683 00c4 0B       		.uleb128 0xb
+ 1684 00c5 27       		.uleb128 0x27
+ 1685 00c6 19       		.uleb128 0x19
+ 1686 00c7 11       		.uleb128 0x11
+ 1687 00c8 01       		.uleb128 0x1
+ 1688 00c9 12       		.uleb128 0x12
+ 1689 00ca 06       		.uleb128 0x6
+ 1690 00cb 40       		.uleb128 0x40
+ 1691 00cc 18       		.uleb128 0x18
+ 1692 00cd 7C       		.uleb128 0x7c
+ 1693 00ce 19       		.uleb128 0x19
+ 1694 00cf 01       		.uleb128 0x1
+ 1695 00d0 13       		.uleb128 0x13
+ 1696 00d1 00       		.byte	0
+ 1697 00d2 00       		.byte	0
+ 1698 00d3 0B       		.uleb128 0xb
+ 1699 00d4 35       		.uleb128 0x35
+ 1700 00d5 00       		.byte	0
+ 1701 00d6 49       		.uleb128 0x49
+ 1702 00d7 13       		.uleb128 0x13
+ 1703 00d8 00       		.byte	0
+ 1704 00d9 00       		.byte	0
+ 1705 00da 0C       		.uleb128 0xc
+ 1706 00db 0F       		.uleb128 0xf
+ 1707 00dc 00       		.byte	0
+ 1708 00dd 0B       		.uleb128 0xb
+ 1709 00de 21       		.uleb128 0x21
+ 1710 00df 04       		.sleb128 4
+ 1711 00e0 49       		.uleb128 0x49
+ 1712 00e1 13       		.uleb128 0x13
+ 1713 00e2 00       		.byte	0
+ 1714 00e3 00       		.byte	0
+ 1715 00e4 0D       		.uleb128 0xd
+ 1716 00e5 13       		.uleb128 0x13
+ 1717 00e6 01       		.byte	0x1
+ 1718 00e7 0B       		.uleb128 0xb
+ 1719 00e8 0B       		.uleb128 0xb
+ 1720 00e9 3A       		.uleb128 0x3a
+ 1721 00ea 21       		.uleb128 0x21
+ 1722 00eb 04       		.sleb128 4
+ 1723 00ec 3B       		.uleb128 0x3b
+ 1724 00ed 0B       		.uleb128 0xb
+ 1725 00ee 39       		.uleb128 0x39
+ 1726 00ef 21       		.uleb128 0x21
+ 1727 00f0 09       		.sleb128 9
+ 1728 00f1 01       		.uleb128 0x1
+ 1729 00f2 13       		.uleb128 0x13
+ 1730 00f3 00       		.byte	0
 ARM GAS  build/obj/driver/plib_systick.s 			page 35
 
 
- 1731 00f3 00       		.byte	0
- 1732 00f4 00       		.byte	0
- 1733 00f5 0E       		.uleb128 0xe
- 1734 00f6 11       		.uleb128 0x11
- 1735 00f7 01       		.byte	0x1
- 1736 00f8 25       		.uleb128 0x25
- 1737 00f9 0E       		.uleb128 0xe
- 1738 00fa 13       		.uleb128 0x13
- 1739 00fb 0B       		.uleb128 0xb
- 1740 00fc 03       		.uleb128 0x3
- 1741 00fd 0E       		.uleb128 0xe
- 1742 00fe 1B       		.uleb128 0x1b
- 1743 00ff 0E       		.uleb128 0xe
- 1744 0100 55       		.uleb128 0x55
- 1745 0101 17       		.uleb128 0x17
- 1746 0102 11       		.uleb128 0x11
- 1747 0103 01       		.uleb128 0x1
- 1748 0104 10       		.uleb128 0x10
- 1749 0105 17       		.uleb128 0x17
- 1750 0106 00       		.byte	0
- 1751 0107 00       		.byte	0
- 1752 0108 0F       		.uleb128 0xf
- 1753 0109 26       		.uleb128 0x26
- 1754 010a 00       		.byte	0
- 1755 010b 49       		.uleb128 0x49
- 1756 010c 13       		.uleb128 0x13
- 1757 010d 00       		.byte	0
- 1758 010e 00       		.byte	0
- 1759 010f 10       		.uleb128 0x10
- 1760 0110 24       		.uleb128 0x24
- 1761 0111 00       		.byte	0
- 1762 0112 0B       		.uleb128 0xb
- 1763 0113 0B       		.uleb128 0xb
- 1764 0114 3E       		.uleb128 0x3e
- 1765 0115 0B       		.uleb128 0xb
- 1766 0116 03       		.uleb128 0x3
- 1767 0117 08       		.uleb128 0x8
- 1768 0118 00       		.byte	0
- 1769 0119 00       		.byte	0
- 1770 011a 11       		.uleb128 0x11
- 1771 011b 13       		.uleb128 0x13
- 1772 011c 01       		.byte	0x1
- 1773 011d 0B       		.uleb128 0xb
- 1774 011e 0B       		.uleb128 0xb
- 1775 011f 3A       		.uleb128 0x3a
- 1776 0120 0B       		.uleb128 0xb
- 1777 0121 3B       		.uleb128 0x3b
- 1778 0122 05       		.uleb128 0x5
- 1779 0123 39       		.uleb128 0x39
- 1780 0124 0B       		.uleb128 0xb
- 1781 0125 01       		.uleb128 0x1
- 1782 0126 13       		.uleb128 0x13
- 1783 0127 00       		.byte	0
- 1784 0128 00       		.byte	0
- 1785 0129 12       		.uleb128 0x12
- 1786 012a 0D       		.uleb128 0xd
- 1787 012b 00       		.byte	0
+ 1731 00f4 00       		.byte	0
+ 1732 00f5 0E       		.uleb128 0xe
+ 1733 00f6 11       		.uleb128 0x11
+ 1734 00f7 01       		.byte	0x1
+ 1735 00f8 25       		.uleb128 0x25
+ 1736 00f9 0E       		.uleb128 0xe
+ 1737 00fa 13       		.uleb128 0x13
+ 1738 00fb 0B       		.uleb128 0xb
+ 1739 00fc 03       		.uleb128 0x3
+ 1740 00fd 0E       		.uleb128 0xe
+ 1741 00fe 1B       		.uleb128 0x1b
+ 1742 00ff 0E       		.uleb128 0xe
+ 1743 0100 55       		.uleb128 0x55
+ 1744 0101 17       		.uleb128 0x17
+ 1745 0102 11       		.uleb128 0x11
+ 1746 0103 01       		.uleb128 0x1
+ 1747 0104 10       		.uleb128 0x10
+ 1748 0105 17       		.uleb128 0x17
+ 1749 0106 00       		.byte	0
+ 1750 0107 00       		.byte	0
+ 1751 0108 0F       		.uleb128 0xf
+ 1752 0109 26       		.uleb128 0x26
+ 1753 010a 00       		.byte	0
+ 1754 010b 49       		.uleb128 0x49
+ 1755 010c 13       		.uleb128 0x13
+ 1756 010d 00       		.byte	0
+ 1757 010e 00       		.byte	0
+ 1758 010f 10       		.uleb128 0x10
+ 1759 0110 24       		.uleb128 0x24
+ 1760 0111 00       		.byte	0
+ 1761 0112 0B       		.uleb128 0xb
+ 1762 0113 0B       		.uleb128 0xb
+ 1763 0114 3E       		.uleb128 0x3e
+ 1764 0115 0B       		.uleb128 0xb
+ 1765 0116 03       		.uleb128 0x3
+ 1766 0117 08       		.uleb128 0x8
+ 1767 0118 00       		.byte	0
+ 1768 0119 00       		.byte	0
+ 1769 011a 11       		.uleb128 0x11
+ 1770 011b 13       		.uleb128 0x13
+ 1771 011c 01       		.byte	0x1
+ 1772 011d 0B       		.uleb128 0xb
+ 1773 011e 0B       		.uleb128 0xb
+ 1774 011f 3A       		.uleb128 0x3a
+ 1775 0120 0B       		.uleb128 0xb
+ 1776 0121 3B       		.uleb128 0x3b
+ 1777 0122 05       		.uleb128 0x5
+ 1778 0123 39       		.uleb128 0x39
+ 1779 0124 0B       		.uleb128 0xb
+ 1780 0125 01       		.uleb128 0x1
+ 1781 0126 13       		.uleb128 0x13
+ 1782 0127 00       		.byte	0
+ 1783 0128 00       		.byte	0
+ 1784 0129 12       		.uleb128 0x12
+ 1785 012a 0D       		.uleb128 0xd
+ 1786 012b 00       		.byte	0
+ 1787 012c 03       		.uleb128 0x3
 ARM GAS  build/obj/driver/plib_systick.s 			page 36
 
 
- 1788 012c 03       		.uleb128 0x3
- 1789 012d 08       		.uleb128 0x8
- 1790 012e 3A       		.uleb128 0x3a
- 1791 012f 0B       		.uleb128 0xb
- 1792 0130 3B       		.uleb128 0x3b
- 1793 0131 05       		.uleb128 0x5
- 1794 0132 39       		.uleb128 0x39
- 1795 0133 0B       		.uleb128 0xb
- 1796 0134 49       		.uleb128 0x49
- 1797 0135 13       		.uleb128 0x13
- 1798 0136 38       		.uleb128 0x38
- 1799 0137 0B       		.uleb128 0xb
- 1800 0138 00       		.byte	0
- 1801 0139 00       		.byte	0
- 1802 013a 13       		.uleb128 0x13
- 1803 013b 16       		.uleb128 0x16
- 1804 013c 00       		.byte	0
- 1805 013d 03       		.uleb128 0x3
- 1806 013e 0E       		.uleb128 0xe
- 1807 013f 3A       		.uleb128 0x3a
- 1808 0140 0B       		.uleb128 0xb
- 1809 0141 3B       		.uleb128 0x3b
- 1810 0142 05       		.uleb128 0x5
- 1811 0143 39       		.uleb128 0x39
- 1812 0144 0B       		.uleb128 0xb
- 1813 0145 49       		.uleb128 0x49
- 1814 0146 13       		.uleb128 0x13
- 1815 0147 00       		.byte	0
- 1816 0148 00       		.byte	0
- 1817 0149 14       		.uleb128 0x14
- 1818 014a 15       		.uleb128 0x15
- 1819 014b 01       		.byte	0x1
- 1820 014c 27       		.uleb128 0x27
- 1821 014d 19       		.uleb128 0x19
- 1822 014e 01       		.uleb128 0x1
- 1823 014f 13       		.uleb128 0x13
- 1824 0150 00       		.byte	0
- 1825 0151 00       		.byte	0
- 1826 0152 15       		.uleb128 0x15
- 1827 0153 05       		.uleb128 0x5
- 1828 0154 00       		.byte	0
- 1829 0155 49       		.uleb128 0x49
- 1830 0156 13       		.uleb128 0x13
- 1831 0157 00       		.byte	0
- 1832 0158 00       		.byte	0
- 1833 0159 16       		.uleb128 0x16
- 1834 015a 2E       		.uleb128 0x2e
- 1835 015b 01       		.byte	0x1
- 1836 015c 3F       		.uleb128 0x3f
- 1837 015d 19       		.uleb128 0x19
- 1838 015e 03       		.uleb128 0x3
- 1839 015f 0E       		.uleb128 0xe
- 1840 0160 3A       		.uleb128 0x3a
- 1841 0161 0B       		.uleb128 0xb
- 1842 0162 3B       		.uleb128 0x3b
- 1843 0163 0B       		.uleb128 0xb
- 1844 0164 39       		.uleb128 0x39
+ 1788 012d 08       		.uleb128 0x8
+ 1789 012e 3A       		.uleb128 0x3a
+ 1790 012f 0B       		.uleb128 0xb
+ 1791 0130 3B       		.uleb128 0x3b
+ 1792 0131 05       		.uleb128 0x5
+ 1793 0132 39       		.uleb128 0x39
+ 1794 0133 0B       		.uleb128 0xb
+ 1795 0134 49       		.uleb128 0x49
+ 1796 0135 13       		.uleb128 0x13
+ 1797 0136 38       		.uleb128 0x38
+ 1798 0137 0B       		.uleb128 0xb
+ 1799 0138 00       		.byte	0
+ 1800 0139 00       		.byte	0
+ 1801 013a 13       		.uleb128 0x13
+ 1802 013b 16       		.uleb128 0x16
+ 1803 013c 00       		.byte	0
+ 1804 013d 03       		.uleb128 0x3
+ 1805 013e 0E       		.uleb128 0xe
+ 1806 013f 3A       		.uleb128 0x3a
+ 1807 0140 0B       		.uleb128 0xb
+ 1808 0141 3B       		.uleb128 0x3b
+ 1809 0142 05       		.uleb128 0x5
+ 1810 0143 39       		.uleb128 0x39
+ 1811 0144 0B       		.uleb128 0xb
+ 1812 0145 49       		.uleb128 0x49
+ 1813 0146 13       		.uleb128 0x13
+ 1814 0147 00       		.byte	0
+ 1815 0148 00       		.byte	0
+ 1816 0149 14       		.uleb128 0x14
+ 1817 014a 15       		.uleb128 0x15
+ 1818 014b 01       		.byte	0x1
+ 1819 014c 27       		.uleb128 0x27
+ 1820 014d 19       		.uleb128 0x19
+ 1821 014e 01       		.uleb128 0x1
+ 1822 014f 13       		.uleb128 0x13
+ 1823 0150 00       		.byte	0
+ 1824 0151 00       		.byte	0
+ 1825 0152 15       		.uleb128 0x15
+ 1826 0153 05       		.uleb128 0x5
+ 1827 0154 00       		.byte	0
+ 1828 0155 49       		.uleb128 0x49
+ 1829 0156 13       		.uleb128 0x13
+ 1830 0157 00       		.byte	0
+ 1831 0158 00       		.byte	0
+ 1832 0159 16       		.uleb128 0x16
+ 1833 015a 2E       		.uleb128 0x2e
+ 1834 015b 01       		.byte	0x1
+ 1835 015c 3F       		.uleb128 0x3f
+ 1836 015d 19       		.uleb128 0x19
+ 1837 015e 03       		.uleb128 0x3
+ 1838 015f 0E       		.uleb128 0xe
+ 1839 0160 3A       		.uleb128 0x3a
+ 1840 0161 0B       		.uleb128 0xb
+ 1841 0162 3B       		.uleb128 0x3b
+ 1842 0163 0B       		.uleb128 0xb
+ 1843 0164 39       		.uleb128 0x39
+ 1844 0165 0B       		.uleb128 0xb
 ARM GAS  build/obj/driver/plib_systick.s 			page 37
 
 
- 1845 0165 0B       		.uleb128 0xb
- 1846 0166 27       		.uleb128 0x27
- 1847 0167 19       		.uleb128 0x19
- 1848 0168 49       		.uleb128 0x49
- 1849 0169 13       		.uleb128 0x13
- 1850 016a 11       		.uleb128 0x11
- 1851 016b 01       		.uleb128 0x1
- 1852 016c 12       		.uleb128 0x12
- 1853 016d 06       		.uleb128 0x6
- 1854 016e 40       		.uleb128 0x40
- 1855 016f 18       		.uleb128 0x18
- 1856 0170 7C       		.uleb128 0x7c
- 1857 0171 19       		.uleb128 0x19
- 1858 0172 01       		.uleb128 0x1
- 1859 0173 13       		.uleb128 0x13
- 1860 0174 00       		.byte	0
- 1861 0175 00       		.byte	0
- 1862 0176 00       		.byte	0
- 1863              		.section	.debug_aranges,"",%progbits
- 1864 0000 94000000 		.4byte	0x94
- 1865 0004 0200     		.2byte	0x2
- 1866 0006 00000000 		.4byte	.Ldebug_info0
- 1867 000a 04       		.byte	0x4
- 1868 000b 00       		.byte	0
- 1869 000c 0000     		.2byte	0
- 1870 000e 0000     		.2byte	0
- 1871 0010 00000000 		.4byte	.LFB80
- 1872 0014 54000000 		.4byte	.LFE80-.LFB80
- 1873 0018 00000000 		.4byte	.LFB81
- 1874 001c 46000000 		.4byte	.LFE81-.LFB81
- 1875 0020 00000000 		.4byte	.LFB82
- 1876 0024 2E000000 		.4byte	.LFE82-.LFB82
- 1877 0028 00000000 		.4byte	.LFB83
- 1878 002c 22000000 		.4byte	.LFE83-.LFB83
- 1879 0030 00000000 		.4byte	.LFB84
- 1880 0034 1E000000 		.4byte	.LFE84-.LFB84
- 1881 0038 00000000 		.4byte	.LFB85
- 1882 003c 14000000 		.4byte	.LFE85-.LFB85
- 1883 0040 00000000 		.4byte	.LFB86
- 1884 0044 14000000 		.4byte	.LFE86-.LFB86
- 1885 0048 00000000 		.4byte	.LFB87
- 1886 004c 12000000 		.4byte	.LFE87-.LFB87
- 1887 0050 00000000 		.4byte	.LFB88
- 1888 0054 8E000000 		.4byte	.LFE88-.LFB88
- 1889 0058 00000000 		.4byte	.LFB89
- 1890 005c 84000000 		.4byte	.LFE89-.LFB89
- 1891 0060 00000000 		.4byte	.LFB90
- 1892 0064 14000000 		.4byte	.LFE90-.LFB90
- 1893 0068 00000000 		.4byte	.LFB91
- 1894 006c 38000000 		.4byte	.LFE91-.LFB91
- 1895 0070 00000000 		.4byte	.LFB92
- 1896 0074 1A000000 		.4byte	.LFE92-.LFB92
- 1897 0078 00000000 		.4byte	.LFB93
- 1898 007c 38000000 		.4byte	.LFE93-.LFB93
- 1899 0080 00000000 		.4byte	.LFB94
- 1900 0084 2A000000 		.4byte	.LFE94-.LFB94
- 1901 0088 00000000 		.4byte	.LFB95
+ 1845 0166 27       		.uleb128 0x27
+ 1846 0167 19       		.uleb128 0x19
+ 1847 0168 49       		.uleb128 0x49
+ 1848 0169 13       		.uleb128 0x13
+ 1849 016a 11       		.uleb128 0x11
+ 1850 016b 01       		.uleb128 0x1
+ 1851 016c 12       		.uleb128 0x12
+ 1852 016d 06       		.uleb128 0x6
+ 1853 016e 40       		.uleb128 0x40
+ 1854 016f 18       		.uleb128 0x18
+ 1855 0170 7C       		.uleb128 0x7c
+ 1856 0171 19       		.uleb128 0x19
+ 1857 0172 01       		.uleb128 0x1
+ 1858 0173 13       		.uleb128 0x13
+ 1859 0174 00       		.byte	0
+ 1860 0175 00       		.byte	0
+ 1861 0176 00       		.byte	0
+ 1862              		.section	.debug_aranges,"",%progbits
+ 1863 0000 94000000 		.4byte	0x94
+ 1864 0004 0200     		.2byte	0x2
+ 1865 0006 00000000 		.4byte	.Ldebug_info0
+ 1866 000a 04       		.byte	0x4
+ 1867 000b 00       		.byte	0
+ 1868 000c 0000     		.2byte	0
+ 1869 000e 0000     		.2byte	0
+ 1870 0010 00000000 		.4byte	.LFB80
+ 1871 0014 54000000 		.4byte	.LFE80-.LFB80
+ 1872 0018 00000000 		.4byte	.LFB81
+ 1873 001c 46000000 		.4byte	.LFE81-.LFB81
+ 1874 0020 00000000 		.4byte	.LFB82
+ 1875 0024 2E000000 		.4byte	.LFE82-.LFB82
+ 1876 0028 00000000 		.4byte	.LFB83
+ 1877 002c 22000000 		.4byte	.LFE83-.LFB83
+ 1878 0030 00000000 		.4byte	.LFB84
+ 1879 0034 1E000000 		.4byte	.LFE84-.LFB84
+ 1880 0038 00000000 		.4byte	.LFB85
+ 1881 003c 14000000 		.4byte	.LFE85-.LFB85
+ 1882 0040 00000000 		.4byte	.LFB86
+ 1883 0044 14000000 		.4byte	.LFE86-.LFB86
+ 1884 0048 00000000 		.4byte	.LFB87
+ 1885 004c 12000000 		.4byte	.LFE87-.LFB87
+ 1886 0050 00000000 		.4byte	.LFB88
+ 1887 0054 88000000 		.4byte	.LFE88-.LFB88
+ 1888 0058 00000000 		.4byte	.LFB89
+ 1889 005c 8A000000 		.4byte	.LFE89-.LFB89
+ 1890 0060 00000000 		.4byte	.LFB90
+ 1891 0064 14000000 		.4byte	.LFE90-.LFB90
+ 1892 0068 00000000 		.4byte	.LFB91
+ 1893 006c 38000000 		.4byte	.LFE91-.LFB91
+ 1894 0070 00000000 		.4byte	.LFB92
+ 1895 0074 1A000000 		.4byte	.LFE92-.LFB92
+ 1896 0078 00000000 		.4byte	.LFB93
+ 1897 007c 38000000 		.4byte	.LFE93-.LFB93
+ 1898 0080 00000000 		.4byte	.LFB94
+ 1899 0084 2A000000 		.4byte	.LFE94-.LFB94
+ 1900 0088 00000000 		.4byte	.LFB95
+ 1901 008c 56000000 		.4byte	.LFE95-.LFB95
 ARM GAS  build/obj/driver/plib_systick.s 			page 38
 
 
- 1902 008c 56000000 		.4byte	.LFE95-.LFB95
- 1903 0090 00000000 		.4byte	0
- 1904 0094 00000000 		.4byte	0
- 1905              		.section	.debug_rnglists,"",%progbits
- 1906              	.Ldebug_ranges0:
- 1907 0000 6B000000 		.4byte	.Ldebug_ranges3-.Ldebug_ranges2
- 1908              	.Ldebug_ranges2:
- 1909 0004 0500     		.2byte	0x5
- 1910 0006 04       		.byte	0x4
- 1911 0007 00       		.byte	0
- 1912 0008 00000000 		.4byte	0
- 1913              	.LLRL0:
- 1914 000c 07       		.byte	0x7
- 1915 000d 00000000 		.4byte	.LFB80
- 1916 0011 54       		.uleb128 .LFE80-.LFB80
- 1917 0012 07       		.byte	0x7
- 1918 0013 00000000 		.4byte	.LFB81
- 1919 0017 46       		.uleb128 .LFE81-.LFB81
- 1920 0018 07       		.byte	0x7
- 1921 0019 00000000 		.4byte	.LFB82
- 1922 001d 2E       		.uleb128 .LFE82-.LFB82
- 1923 001e 07       		.byte	0x7
- 1924 001f 00000000 		.4byte	.LFB83
- 1925 0023 22       		.uleb128 .LFE83-.LFB83
- 1926 0024 07       		.byte	0x7
- 1927 0025 00000000 		.4byte	.LFB84
- 1928 0029 1E       		.uleb128 .LFE84-.LFB84
- 1929 002a 07       		.byte	0x7
- 1930 002b 00000000 		.4byte	.LFB85
- 1931 002f 14       		.uleb128 .LFE85-.LFB85
- 1932 0030 07       		.byte	0x7
- 1933 0031 00000000 		.4byte	.LFB86
- 1934 0035 14       		.uleb128 .LFE86-.LFB86
- 1935 0036 07       		.byte	0x7
- 1936 0037 00000000 		.4byte	.LFB87
- 1937 003b 12       		.uleb128 .LFE87-.LFB87
- 1938 003c 07       		.byte	0x7
- 1939 003d 00000000 		.4byte	.LFB88
- 1940 0041 8E01     		.uleb128 .LFE88-.LFB88
- 1941 0043 07       		.byte	0x7
- 1942 0044 00000000 		.4byte	.LFB89
- 1943 0048 8401     		.uleb128 .LFE89-.LFB89
- 1944 004a 07       		.byte	0x7
- 1945 004b 00000000 		.4byte	.LFB90
- 1946 004f 14       		.uleb128 .LFE90-.LFB90
- 1947 0050 07       		.byte	0x7
- 1948 0051 00000000 		.4byte	.LFB91
- 1949 0055 38       		.uleb128 .LFE91-.LFB91
- 1950 0056 07       		.byte	0x7
- 1951 0057 00000000 		.4byte	.LFB92
- 1952 005b 1A       		.uleb128 .LFE92-.LFB92
- 1953 005c 07       		.byte	0x7
- 1954 005d 00000000 		.4byte	.LFB93
- 1955 0061 38       		.uleb128 .LFE93-.LFB93
- 1956 0062 07       		.byte	0x7
- 1957 0063 00000000 		.4byte	.LFB94
- 1958 0067 2A       		.uleb128 .LFE94-.LFB94
+ 1902 0090 00000000 		.4byte	0
+ 1903 0094 00000000 		.4byte	0
+ 1904              		.section	.debug_rnglists,"",%progbits
+ 1905              	.Ldebug_ranges0:
+ 1906 0000 6B000000 		.4byte	.Ldebug_ranges3-.Ldebug_ranges2
+ 1907              	.Ldebug_ranges2:
+ 1908 0004 0500     		.2byte	0x5
+ 1909 0006 04       		.byte	0x4
+ 1910 0007 00       		.byte	0
+ 1911 0008 00000000 		.4byte	0
+ 1912              	.LLRL0:
+ 1913 000c 07       		.byte	0x7
+ 1914 000d 00000000 		.4byte	.LFB80
+ 1915 0011 54       		.uleb128 .LFE80-.LFB80
+ 1916 0012 07       		.byte	0x7
+ 1917 0013 00000000 		.4byte	.LFB81
+ 1918 0017 46       		.uleb128 .LFE81-.LFB81
+ 1919 0018 07       		.byte	0x7
+ 1920 0019 00000000 		.4byte	.LFB82
+ 1921 001d 2E       		.uleb128 .LFE82-.LFB82
+ 1922 001e 07       		.byte	0x7
+ 1923 001f 00000000 		.4byte	.LFB83
+ 1924 0023 22       		.uleb128 .LFE83-.LFB83
+ 1925 0024 07       		.byte	0x7
+ 1926 0025 00000000 		.4byte	.LFB84
+ 1927 0029 1E       		.uleb128 .LFE84-.LFB84
+ 1928 002a 07       		.byte	0x7
+ 1929 002b 00000000 		.4byte	.LFB85
+ 1930 002f 14       		.uleb128 .LFE85-.LFB85
+ 1931 0030 07       		.byte	0x7
+ 1932 0031 00000000 		.4byte	.LFB86
+ 1933 0035 14       		.uleb128 .LFE86-.LFB86
+ 1934 0036 07       		.byte	0x7
+ 1935 0037 00000000 		.4byte	.LFB87
+ 1936 003b 12       		.uleb128 .LFE87-.LFB87
+ 1937 003c 07       		.byte	0x7
+ 1938 003d 00000000 		.4byte	.LFB88
+ 1939 0041 8801     		.uleb128 .LFE88-.LFB88
+ 1940 0043 07       		.byte	0x7
+ 1941 0044 00000000 		.4byte	.LFB89
+ 1942 0048 8A01     		.uleb128 .LFE89-.LFB89
+ 1943 004a 07       		.byte	0x7
+ 1944 004b 00000000 		.4byte	.LFB90
+ 1945 004f 14       		.uleb128 .LFE90-.LFB90
+ 1946 0050 07       		.byte	0x7
+ 1947 0051 00000000 		.4byte	.LFB91
+ 1948 0055 38       		.uleb128 .LFE91-.LFB91
+ 1949 0056 07       		.byte	0x7
+ 1950 0057 00000000 		.4byte	.LFB92
+ 1951 005b 1A       		.uleb128 .LFE92-.LFB92
+ 1952 005c 07       		.byte	0x7
+ 1953 005d 00000000 		.4byte	.LFB93
+ 1954 0061 38       		.uleb128 .LFE93-.LFB93
+ 1955 0062 07       		.byte	0x7
+ 1956 0063 00000000 		.4byte	.LFB94
+ 1957 0067 2A       		.uleb128 .LFE94-.LFB94
+ 1958 0068 07       		.byte	0x7
 ARM GAS  build/obj/driver/plib_systick.s 			page 39
 
 
- 1959 0068 07       		.byte	0x7
- 1960 0069 00000000 		.4byte	.LFB95
- 1961 006d 56       		.uleb128 .LFE95-.LFB95
- 1962 006e 00       		.byte	0
- 1963              	.Ldebug_ranges3:
- 1964              		.section	.debug_line,"",%progbits
- 1965              	.Ldebug_line0:
- 1966 0000 14030000 		.section	.debug_str,"MS",%progbits,1
- 1966      03008900 
- 1966      00000201 
- 1966      FB0E0D00 
- 1966      01010101 
- 1967              	.LASF28:
- 1968 0000 76616C54 		.ascii	"valTimeout\000"
- 1968      696D656F 
- 1968      757400
- 1969              	.LASF16:
- 1970 000b 53595354 		.ascii	"SYSTICK_CALLBACK\000"
- 1970      49434B5F 
- 1970      43414C4C 
- 1970      4241434B 
- 1970      00
- 1971              	.LASF46:
- 1972 001c 53595354 		.ascii	"SYSTICK_TimerPeriodSet\000"
- 1972      49434B5F 
- 1972      54696D65 
- 1972      72506572 
- 1972      696F6453 
- 1973              	.LASF38:
- 1974 0033 6F6C6443 		.ascii	"oldCount\000"
- 1974      6F756E74 
- 1974      00
- 1975              	.LASF54:
- 1976 003c 53595354 		.ascii	"SYSTICK_IsTimeoutReached\000"
- 1976      49434B5F 
- 1976      49735469 
- 1976      6D656F75 
- 1976      74526561 
- 1977              	.LASF27:
- 1978 0055 74696D65 		.ascii	"timeout\000"
- 1978      6F757400 
- 1979              	.LASF10:
- 1980 005d 75696E74 		.ascii	"uintptr_t\000"
- 1980      7074725F 
- 1980      7400
- 1981              	.LASF26:
- 1982 0067 53595354 		.ascii	"SYSTICK_TimerCallbackSet\000"
- 1982      49434B5F 
- 1982      54696D65 
- 1982      7243616C 
- 1982      6C626163 
- 1983              	.LASF25:
- 1984 0080 53797354 		.ascii	"SysTick_Handler\000"
- 1984      69636B5F 
- 1984      48616E64 
- 1984      6C657200 
- 1985              	.LASF17:
+ 1959 0069 00000000 		.4byte	.LFB95
+ 1960 006d 56       		.uleb128 .LFE95-.LFB95
+ 1961 006e 00       		.byte	0
+ 1962              	.Ldebug_ranges3:
+ 1963              		.section	.debug_line,"",%progbits
+ 1964              	.Ldebug_line0:
+ 1965 0000 14030000 		.section	.debug_str,"MS",%progbits,1
+ 1965      03008900 
+ 1965      00000201 
+ 1965      FB0E0D00 
+ 1965      01010101 
+ 1966              	.LASF28:
+ 1967 0000 76616C54 		.ascii	"valTimeout\000"
+ 1967      696D656F 
+ 1967      757400
+ 1968              	.LASF16:
+ 1969 000b 53595354 		.ascii	"SYSTICK_CALLBACK\000"
+ 1969      49434B5F 
+ 1969      43414C4C 
+ 1969      4241434B 
+ 1969      00
+ 1970              	.LASF46:
+ 1971 001c 53595354 		.ascii	"SYSTICK_TimerPeriodSet\000"
+ 1971      49434B5F 
+ 1971      54696D65 
+ 1971      72506572 
+ 1971      696F6453 
+ 1972              	.LASF38:
+ 1973 0033 6F6C6443 		.ascii	"oldCount\000"
+ 1973      6F756E74 
+ 1973      00
+ 1974              	.LASF54:
+ 1975 003c 53595354 		.ascii	"SYSTICK_IsTimeoutReached\000"
+ 1975      49434B5F 
+ 1975      49735469 
+ 1975      6D656F75 
+ 1975      74526561 
+ 1976              	.LASF27:
+ 1977 0055 74696D65 		.ascii	"timeout\000"
+ 1977      6F757400 
+ 1978              	.LASF10:
+ 1979 005d 75696E74 		.ascii	"uintptr_t\000"
+ 1979      7074725F 
+ 1979      7400
+ 1980              	.LASF26:
+ 1981 0067 53595354 		.ascii	"SYSTICK_TimerCallbackSet\000"
+ 1981      49434B5F 
+ 1981      54696D65 
+ 1981      7243616C 
+ 1981      6C626163 
+ 1982              	.LASF25:
+ 1983 0080 53797354 		.ascii	"SysTick_Handler\000"
+ 1983      69636B5F 
+ 1983      48616E64 
+ 1983      6C657200 
+ 1984              	.LASF17:
+ 1985 0090 73746172 		.ascii	"start\000"
 ARM GAS  build/obj/driver/plib_systick.s 			page 40
 
 
- 1986 0090 73746172 		.ascii	"start\000"
- 1986      7400
- 1987              	.LASF8:
- 1988 0096 756E7369 		.ascii	"unsigned int\000"
- 1988      676E6564 
- 1988      20696E74 
- 1988      00
- 1989              	.LASF40:
- 1990 00a3 70657269 		.ascii	"period\000"
- 1990      6F6400
- 1991              	.LASF21:
- 1992 00aa 636F6E74 		.ascii	"context\000"
- 1992      65787400 
- 1993              	.LASF19:
- 1994 00b2 53595354 		.ascii	"SYSTICK_TIMEOUT\000"
- 1994      49434B5F 
- 1994      54494D45 
- 1994      4F555400 
- 1995              	.LASF7:
- 1996 00c2 6C6F6E67 		.ascii	"long long unsigned int\000"
- 1996      206C6F6E 
- 1996      6720756E 
- 1996      7369676E 
- 1996      65642069 
- 1997              	.LASF4:
- 1998 00d9 756E7369 		.ascii	"unsigned char\000"
- 1998      676E6564 
- 1998      20636861 
- 1998      7200
- 1999              	.LASF32:
- 2000 00e7 64656C61 		.ascii	"delay_ms\000"
- 2000      795F6D73 
- 2000      00
- 2001              	.LASF6:
- 2002 00f0 6C6F6E67 		.ascii	"long unsigned int\000"
- 2002      20756E73 
- 2002      69676E65 
- 2002      6420696E 
- 2002      7400
- 2003              	.LASF5:
- 2004 0102 73686F72 		.ascii	"short unsigned int\000"
- 2004      7420756E 
- 2004      7369676E 
- 2004      65642069 
- 2004      6E7400
- 2005              	.LASF20:
- 2006 0115 63616C6C 		.ascii	"callback\000"
- 2006      6261636B 
- 2006      00
- 2007              	.LASF13:
- 2008 011e 43414C49 		.ascii	"CALIB\000"
- 2008      4200
- 2009              	.LASF22:
- 2010 0124 7469636B 		.ascii	"tickCounter\000"
- 2010      436F756E 
- 2010      74657200 
- 2011              	.LASF31:
+ 1985      7400
+ 1986              	.LASF8:
+ 1987 0096 756E7369 		.ascii	"unsigned int\000"
+ 1987      676E6564 
+ 1987      20696E74 
+ 1987      00
+ 1988              	.LASF40:
+ 1989 00a3 70657269 		.ascii	"period\000"
+ 1989      6F6400
+ 1990              	.LASF21:
+ 1991 00aa 636F6E74 		.ascii	"context\000"
+ 1991      65787400 
+ 1992              	.LASF19:
+ 1993 00b2 53595354 		.ascii	"SYSTICK_TIMEOUT\000"
+ 1993      49434B5F 
+ 1993      54494D45 
+ 1993      4F555400 
+ 1994              	.LASF7:
+ 1995 00c2 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1995      206C6F6E 
+ 1995      6720756E 
+ 1995      7369676E 
+ 1995      65642069 
+ 1996              	.LASF4:
+ 1997 00d9 756E7369 		.ascii	"unsigned char\000"
+ 1997      676E6564 
+ 1997      20636861 
+ 1997      7200
+ 1998              	.LASF32:
+ 1999 00e7 64656C61 		.ascii	"delay_ms\000"
+ 1999      795F6D73 
+ 1999      00
+ 2000              	.LASF6:
+ 2001 00f0 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2001      20756E73 
+ 2001      69676E65 
+ 2001      6420696E 
+ 2001      7400
+ 2002              	.LASF5:
+ 2003 0102 73686F72 		.ascii	"short unsigned int\000"
+ 2003      7420756E 
+ 2003      7369676E 
+ 2003      65642069 
+ 2003      6E7400
+ 2004              	.LASF20:
+ 2005 0115 63616C6C 		.ascii	"callback\000"
+ 2005      6261636B 
+ 2005      00
+ 2006              	.LASF13:
+ 2007 011e 43414C49 		.ascii	"CALIB\000"
+ 2007      4200
+ 2008              	.LASF22:
+ 2009 0124 7469636B 		.ascii	"tickCounter\000"
+ 2009      436F756E 
+ 2009      74657200 
+ 2010              	.LASF31:
+ 2011 0130 53595354 		.ascii	"SYSTICK_StartTimeOut\000"
 ARM GAS  build/obj/driver/plib_systick.s 			page 41
 
 
- 2012 0130 53595354 		.ascii	"SYSTICK_StartTimeOut\000"
- 2012      49434B5F 
- 2012      53746172 
- 2012      7454696D 
- 2012      654F7574 
- 2013              	.LASF51:
- 2014 0145 474E5520 		.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
- 2014      43393920 
- 2014      31332E32 
- 2014      2E312032 
- 2014      30323331 
- 2015 0178 666C6F61 		.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
- 2015      742D6162 
- 2015      693D736F 
- 2015      6674202D 
- 2015      6D617263 
- 2016 01ab 6E637469 		.ascii	"nction-sections -fdata-sections\000"
- 2016      6F6E2D73 
- 2016      65637469 
- 2016      6F6E7320 
- 2016      2D666461 
- 2017              	.LASF18:
- 2018 01cb 636F756E 		.ascii	"count\000"
- 2018      7400
- 2019              	.LASF50:
- 2020 01d1 53595354 		.ascii	"SYSTICK_TimerInitialize\000"
- 2020      49434B5F 
- 2020      54696D65 
- 2020      72496E69 
- 2020      7469616C 
- 2021              	.LASF23:
- 2022 01e9 53595354 		.ascii	"SYSTICK_OBJECT\000"
- 2022      49434B5F 
- 2022      4F424A45 
- 2022      435400
- 2023              	.LASF48:
- 2024 01f8 53595354 		.ascii	"SYSTICK_TimerStart\000"
- 2024      49434B5F 
- 2024      54696D65 
- 2024      72537461 
- 2024      727400
- 2025              	.LASF1:
- 2026 020b 73686F72 		.ascii	"short int\000"
- 2026      7420696E 
- 2026      7400
- 2027              	.LASF42:
- 2028 0215 53595354 		.ascii	"SYSTICK_GetTickCounter\000"
- 2028      49434B5F 
- 2028      47657454 
- 2028      69636B43 
- 2028      6F756E74 
- 2029              	.LASF34:
- 2030 022c 64656C61 		.ascii	"delay_us\000"
- 2030      795F7573 
- 2030      00
- 2031              	.LASF36:
- 2032 0235 64656C61 		.ascii	"delayCount\000"
+ 2011      49434B5F 
+ 2011      53746172 
+ 2011      7454696D 
+ 2011      654F7574 
+ 2012              	.LASF51:
+ 2013 0145 474E5520 		.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
+ 2013      43393920 
+ 2013      31332E32 
+ 2013      2E312032 
+ 2013      30323331 
+ 2014 0178 666C6F61 		.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
+ 2014      742D6162 
+ 2014      693D736F 
+ 2014      6674202D 
+ 2014      6D617263 
+ 2015 01ab 6E637469 		.ascii	"nction-sections -fdata-sections\000"
+ 2015      6F6E2D73 
+ 2015      65637469 
+ 2015      6F6E7320 
+ 2015      2D666461 
+ 2016              	.LASF18:
+ 2017 01cb 636F756E 		.ascii	"count\000"
+ 2017      7400
+ 2018              	.LASF50:
+ 2019 01d1 53595354 		.ascii	"SYSTICK_TimerInitialize\000"
+ 2019      49434B5F 
+ 2019      54696D65 
+ 2019      72496E69 
+ 2019      7469616C 
+ 2020              	.LASF23:
+ 2021 01e9 53595354 		.ascii	"SYSTICK_OBJECT\000"
+ 2021      49434B5F 
+ 2021      4F424A45 
+ 2021      435400
+ 2022              	.LASF48:
+ 2023 01f8 53595354 		.ascii	"SYSTICK_TimerStart\000"
+ 2023      49434B5F 
+ 2023      54696D65 
+ 2023      72537461 
+ 2023      727400
+ 2024              	.LASF1:
+ 2025 020b 73686F72 		.ascii	"short int\000"
+ 2025      7420696E 
+ 2025      7400
+ 2026              	.LASF42:
+ 2027 0215 53595354 		.ascii	"SYSTICK_GetTickCounter\000"
+ 2027      49434B5F 
+ 2027      47657454 
+ 2027      69636B43 
+ 2027      6F756E74 
+ 2028              	.LASF34:
+ 2029 022c 64656C61 		.ascii	"delay_us\000"
+ 2029      795F7573 
+ 2029      00
+ 2030              	.LASF36:
+ 2031 0235 64656C61 		.ascii	"delayCount\000"
+ 2031      79436F75 
 ARM GAS  build/obj/driver/plib_systick.s 			page 42
 
 
- 2032      79436F75 
- 2032      6E7400
- 2033              	.LASF44:
- 2034 0240 53595354 		.ascii	"SYSTICK_TimerCounterGet\000"
- 2034      49434B5F 
- 2034      54696D65 
- 2034      72436F75 
- 2034      6E746572 
- 2035              	.LASF30:
- 2036 0258 53595354 		.ascii	"SYSTICK_ResetTimeOut\000"
- 2036      49434B5F 
- 2036      52657365 
- 2036      7454696D 
- 2036      654F7574 
- 2037              	.LASF47:
- 2038 026d 53595354 		.ascii	"SYSTICK_TimerStop\000"
- 2038      49434B5F 
- 2038      54696D65 
- 2038      7253746F 
- 2038      7000
- 2039              	.LASF37:
- 2040 027f 64656C74 		.ascii	"deltaCount\000"
- 2040      61436F75 
- 2040      6E7400
- 2041              	.LASF14:
- 2042 028a 53797354 		.ascii	"SysTick_Type\000"
- 2042      69636B5F 
- 2042      54797065 
- 2042      00
- 2043              	.LASF12:
- 2044 0297 4C4F4144 		.ascii	"LOAD\000"
- 2044      00
- 2045              	.LASF39:
- 2046 029c 6E657743 		.ascii	"newCount\000"
- 2046      6F756E74 
- 2046      00
- 2047              	.LASF24:
- 2048 02a5 73797374 		.ascii	"systick\000"
- 2048      69636B00 
- 2049              	.LASF52:
- 2050 02ad 64726976 		.ascii	"driver/plib_systick.c\000"
- 2050      65722F70 
- 2050      6C69625F 
- 2050      73797374 
- 2050      69636B2E 
- 2051              	.LASF3:
- 2052 02c3 6C6F6E67 		.ascii	"long long int\000"
- 2052      206C6F6E 
- 2052      6720696E 
- 2052      7400
- 2053              	.LASF41:
- 2054 02d1 53595354 		.ascii	"SYSTICK_DelayMs\000"
- 2054      49434B5F 
- 2054      44656C61 
- 2054      794D7300 
- 2055              	.LASF15:
- 2056 02e1 63686172 		.ascii	"char\000"
+ 2031      6E7400
+ 2032              	.LASF44:
+ 2033 0240 53595354 		.ascii	"SYSTICK_TimerCounterGet\000"
+ 2033      49434B5F 
+ 2033      54696D65 
+ 2033      72436F75 
+ 2033      6E746572 
+ 2034              	.LASF30:
+ 2035 0258 53595354 		.ascii	"SYSTICK_ResetTimeOut\000"
+ 2035      49434B5F 
+ 2035      52657365 
+ 2035      7454696D 
+ 2035      654F7574 
+ 2036              	.LASF47:
+ 2037 026d 53595354 		.ascii	"SYSTICK_TimerStop\000"
+ 2037      49434B5F 
+ 2037      54696D65 
+ 2037      7253746F 
+ 2037      7000
+ 2038              	.LASF37:
+ 2039 027f 64656C74 		.ascii	"deltaCount\000"
+ 2039      61436F75 
+ 2039      6E7400
+ 2040              	.LASF14:
+ 2041 028a 53797354 		.ascii	"SysTick_Type\000"
+ 2041      69636B5F 
+ 2041      54797065 
+ 2041      00
+ 2042              	.LASF12:
+ 2043 0297 4C4F4144 		.ascii	"LOAD\000"
+ 2043      00
+ 2044              	.LASF39:
+ 2045 029c 6E657743 		.ascii	"newCount\000"
+ 2045      6F756E74 
+ 2045      00
+ 2046              	.LASF24:
+ 2047 02a5 73797374 		.ascii	"systick\000"
+ 2047      69636B00 
+ 2048              	.LASF52:
+ 2049 02ad 64726976 		.ascii	"driver/plib_systick.c\000"
+ 2049      65722F70 
+ 2049      6C69625F 
+ 2049      73797374 
+ 2049      69636B2E 
+ 2050              	.LASF3:
+ 2051 02c3 6C6F6E67 		.ascii	"long long int\000"
+ 2051      206C6F6E 
+ 2051      6720696E 
+ 2051      7400
+ 2052              	.LASF41:
+ 2053 02d1 53595354 		.ascii	"SYSTICK_DelayMs\000"
+ 2053      49434B5F 
+ 2053      44656C61 
+ 2053      794D7300 
+ 2054              	.LASF15:
+ 2055 02e1 63686172 		.ascii	"char\000"
+ 2055      00
 ARM GAS  build/obj/driver/plib_systick.s 			page 43
 
 
- 2056      00
- 2057              	.LASF49:
- 2058 02e6 53595354 		.ascii	"SYSTICK_TimerRestart\000"
- 2058      49434B5F 
- 2058      54696D65 
- 2058      72526573 
- 2058      74617274 
- 2059              	.LASF35:
- 2060 02fb 656C6170 		.ascii	"elapsedCount\000"
- 2060      73656443 
- 2060      6F756E74 
- 2060      00
- 2061              	.LASF43:
- 2062 0308 53595354 		.ascii	"SYSTICK_TimerFrequencyGet\000"
- 2062      49434B5F 
- 2062      54696D65 
- 2062      72467265 
- 2062      7175656E 
- 2063              	.LASF9:
- 2064 0322 75696E74 		.ascii	"uint32_t\000"
- 2064      33325F74 
- 2064      00
- 2065              	.LASF2:
- 2066 032b 6C6F6E67 		.ascii	"long int\000"
- 2066      20696E74 
- 2066      00
- 2067              	.LASF11:
- 2068 0334 4354524C 		.ascii	"CTRL\000"
- 2068      00
- 2069              	.LASF53:
- 2070 0339 2F686F6D 		.ascii	"/home/sebastian/projects/ASM-60\000"
- 2070      652F7365 
- 2070      62617374 
- 2070      69616E2F 
- 2070      70726F6A 
- 2071              	.LASF45:
- 2072 0359 53595354 		.ascii	"SYSTICK_TimerPeriodGet\000"
- 2072      49434B5F 
- 2072      54696D65 
- 2072      72506572 
- 2072      696F6447 
- 2073              	.LASF0:
- 2074 0370 7369676E 		.ascii	"signed char\000"
- 2074      65642063 
- 2074      68617200 
- 2075              	.LASF33:
- 2076 037c 53595354 		.ascii	"SYSTICK_DelayUs\000"
- 2076      49434B5F 
- 2076      44656C61 
- 2076      79557300 
- 2077              	.LASF29:
- 2078 038c 5F426F6F 		.ascii	"_Bool\000"
- 2078      6C00
- 2079              		.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
+ 2056              	.LASF49:
+ 2057 02e6 53595354 		.ascii	"SYSTICK_TimerRestart\000"
+ 2057      49434B5F 
+ 2057      54696D65 
+ 2057      72526573 
+ 2057      74617274 
+ 2058              	.LASF35:
+ 2059 02fb 656C6170 		.ascii	"elapsedCount\000"
+ 2059      73656443 
+ 2059      6F756E74 
+ 2059      00
+ 2060              	.LASF43:
+ 2061 0308 53595354 		.ascii	"SYSTICK_TimerFrequencyGet\000"
+ 2061      49434B5F 
+ 2061      54696D65 
+ 2061      72467265 
+ 2061      7175656E 
+ 2062              	.LASF9:
+ 2063 0322 75696E74 		.ascii	"uint32_t\000"
+ 2063      33325F74 
+ 2063      00
+ 2064              	.LASF2:
+ 2065 032b 6C6F6E67 		.ascii	"long int\000"
+ 2065      20696E74 
+ 2065      00
+ 2066              	.LASF11:
+ 2067 0334 4354524C 		.ascii	"CTRL\000"
+ 2067      00
+ 2068              	.LASF53:
+ 2069 0339 2F686F6D 		.ascii	"/home/sebastian/projects/ASM-60\000"
+ 2069      652F7365 
+ 2069      62617374 
+ 2069      69616E2F 
+ 2069      70726F6A 
+ 2070              	.LASF45:
+ 2071 0359 53595354 		.ascii	"SYSTICK_TimerPeriodGet\000"
+ 2071      49434B5F 
+ 2071      54696D65 
+ 2071      72506572 
+ 2071      696F6447 
+ 2072              	.LASF0:
+ 2073 0370 7369676E 		.ascii	"signed char\000"
+ 2073      65642063 
+ 2073      68617200 
+ 2074              	.LASF33:
+ 2075 037c 53595354 		.ascii	"SYSTICK_DelayUs\000"
+ 2075      49434B5F 
+ 2075      44656C61 
+ 2075      79557300 
+ 2076              	.LASF29:
+ 2077 038c 5F426F6F 		.ascii	"_Bool\000"
+ 2077      6C00
+ 2078              		.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
 ARM GAS  build/obj/driver/plib_systick.s 			page 44
 
 
@@ -2600,19 +2599,19 @@ build/obj/driver/plib_systick.s:359    .text.SYSTICK_TimerFrequencyGet:00000000 
 build/obj/driver/plib_systick.s:365    .text.SYSTICK_TimerFrequencyGet:00000000 SYSTICK_TimerFrequencyGet
 build/obj/driver/plib_systick.s:391    .text.SYSTICK_DelayMs:00000000 $t
 build/obj/driver/plib_systick.s:397    .text.SYSTICK_DelayMs:00000000 SYSTICK_DelayMs
-build/obj/driver/plib_systick.s:520    .text.SYSTICK_DelayUs:00000000 $t
-build/obj/driver/plib_systick.s:526    .text.SYSTICK_DelayUs:00000000 SYSTICK_DelayUs
-build/obj/driver/plib_systick.s:644    .text.SYSTICK_GetTickCounter:00000000 $t
-build/obj/driver/plib_systick.s:650    .text.SYSTICK_GetTickCounter:00000000 SYSTICK_GetTickCounter
-build/obj/driver/plib_systick.s:677    .text.SYSTICK_StartTimeOut:00000000 $t
-build/obj/driver/plib_systick.s:683    .text.SYSTICK_StartTimeOut:00000000 SYSTICK_StartTimeOut
-build/obj/driver/plib_systick.s:736    .text.SYSTICK_ResetTimeOut:00000000 $t
-build/obj/driver/plib_systick.s:742    .text.SYSTICK_ResetTimeOut:00000000 SYSTICK_ResetTimeOut
-build/obj/driver/plib_systick.s:776    .text.SYSTICK_IsTimeoutReached:00000000 $t
-build/obj/driver/plib_systick.s:782    .text.SYSTICK_IsTimeoutReached:00000000 SYSTICK_IsTimeoutReached
-build/obj/driver/plib_systick.s:845    .text.SYSTICK_TimerCallbackSet:00000000 $t
-build/obj/driver/plib_systick.s:851    .text.SYSTICK_TimerCallbackSet:00000000 SYSTICK_TimerCallbackSet
-build/obj/driver/plib_systick.s:890    .text.SysTick_Handler:00000000 $t
-build/obj/driver/plib_systick.s:896    .text.SysTick_Handler:00000000 SysTick_Handler
+build/obj/driver/plib_systick.s:516    .text.SYSTICK_DelayUs:00000000 $t
+build/obj/driver/plib_systick.s:522    .text.SYSTICK_DelayUs:00000000 SYSTICK_DelayUs
+build/obj/driver/plib_systick.s:643    .text.SYSTICK_GetTickCounter:00000000 $t
+build/obj/driver/plib_systick.s:649    .text.SYSTICK_GetTickCounter:00000000 SYSTICK_GetTickCounter
+build/obj/driver/plib_systick.s:676    .text.SYSTICK_StartTimeOut:00000000 $t
+build/obj/driver/plib_systick.s:682    .text.SYSTICK_StartTimeOut:00000000 SYSTICK_StartTimeOut
+build/obj/driver/plib_systick.s:735    .text.SYSTICK_ResetTimeOut:00000000 $t
+build/obj/driver/plib_systick.s:741    .text.SYSTICK_ResetTimeOut:00000000 SYSTICK_ResetTimeOut
+build/obj/driver/plib_systick.s:775    .text.SYSTICK_IsTimeoutReached:00000000 $t
+build/obj/driver/plib_systick.s:781    .text.SYSTICK_IsTimeoutReached:00000000 SYSTICK_IsTimeoutReached
+build/obj/driver/plib_systick.s:844    .text.SYSTICK_TimerCallbackSet:00000000 $t
+build/obj/driver/plib_systick.s:850    .text.SYSTICK_TimerCallbackSet:00000000 SYSTICK_TimerCallbackSet
+build/obj/driver/plib_systick.s:889    .text.SysTick_Handler:00000000 $t
+build/obj/driver/plib_systick.s:895    .text.SysTick_Handler:00000000 SysTick_Handler
 
 NO UNDEFINED SYMBOLS

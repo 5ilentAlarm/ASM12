@@ -158,7 +158,7 @@ Discarded input sections
  .text.SYSTICK_TimerFrequencyGet
                 0x00000000       0x12 build/obj/driver/plib_systick.o
  .text.SYSTICK_DelayUs
-                0x00000000       0x84 build/obj/driver/plib_systick.o
+                0x00000000       0x8a build/obj/driver/plib_systick.o
  .text.SYSTICK_GetTickCounter
                 0x00000000       0x14 build/obj/driver/plib_systick.o
  .text.SYSTICK_StartTimeOut
@@ -662,7 +662,7 @@ LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtn.o
                 0x00000400                        STACK_SIZE = DEFINED (STACK_SIZE)?STACK_SIZE:DEFINED (__stack_size__)?__stack_size__:0x400
                 0x00000200                        HEAP_SIZE = DEFINED (HEAP_SIZE)?HEAP_SIZE:DEFINED (__heap_size__)?__heap_size__:0x200
 
-.text           0x00000000      0x624
+.text           0x00000000      0x6fc
                 0x00000000                        . = ALIGN (0x4)
                 0x00000000                        _sfixed = .
  *(.vectors .vectors.*)
@@ -749,104 +749,106 @@ LOAD /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtn.o
                 0x000002d2                ADC_OTHER_Handler
                 0x000002d2                DMAC_3_Handler
                 0x000002d2                SERCOM2_0_Handler
+ .text.init_48M_clock
+                0x000002da       0xa8 build/obj/main.o
  .text.initialize_led
-                0x000002da       0xa0 build/obj/main.o
- .text.main     0x0000037a       0x3c build/obj/main.o
-                0x0000037a                main
+                0x00000382       0xa0 build/obj/main.o
+ .text.main     0x00000422       0x72 build/obj/main.o
+                0x00000422                main
  .text.PM_ConfigurePerformanceLevel
-                0x000003b6       0x98 build/obj/driver/plib_pm.o
-                0x000003b6                PM_ConfigurePerformanceLevel
+                0x00000494       0x98 build/obj/driver/plib_pm.o
+                0x00000494                PM_ConfigurePerformanceLevel
  .text.SYSTICK_TimerInitialize
-                0x0000044e       0x54 build/obj/driver/plib_systick.o
-                0x0000044e                SYSTICK_TimerInitialize
+                0x0000052c       0x54 build/obj/driver/plib_systick.o
+                0x0000052c                SYSTICK_TimerInitialize
  .text.SYSTICK_TimerStart
-                0x000004a2       0x2e build/obj/driver/plib_systick.o
-                0x000004a2                SYSTICK_TimerStart
+                0x00000580       0x2e build/obj/driver/plib_systick.o
+                0x00000580                SYSTICK_TimerStart
  .text.SYSTICK_DelayMs
-                0x000004d0       0x8e build/obj/driver/plib_systick.o
-                0x000004d0                SYSTICK_DelayMs
+                0x000005ae       0x88 build/obj/driver/plib_systick.o
+                0x000005ae                SYSTICK_DelayMs
  .text.SysTick_Handler
-                0x0000055e       0x56 build/obj/driver/plib_systick.o
-                0x0000055e                SysTick_Handler
- .text          0x000005b4       0x50 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
-                0x000005b4                __libc_init_array
+                0x00000636       0x56 build/obj/driver/plib_systick.o
+                0x00000636                SysTick_Handler
+ .text          0x0000068c       0x50 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
+                0x0000068c                __libc_init_array
  *(.glue_7t)
- .glue_7t       0x00000604        0x0 linker stubs
+ .glue_7t       0x000006dc        0x0 linker stubs
  *(.glue_7)
- .glue_7        0x00000604        0x0 linker stubs
+ .glue_7        0x000006dc        0x0 linker stubs
  *(.rodata .rodata* .gnu.linkonce.r.*)
  *(.ARM.extab* .gnu.linkonce.armextab.*)
-                0x00000604                        . = ALIGN (0x4)
+                0x000006dc                        . = ALIGN (0x4)
  *(.init)
- .init          0x00000604        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crti.o
-                0x00000604                _init
- .init          0x00000608        0x8 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtn.o
-                0x00000610                        . = ALIGN (0x4)
-                0x00000610                        __preinit_array_start = .
+ .init          0x000006dc        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crti.o
+                0x000006dc                _init
+ .init          0x000006e0        0x8 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtn.o
+                0x000006e8                        . = ALIGN (0x4)
+                0x000006e8                        __preinit_array_start = .
  *(.preinit_array)
-                0x00000610                        __preinit_array_end = .
-                0x00000610                        . = ALIGN (0x4)
-                0x00000610                        __init_array_start = .
+                0x000006e8                        __preinit_array_end = .
+                0x000006e8                        . = ALIGN (0x4)
+                0x000006e8                        __init_array_start = .
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array)
- .init_array    0x00000610        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
-                0x00000614                        __init_array_end = .
-                0x00000614                        . = ALIGN (0x4)
+ .init_array    0x000006e8        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
+                0x000006ec                        __init_array_end = .
+                0x000006ec                        . = ALIGN (0x4)
  *crtbegin.o(.ctors)
  *(EXCLUDE_FILE(*crtend.o) .ctors)
  *(SORT_BY_NAME(.ctors.*))
  *crtend.o(.ctors)
-                0x00000614                        . = ALIGN (0x4)
+                0x000006ec                        . = ALIGN (0x4)
  *(.fini)
- .fini          0x00000614        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crti.o
-                0x00000614                _fini
- .fini          0x00000618        0x8 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtn.o
-                0x00000620                        . = ALIGN (0x4)
-                0x00000620                        __fini_array_start = .
+ .fini          0x000006ec        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crti.o
+                0x000006ec                _fini
+ .fini          0x000006f0        0x8 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtn.o
+                0x000006f8                        . = ALIGN (0x4)
+                0x000006f8                        __fini_array_start = .
  *(.fini_array)
- .fini_array    0x00000620        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
+ .fini_array    0x000006f8        0x4 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
  *(SORT_BY_NAME(.fini_array.*))
-                0x00000624                        __fini_array_end = .
+                0x000006fc                        __fini_array_end = .
  *crtbegin.o(.dtors)
  *(EXCLUDE_FILE(*crtend.o) .dtors)
  *(SORT_BY_NAME(.dtors.*))
  *crtend.o(.dtors)
-                0x00000624                        . = ALIGN (0x4)
-                0x00000624                        _efixed = .
+                0x000006fc                        . = ALIGN (0x4)
+                0x000006fc                        _efixed = .
                 [!provide]                        PROVIDE (__exidx_start = .)
 
-.vfp11_veneer   0x00000624        0x0
- .vfp11_veneer  0x00000624        0x0 linker stubs
+.vfp11_veneer   0x000006fc        0x0
+ .vfp11_veneer  0x000006fc        0x0 linker stubs
 
-.v4_bx          0x00000624        0x0
- .v4_bx         0x00000624        0x0 linker stubs
+.v4_bx          0x000006fc        0x0
+ .v4_bx         0x000006fc        0x0 linker stubs
 
-.iplt           0x00000624        0x0
- .iplt          0x00000624        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
+.iplt           0x000006fc        0x0
+ .iplt          0x000006fc        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
 
-.eh_frame       0x00000624        0x0
- .eh_frame      0x00000624        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
+.eh_frame       0x000006fc        0x0
+ .eh_frame      0x000006fc        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
 
-.rel.dyn        0x00000624        0x0
- .rel.iplt      0x00000624        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
+.rel.dyn        0x000006fc        0x0
+ .rel.iplt      0x000006fc        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
 
 .tm_clone_table
-                0x00000624        0x0
+                0x000006fc        0x0
  .tm_clone_table
-                0x00000624        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
+                0x000006fc        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
  .tm_clone_table
-                0x00000624        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtend.o
+                0x000006fc        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtend.o
 
-.igot.plt       0x00000624        0x0
- .igot.plt      0x00000624        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
+.igot.plt       0x000006fc        0x0
+ .igot.plt      0x000006fc        0x0 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtbegin.o
 
 .ARM.exidx
  *(.ARM.exidx* .gnu.linkonce.armexidx.*)
                 [!provide]                        PROVIDE (__exidx_end = .)
-                0x00000624                        . = ALIGN (0x4)
-                0x00000624                        _etext = .
+                0x000006fc                        . = ALIGN (0x4)
+                0x000006fc                        _etext = .
 
-.relocate       0x20000000        0x0 load address 0x00000624
+.relocate       0x20000000        0x0 load address 0x000006fc
                 0x20000000                        . = ALIGN (0x4)
                 0x20000000                        _srelocate = .
  *(.ramfunc .ramfunc.*)
@@ -918,64 +920,64 @@ LOAD linker stubs
  .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
  .comment       0x00000026       0x27 /usr/lib/gcc/arm-none-eabi/13.2.1/thumb/v8-m.base/nofp/crtend.o
 
-.debug_info     0x00000000     0x11f8
+.debug_info     0x00000000     0x156a
  .debug_info    0x00000000      0x600 build/obj/startup_pic32cm2532le00048.o
- .debug_info    0x00000600      0x502 build/obj/main.o
- .debug_info    0x00000b02      0x1e3 build/obj/driver/plib_pm.o
- .debug_info    0x00000ce5      0x408 build/obj/driver/plib_systick.o
- .debug_info    0x000010ed      0x10b /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
+ .debug_info    0x00000600      0x874 build/obj/main.o
+ .debug_info    0x00000e74      0x1e3 build/obj/driver/plib_pm.o
+ .debug_info    0x00001057      0x408 build/obj/driver/plib_systick.o
+ .debug_info    0x0000145f      0x10b /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
 
-.debug_abbrev   0x00000000      0x5e2
+.debug_abbrev   0x00000000      0x638
  .debug_abbrev  0x00000000      0x183 build/obj/startup_pic32cm2532le00048.o
- .debug_abbrev  0x00000183      0x12f build/obj/main.o
- .debug_abbrev  0x000002b2       0xf0 build/obj/driver/plib_pm.o
- .debug_abbrev  0x000003a2      0x177 build/obj/driver/plib_systick.o
- .debug_abbrev  0x00000519       0xc9 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
+ .debug_abbrev  0x00000183      0x185 build/obj/main.o
+ .debug_abbrev  0x00000308       0xf0 build/obj/driver/plib_pm.o
+ .debug_abbrev  0x000003f8      0x177 build/obj/driver/plib_systick.o
+ .debug_abbrev  0x0000056f       0xc9 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
 
-.debug_aranges  0x00000000      0x148
+.debug_aranges  0x00000000      0x150
  .debug_aranges
                 0x00000000       0x28 build/obj/startup_pic32cm2532le00048.o
  .debug_aranges
-                0x00000028       0x28 build/obj/main.o
+                0x00000028       0x30 build/obj/main.o
  .debug_aranges
-                0x00000050       0x40 build/obj/driver/plib_pm.o
+                0x00000058       0x40 build/obj/driver/plib_pm.o
  .debug_aranges
-                0x00000090       0x98 build/obj/driver/plib_systick.o
+                0x00000098       0x98 build/obj/driver/plib_systick.o
  .debug_aranges
-                0x00000128       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
+                0x00000130       0x20 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
 
 .debug_rnglists
-                0x00000000       0xcf
+                0x00000000       0xd6
  .debug_rnglists
                 0x00000000       0x1a build/obj/startup_pic32cm2532le00048.o
  .debug_rnglists
-                0x0000001a       0x1a build/obj/main.o
+                0x0000001a       0x21 build/obj/main.o
  .debug_rnglists
-                0x00000034       0x2c build/obj/driver/plib_pm.o
+                0x0000003b       0x2c build/obj/driver/plib_pm.o
  .debug_rnglists
-                0x00000060       0x6f build/obj/driver/plib_systick.o
+                0x00000067       0x6f build/obj/driver/plib_systick.o
 
-.debug_line     0x00000000      0x83b
+.debug_line     0x00000000      0x901
  .debug_line    0x00000000      0x12c build/obj/startup_pic32cm2532le00048.o
- .debug_line    0x0000012c      0x125 build/obj/main.o
- .debug_line    0x00000251      0x1cd build/obj/driver/plib_pm.o
- .debug_line    0x0000041e      0x318 build/obj/driver/plib_systick.o
- .debug_line    0x00000736      0x105 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
+ .debug_line    0x0000012c      0x1eb build/obj/main.o
+ .debug_line    0x00000317      0x1cd build/obj/driver/plib_pm.o
+ .debug_line    0x000004e4      0x318 build/obj/driver/plib_systick.o
+ .debug_line    0x000007fc      0x105 /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
 
-.debug_str      0x00000000     0x1018
- .debug_str     0x00000000     0x1018 build/obj/startup_pic32cm2532le00048.o
+.debug_str      0x00000000     0x11ed
+ .debug_str     0x00000000     0x11ed build/obj/startup_pic32cm2532le00048.o
                                 0x8ba (size before relaxing)
- .debug_str     0x00001018      0x4d5 build/obj/main.o
- .debug_str     0x00001018      0x25a build/obj/driver/plib_pm.o
- .debug_str     0x00001018      0x392 build/obj/driver/plib_systick.o
- .debug_str     0x00001018      0x1fc /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
+ .debug_str     0x000011ed      0x6aa build/obj/main.o
+ .debug_str     0x000011ed      0x25a build/obj/driver/plib_pm.o
+ .debug_str     0x000011ed      0x392 build/obj/driver/plib_systick.o
+ .debug_str     0x000011ed      0x1fc /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
 
-.debug_frame    0x00000000      0x350
+.debug_frame    0x00000000      0x370
  .debug_frame   0x00000000       0x4c build/obj/startup_pic32cm2532le00048.o
- .debug_frame   0x0000004c       0x48 build/obj/main.o
- .debug_frame   0x00000094       0xa0 build/obj/driver/plib_pm.o
- .debug_frame   0x00000134      0x1f0 build/obj/driver/plib_systick.o
- .debug_frame   0x00000324       0x2c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
+ .debug_frame   0x0000004c       0x68 build/obj/main.o
+ .debug_frame   0x000000b4       0xa0 build/obj/driver/plib_pm.o
+ .debug_frame   0x00000154      0x1f0 build/obj/driver/plib_systick.o
+ .debug_frame   0x00000344       0x2c /usr/lib/gcc/arm-none-eabi/13.2.1/../../../arm-none-eabi/lib/thumb/v8-m.base/nofp/libc_nano.a(libc_a-init.o)
 
 .debug_loclists
                 0x00000000       0x5a

@@ -4,6 +4,37 @@
 #include "plib_systick.h"
 #include "plib_clock.h"
 
+static void init_48M_clock(void)
+{
+    SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
+    while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+
+    // Step 2: Clear ONDEMAND to force it to run continuously
+    OSCCTRL_REGS->OSCCTRL_DFLLCTRL &= ~OSCCTRL_DFLLCTRL_ONDEMAND_Msk;
+
+    // Step 4: Wait for DFLL to be ready
+    while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+
+
+    // Step 3: Enable DFLL in open-loop mode
+    OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+        OSCCTRL_DFLLCTRL_ENABLE_Msk;
+
+    // Step 4: Wait for DFLL to be ready
+    while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+
+    // Step 5: Configure GCLK0 (Main Clock) to use DFLL48M (SRC=7)
+    GCLK_REGS->GCLK_GENCTRL[0] = 
+        GCLK_GENCTRL_SRC(7) |         // DFLL48M = 7
+        GCLK_GENCTRL_DIV(1) |         // No division
+        GCLK_GENCTRL_GENEN_Msk;
+
+    while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+
+    // // Step 6: Set CPU Clock to full speed (no division)
+    // MCLK_REGS->MCLK_CPUDIV = 0x1;
+}
+
 static void initialize_led(void)
 {
     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
@@ -21,6 +52,8 @@ static void initialize_led(void)
 
 int main(void)
 {
+    NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+    init_48M_clock();
     /* Start Systick timer */
     SYSTICK_TimerInitialize();
     SYSTICK_TimerStart();

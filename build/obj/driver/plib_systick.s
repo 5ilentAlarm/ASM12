@@ -376,8 +376,8 @@ SYSTICK_TimerFrequencyGet:
 	.cfi_def_cfa_register 7
 @ driver/plib_systick.c:93:     return (SYSTICK_FREQ);
 	.loc 1 93 12
-	movw	r3, #9216	@ _1,
-	movt	r3, 244	@ _1,
+	movw	r3, #27648	@ _1,
+	movt	r3, 732	@ _1,
 @ driver/plib_systick.c:94: }
 	.loc 1 94 1
 	movs	r0, r3	@, <retval>
@@ -424,14 +424,10 @@ SYSTICK_DelayMs:
 	str	r3, [r7, #16]	@ tmp123, period
 @ driver/plib_systick.c:104:    delayCount=(SYSTICK_FREQ/1000U)*delay_ms;
 	.loc 1 104 14
-	ldr	r2, [r7, #4]	@ tmp124, delay_ms
-	movs	r3, r2	@ tmp125, tmp124
-	lsls	r3, r3, #5	@ tmp125, tmp125,
-	subs	r3, r3, r2	@ tmp125, tmp125, tmp124
-	lsls	r3, r3, #2	@ tmp125, tmp125,
-	adds	r3, r3, r2	@ tmp125, tmp125, tmp124
-	lsls	r3, r3, #7	@ tmp126, tmp125,
-	str	r3, [r7, #12]	@ tmp125, delayCount
+	ldr	r3, [r7, #4]	@ tmp125, delay_ms
+	movw	r2, #48000	@ tmp126,
+	muls	r3, r2	@ tmp124, tmp126
+	str	r3, [r7, #12]	@ tmp124, delayCount
 @ driver/plib_systick.c:106:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE_Msk)
 	.loc 1 106 55
 	movw	r3, #57360	@ _3,
@@ -553,9 +549,12 @@ SYSTICK_DelayUs:
 	str	r3, [r7, #16]	@ tmp123, period
 @ driver/plib_systick.c:134:    delayCount=(SYSTICK_FREQ/1000000U)*delay_us;
 	.loc 1 134 14
-	ldr	r3, [r7, #4]	@ tmp125, delay_us
-	lsls	r3, r3, #4	@ tmp124, tmp125,
-	str	r3, [r7, #12]	@ tmp124, delayCount
+	ldr	r2, [r7, #4]	@ tmp124, delay_us
+	movs	r3, r2	@ tmp125, tmp124
+	lsls	r3, r3, #1	@ tmp125, tmp125,
+	adds	r3, r3, r2	@ tmp125, tmp125, tmp124
+	lsls	r3, r3, #4	@ tmp126, tmp125,
+	str	r3, [r7, #12]	@ tmp125, delayCount
 @ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE_Msk)
 	.loc 1 136 55
 	movw	r3, #57360	@ _3,
@@ -563,8 +562,8 @@ SYSTICK_DelayUs:
 	ldr	r3, [r3]	@ _4, _3->CTRL
 @ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE_Msk)
 	.loc 1 136 62
-	movs	r2, #1	@ tmp126,
-	ands	r3, r2	@ _5, tmp126
+	movs	r2, #1	@ tmp127,
+	ands	r3, r2	@ _5, tmp127
 @ driver/plib_systick.c:136:    if((SysTick->CTRL & SysTick_CTRL_ENABLE_Msk) == SysTick_CTRL_ENABLE_Msk)
 	.loc 1 136 6
 	cmp	r3, #1	@ _5,
@@ -575,8 +574,8 @@ SYSTICK_DelayUs:
 	movt	r3, 57344	@ _6,
 @ driver/plib_systick.c:138:        oldCount = SysTick->VAL;
 	.loc 1 138 17
-	ldr	r3, [r3, #8]	@ tmp127, _6->VAL
-	str	r3, [r7, #20]	@ tmp127, oldCount
+	ldr	r3, [r3, #8]	@ tmp128, _6->VAL
+	str	r3, [r7, #20]	@ tmp128, oldCount
 @ driver/plib_systick.c:140:        while (elapsedCount < delayCount)
 	.loc 1 140 14
 	b	.L20		@
@@ -587,47 +586,47 @@ SYSTICK_DelayUs:
 	movt	r3, 57344	@ _7,
 @ driver/plib_systick.c:142:            newCount = SysTick->VAL;
 	.loc 1 142 21
-	ldr	r3, [r3, #8]	@ tmp128, _7->VAL
-	str	r3, [r7, #8]	@ tmp128, newCount
+	ldr	r3, [r3, #8]	@ tmp129, _7->VAL
+	str	r3, [r7, #8]	@ tmp129, newCount
 @ driver/plib_systick.c:143:            deltaCount = oldCount - newCount;
 	.loc 1 143 23
-	ldr	r2, [r7, #20]	@ tmp130, oldCount
-	ldr	r3, [r7, #8]	@ tmp131, newCount
-	subs	r3, r2, r3	@ tmp129, tmp130, tmp131
-	str	r3, [r7, #24]	@ tmp129, deltaCount
+	ldr	r2, [r7, #20]	@ tmp131, oldCount
+	ldr	r3, [r7, #8]	@ tmp132, newCount
+	subs	r3, r2, r3	@ tmp130, tmp131, tmp132
+	str	r3, [r7, #24]	@ tmp130, deltaCount
 @ driver/plib_systick.c:145:            if(newCount > oldCount)
 	.loc 1 145 14
-	ldr	r2, [r7, #8]	@ tmp132, newCount
-	ldr	r3, [r7, #20]	@ tmp133, oldCount
-	cmp	r2, r3	@ tmp132, tmp133
+	ldr	r2, [r7, #8]	@ tmp133, newCount
+	ldr	r3, [r7, #20]	@ tmp134, oldCount
+	cmp	r2, r3	@ tmp133, tmp134
 	bls	.L21		@,
 @ driver/plib_systick.c:147:                deltaCount = period - newCount + oldCount;
 	.loc 1 147 36
-	ldr	r2, [r7, #16]	@ tmp134, period
-	ldr	r3, [r7, #8]	@ tmp135, newCount
-	subs	r3, r2, r3	@ _8, tmp134, tmp135
+	ldr	r2, [r7, #16]	@ tmp135, period
+	ldr	r3, [r7, #8]	@ tmp136, newCount
+	subs	r3, r2, r3	@ _8, tmp135, tmp136
 @ driver/plib_systick.c:147:                deltaCount = period - newCount + oldCount;
 	.loc 1 147 27
-	ldr	r2, [r7, #20]	@ tmp137, oldCount
-	adds	r3, r2, r3	@ tmp136, tmp137, _8
-	str	r3, [r7, #24]	@ tmp136, deltaCount
+	ldr	r2, [r7, #20]	@ tmp138, oldCount
+	adds	r3, r2, r3	@ tmp137, tmp138, _8
+	str	r3, [r7, #24]	@ tmp137, deltaCount
 .L21:
 @ driver/plib_systick.c:150:            oldCount = newCount;
 	.loc 1 150 21
-	ldr	r3, [r7, #8]	@ tmp138, newCount
-	str	r3, [r7, #20]	@ tmp138, oldCount
+	ldr	r3, [r7, #8]	@ tmp139, newCount
+	str	r3, [r7, #20]	@ tmp139, oldCount
 @ driver/plib_systick.c:151:            elapsedCount = elapsedCount + deltaCount;
 	.loc 1 151 25
-	ldr	r2, [r7, #28]	@ tmp140, elapsedCount
-	ldr	r3, [r7, #24]	@ tmp141, deltaCount
-	adds	r3, r2, r3	@ tmp139, tmp140, tmp141
-	str	r3, [r7, #28]	@ tmp139, elapsedCount
+	ldr	r2, [r7, #28]	@ tmp141, elapsedCount
+	ldr	r3, [r7, #24]	@ tmp142, deltaCount
+	adds	r3, r2, r3	@ tmp140, tmp141, tmp142
+	str	r3, [r7, #28]	@ tmp140, elapsedCount
 .L20:
 @ driver/plib_systick.c:140:        while (elapsedCount < delayCount)
 	.loc 1 140 28
-	ldr	r2, [r7, #28]	@ tmp142, elapsedCount
-	ldr	r3, [r7, #12]	@ tmp143, delayCount
-	cmp	r2, r3	@ tmp142, tmp143
+	ldr	r2, [r7, #28]	@ tmp143, elapsedCount
+	ldr	r3, [r7, #12]	@ tmp144, delayCount
+	cmp	r2, r3	@ tmp143, tmp144
 	bcc	.L22		@,
 .L23:
 @ driver/plib_systick.c:154: }

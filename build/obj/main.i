@@ -3475,6 +3475,37 @@ _Bool
 void CLOCK_Initialize (void);
 # 6 "main.c" 2
 
+static void init_48M_clock(void)
+{
+    ((supc_registers_t*)0x40001800)->SUPC_VREGPLL = (((uint32_t)(0x1)) << ((uint32_t)(1)));
+    while ((((oscctrl_registers_t*)0x40001000)->OSCCTRL_STATUS & (((uint32_t)(0x1)) << ((uint32_t)(24)))) == 0);
+
+
+    ((oscctrl_registers_t*)0x40001000)->OSCCTRL_DFLLCTRL &= ~(((uint16_t)(0x1)) << ((uint16_t)(7)));
+
+
+    while ((((oscctrl_registers_t*)0x40001000)->OSCCTRL_STATUS & (((uint32_t)(0x1)) << ((uint32_t)(24)))) == 0);
+
+
+
+    ((oscctrl_registers_t*)0x40001000)->OSCCTRL_DFLLCTRL =
+        (((uint16_t)(0x1)) << ((uint16_t)(1)));
+
+
+    while ((((oscctrl_registers_t*)0x40001000)->OSCCTRL_STATUS & (((uint32_t)(0x1)) << ((uint32_t)(24)))) == 0);
+
+
+    ((gclk_registers_t*)0x40001c00)->GCLK_GENCTRL[0] =
+        ((((uint32_t)(0xF)) << ((uint32_t)(0))) & (((uint32_t)(7)) << ((uint32_t)(0)))) |
+        ((((uint32_t)(0xFFFF)) << ((uint32_t)(16))) & (((uint32_t)(1)) << ((uint32_t)(16)))) |
+        (((uint32_t)(0x1)) << ((uint32_t)(8)));
+
+    while ((((gclk_registers_t*)0x40001c00)->GCLK_SYNCBUSY & (((uint32_t)(0x1)) << ((uint32_t)(2)))));
+
+
+
+}
+
 static void initialize_led(void)
 {
     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
@@ -3492,6 +3523,8 @@ static void initialize_led(void)
 
 int main(void)
 {
+    ((nvmctrl_registers_t*)0x41004000)->NVMCTRL_CTRLB = (3 << 1);
+    init_48M_clock();
 
     SYSTICK_TimerInitialize();
     SYSTICK_TimerStart();
@@ -3507,6 +3540,10 @@ int main(void)
         SYSTICK_DelayMs(1000);
         ((port_registers_t*)0x40003000)->GROUP[0].PORT_OUT = 0x03;
         SYSTICK_DelayMs(1000);
+
+        uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+        uint8_t temp = 0;
+        temp = calibCoarse;
     }
     return 0;
 }

@@ -3195,7 +3195,7 @@ uint32_t SYSTICK_TimerCounterGet ( void )
 
 uint32_t SYSTICK_TimerFrequencyGet ( void )
 {
-    return (16000000U);
+    return (48000000U);
 }
 
 void SYSTICK_DelayMs ( uint32_t delay_ms)
@@ -3206,7 +3206,7 @@ void SYSTICK_DelayMs ( uint32_t delay_ms)
    period = ((SysTick_Type *) ((0xE000E000UL) + 0x0010UL) )->LOAD + 1U;
 
 
-   delayCount=(16000000U/1000U)*delay_ms;
+   delayCount=(48000000U/1000U)*delay_ms;
 
    if((((SysTick_Type *) ((0xE000E000UL) + 0x0010UL) )->CTRL & (1UL )) == (1UL ))
    {
@@ -3236,7 +3236,7 @@ void SYSTICK_DelayUs ( uint32_t delay_us)
    period = ((SysTick_Type *) ((0xE000E000UL) + 0x0010UL) )->LOAD + 1U;
 
 
-   delayCount=(16000000U/1000000U)*delay_us;
+   delayCount=(48000000U/1000000U)*delay_us;
 
    if((((SysTick_Type *) ((0xE000E000UL) + 0x0010UL) )->CTRL & (1UL )) == (1UL ))
    {

@@ -23,13 +23,13 @@ ARM GAS  build/obj/main.s 			page 1
   20              	.Ltext0:
   21              		.cfi_sections	.debug_frame
   22              		.file 1 "main.c"
-  23              		.section	.text.initialize_led,"ax",%progbits
+  23              		.section	.text.init_48M_clock,"ax",%progbits
   24              		.align	1
   25              		.syntax unified
   26              		.code	16
   27              		.thumb_func
-  28              		.type	initialize_led, %function
-  29              	initialize_led:
+  28              		.type	init_48M_clock, %function
+  29              	init_48M_clock:
   30              	.LFB88:
    1:main.c        **** #include "pic32cm2532le00048.h"
    2:main.c        **** #include "plib_port.h"
@@ -37,7 +37,7 @@ ARM GAS  build/obj/main.s 			page 1
    4:main.c        **** #include "plib_systick.h"
    5:main.c        **** #include "plib_clock.h"
    6:main.c        **** 
-   7:main.c        **** static void initialize_led(void)
+   7:main.c        **** static void init_48M_clock(void)
    8:main.c        **** {
   31              		.loc 1 8 1
   32              		.cfi_startproc
@@ -49,1650 +49,2601 @@ ARM GAS  build/obj/main.s 			page 1
   38              		.cfi_offset 14, -4
   39 0002 00AF     		add	r7, sp, #0	@,,
   40              		.cfi_def_cfa_register 7
-  41              	@ main.c:9:     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
-   9:main.c        ****     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
-  42              		.loc 1 9 5
-  43 0004 0220     		movs	r0, #2	@,
-  44 0006 FFF7FEFF 		bl	PM_ConfigurePerformanceLevel		@
-  45              	@ main.c:12:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
-  10:main.c        **** 
-  11:main.c        ****     /* Configure clock */
-  12:main.c        ****     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
+  41              	@ main.c:9:     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
+   9:main.c        ****     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
+  42              		.loc 1 9 36
+  43 0004 41F60003 		movw	r3, #6144	@ _1,
+  44 0008 C4F20003 		movt	r3, 16384	@ _1,
+  45              	@ main.c:9:     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
+  46              		.loc 1 9 51
+  47 000c 0222     		movs	r2, #2	@ tmp133,
+  48 000e 1A62     		str	r2, [r3, #32]	@ tmp133, _1->SUPC_VREGPLL
 ARM GAS  build/obj/main.s 			page 2
 
 
-  46              		.loc 1 12 39
-  47 000a 41F20003 		movw	r3, #4096	@ _1,
-  48 000e C4F20003 		movt	r3, 16384	@ _1,
-  49 0012 1B7E     		ldrb	r3, [r3, #24]	@ tmp131,
-  50 0014 DAB2     		uxtb	r2, r3	@ _2, tmp131
-  51 0016 41F20003 		movw	r3, #4096	@ _3,
-  52 001a C4F20003 		movt	r3, 16384	@ _3,
-  53              	@ main.c:12:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
-  54              		.loc 1 12 60
-  55 001e 0C21     		movs	r1, #12	@ tmp133,
-  56 0020 0A43     		orrs	r2, r1	@ tmp132, tmp133
-  57 0022 D2B2     		uxtb	r2, r2	@ _4, tmp132
-  58 0024 1A76     		strb	r2, [r3, #24]	@ tmp134, _3->OSCCTRL_OSC16MCTRL
-  59              	@ main.c:14:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
-  13:main.c        ****     
-  14:main.c        ****     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
-  60              		.loc 1 14 36
-  61 0026 43F20003 		movw	r3, #12288	@ _5,
-  62 002a C4F20003 		movt	r3, 16384	@ _5,
-  63              	@ main.c:14:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
-  64              		.loc 1 14 56
-  65 002e 0322     		movs	r2, #3	@ tmp135,
-  66 0030 1A60     		str	r2, [r3]	@ tmp135, _5->GROUP[0].PORT_DIR
-  67              	@ main.c:15:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-  15:main.c        ****     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-  68              		.loc 1 15 36
-  69 0032 43F20003 		movw	r3, #12288	@ _6,
-  70 0036 C4F20003 		movt	r3, 16384	@ _6,
-  71              	@ main.c:15:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-  72              		.loc 1 15 58
-  73 003a 4022     		movs	r2, #64	@ tmp136,
-  74 003c 9B5C     		ldrb	r3, [r3, r2]	@ tmp138,
-  75 003e DAB2     		uxtb	r2, r3	@ _7, tmp138
-  76              	@ main.c:15:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-  77              		.loc 1 15 36
-  78 0040 43F20003 		movw	r3, #12288	@ _8,
-  79 0044 C4F20003 		movt	r3, 16384	@ _8,
-  80              	@ main.c:15:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-  81              		.loc 1 15 62
-  82 0048 4021     		movs	r1, #64	@ tmp140,
-  83 004a 0A43     		orrs	r2, r1	@ tmp139, tmp140
-  84 004c D1B2     		uxtb	r1, r2	@ _9, tmp139
-  85 004e 4022     		movs	r2, #64	@ tmp141,
-  86 0050 9954     		strb	r1, [r3, r2]	@ tmp142, _8->GROUP[0].PORT_PINCFG[0]
-  87              	@ main.c:16:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-  16:main.c        ****     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-  88              		.loc 1 16 36
-  89 0052 43F20003 		movw	r3, #12288	@ _10,
-  90 0056 C4F20003 		movt	r3, 16384	@ _10,
-  91              	@ main.c:16:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-  92              		.loc 1 16 58
-  93 005a 4122     		movs	r2, #65	@ tmp143,
-  94 005c 9B5C     		ldrb	r3, [r3, r2]	@ tmp145,
-  95 005e DAB2     		uxtb	r2, r3	@ _11, tmp145
-  96              	@ main.c:16:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-  97              		.loc 1 16 36
-  98 0060 43F20003 		movw	r3, #12288	@ _12,
+  49              	@ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  10:main.c        ****     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  50              		.loc 1 10 11
+  51 0010 C046     		nop	
+  52              	.L2:
+  53              	@ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  54              		.loc 1 10 47 discriminator 1
+  55 0012 41F20003 		movw	r3, #4096	@ _2,
+  56 0016 C4F20003 		movt	r3, 16384	@ _2,
+  57 001a 1A69     		ldr	r2, [r3, #16]	@ _3, _2->OSCCTRL_STATUS
+  58              	@ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  59              		.loc 1 10 64 discriminator 1
+  60 001c 8023     		movs	r3, #128	@ tmp148,
+  61 001e 5B04     		lsls	r3, r3, #17	@ tmp134, tmp148,
+  62 0020 1340     		ands	r3, r2	@ _4, _3
+  63              	@ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  64              		.loc 1 10 107 discriminator 1
+  65 0022 002B     		cmp	r3, #0	@ _4
+  66 0024 F5D0     		beq	.L2		@,
+  67              	@ main.c:13:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL &= ~OSCCTRL_DFLLCTRL_ONDEMAND_Msk;
+  11:main.c        **** 
+  12:main.c        ****     // Step 2: Clear ONDEMAND to force it to run continuously
+  13:main.c        ****     OSCCTRL_REGS->OSCCTRL_DFLLCTRL &= ~OSCCTRL_DFLLCTRL_ONDEMAND_Msk;
+  68              		.loc 1 13 39
+  69 0026 41F20003 		movw	r3, #4096	@ _5,
+  70 002a C4F20003 		movt	r3, 16384	@ _5,
+  71 002e 1B8E     		ldrh	r3, [r3, #48]	@ tmp136,
+  72 0030 9AB2     		uxth	r2, r3	@ _6, tmp136
+  73 0032 41F20003 		movw	r3, #4096	@ _7,
+  74 0036 C4F20003 		movt	r3, 16384	@ _7,
+  75              	@ main.c:13:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL &= ~OSCCTRL_DFLLCTRL_ONDEMAND_Msk;
+  76              		.loc 1 13 58
+  77 003a 8021     		movs	r1, #128	@ tmp138,
+  78 003c 8A43     		bics	r2, r1	@ tmp137, tmp138
+  79 003e 92B2     		uxth	r2, r2	@ _8, tmp137
+  80 0040 1A86     		strh	r2, [r3, #48]	@ tmp139, _7->OSCCTRL_DFLLCTRL
+  81              	@ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  14:main.c        **** 
+  15:main.c        ****     // Step 4: Wait for DFLL to be ready
+  16:main.c        ****     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  82              		.loc 1 16 11
+  83 0042 C046     		nop	
+  84              	.L3:
+  85              	@ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  86              		.loc 1 16 47 discriminator 1
+  87 0044 41F20003 		movw	r3, #4096	@ _9,
+  88 0048 C4F20003 		movt	r3, 16384	@ _9,
+  89 004c 1A69     		ldr	r2, [r3, #16]	@ _10, _9->OSCCTRL_STATUS
+  90              	@ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  91              		.loc 1 16 64 discriminator 1
+  92 004e 8023     		movs	r3, #128	@ tmp147,
+  93 0050 5B04     		lsls	r3, r3, #17	@ tmp140, tmp147,
+  94 0052 1340     		ands	r3, r2	@ _11, _10
+  95              	@ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  96              		.loc 1 16 107 discriminator 1
+  97 0054 002B     		cmp	r3, #0	@ _11
+  98 0056 F5D0     		beq	.L3		@,
 ARM GAS  build/obj/main.s 			page 3
 
 
-  99 0064 C4F20003 		movt	r3, 16384	@ _12,
- 100              	@ main.c:16:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
- 101              		.loc 1 16 62
- 102 0068 4021     		movs	r1, #64	@ tmp147,
- 103 006a 0A43     		orrs	r2, r1	@ tmp146, tmp147
- 104 006c D1B2     		uxtb	r1, r2	@ _13, tmp146
- 105 006e 4122     		movs	r2, #65	@ tmp148,
- 106 0070 9954     		strb	r1, [r3, r2]	@ tmp149, _12->GROUP[0].PORT_PINCFG[1]
- 107              	@ main.c:17:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
-  17:main.c        ****     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
- 108              		.loc 1 17 36
- 109 0072 43F20003 		movw	r3, #12288	@ _14,
- 110 0076 C4F20003 		movt	r3, 16384	@ _14,
- 111              	@ main.c:17:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
- 112              		.loc 1 17 60
- 113 007a 3022     		movs	r2, #48	@ tmp150,
- 114 007c 0021     		movs	r1, #0	@ tmp151,
- 115 007e 9954     		strb	r1, [r3, r2]	@ tmp152, _14->GROUP[0].PORT_PMUX[0]
- 116              	@ main.c:18:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
-  18:main.c        ****     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
- 117              		.loc 1 18 36
- 118 0080 43F20003 		movw	r3, #12288	@ _15,
- 119 0084 C4F20003 		movt	r3, 16384	@ _15,
- 120              	@ main.c:18:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
- 121              		.loc 1 18 60
- 122 0088 3122     		movs	r2, #49	@ tmp153,
- 123 008a 0021     		movs	r1, #0	@ tmp154,
- 124 008c 9954     		strb	r1, [r3, r2]	@ tmp155, _15->GROUP[0].PORT_PMUX[1]
- 125              	@ main.c:19:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-  19:main.c        ****     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
- 126              		.loc 1 19 36
- 127 008e 43F20003 		movw	r3, #12288	@ _16,
- 128 0092 C4F20003 		movt	r3, 16384	@ _16,
- 129              	@ main.c:19:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
- 130              		.loc 1 19 56
- 131 0096 0322     		movs	r2, #3	@ tmp156,
- 132 0098 1A61     		str	r2, [r3, #16]	@ tmp156, _16->GROUP[0].PORT_OUT
- 133              	@ main.c:20: }
-  20:main.c        **** }
- 134              		.loc 1 20 1
- 135 009a C046     		nop	
- 136 009c BD46     		mov	sp, r7	@,
- 137              		@ sp needed	@
- 138 009e 80BD     		pop	{r7, pc}
- 139              		.cfi_endproc
- 140              	.LFE88:
- 141              		.size	initialize_led, .-initialize_led
- 142              		.section	.text.main,"ax",%progbits
- 143              		.align	1
- 144              		.global	main
- 145              		.syntax unified
- 146              		.code	16
- 147              		.thumb_func
- 148              		.type	main, %function
- 149              	main:
- 150              	.LFB89:
-  21:main.c        **** 
+  99              	@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+  17:main.c        **** 
+  18:main.c        **** 
+  19:main.c        ****     // Step 3: Enable DFLL in open-loop mode
+  20:main.c        ****     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+ 100              		.loc 1 20 39
+ 101 0058 41F20003 		movw	r3, #4096	@ _12,
+ 102 005c C4F20003 		movt	r3, 16384	@ _12,
+ 103              	@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+ 104              		.loc 1 20 58
+ 105 0060 0222     		movs	r2, #2	@ tmp141,
+ 106 0062 1A86     		strh	r2, [r3, #48]	@ tmp142, _12->OSCCTRL_DFLLCTRL
+ 107              	@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+  21:main.c        ****         OSCCTRL_DFLLCTRL_ENABLE_Msk;
+  22:main.c        **** 
+  23:main.c        ****     // Step 4: Wait for DFLL to be ready
+  24:main.c        ****     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+ 108              		.loc 1 24 11
+ 109 0064 C046     		nop	
+ 110              	.L4:
+ 111              	@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+ 112              		.loc 1 24 47 discriminator 1
+ 113 0066 41F20003 		movw	r3, #4096	@ _13,
+ 114 006a C4F20003 		movt	r3, 16384	@ _13,
+ 115 006e 1A69     		ldr	r2, [r3, #16]	@ _14, _13->OSCCTRL_STATUS
+ 116              	@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+ 117              		.loc 1 24 64 discriminator 1
+ 118 0070 8023     		movs	r3, #128	@ tmp146,
+ 119 0072 5B04     		lsls	r3, r3, #17	@ tmp143, tmp146,
+ 120 0074 1340     		ands	r3, r2	@ _15, _14
+ 121              	@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+ 122              		.loc 1 24 107 discriminator 1
+ 123 0076 002B     		cmp	r3, #0	@ _15
+ 124 0078 F5D0     		beq	.L4		@,
+ 125              	@ main.c:27:     GCLK_REGS->GCLK_GENCTRL[0] = 
+  25:main.c        **** 
+  26:main.c        ****     // Step 5: Configure GCLK0 (Main Clock) to use DFLL48M (SRC=7)
+  27:main.c        ****     GCLK_REGS->GCLK_GENCTRL[0] = 
+ 126              		.loc 1 27 36
+ 127 007a 41F60043 		movw	r3, #7168	@ _16,
+ 128 007e C4F20003 		movt	r3, 16384	@ _16,
+ 129              	@ main.c:27:     GCLK_REGS->GCLK_GENCTRL[0] = 
+ 130              		.loc 1 27 54
+ 131 0082 40F20712 		movw	r2, #263	@ tmp144,
+ 132 0086 C0F20102 		movt	r2, 1	@ tmp144,
+ 133 008a 1A62     		str	r2, [r3, #32]	@ tmp144, _16->GCLK_GENCTRL[0]
+ 134              	@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+  28:main.c        ****         GCLK_GENCTRL_SRC(7) |         // DFLL48M = 7
+  29:main.c        ****         GCLK_GENCTRL_DIV(1) |         // No division
+  30:main.c        ****         GCLK_GENCTRL_GENEN_Msk;
+  31:main.c        **** 
+  32:main.c        ****     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+ 135              		.loc 1 32 11
+ 136 008c C046     		nop	
+ 137              	.L5:
+ 138              	@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+ 139              		.loc 1 32 44 discriminator 1
 ARM GAS  build/obj/main.s 			page 4
 
 
-  22:main.c        **** int main(void)
-  23:main.c        **** {
- 151              		.loc 1 23 1
- 152              		.cfi_startproc
- 153              		@ args = 0, pretend = 0, frame = 0
- 154              		@ frame_needed = 1, uses_anonymous_args = 0
- 155 0000 80B5     		push	{r7, lr}	@
- 156              		.cfi_def_cfa_offset 8
- 157              		.cfi_offset 7, -8
- 158              		.cfi_offset 14, -4
- 159 0002 00AF     		add	r7, sp, #0	@,,
- 160              		.cfi_def_cfa_register 7
- 161              	@ main.c:25:     SYSTICK_TimerInitialize();
-  24:main.c        ****     /* Start Systick timer */
-  25:main.c        ****     SYSTICK_TimerInitialize();
- 162              		.loc 1 25 5
- 163 0004 FFF7FEFF 		bl	SYSTICK_TimerInitialize		@
- 164              	@ main.c:26:     SYSTICK_TimerStart();
-  26:main.c        ****     SYSTICK_TimerStart();
- 165              		.loc 1 26 5
- 166 0008 FFF7FEFF 		bl	SYSTICK_TimerStart		@
- 167              	@ main.c:31:     initialize_led();
-  27:main.c        ****     // /* Need to set APB register */
-  28:main.c        ****     // /* Apparently all synchronous clocks are enabled Datasheet section 9.2 */
-  29:main.c        **** 
-  30:main.c        ****     /* Write to high */
-  31:main.c        ****     initialize_led();
- 168              		.loc 1 31 5
- 169 000c FFF7FEFF 		bl	initialize_led		@
- 170              	.L3:
- 171              	@ main.c:35:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-  32:main.c        **** 
-  33:main.c        ****     while(1)
-  34:main.c        ****     {
-  35:main.c        ****         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
- 172              		.loc 1 35 40
- 173 0010 43F20003 		movw	r3, #12288	@ _1,
- 174 0014 C4F20003 		movt	r3, 16384	@ _1,
- 175              	@ main.c:35:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
- 176              		.loc 1 35 60
- 177 0018 0022     		movs	r2, #0	@ tmp117,
- 178 001a 1A61     		str	r2, [r3, #16]	@ tmp117, _1->GROUP[0].PORT_OUT
- 179              	@ main.c:36:         SYSTICK_DelayMs(1000);
-  36:main.c        ****         SYSTICK_DelayMs(1000);
- 180              		.loc 1 36 9
- 181 001c 40F2E830 		movw	r0, #1000	@,
- 182 0020 FFF7FEFF 		bl	SYSTICK_DelayMs		@
- 183              	@ main.c:37:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-  37:main.c        ****         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
- 184              		.loc 1 37 40
- 185 0024 43F20003 		movw	r3, #12288	@ _2,
- 186 0028 C4F20003 		movt	r3, 16384	@ _2,
- 187              	@ main.c:37:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
- 188              		.loc 1 37 60
- 189 002c 0322     		movs	r2, #3	@ tmp118,
- 190 002e 1A61     		str	r2, [r3, #16]	@ tmp118, _2->GROUP[0].PORT_OUT
- 191              	@ main.c:38:         SYSTICK_DelayMs(1000);
+ 140 008e 41F60043 		movw	r3, #7168	@ _17,
+ 141 0092 C4F20003 		movt	r3, 16384	@ _17,
+ 142 0096 5B68     		ldr	r3, [r3, #4]	@ _18, _17->GCLK_SYNCBUSY
+ 143              	@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+ 144              		.loc 1 32 60 discriminator 1
+ 145 0098 0422     		movs	r2, #4	@ tmp145,
+ 146 009a 1340     		ands	r3, r2	@ _19, tmp145
+ 147              	@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+ 148              		.loc 1 32 12 discriminator 1
+ 149 009c 002B     		cmp	r3, #0	@ _19
+ 150 009e F6D1     		bne	.L5		@,
+ 151              	@ main.c:36: }
+  33:main.c        **** 
+  34:main.c        ****     // // Step 6: Set CPU Clock to full speed (no division)
+  35:main.c        ****     // MCLK_REGS->MCLK_CPUDIV = 0x1;
+  36:main.c        **** }
+ 152              		.loc 1 36 1
+ 153 00a0 C046     		nop	
+ 154 00a2 C046     		nop	
+ 155 00a4 BD46     		mov	sp, r7	@,
+ 156              		@ sp needed	@
+ 157 00a6 80BD     		pop	{r7, pc}
+ 158              		.cfi_endproc
+ 159              	.LFE88:
+ 160              		.size	init_48M_clock, .-init_48M_clock
+ 161              		.section	.text.initialize_led,"ax",%progbits
+ 162              		.align	1
+ 163              		.syntax unified
+ 164              		.code	16
+ 165              		.thumb_func
+ 166              		.type	initialize_led, %function
+ 167              	initialize_led:
+ 168              	.LFB89:
+  37:main.c        **** 
+  38:main.c        **** static void initialize_led(void)
+  39:main.c        **** {
+ 169              		.loc 1 39 1
+ 170              		.cfi_startproc
+ 171              		@ args = 0, pretend = 0, frame = 0
+ 172              		@ frame_needed = 1, uses_anonymous_args = 0
+ 173 0000 80B5     		push	{r7, lr}	@
+ 174              		.cfi_def_cfa_offset 8
+ 175              		.cfi_offset 7, -8
+ 176              		.cfi_offset 14, -4
+ 177 0002 00AF     		add	r7, sp, #0	@,,
+ 178              		.cfi_def_cfa_register 7
+ 179              	@ main.c:40:     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
+  40:main.c        ****     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
+ 180              		.loc 1 40 5
+ 181 0004 0220     		movs	r0, #2	@,
+ 182 0006 FFF7FEFF 		bl	PM_ConfigurePerformanceLevel		@
+ 183              	@ main.c:43:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
+  41:main.c        **** 
+  42:main.c        ****     /* Configure clock */
+  43:main.c        ****     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
+ 184              		.loc 1 43 39
+ 185 000a 41F20003 		movw	r3, #4096	@ _1,
 ARM GAS  build/obj/main.s 			page 5
 
 
-  38:main.c        ****         SYSTICK_DelayMs(1000);
- 192              		.loc 1 38 9 discriminator 1
- 193 0030 40F2E830 		movw	r0, #1000	@,
- 194 0034 FFF7FEFF 		bl	SYSTICK_DelayMs		@
- 195              	@ main.c:35:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-  35:main.c        ****         SYSTICK_DelayMs(1000);
- 196              		.loc 1 35 60
- 197 0038 C046     		nop	
- 198 003a E9E7     		b	.L3		@
- 199              		.cfi_endproc
- 200              	.LFE89:
- 201              		.size	main, .-main
- 202              		.text
- 203              	.Letext0:
- 204              		.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
- 205              		.file 3 "driver/component/oscctrl.h"
- 206              		.file 4 "driver/component/port.h"
- 207              		.file 5 "driver/plib_pm.h"
- 208              		.file 6 "driver/plib_systick.h"
- 209              		.section	.debug_info,"",%progbits
- 210              	.Ldebug_info0:
- 211 0000 FE040000 		.4byte	0x4fe
- 212 0004 0500     		.2byte	0x5
- 213 0006 01       		.byte	0x1
- 214 0007 04       		.byte	0x4
- 215 0008 00000000 		.4byte	.Ldebug_abbrev0
- 216 000c 0D       		.uleb128 0xd
- 217 000d CE000000 		.4byte	.LASF70
- 218 0011 0C       		.byte	0xc
- 219 0012 C0030000 		.4byte	.LASF71
- 220 0016 AE000000 		.4byte	.LASF72
- 221 001a 0C000000 		.4byte	.LLRL0
- 222 001e 00000000 		.4byte	0
- 223 0022 00000000 		.4byte	.Ldebug_line0
- 224 0026 03       		.uleb128 0x3
- 225 0027 01       		.byte	0x1
- 226 0028 06       		.byte	0x6
- 227 0029 FF020000 		.4byte	.LASF0
- 228 002d 03       		.uleb128 0x3
- 229 002e 02       		.byte	0x2
- 230 002f 05       		.byte	0x5
- 231 0030 50000000 		.4byte	.LASF1
- 232 0034 03       		.uleb128 0x3
- 233 0035 04       		.byte	0x4
- 234 0036 05       		.byte	0x5
- 235 0037 49020000 		.4byte	.LASF2
- 236 003b 03       		.uleb128 0x3
- 237 003c 08       		.byte	0x8
- 238 003d 05       		.byte	0x5
- 239 003e 2C020000 		.4byte	.LASF3
- 240 0042 07       		.uleb128 0x7
- 241 0043 79010000 		.4byte	.LASF5
- 242 0047 02       		.byte	0x2
- 243 0048 2E       		.byte	0x2e
- 244 0049 17       		.byte	0x17
- 245 004a 58000000 		.4byte	0x58
- 246 004e 02       		.uleb128 0x2
+ 186 000e C4F20003 		movt	r3, 16384	@ _1,
+ 187 0012 1B7E     		ldrb	r3, [r3, #24]	@ tmp131,
+ 188 0014 DAB2     		uxtb	r2, r3	@ _2, tmp131
+ 189 0016 41F20003 		movw	r3, #4096	@ _3,
+ 190 001a C4F20003 		movt	r3, 16384	@ _3,
+ 191              	@ main.c:43:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
+ 192              		.loc 1 43 60
+ 193 001e 0C21     		movs	r1, #12	@ tmp133,
+ 194 0020 0A43     		orrs	r2, r1	@ tmp132, tmp133
+ 195 0022 D2B2     		uxtb	r2, r2	@ _4, tmp132
+ 196 0024 1A76     		strb	r2, [r3, #24]	@ tmp134, _3->OSCCTRL_OSC16MCTRL
+ 197              	@ main.c:45:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
+  44:main.c        ****     
+  45:main.c        ****     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
+ 198              		.loc 1 45 36
+ 199 0026 43F20003 		movw	r3, #12288	@ _5,
+ 200 002a C4F20003 		movt	r3, 16384	@ _5,
+ 201              	@ main.c:45:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
+ 202              		.loc 1 45 56
+ 203 002e 0322     		movs	r2, #3	@ tmp135,
+ 204 0030 1A60     		str	r2, [r3]	@ tmp135, _5->GROUP[0].PORT_DIR
+ 205              	@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+  46:main.c        ****     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+ 206              		.loc 1 46 36
+ 207 0032 43F20003 		movw	r3, #12288	@ _6,
+ 208 0036 C4F20003 		movt	r3, 16384	@ _6,
+ 209              	@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+ 210              		.loc 1 46 58
+ 211 003a 4022     		movs	r2, #64	@ tmp136,
+ 212 003c 9B5C     		ldrb	r3, [r3, r2]	@ tmp138,
+ 213 003e DAB2     		uxtb	r2, r3	@ _7, tmp138
+ 214              	@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+ 215              		.loc 1 46 36
+ 216 0040 43F20003 		movw	r3, #12288	@ _8,
+ 217 0044 C4F20003 		movt	r3, 16384	@ _8,
+ 218              	@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+ 219              		.loc 1 46 62
+ 220 0048 4021     		movs	r1, #64	@ tmp140,
+ 221 004a 0A43     		orrs	r2, r1	@ tmp139, tmp140
+ 222 004c D1B2     		uxtb	r1, r2	@ _9, tmp139
+ 223 004e 4022     		movs	r2, #64	@ tmp141,
+ 224 0050 9954     		strb	r1, [r3, r2]	@ tmp142, _8->GROUP[0].PORT_PINCFG[0]
+ 225              	@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+  47:main.c        ****     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+ 226              		.loc 1 47 36
+ 227 0052 43F20003 		movw	r3, #12288	@ _10,
+ 228 0056 C4F20003 		movt	r3, 16384	@ _10,
+ 229              	@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+ 230              		.loc 1 47 58
+ 231 005a 4122     		movs	r2, #65	@ tmp143,
+ 232 005c 9B5C     		ldrb	r3, [r3, r2]	@ tmp145,
+ 233 005e DAB2     		uxtb	r2, r3	@ _11, tmp145
+ 234              	@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+ 235              		.loc 1 47 36
+ 236 0060 43F20003 		movw	r3, #12288	@ _12,
+ 237 0064 C4F20003 		movt	r3, 16384	@ _12,
+ 238              	@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
 ARM GAS  build/obj/main.s 			page 6
 
 
- 247 004f 42000000 		.4byte	0x42
- 248 0053 06       		.uleb128 0x6
- 249 0054 4E000000 		.4byte	0x4e
- 250 0058 03       		.uleb128 0x3
- 251 0059 01       		.byte	0x1
- 252 005a 08       		.byte	0x8
- 253 005b BB020000 		.4byte	.LASF4
- 254 005f 07       		.uleb128 0x7
- 255 0060 47030000 		.4byte	.LASF6
- 256 0064 02       		.byte	0x2
- 257 0065 31       		.byte	0x31
- 258 0066 1C       		.byte	0x1c
- 259 0067 70000000 		.4byte	0x70
- 260 006b 02       		.uleb128 0x2
- 261 006c 5F000000 		.4byte	0x5f
- 262 0070 03       		.uleb128 0x3
- 263 0071 02       		.byte	0x2
- 264 0072 07       		.byte	0x7
- 265 0073 59030000 		.4byte	.LASF7
- 266 0077 07       		.uleb128 0x7
- 267 0078 11000000 		.4byte	.LASF8
- 268 007c 02       		.byte	0x2
- 269 007d 34       		.byte	0x34
- 270 007e 1B       		.byte	0x1b
- 271 007f 8D000000 		.4byte	0x8d
- 272 0083 02       		.uleb128 0x2
- 273 0084 77000000 		.4byte	0x77
- 274 0088 06       		.uleb128 0x6
- 275 0089 83000000 		.4byte	0x83
- 276 008d 03       		.uleb128 0x3
- 277 008e 04       		.byte	0x4
- 278 008f 07       		.byte	0x7
- 279 0090 C7030000 		.4byte	.LASF9
- 280 0094 03       		.uleb128 0x3
- 281 0095 08       		.byte	0x8
- 282 0096 07       		.byte	0x7
- 283 0097 0B030000 		.4byte	.LASF10
- 284 009b 0E       		.uleb128 0xe
- 285 009c 04       		.byte	0x4
- 286 009d 05       		.byte	0x5
- 287 009e 696E7400 		.ascii	"int\000"
- 288 00a2 03       		.uleb128 0x3
- 289 00a3 04       		.byte	0x4
- 290 00a4 07       		.byte	0x7
- 291 00a5 3A030000 		.4byte	.LASF11
- 292 00a9 04       		.uleb128 0x4
- 293 00aa 53000000 		.4byte	0x53
- 294 00ae B9000000 		.4byte	0xb9
- 295 00b2 05       		.uleb128 0x5
- 296 00b3 A2000000 		.4byte	0xa2
- 297 00b7 00       		.byte	0
- 298 00b8 00       		.byte	0
- 299 00b9 06       		.uleb128 0x6
- 300 00ba A9000000 		.4byte	0xa9
- 301 00be 02       		.uleb128 0x2
- 302 00bf B9000000 		.4byte	0xb9
- 303 00c3 04       		.uleb128 0x4
+ 239              		.loc 1 47 62
+ 240 0068 4021     		movs	r1, #64	@ tmp147,
+ 241 006a 0A43     		orrs	r2, r1	@ tmp146, tmp147
+ 242 006c D1B2     		uxtb	r1, r2	@ _13, tmp146
+ 243 006e 4122     		movs	r2, #65	@ tmp148,
+ 244 0070 9954     		strb	r1, [r3, r2]	@ tmp149, _12->GROUP[0].PORT_PINCFG[1]
+ 245              	@ main.c:48:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+  48:main.c        ****     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+ 246              		.loc 1 48 36
+ 247 0072 43F20003 		movw	r3, #12288	@ _14,
+ 248 0076 C4F20003 		movt	r3, 16384	@ _14,
+ 249              	@ main.c:48:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+ 250              		.loc 1 48 60
+ 251 007a 3022     		movs	r2, #48	@ tmp150,
+ 252 007c 0021     		movs	r1, #0	@ tmp151,
+ 253 007e 9954     		strb	r1, [r3, r2]	@ tmp152, _14->GROUP[0].PORT_PMUX[0]
+ 254              	@ main.c:49:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
+  49:main.c        ****     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
+ 255              		.loc 1 49 36
+ 256 0080 43F20003 		movw	r3, #12288	@ _15,
+ 257 0084 C4F20003 		movt	r3, 16384	@ _15,
+ 258              	@ main.c:49:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
+ 259              		.loc 1 49 60
+ 260 0088 3122     		movs	r2, #49	@ tmp153,
+ 261 008a 0021     		movs	r1, #0	@ tmp154,
+ 262 008c 9954     		strb	r1, [r3, r2]	@ tmp155, _15->GROUP[0].PORT_PMUX[1]
+ 263              	@ main.c:50:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+  50:main.c        ****     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+ 264              		.loc 1 50 36
+ 265 008e 43F20003 		movw	r3, #12288	@ _16,
+ 266 0092 C4F20003 		movt	r3, 16384	@ _16,
+ 267              	@ main.c:50:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+ 268              		.loc 1 50 56
+ 269 0096 0322     		movs	r2, #3	@ tmp156,
+ 270 0098 1A61     		str	r2, [r3, #16]	@ tmp156, _16->GROUP[0].PORT_OUT
+ 271              	@ main.c:51: }
+  51:main.c        **** }
+ 272              		.loc 1 51 1
+ 273 009a C046     		nop	
+ 274 009c BD46     		mov	sp, r7	@,
+ 275              		@ sp needed	@
+ 276 009e 80BD     		pop	{r7, pc}
+ 277              		.cfi_endproc
+ 278              	.LFE89:
+ 279              		.size	initialize_led, .-initialize_led
+ 280              		.section	.text.main,"ax",%progbits
+ 281              		.align	1
+ 282              		.global	main
+ 283              		.syntax unified
+ 284              		.code	16
+ 285              		.thumb_func
+ 286              		.type	main, %function
+ 287              	main:
+ 288              	.LFB90:
+  52:main.c        **** 
+  53:main.c        **** int main(void)
+  54:main.c        **** {
 ARM GAS  build/obj/main.s 			page 7
 
 
- 304 00c4 53000000 		.4byte	0x53
- 305 00c8 D3000000 		.4byte	0xd3
- 306 00cc 05       		.uleb128 0x5
- 307 00cd A2000000 		.4byte	0xa2
- 308 00d1 01       		.byte	0x1
- 309 00d2 00       		.byte	0
- 310 00d3 06       		.uleb128 0x6
- 311 00d4 C3000000 		.4byte	0xc3
- 312 00d8 02       		.uleb128 0x2
- 313 00d9 D3000000 		.4byte	0xd3
- 314 00dd 04       		.uleb128 0x4
- 315 00de 53000000 		.4byte	0x53
- 316 00e2 ED000000 		.4byte	0xed
- 317 00e6 05       		.uleb128 0x5
- 318 00e7 A2000000 		.4byte	0xa2
- 319 00eb 02       		.byte	0x2
- 320 00ec 00       		.byte	0
- 321 00ed 06       		.uleb128 0x6
- 322 00ee DD000000 		.4byte	0xdd
- 323 00f2 02       		.uleb128 0x2
- 324 00f3 ED000000 		.4byte	0xed
- 325 00f7 02       		.uleb128 0x2
- 326 00f8 ED000000 		.4byte	0xed
- 327 00fc 02       		.uleb128 0x2
- 328 00fd ED000000 		.4byte	0xed
- 329 0101 02       		.uleb128 0x2
- 330 0102 ED000000 		.4byte	0xed
- 331 0106 02       		.uleb128 0x2
- 332 0107 ED000000 		.4byte	0xed
- 333 010b 02       		.uleb128 0x2
- 334 010c ED000000 		.4byte	0xed
- 335 0110 04       		.uleb128 0x4
- 336 0111 53000000 		.4byte	0x53
- 337 0115 20010000 		.4byte	0x120
- 338 0119 05       		.uleb128 0x5
- 339 011a A2000000 		.4byte	0xa2
- 340 011e 03       		.byte	0x3
- 341 011f 00       		.byte	0
- 342 0120 06       		.uleb128 0x6
- 343 0121 10010000 		.4byte	0x110
- 344 0125 02       		.uleb128 0x2
- 345 0126 20010000 		.4byte	0x120
- 346 012a 09       		.uleb128 0x9
- 347 012b 58       		.byte	0x58
- 348 012c 03       		.byte	0x3
- 349 012d C802     		.2byte	0x2c8
- 350 012f 02030000 		.4byte	0x302
- 351 0133 01       		.uleb128 0x1
- 352 0134 8B020000 		.4byte	.LASF12
- 353 0138 03       		.byte	0x3
- 354 0139 CA02     		.2byte	0x2ca
- 355 013b 14       		.byte	0x14
- 356 013c 4E000000 		.4byte	0x4e
- 357 0140 00       		.byte	0
- 358 0141 01       		.uleb128 0x1
- 359 0142 65010000 		.4byte	.LASF13
- 360 0146 03       		.byte	0x3
+ 289              		.loc 1 54 1
+ 290              		.cfi_startproc
+ 291              		@ args = 0, pretend = 0, frame = 8
+ 292              		@ frame_needed = 1, uses_anonymous_args = 0
+ 293 0000 80B5     		push	{r7, lr}	@
+ 294              		.cfi_def_cfa_offset 8
+ 295              		.cfi_offset 7, -8
+ 296              		.cfi_offset 14, -4
+ 297 0002 82B0     		sub	sp, sp, #8	@,,
+ 298              		.cfi_def_cfa_offset 16
+ 299 0004 00AF     		add	r7, sp, #0	@,,
+ 300              		.cfi_def_cfa_register 7
+ 301              	@ main.c:55:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+  55:main.c        ****     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+ 302              		.loc 1 55 39
+ 303 0006 44F20003 		movw	r3, #16384	@ _1,
+ 304 000a C4F20013 		movt	r3, 16640	@ _1,
+ 305              	@ main.c:55:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+ 306              		.loc 1 55 55
+ 307 000e 0622     		movs	r2, #6	@ tmp122,
+ 308 0010 5A60     		str	r2, [r3, #4]	@ tmp122, _1->NVMCTRL_CTRLB
+ 309              	@ main.c:56:     init_48M_clock();
+  56:main.c        ****     init_48M_clock();
+ 310              		.loc 1 56 5
+ 311 0012 FFF7FEFF 		bl	init_48M_clock		@
+ 312              	@ main.c:58:     SYSTICK_TimerInitialize();
+  57:main.c        ****     /* Start Systick timer */
+  58:main.c        ****     SYSTICK_TimerInitialize();
+ 313              		.loc 1 58 5
+ 314 0016 FFF7FEFF 		bl	SYSTICK_TimerInitialize		@
+ 315              	@ main.c:59:     SYSTICK_TimerStart();
+  59:main.c        ****     SYSTICK_TimerStart();
+ 316              		.loc 1 59 5
+ 317 001a FFF7FEFF 		bl	SYSTICK_TimerStart		@
+ 318              	@ main.c:64:     initialize_led();
+  60:main.c        ****     // /* Need to set APB register */
+  61:main.c        ****     // /* Apparently all synchronous clocks are enabled Datasheet section 9.2 */
+  62:main.c        **** 
+  63:main.c        ****     /* Write to high */
+  64:main.c        ****     initialize_led();
+ 319              		.loc 1 64 5
+ 320 001e FFF7FEFF 		bl	initialize_led		@
+ 321              	.L8:
+ 322              	.LBB2:
+ 323              	@ main.c:68:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+  65:main.c        **** 
+  66:main.c        ****     while(1)
+  67:main.c        ****     {
+  68:main.c        ****         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+ 324              		.loc 1 68 40
+ 325 0022 43F20003 		movw	r3, #12288	@ _2,
+ 326 0026 C4F20003 		movt	r3, 16384	@ _2,
+ 327              	@ main.c:68:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+ 328              		.loc 1 68 60
+ 329 002a 0022     		movs	r2, #0	@ tmp123,
+ 330 002c 1A61     		str	r2, [r3, #16]	@ tmp123, _2->GROUP[0].PORT_OUT
+ 331              	@ main.c:69:         SYSTICK_DelayMs(1000);
 ARM GAS  build/obj/main.s 			page 8
 
 
- 361 0147 CB02     		.2byte	0x2cb
- 362 0149 1A       		.byte	0x1a
- 363 014a F2000000 		.4byte	0xf2
- 364 014e 01       		.byte	0x1
- 365 014f 01       		.uleb128 0x1
- 366 0150 00000000 		.4byte	.LASF14
- 367 0154 03       		.byte	0x3
- 368 0155 CC02     		.2byte	0x2cc
- 369 0157 15       		.byte	0x15
- 370 0158 83000000 		.4byte	0x83
- 371 015c 04       		.byte	0x4
- 372 015d 01       		.uleb128 0x1
- 373 015e 06020000 		.4byte	.LASF15
- 374 0162 03       		.byte	0x3
- 375 0163 CD02     		.2byte	0x2cd
- 376 0165 15       		.byte	0x15
- 377 0166 83000000 		.4byte	0x83
- 378 016a 08       		.byte	0x8
- 379 016b 01       		.uleb128 0x1
- 380 016c 8B010000 		.4byte	.LASF16
- 381 0170 03       		.byte	0x3
- 382 0171 CE02     		.2byte	0x2ce
- 383 0173 15       		.byte	0x15
- 384 0174 83000000 		.4byte	0x83
- 385 0178 0C       		.byte	0xc
- 386 0179 01       		.uleb128 0x1
- 387 017a A9040000 		.4byte	.LASF17
- 388 017e 03       		.byte	0x3
- 389 017f CF02     		.2byte	0x2cf
- 390 0181 1B       		.byte	0x1b
- 391 0182 88000000 		.4byte	0x88
- 392 0186 10       		.byte	0x10
- 393 0187 01       		.uleb128 0x1
- 394 0188 E3030000 		.4byte	.LASF18
- 395 018c 03       		.byte	0x3
- 396 018d D002     		.2byte	0x2d0
- 397 018f 15       		.byte	0x15
- 398 0190 6B000000 		.4byte	0x6b
- 399 0194 14       		.byte	0x14
- 400 0195 01       		.uleb128 0x1
- 401 0196 9D000000 		.4byte	.LASF19
- 402 019a 03       		.byte	0x3
- 403 019b D102     		.2byte	0x2d1
- 404 019d 14       		.byte	0x14
- 405 019e 4E000000 		.4byte	0x4e
- 406 01a2 16       		.byte	0x16
- 407 01a3 01       		.uleb128 0x1
- 408 01a4 6F010000 		.4byte	.LASF20
- 409 01a8 03       		.byte	0x3
- 410 01a9 D202     		.2byte	0x2d2
- 411 01ab 1A       		.byte	0x1a
- 412 01ac BE000000 		.4byte	0xbe
- 413 01b0 17       		.byte	0x17
- 414 01b1 01       		.uleb128 0x1
- 415 01b2 C9020000 		.4byte	.LASF21
- 416 01b6 03       		.byte	0x3
- 417 01b7 D302     		.2byte	0x2d3
+  69:main.c        ****         SYSTICK_DelayMs(1000);
+ 332              		.loc 1 69 9
+ 333 002e 40F2E830 		movw	r0, #1000	@,
+ 334 0032 FFF7FEFF 		bl	SYSTICK_DelayMs		@
+ 335              	@ main.c:70:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+  70:main.c        ****         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+ 336              		.loc 1 70 40
+ 337 0036 43F20003 		movw	r3, #12288	@ _3,
+ 338 003a C4F20003 		movt	r3, 16384	@ _3,
+ 339              	@ main.c:70:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+ 340              		.loc 1 70 60
+ 341 003e 0322     		movs	r2, #3	@ tmp124,
+ 342 0040 1A61     		str	r2, [r3, #16]	@ tmp124, _3->GROUP[0].PORT_OUT
+ 343              	@ main.c:71:         SYSTICK_DelayMs(1000);
+  71:main.c        ****         SYSTICK_DelayMs(1000);
+ 344              		.loc 1 71 9
+ 345 0042 40F2E830 		movw	r0, #1000	@,
+ 346 0046 FFF7FEFF 		bl	SYSTICK_DelayMs		@
+ 347              	@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+  72:main.c        **** 
+  73:main.c        ****         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+ 348              		.loc 1 73 43
+ 349 004a 46F22003 		movw	r3, #24608	@ _4,
+ 350 004e C0F28003 		movt	r3, 128	@ _4,
+ 351 0052 1B68     		ldr	r3, [r3]	@ _5, *_4
+ 352              	@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+ 353              		.loc 1 73 68
+ 354 0054 5B0E     		lsrs	r3, r3, #25	@ _6, _5,
+ 355              	@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+ 356              		.loc 1 73 31
+ 357 0056 DAB2     		uxtb	r2, r3	@ _7, _6
+ 358              	@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+ 359              		.loc 1 73 17
+ 360 0058 FB1D     		adds	r3, r7, #7	@ tmp125,,
+ 361 005a 3F21     		movs	r1, #63	@ tmp127,
+ 362 005c 0A40     		ands	r2, r1	@ tmp126, tmp127
+ 363 005e 1A70     		strb	r2, [r3]	@ tmp128, calibCoarse
+ 364              	@ main.c:74:         uint8_t temp = 0;
+  74:main.c        ****         uint8_t temp = 0;
+ 365              		.loc 1 74 17
+ 366 0060 BB1D     		adds	r3, r7, #6	@ tmp129,,
+ 367 0062 0022     		movs	r2, #0	@ tmp130,
+ 368 0064 1A70     		strb	r2, [r3]	@ tmp131, temp
+ 369              	@ main.c:75:         temp = calibCoarse;
+  75:main.c        ****         temp = calibCoarse;
+ 370              		.loc 1 75 14 discriminator 1
+ 371 0066 BB1D     		adds	r3, r7, #6	@ tmp132,,
+ 372 0068 FA1D     		adds	r2, r7, #7	@ tmp133,,
+ 373 006a 1278     		ldrb	r2, [r2]	@ tmp134, calibCoarse
+ 374 006c 1A70     		strb	r2, [r3]	@ tmp134, temp
+ 375              	.LBE2:
+ 376              	@ main.c:67:     {
+  67:main.c        ****         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+ 377              		.loc 1 67 5
+ 378 006e C046     		nop	
+ 379 0070 D7E7     		b	.L8		@
+ 380              		.cfi_endproc
 ARM GAS  build/obj/main.s 			page 9
 
 
- 418 01b9 14       		.byte	0x14
- 419 01ba 4E000000 		.4byte	0x4e
- 420 01be 18       		.byte	0x18
- 421 01bf 01       		.uleb128 0x1
- 422 01c0 D9030000 		.4byte	.LASF22
- 423 01c4 03       		.byte	0x3
- 424 01c5 D402     		.2byte	0x2d4
- 425 01c7 1A       		.byte	0x1a
- 426 01c8 F7000000 		.4byte	0xf7
- 427 01cc 19       		.byte	0x19
- 428 01cd 01       		.uleb128 0x1
- 429 01ce B1010000 		.4byte	.LASF23
- 430 01d2 03       		.byte	0x3
- 431 01d3 D502     		.2byte	0x2d5
- 432 01d5 15       		.byte	0x15
- 433 01d6 6B000000 		.4byte	0x6b
- 434 01da 1C       		.byte	0x1c
- 435 01db 01       		.uleb128 0x1
- 436 01dc 39040000 		.4byte	.LASF24
- 437 01e0 03       		.byte	0x3
- 438 01e1 D602     		.2byte	0x2d6
- 439 01e3 14       		.byte	0x14
- 440 01e4 4E000000 		.4byte	0x4e
- 441 01e8 1E       		.byte	0x1e
- 442 01e9 01       		.uleb128 0x1
- 443 01ea 66040000 		.4byte	.LASF25
- 444 01ee 03       		.byte	0x3
- 445 01ef D702     		.2byte	0x2d7
- 446 01f1 14       		.byte	0x14
- 447 01f2 4E000000 		.4byte	0x4e
- 448 01f6 1F       		.byte	0x1f
- 449 01f7 01       		.uleb128 0x1
- 450 01f8 9A020000 		.4byte	.LASF26
- 451 01fc 03       		.byte	0x3
- 452 01fd D802     		.2byte	0x2d8
- 453 01ff 15       		.byte	0x15
- 454 0200 83000000 		.4byte	0x83
- 455 0204 20       		.byte	0x20
- 456 0205 01       		.uleb128 0x1
- 457 0206 12040000 		.4byte	.LASF27
- 458 020a 03       		.byte	0x3
- 459 020b D902     		.2byte	0x2d9
- 460 020d 15       		.byte	0x15
- 461 020e 83000000 		.4byte	0x83
- 462 0212 24       		.byte	0x24
- 463 0213 01       		.uleb128 0x1
- 464 0214 EE010000 		.4byte	.LASF28
- 465 0218 03       		.byte	0x3
- 466 0219 DA02     		.2byte	0x2da
- 467 021b 1B       		.byte	0x1b
- 468 021c 88000000 		.4byte	0x88
- 469 0220 28       		.byte	0x28
- 470 0221 01       		.uleb128 0x1
- 471 0222 81010000 		.4byte	.LASF29
- 472 0226 03       		.byte	0x3
- 473 0227 DB02     		.2byte	0x2db
- 474 0229 1A       		.byte	0x1a
+ 381              	.LFE90:
+ 382              		.size	main, .-main
+ 383              		.text
+ 384              	.Letext0:
+ 385              		.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
+ 386              		.file 3 "driver/component/gclk.h"
+ 387              		.file 4 "driver/component/nvmctrl.h"
+ 388              		.file 5 "driver/component/oscctrl.h"
+ 389              		.file 6 "driver/component/port.h"
+ 390              		.file 7 "driver/component/supc.h"
+ 391              		.file 8 "driver/plib_pm.h"
+ 392              		.file 9 "driver/plib_systick.h"
+ 393              		.section	.debug_info,"",%progbits
+ 394              	.Ldebug_info0:
+ 395 0000 70080000 		.4byte	0x870
+ 396 0004 0500     		.2byte	0x5
+ 397 0006 01       		.byte	0x1
+ 398 0007 04       		.byte	0x4
+ 399 0008 00000000 		.4byte	.Ldebug_abbrev0
+ 400 000c 0F       		.uleb128 0xf
+ 401 000d 1D010000 		.4byte	.LASF105
+ 402 0011 0C       		.byte	0xc
+ 403 0012 5A050000 		.4byte	.LASF106
+ 404 0016 FC020000 		.4byte	.LASF107
+ 405 001a 0C000000 		.4byte	.LLRL0
+ 406 001e 00000000 		.4byte	0
+ 407 0022 00000000 		.4byte	.Ldebug_line0
+ 408 0026 06       		.uleb128 0x6
+ 409 0027 01       		.byte	0x1
+ 410 0028 06       		.byte	0x6
+ 411 0029 2A040000 		.4byte	.LASF0
+ 412 002d 06       		.uleb128 0x6
+ 413 002e 02       		.byte	0x2
+ 414 002f 05       		.byte	0x5
+ 415 0030 13010000 		.4byte	.LASF1
+ 416 0034 06       		.uleb128 0x6
+ 417 0035 04       		.byte	0x4
+ 418 0036 05       		.byte	0x5
+ 419 0037 F3020000 		.4byte	.LASF2
+ 420 003b 06       		.uleb128 0x6
+ 421 003c 08       		.byte	0x8
+ 422 003d 05       		.byte	0x5
+ 423 003e C7020000 		.4byte	.LASF3
+ 424 0042 08       		.uleb128 0x8
+ 425 0043 ED010000 		.4byte	.LASF5
+ 426 0047 02       		.byte	0x2
+ 427 0048 2E       		.byte	0x2e
+ 428 0049 17       		.byte	0x17
+ 429 004a 58000000 		.4byte	0x58
+ 430 004e 02       		.uleb128 0x2
+ 431 004f 42000000 		.4byte	0x42
+ 432 0053 05       		.uleb128 0x5
+ 433 0054 4E000000 		.4byte	0x4e
+ 434 0058 06       		.uleb128 0x6
+ 435 0059 01       		.byte	0x1
+ 436 005a 08       		.byte	0x8
+ 437 005b CB030000 		.4byte	.LASF4
 ARM GAS  build/obj/main.s 			page 10
 
 
- 475 022a 25010000 		.4byte	0x125
- 476 022e 2C       		.byte	0x2c
- 477 022f 01       		.uleb128 0x1
- 478 0230 54010000 		.4byte	.LASF30
- 479 0234 03       		.byte	0x3
- 480 0235 DC02     		.2byte	0x2dc
- 481 0237 15       		.byte	0x15
- 482 0238 6B000000 		.4byte	0x6b
- 483 023c 30       		.byte	0x30
- 484 023d 01       		.uleb128 0x1
- 485 023e F4030000 		.4byte	.LASF31
- 486 0242 03       		.byte	0x3
- 487 0243 DD02     		.2byte	0x2dd
- 488 0245 1A       		.byte	0x1a
- 489 0246 D8000000 		.4byte	0xd8
- 490 024a 32       		.byte	0x32
- 491 024b 01       		.uleb128 0x1
- 492 024c 94030000 		.4byte	.LASF32
- 493 0250 03       		.byte	0x3
- 494 0251 DE02     		.2byte	0x2de
- 495 0253 15       		.byte	0x15
- 496 0254 83000000 		.4byte	0x83
- 497 0258 34       		.byte	0x34
- 498 0259 01       		.uleb128 0x1
- 499 025a 34000000 		.4byte	.LASF33
- 500 025e 03       		.byte	0x3
- 501 025f DF02     		.2byte	0x2df
- 502 0261 15       		.byte	0x15
- 503 0262 83000000 		.4byte	0x83
- 504 0266 38       		.byte	0x38
- 505 0267 01       		.uleb128 0x1
- 506 0268 71030000 		.4byte	.LASF34
- 507 026c 03       		.byte	0x3
- 508 026d E002     		.2byte	0x2e0
- 509 026f 14       		.byte	0x14
- 510 0270 4E000000 		.4byte	0x4e
- 511 0274 3C       		.byte	0x3c
- 512 0275 01       		.uleb128 0x1
- 513 0276 FE030000 		.4byte	.LASF35
- 514 027a 03       		.byte	0x3
- 515 027b E102     		.2byte	0x2e1
- 516 027d 1A       		.byte	0x1a
- 517 027e FC000000 		.4byte	0xfc
- 518 0282 3D       		.byte	0x3d
- 519 0283 01       		.uleb128 0x1
- 520 0284 5E020000 		.4byte	.LASF36
- 521 0288 03       		.byte	0x3
- 522 0289 E202     		.2byte	0x2e2
- 523 028b 14       		.byte	0x14
- 524 028c 4E000000 		.4byte	0x4e
- 525 0290 40       		.byte	0x40
- 526 0291 01       		.uleb128 0x1
- 527 0292 A7010000 		.4byte	.LASF37
- 528 0296 03       		.byte	0x3
- 529 0297 E302     		.2byte	0x2e3
- 530 0299 1A       		.byte	0x1a
- 531 029a 0B010000 		.4byte	0x10b
+ 438 005f 08       		.uleb128 0x8
+ 439 0060 72040000 		.4byte	.LASF6
+ 440 0064 02       		.byte	0x2
+ 441 0065 31       		.byte	0x31
+ 442 0066 1C       		.byte	0x1c
+ 443 0067 75000000 		.4byte	0x75
+ 444 006b 02       		.uleb128 0x2
+ 445 006c 5F000000 		.4byte	0x5f
+ 446 0070 05       		.uleb128 0x5
+ 447 0071 6B000000 		.4byte	0x6b
+ 448 0075 06       		.uleb128 0x6
+ 449 0076 02       		.byte	0x2
+ 450 0077 07       		.byte	0x7
+ 451 0078 A2040000 		.4byte	.LASF7
+ 452 007c 08       		.uleb128 0x8
+ 453 007d 11000000 		.4byte	.LASF8
+ 454 0081 02       		.byte	0x2
+ 455 0082 34       		.byte	0x34
+ 456 0083 1B       		.byte	0x1b
+ 457 0084 92000000 		.4byte	0x92
+ 458 0088 02       		.uleb128 0x2
+ 459 0089 7C000000 		.4byte	0x7c
+ 460 008d 05       		.uleb128 0x5
+ 461 008e 88000000 		.4byte	0x88
+ 462 0092 06       		.uleb128 0x6
+ 463 0093 04       		.byte	0x4
+ 464 0094 07       		.byte	0x7
+ 465 0095 61050000 		.4byte	.LASF9
+ 466 0099 06       		.uleb128 0x6
+ 467 009a 08       		.byte	0x8
+ 468 009b 07       		.byte	0x7
+ 469 009c 36040000 		.4byte	.LASF10
+ 470 00a0 10       		.uleb128 0x10
+ 471 00a1 04       		.byte	0x4
+ 472 00a2 05       		.byte	0x5
+ 473 00a3 696E7400 		.ascii	"int\000"
+ 474 00a7 06       		.uleb128 0x6
+ 475 00a8 04       		.byte	0x4
+ 476 00a9 07       		.byte	0x7
+ 477 00aa 65040000 		.4byte	.LASF11
+ 478 00ae 03       		.uleb128 0x3
+ 479 00af 53000000 		.4byte	0x53
+ 480 00b3 BE000000 		.4byte	0xbe
+ 481 00b7 04       		.uleb128 0x4
+ 482 00b8 A7000000 		.4byte	0xa7
+ 483 00bc 00       		.byte	0
+ 484 00bd 00       		.byte	0
+ 485 00be 05       		.uleb128 0x5
+ 486 00bf AE000000 		.4byte	0xae
+ 487 00c3 02       		.uleb128 0x2
+ 488 00c4 BE000000 		.4byte	0xbe
+ 489 00c8 02       		.uleb128 0x2
+ 490 00c9 BE000000 		.4byte	0xbe
+ 491 00cd 02       		.uleb128 0x2
+ 492 00ce BE000000 		.4byte	0xbe
+ 493 00d2 03       		.uleb128 0x3
+ 494 00d3 53000000 		.4byte	0x53
 ARM GAS  build/obj/main.s 			page 11
 
 
- 532 029e 41       		.byte	0x41
- 533 029f 01       		.uleb128 0x1
- 534 02a0 ED020000 		.4byte	.LASF38
- 535 02a4 03       		.byte	0x3
- 536 02a5 E402     		.2byte	0x2e4
- 537 02a7 15       		.byte	0x15
- 538 02a8 83000000 		.4byte	0x83
- 539 02ac 44       		.byte	0x44
- 540 02ad 01       		.uleb128 0x1
- 541 02ae 70020000 		.4byte	.LASF39
- 542 02b2 03       		.byte	0x3
- 543 02b3 E502     		.2byte	0x2e5
- 544 02b5 15       		.byte	0x15
- 545 02b6 83000000 		.4byte	0x83
- 546 02ba 48       		.byte	0x48
- 547 02bb 01       		.uleb128 0x1
- 548 02bc 27040000 		.4byte	.LASF40
- 549 02c0 03       		.byte	0x3
- 550 02c1 E602     		.2byte	0x2e6
- 551 02c3 14       		.byte	0x14
- 552 02c4 4E000000 		.4byte	0x4e
- 553 02c8 4C       		.byte	0x4c
- 554 02c9 01       		.uleb128 0x1
- 555 02ca 08040000 		.4byte	.LASF41
- 556 02ce 03       		.byte	0x3
- 557 02cf E702     		.2byte	0x2e7
- 558 02d1 1A       		.byte	0x1a
- 559 02d2 06010000 		.4byte	0x106
- 560 02d6 4D       		.byte	0x4d
- 561 02d7 01       		.uleb128 0x1
- 562 02d8 17020000 		.4byte	.LASF42
- 563 02dc 03       		.byte	0x3
- 564 02dd E802     		.2byte	0x2e8
- 565 02df 1A       		.byte	0x1a
- 566 02e0 53000000 		.4byte	0x53
- 567 02e4 50       		.byte	0x50
- 568 02e5 01       		.uleb128 0x1
- 569 02e6 C5010000 		.4byte	.LASF43
- 570 02ea 03       		.byte	0x3
- 571 02eb E902     		.2byte	0x2e9
- 572 02ed 1A       		.byte	0x1a
- 573 02ee 01010000 		.4byte	0x101
- 574 02f2 51       		.byte	0x51
- 575 02f3 01       		.uleb128 0x1
- 576 02f4 DB010000 		.4byte	.LASF44
- 577 02f8 03       		.byte	0x3
- 578 02f9 EA02     		.2byte	0x2ea
- 579 02fb 1A       		.byte	0x1a
- 580 02fc 53000000 		.4byte	0x53
- 581 0300 54       		.byte	0x54
- 582 0301 00       		.byte	0
- 583 0302 08       		.uleb128 0x8
- 584 0303 1A000000 		.4byte	.LASF45
- 585 0307 03       		.byte	0x3
- 586 0308 EB02     		.2byte	0x2eb
- 587 030a 2A010000 		.4byte	0x12a
- 588 030e 09       		.uleb128 0x9
+ 495 00d7 E2000000 		.4byte	0xe2
+ 496 00db 04       		.uleb128 0x4
+ 497 00dc A7000000 		.4byte	0xa7
+ 498 00e0 01       		.byte	0x1
+ 499 00e1 00       		.byte	0
+ 500 00e2 05       		.uleb128 0x5
+ 501 00e3 D2000000 		.4byte	0xd2
+ 502 00e7 02       		.uleb128 0x2
+ 503 00e8 E2000000 		.4byte	0xe2
+ 504 00ec 02       		.uleb128 0x2
+ 505 00ed E2000000 		.4byte	0xe2
+ 506 00f1 02       		.uleb128 0x2
+ 507 00f2 E2000000 		.4byte	0xe2
+ 508 00f6 03       		.uleb128 0x3
+ 509 00f7 53000000 		.4byte	0x53
+ 510 00fb 06010000 		.4byte	0x106
+ 511 00ff 04       		.uleb128 0x4
+ 512 0100 A7000000 		.4byte	0xa7
+ 513 0104 02       		.byte	0x2
+ 514 0105 00       		.byte	0
+ 515 0106 05       		.uleb128 0x5
+ 516 0107 F6000000 		.4byte	0xf6
+ 517 010b 02       		.uleb128 0x2
+ 518 010c 06010000 		.4byte	0x106
+ 519 0110 02       		.uleb128 0x2
+ 520 0111 06010000 		.4byte	0x106
+ 521 0115 02       		.uleb128 0x2
+ 522 0116 06010000 		.4byte	0x106
+ 523 011a 02       		.uleb128 0x2
+ 524 011b 06010000 		.4byte	0x106
+ 525 011f 02       		.uleb128 0x2
+ 526 0120 06010000 		.4byte	0x106
+ 527 0124 02       		.uleb128 0x2
+ 528 0125 06010000 		.4byte	0x106
+ 529 0129 02       		.uleb128 0x2
+ 530 012a 06010000 		.4byte	0x106
+ 531 012e 02       		.uleb128 0x2
+ 532 012f 06010000 		.4byte	0x106
+ 533 0133 02       		.uleb128 0x2
+ 534 0134 06010000 		.4byte	0x106
+ 535 0138 02       		.uleb128 0x2
+ 536 0139 06010000 		.4byte	0x106
+ 537 013d 03       		.uleb128 0x3
+ 538 013e 53000000 		.4byte	0x53
+ 539 0142 4D010000 		.4byte	0x14d
+ 540 0146 04       		.uleb128 0x4
+ 541 0147 A7000000 		.4byte	0xa7
+ 542 014b 07       		.byte	0x7
+ 543 014c 00       		.byte	0
+ 544 014d 05       		.uleb128 0x5
+ 545 014e 3D010000 		.4byte	0x13d
+ 546 0152 02       		.uleb128 0x2
+ 547 0153 4D010000 		.4byte	0x14d
+ 548 0157 03       		.uleb128 0x3
+ 549 0158 53000000 		.4byte	0x53
+ 550 015c 67010000 		.4byte	0x167
+ 551 0160 04       		.uleb128 0x4
 ARM GAS  build/obj/main.s 			page 12
 
 
- 589 030f 80       		.byte	0x80
- 590 0310 04       		.byte	0x4
- 591 0311 5101     		.2byte	0x151
- 592 0313 EA030000 		.4byte	0x3ea
- 593 0317 01       		.uleb128 0x1
- 594 0318 50030000 		.4byte	.LASF46
- 595 031c 04       		.byte	0x4
- 596 031d 5301     		.2byte	0x153
- 597 031f 15       		.byte	0x15
- 598 0320 83000000 		.4byte	0x83
- 599 0324 00       		.byte	0
- 600 0325 01       		.uleb128 0x1
- 601 0326 9B010000 		.4byte	.LASF47
- 602 032a 04       		.byte	0x4
- 603 032b 5401     		.2byte	0x154
- 604 032d 15       		.byte	0x15
- 605 032e 83000000 		.4byte	0x83
- 606 0332 04       		.byte	0x4
- 607 0333 01       		.uleb128 0x1
- 608 0334 2E030000 		.4byte	.LASF48
- 609 0338 04       		.byte	0x4
- 610 0339 5501     		.2byte	0x155
- 611 033b 15       		.byte	0x15
- 612 033c 83000000 		.4byte	0x83
- 613 0340 08       		.byte	0x8
- 614 0341 01       		.uleb128 0x1
- 615 0342 7A040000 		.4byte	.LASF49
- 616 0346 04       		.byte	0x4
- 617 0347 5601     		.2byte	0x156
- 618 0349 15       		.byte	0x15
- 619 034a 83000000 		.4byte	0x83
- 620 034e 0C       		.byte	0xc
- 621 034f 01       		.uleb128 0x1
- 622 0350 82020000 		.4byte	.LASF50
- 623 0354 04       		.byte	0x4
- 624 0355 5701     		.2byte	0x157
- 625 0357 15       		.byte	0x15
- 626 0358 83000000 		.4byte	0x83
- 627 035c 10       		.byte	0x10
- 628 035d 01       		.uleb128 0x1
- 629 035e 52020000 		.4byte	.LASF51
- 630 0362 04       		.byte	0x4
- 631 0363 5801     		.2byte	0x158
- 632 0365 15       		.byte	0x15
- 633 0366 83000000 		.4byte	0x83
- 634 036a 14       		.byte	0x14
- 635 036b 01       		.uleb128 0x1
- 636 036c 88030000 		.4byte	.LASF52
- 637 0370 04       		.byte	0x4
- 638 0371 5901     		.2byte	0x159
- 639 0373 15       		.byte	0x15
- 640 0374 83000000 		.4byte	0x83
- 641 0378 18       		.byte	0x18
- 642 0379 01       		.uleb128 0x1
- 643 037a 44000000 		.4byte	.LASF53
- 644 037e 04       		.byte	0x4
- 645 037f 5A01     		.2byte	0x15a
+ 552 0161 A7000000 		.4byte	0xa7
+ 553 0165 03       		.byte	0x3
+ 554 0166 00       		.byte	0
+ 555 0167 05       		.uleb128 0x5
+ 556 0168 57010000 		.4byte	0x157
+ 557 016c 02       		.uleb128 0x2
+ 558 016d 67010000 		.4byte	0x167
+ 559 0171 02       		.uleb128 0x2
+ 560 0172 67010000 		.4byte	0x167
+ 561 0176 03       		.uleb128 0x3
+ 562 0177 53000000 		.4byte	0x53
+ 563 017b 86010000 		.4byte	0x186
+ 564 017f 04       		.uleb128 0x4
+ 565 0180 A7000000 		.4byte	0xa7
+ 566 0184 0B       		.byte	0xb
+ 567 0185 00       		.byte	0
+ 568 0186 05       		.uleb128 0x5
+ 569 0187 76010000 		.4byte	0x176
+ 570 018b 02       		.uleb128 0x2
+ 571 018c 86010000 		.4byte	0x186
+ 572 0190 11       		.uleb128 0x11
+ 573 0191 0C01     		.2byte	0x10c
+ 574 0193 03       		.byte	0x3
+ 575 0194 CF       		.byte	0xcf
+ 576 0195 09       		.byte	0x9
+ 577 0196 EF010000 		.4byte	0x1ef
+ 578 019a 07       		.uleb128 0x7
+ 579 019b 86020000 		.4byte	.LASF12
+ 580 019f D1       		.byte	0xd1
+ 581 01a0 14       		.byte	0x14
+ 582 01a1 4E000000 		.4byte	0x4e
+ 583 01a5 00       		.byte	0
+ 584 01a6 07       		.uleb128 0x7
+ 585 01a7 D9010000 		.4byte	.LASF13
+ 586 01ab D2       		.byte	0xd2
+ 587 01ac 1A       		.byte	0x1a
+ 588 01ad 0B010000 		.4byte	0x10b
+ 589 01b1 01       		.byte	0x1
+ 590 01b2 07       		.uleb128 0x7
+ 591 01b3 CD040000 		.4byte	.LASF14
+ 592 01b7 D3       		.byte	0xd3
+ 593 01b8 1B       		.byte	0x1b
+ 594 01b9 8D000000 		.4byte	0x8d
+ 595 01bd 04       		.byte	0x4
+ 596 01be 07       		.uleb128 0x7
+ 597 01bf E3010000 		.4byte	.LASF15
+ 598 01c3 D4       		.byte	0xd4
+ 599 01c4 1A       		.byte	0x1a
+ 600 01c5 04020000 		.4byte	0x204
+ 601 01c9 08       		.byte	0x8
+ 602 01ca 07       		.uleb128 0x7
+ 603 01cb E9050000 		.4byte	.LASF16
+ 604 01cf D5       		.byte	0xd5
+ 605 01d0 15       		.byte	0x15
+ 606 01d1 19020000 		.4byte	0x219
+ 607 01d5 20       		.byte	0x20
+ 608 01d6 07       		.uleb128 0x7
 ARM GAS  build/obj/main.s 			page 13
 
 
- 646 0381 15       		.byte	0x15
- 647 0382 83000000 		.4byte	0x83
- 648 0386 1C       		.byte	0x1c
- 649 0387 01       		.uleb128 0x1
- 650 0388 AE030000 		.4byte	.LASF54
- 651 038c 04       		.byte	0x4
- 652 038d 5B01     		.2byte	0x15b
- 653 038f 1B       		.byte	0x1b
- 654 0390 88000000 		.4byte	0x88
- 655 0394 20       		.byte	0x20
- 656 0395 01       		.uleb128 0x1
- 657 0396 A4030000 		.4byte	.LASF55
- 658 039a 04       		.byte	0x4
- 659 039b 5C01     		.2byte	0x15c
- 660 039d 15       		.byte	0x15
- 661 039e 83000000 		.4byte	0x83
- 662 03a2 24       		.byte	0x24
- 663 03a3 01       		.uleb128 0x1
- 664 03a4 AD020000 		.4byte	.LASF56
- 665 03a8 04       		.byte	0x4
- 666 03a9 5D01     		.2byte	0x15d
- 667 03ab 15       		.byte	0x15
- 668 03ac 83000000 		.4byte	0x83
- 669 03b0 28       		.byte	0x28
- 670 03b1 01       		.uleb128 0x1
- 671 03b2 22030000 		.4byte	.LASF57
- 672 03b6 04       		.byte	0x4
- 673 03b7 5E01     		.2byte	0x15e
- 674 03b9 15       		.byte	0x15
- 675 03ba 83000000 		.4byte	0x83
- 676 03be 2C       		.byte	0x2c
- 677 03bf 01       		.uleb128 0x1
- 678 03c0 B6030000 		.4byte	.LASF58
- 679 03c4 04       		.byte	0x4
- 680 03c5 5F01     		.2byte	0x15f
- 681 03c7 14       		.byte	0x14
- 682 03c8 FA030000 		.4byte	0x3fa
- 683 03cc 30       		.byte	0x30
- 684 03cd 01       		.uleb128 0x1
- 685 03ce CF010000 		.4byte	.LASF59
- 686 03d2 04       		.byte	0x4
- 687 03d3 6001     		.2byte	0x160
- 688 03d5 14       		.byte	0x14
- 689 03d6 0F040000 		.4byte	0x40f
- 690 03da 40       		.byte	0x40
- 691 03db 01       		.uleb128 0x1
- 692 03dc 65010000 		.4byte	.LASF13
- 693 03e0 04       		.byte	0x4
- 694 03e1 6101     		.2byte	0x161
- 695 03e3 1A       		.byte	0x1a
- 696 03e4 29040000 		.4byte	0x429
- 697 03e8 60       		.byte	0x60
- 698 03e9 00       		.byte	0
- 699 03ea 04       		.uleb128 0x4
- 700 03eb 4E000000 		.4byte	0x4e
- 701 03ef FA030000 		.4byte	0x3fa
- 702 03f3 05       		.uleb128 0x5
+ 609 01d7 73050000 		.4byte	.LASF17
+ 610 01db D6       		.byte	0xd6
+ 611 01dc 1A       		.byte	0x1a
+ 612 01dd 33020000 		.4byte	0x233
+ 613 01e1 40       		.byte	0x40
+ 614 01e2 07       		.uleb128 0x7
+ 615 01e3 DB040000 		.4byte	.LASF18
+ 616 01e7 D7       		.byte	0xd7
+ 617 01e8 15       		.byte	0x15
+ 618 01e9 48020000 		.4byte	0x248
+ 619 01ed 80       		.byte	0x80
+ 620 01ee 00       		.byte	0
+ 621 01ef 03       		.uleb128 0x3
+ 622 01f0 53000000 		.4byte	0x53
+ 623 01f4 FF010000 		.4byte	0x1ff
+ 624 01f8 04       		.uleb128 0x4
+ 625 01f9 A7000000 		.4byte	0xa7
+ 626 01fd 17       		.byte	0x17
+ 627 01fe 00       		.byte	0
+ 628 01ff 05       		.uleb128 0x5
+ 629 0200 EF010000 		.4byte	0x1ef
+ 630 0204 02       		.uleb128 0x2
+ 631 0205 FF010000 		.4byte	0x1ff
+ 632 0209 03       		.uleb128 0x3
+ 633 020a 88000000 		.4byte	0x88
+ 634 020e 19020000 		.4byte	0x219
+ 635 0212 04       		.uleb128 0x4
+ 636 0213 A7000000 		.4byte	0xa7
+ 637 0217 07       		.byte	0x7
+ 638 0218 00       		.byte	0
+ 639 0219 02       		.uleb128 0x2
+ 640 021a 09020000 		.4byte	0x209
+ 641 021e 03       		.uleb128 0x3
+ 642 021f 53000000 		.4byte	0x53
+ 643 0223 2E020000 		.4byte	0x22e
+ 644 0227 04       		.uleb128 0x4
+ 645 0228 A7000000 		.4byte	0xa7
+ 646 022c 3F       		.byte	0x3f
+ 647 022d 00       		.byte	0
+ 648 022e 05       		.uleb128 0x5
+ 649 022f 1E020000 		.4byte	0x21e
+ 650 0233 02       		.uleb128 0x2
+ 651 0234 2E020000 		.4byte	0x22e
+ 652 0238 03       		.uleb128 0x3
+ 653 0239 88000000 		.4byte	0x88
+ 654 023d 48020000 		.4byte	0x248
+ 655 0241 04       		.uleb128 0x4
+ 656 0242 A7000000 		.4byte	0xa7
+ 657 0246 22       		.byte	0x22
+ 658 0247 00       		.byte	0
+ 659 0248 02       		.uleb128 0x2
+ 660 0249 38020000 		.4byte	0x238
+ 661 024d 08       		.uleb128 0x8
+ 662 024e 84000000 		.4byte	.LASF19
+ 663 0252 03       		.byte	0x3
+ 664 0253 D8       		.byte	0xd8
+ 665 0254 03       		.byte	0x3
 ARM GAS  build/obj/main.s 			page 14
 
 
- 703 03f4 A2000000 		.4byte	0xa2
- 704 03f8 0F       		.byte	0xf
- 705 03f9 00       		.byte	0
- 706 03fa 02       		.uleb128 0x2
- 707 03fb EA030000 		.4byte	0x3ea
- 708 03ff 04       		.uleb128 0x4
- 709 0400 4E000000 		.4byte	0x4e
- 710 0404 0F040000 		.4byte	0x40f
- 711 0408 05       		.uleb128 0x5
- 712 0409 A2000000 		.4byte	0xa2
- 713 040d 1F       		.byte	0x1f
- 714 040e 00       		.byte	0
- 715 040f 02       		.uleb128 0x2
- 716 0410 FF030000 		.4byte	0x3ff
- 717 0414 04       		.uleb128 0x4
- 718 0415 53000000 		.4byte	0x53
- 719 0419 24040000 		.4byte	0x424
- 720 041d 05       		.uleb128 0x5
- 721 041e A2000000 		.4byte	0xa2
- 722 0422 1F       		.byte	0x1f
- 723 0423 00       		.byte	0
- 724 0424 06       		.uleb128 0x6
- 725 0425 14040000 		.4byte	0x414
- 726 0429 02       		.uleb128 0x2
- 727 042a 24040000 		.4byte	0x424
- 728 042e 08       		.uleb128 0x8
- 729 042f 4F040000 		.4byte	.LASF60
- 730 0433 04       		.byte	0x4
- 731 0434 6201     		.2byte	0x162
- 732 0436 0E030000 		.4byte	0x30e
- 733 043a 0F       		.uleb128 0xf
- 734 043b 8001     		.2byte	0x180
- 735 043d 04       		.byte	0x4
- 736 043e 6701     		.2byte	0x167
- 737 0440 09       		.byte	0x9
- 738 0441 54040000 		.4byte	0x454
- 739 0445 01       		.uleb128 0x1
- 740 0446 2E000000 		.4byte	.LASF61
- 741 044a 04       		.byte	0x4
- 742 044b 6901     		.2byte	0x169
- 743 044d 20       		.byte	0x20
- 744 044e 54040000 		.4byte	0x454
- 745 0452 00       		.byte	0
- 746 0453 00       		.byte	0
- 747 0454 04       		.uleb128 0x4
- 748 0455 2E040000 		.4byte	0x42e
- 749 0459 64040000 		.4byte	0x464
- 750 045d 05       		.uleb128 0x5
- 751 045e A2000000 		.4byte	0xa2
- 752 0462 02       		.byte	0x2
- 753 0463 00       		.byte	0
- 754 0464 08       		.uleb128 0x8
- 755 0465 DC020000 		.4byte	.LASF62
- 756 0469 04       		.byte	0x4
- 757 046a 6A01     		.2byte	0x16a
- 758 046c 3A040000 		.4byte	0x43a
- 759 0470 03       		.uleb128 0x3
+ 666 0255 90010000 		.4byte	0x190
+ 667 0259 0A       		.uleb128 0xa
+ 668 025a 40       		.byte	0x40
+ 669 025b 04       		.byte	0x4
+ 670 025c 4B01     		.2byte	0x14b
+ 671 025e A5030000 		.4byte	0x3a5
+ 672 0262 01       		.uleb128 0x1
+ 673 0263 BD030000 		.4byte	.LASF20
+ 674 0267 04       		.byte	0x4
+ 675 0268 4D01     		.2byte	0x14d
+ 676 026a 15       		.byte	0x15
+ 677 026b 6B000000 		.4byte	0x6b
+ 678 026f 00       		.byte	0
+ 679 0270 01       		.uleb128 0x1
+ 680 0271 D9010000 		.4byte	.LASF13
+ 681 0275 04       		.byte	0x4
+ 682 0276 4E01     		.2byte	0x14e
+ 683 0278 1A       		.byte	0x1a
+ 684 0279 E7000000 		.4byte	0xe7
+ 685 027d 02       		.byte	0x2
+ 686 027e 01       		.uleb128 0x1
+ 687 027f 4E060000 		.4byte	.LASF21
+ 688 0283 04       		.byte	0x4
+ 689 0284 4F01     		.2byte	0x14f
+ 690 0286 15       		.byte	0x15
+ 691 0287 88000000 		.4byte	0x88
+ 692 028b 04       		.byte	0x4
+ 693 028c 01       		.uleb128 0x1
+ 694 028d 31030000 		.4byte	.LASF22
+ 695 0291 04       		.byte	0x4
+ 696 0292 5001     		.2byte	0x150
+ 697 0294 14       		.byte	0x14
+ 698 0295 4E000000 		.4byte	0x4e
+ 699 0299 08       		.byte	0x8
+ 700 029a 01       		.uleb128 0x1
+ 701 029b E3010000 		.4byte	.LASF15
+ 702 029f 04       		.byte	0x4
+ 703 02a0 5101     		.2byte	0x151
+ 704 02a2 1A       		.byte	0x1a
+ 705 02a3 C3000000 		.4byte	0xc3
+ 706 02a7 09       		.byte	0x9
+ 707 02a8 01       		.uleb128 0x1
+ 708 02a9 AE030000 		.4byte	.LASF23
+ 709 02ad 04       		.byte	0x4
+ 710 02ae 5201     		.2byte	0x152
+ 711 02b0 14       		.byte	0x14
+ 712 02b1 4E000000 		.4byte	0x4e
+ 713 02b5 0A       		.byte	0xa
+ 714 02b6 01       		.uleb128 0x1
+ 715 02b7 73050000 		.4byte	.LASF17
+ 716 02bb 04       		.byte	0x4
+ 717 02bc 5301     		.2byte	0x153
+ 718 02be 1A       		.byte	0x1a
+ 719 02bf C8000000 		.4byte	0xc8
+ 720 02c3 0B       		.byte	0xb
+ 721 02c4 01       		.uleb128 0x1
+ 722 02c5 C8010000 		.4byte	.LASF24
 ARM GAS  build/obj/main.s 			page 15
 
 
- 760 0471 01       		.byte	0x1
- 761 0472 08       		.byte	0x8
- 762 0473 6C030000 		.4byte	.LASF63
- 763 0477 10       		.uleb128 0x10
- 764 0478 07       		.byte	0x7
- 765 0479 01       		.byte	0x1
- 766 047a 58000000 		.4byte	0x58
- 767 047e 05       		.byte	0x5
- 768 047f 53       		.byte	0x53
- 769 0480 01       		.byte	0x1
- 770 0481 92040000 		.4byte	0x492
- 771 0485 0A       		.uleb128 0xa
- 772 0486 83000000 		.4byte	.LASF64
- 773 048a 00       		.byte	0
- 774 048b 0A       		.uleb128 0xa
- 775 048c 90000000 		.4byte	.LASF65
- 776 0490 02       		.byte	0x2
- 777 0491 00       		.byte	0
- 778 0492 07       		.uleb128 0x7
- 779 0493 72000000 		.4byte	.LASF66
- 780 0497 05       		.byte	0x5
- 781 0498 56       		.byte	0x56
- 782 0499 02       		.byte	0x2
- 783 049a 77040000 		.4byte	0x477
- 784 049e 11       		.uleb128 0x11
- 785 049f 99040000 		.4byte	.LASF73
- 786 04a3 06       		.byte	0x6
- 787 04a4 56       		.byte	0x56
- 788 04a5 06       		.byte	0x6
- 789 04a6 B0040000 		.4byte	0x4b0
- 790 04aa 0B       		.uleb128 0xb
- 791 04ab 77000000 		.4byte	0x77
- 792 04af 00       		.byte	0
- 793 04b0 0C       		.uleb128 0xc
- 794 04b1 86040000 		.4byte	.LASF67
- 795 04b5 50       		.byte	0x50
- 796 04b6 0C       		.uleb128 0xc
- 797 04b7 5A000000 		.4byte	.LASF68
- 798 04bb 4E       		.byte	0x4e
- 799 04bc 12       		.uleb128 0x12
- 800 04bd B8040000 		.4byte	.LASF74
- 801 04c1 05       		.byte	0x5
- 802 04c2 58       		.byte	0x58
- 803 04c3 05       		.byte	0x5
- 804 04c4 D2040000 		.4byte	0x4d2
- 805 04c8 D2040000 		.4byte	0x4d2
- 806 04cc 0B       		.uleb128 0xb
- 807 04cd 92040000 		.4byte	0x492
- 808 04d1 00       		.byte	0
- 809 04d2 03       		.uleb128 0x3
- 810 04d3 01       		.byte	0x1
- 811 04d4 02       		.byte	0x2
- 812 04d5 82030000 		.4byte	.LASF69
- 813 04d9 13       		.uleb128 0x13
- 814 04da 7E000000 		.4byte	.LASF75
- 815 04de 01       		.byte	0x1
- 816 04df 16       		.byte	0x16
+ 723 02c9 04       		.byte	0x4
+ 724 02ca 5401     		.2byte	0x154
+ 725 02cc 14       		.byte	0x14
+ 726 02cd 4E000000 		.4byte	0x4e
+ 727 02d1 0C       		.byte	0xc
+ 728 02d2 01       		.uleb128 0x1
+ 729 02d3 F5010000 		.4byte	.LASF25
+ 730 02d7 04       		.byte	0x4
+ 731 02d8 5501     		.2byte	0x155
+ 732 02da 1A       		.byte	0x1a
+ 733 02db 10010000 		.4byte	0x110
+ 734 02df 0D       		.byte	0xd
+ 735 02e0 01       		.uleb128 0x1
+ 736 02e1 19040000 		.4byte	.LASF26
+ 737 02e5 04       		.byte	0x4
+ 738 02e6 5601     		.2byte	0x156
+ 739 02e8 14       		.byte	0x14
+ 740 02e9 4E000000 		.4byte	0x4e
+ 741 02ed 10       		.byte	0x10
+ 742 02ee 01       		.uleb128 0x1
+ 743 02ef 8E050000 		.4byte	.LASF27
+ 744 02f3 04       		.byte	0x4
+ 745 02f4 5701     		.2byte	0x157
+ 746 02f6 1A       		.byte	0x1a
+ 747 02f7 15010000 		.4byte	0x115
+ 748 02fb 11       		.byte	0x11
+ 749 02fc 01       		.uleb128 0x1
+ 750 02fd A2020000 		.4byte	.LASF28
+ 751 0301 04       		.byte	0x4
+ 752 0302 5801     		.2byte	0x158
+ 753 0304 14       		.byte	0x14
+ 754 0305 4E000000 		.4byte	0x4e
+ 755 0309 14       		.byte	0x14
+ 756 030a 01       		.uleb128 0x1
+ 757 030b 98050000 		.4byte	.LASF29
+ 758 030f 04       		.byte	0x4
+ 759 0310 5901     		.2byte	0x159
+ 760 0312 1A       		.byte	0x1a
+ 761 0313 1A010000 		.4byte	0x11a
+ 762 0317 15       		.byte	0x15
+ 763 0318 01       		.uleb128 0x1
+ 764 0319 E4020000 		.4byte	.LASF30
+ 765 031d 04       		.byte	0x4
+ 766 031e 5A01     		.2byte	0x15a
+ 767 0320 1B       		.byte	0x1b
+ 768 0321 70000000 		.4byte	0x70
+ 769 0325 18       		.byte	0x18
+ 770 0326 01       		.uleb128 0x1
+ 771 0327 1B020000 		.4byte	.LASF31
+ 772 032b 04       		.byte	0x4
+ 773 032c 5B01     		.2byte	0x15b
+ 774 032e 1A       		.byte	0x1a
+ 775 032f EC000000 		.4byte	0xec
+ 776 0333 1A       		.byte	0x1a
+ 777 0334 01       		.uleb128 0x1
+ 778 0335 95040000 		.4byte	.LASF32
+ 779 0339 04       		.byte	0x4
 ARM GAS  build/obj/main.s 			page 16
 
 
- 817 04e0 05       		.byte	0x5
- 818 04e1 9B000000 		.4byte	0x9b
- 819 04e5 00000000 		.4byte	.LFB89
- 820 04e9 3C000000 		.4byte	.LFE89-.LFB89
- 821 04ed 01       		.uleb128 0x1
- 822 04ee 9C       		.byte	0x9c
- 823 04ef 14       		.uleb128 0x14
- 824 04f0 3A020000 		.4byte	.LASF76
- 825 04f4 01       		.byte	0x1
- 826 04f5 07       		.byte	0x7
- 827 04f6 0D       		.byte	0xd
- 828 04f7 00000000 		.4byte	.LFB88
- 829 04fb A0000000 		.4byte	.LFE88-.LFB88
- 830 04ff 01       		.uleb128 0x1
- 831 0500 9C       		.byte	0x9c
- 832 0501 00       		.byte	0
- 833              		.section	.debug_abbrev,"",%progbits
- 834              	.Ldebug_abbrev0:
- 835 0000 01       		.uleb128 0x1
- 836 0001 0D       		.uleb128 0xd
- 837 0002 00       		.byte	0
- 838 0003 03       		.uleb128 0x3
- 839 0004 0E       		.uleb128 0xe
- 840 0005 3A       		.uleb128 0x3a
- 841 0006 0B       		.uleb128 0xb
- 842 0007 3B       		.uleb128 0x3b
- 843 0008 05       		.uleb128 0x5
- 844 0009 39       		.uleb128 0x39
- 845 000a 0B       		.uleb128 0xb
- 846 000b 49       		.uleb128 0x49
- 847 000c 13       		.uleb128 0x13
- 848 000d 38       		.uleb128 0x38
- 849 000e 0B       		.uleb128 0xb
- 850 000f 00       		.byte	0
- 851 0010 00       		.byte	0
- 852 0011 02       		.uleb128 0x2
- 853 0012 35       		.uleb128 0x35
- 854 0013 00       		.byte	0
- 855 0014 49       		.uleb128 0x49
- 856 0015 13       		.uleb128 0x13
- 857 0016 00       		.byte	0
- 858 0017 00       		.byte	0
- 859 0018 03       		.uleb128 0x3
- 860 0019 24       		.uleb128 0x24
- 861 001a 00       		.byte	0
- 862 001b 0B       		.uleb128 0xb
- 863 001c 0B       		.uleb128 0xb
- 864 001d 3E       		.uleb128 0x3e
- 865 001e 0B       		.uleb128 0xb
- 866 001f 03       		.uleb128 0x3
- 867 0020 0E       		.uleb128 0xe
- 868 0021 00       		.byte	0
- 869 0022 00       		.byte	0
- 870 0023 04       		.uleb128 0x4
- 871 0024 01       		.uleb128 0x1
- 872 0025 01       		.byte	0x1
- 873 0026 49       		.uleb128 0x49
+ 780 033a 5C01     		.2byte	0x15c
+ 781 033c 15       		.byte	0x15
+ 782 033d 88000000 		.4byte	0x88
+ 783 0341 1C       		.byte	0x1c
+ 784 0342 01       		.uleb128 0x1
+ 785 0343 05010000 		.4byte	.LASF33
+ 786 0347 04       		.byte	0x4
+ 787 0348 5D01     		.2byte	0x15d
+ 788 034a 15       		.byte	0x15
+ 789 034b 6B000000 		.4byte	0x6b
+ 790 034f 20       		.byte	0x20
+ 791 0350 01       		.uleb128 0x1
+ 792 0351 F9040000 		.4byte	.LASF34
+ 793 0355 04       		.byte	0x4
+ 794 0356 5E01     		.2byte	0x15e
+ 795 0358 15       		.byte	0x15
+ 796 0359 6B000000 		.4byte	0x6b
+ 797 035d 22       		.byte	0x22
+ 798 035e 01       		.uleb128 0x1
+ 799 035f 4C050000 		.4byte	.LASF35
+ 800 0363 04       		.byte	0x4
+ 801 0364 5F01     		.2byte	0x15f
+ 802 0366 15       		.byte	0x15
+ 803 0367 88000000 		.4byte	0x88
+ 804 036b 24       		.byte	0x24
+ 805 036c 01       		.uleb128 0x1
+ 806 036d A2050000 		.4byte	.LASF36
+ 807 0371 04       		.byte	0x4
+ 808 0372 6001     		.2byte	0x160
+ 809 0374 1A       		.byte	0x1a
+ 810 0375 8B010000 		.4byte	0x18b
+ 811 0379 28       		.byte	0x28
+ 812 037a 01       		.uleb128 0x1
+ 813 037b 65000000 		.4byte	.LASF37
+ 814 037f 04       		.byte	0x4
+ 815 0380 6101     		.2byte	0x161
+ 816 0382 15       		.byte	0x15
+ 817 0383 88000000 		.4byte	0x88
+ 818 0387 34       		.byte	0x34
+ 819 0388 01       		.uleb128 0x1
+ 820 0389 0B040000 		.4byte	.LASF38
+ 821 038d 04       		.byte	0x4
+ 822 038e 6201     		.2byte	0x162
+ 823 0390 15       		.byte	0x15
+ 824 0391 88000000 		.4byte	0x88
+ 825 0395 38       		.byte	0x38
+ 826 0396 01       		.uleb128 0x1
+ 827 0397 D8000000 		.4byte	.LASF39
+ 828 039b 04       		.byte	0x4
+ 829 039c 6301     		.2byte	0x163
+ 830 039e 15       		.byte	0x15
+ 831 039f 88000000 		.4byte	0x88
+ 832 03a3 3C       		.byte	0x3c
+ 833 03a4 00       		.byte	0
+ 834 03a5 09       		.uleb128 0x9
+ 835 03a6 B4010000 		.4byte	.LASF40
+ 836 03aa 04       		.byte	0x4
 ARM GAS  build/obj/main.s 			page 17
 
 
- 874 0027 13       		.uleb128 0x13
- 875 0028 01       		.uleb128 0x1
- 876 0029 13       		.uleb128 0x13
- 877 002a 00       		.byte	0
- 878 002b 00       		.byte	0
- 879 002c 05       		.uleb128 0x5
- 880 002d 21       		.uleb128 0x21
- 881 002e 00       		.byte	0
- 882 002f 49       		.uleb128 0x49
- 883 0030 13       		.uleb128 0x13
- 884 0031 2F       		.uleb128 0x2f
- 885 0032 0B       		.uleb128 0xb
- 886 0033 00       		.byte	0
- 887 0034 00       		.byte	0
- 888 0035 06       		.uleb128 0x6
- 889 0036 26       		.uleb128 0x26
- 890 0037 00       		.byte	0
- 891 0038 49       		.uleb128 0x49
- 892 0039 13       		.uleb128 0x13
- 893 003a 00       		.byte	0
- 894 003b 00       		.byte	0
- 895 003c 07       		.uleb128 0x7
- 896 003d 16       		.uleb128 0x16
- 897 003e 00       		.byte	0
- 898 003f 03       		.uleb128 0x3
- 899 0040 0E       		.uleb128 0xe
- 900 0041 3A       		.uleb128 0x3a
- 901 0042 0B       		.uleb128 0xb
- 902 0043 3B       		.uleb128 0x3b
- 903 0044 0B       		.uleb128 0xb
- 904 0045 39       		.uleb128 0x39
- 905 0046 0B       		.uleb128 0xb
- 906 0047 49       		.uleb128 0x49
- 907 0048 13       		.uleb128 0x13
- 908 0049 00       		.byte	0
- 909 004a 00       		.byte	0
- 910 004b 08       		.uleb128 0x8
- 911 004c 16       		.uleb128 0x16
- 912 004d 00       		.byte	0
- 913 004e 03       		.uleb128 0x3
- 914 004f 0E       		.uleb128 0xe
- 915 0050 3A       		.uleb128 0x3a
- 916 0051 0B       		.uleb128 0xb
- 917 0052 3B       		.uleb128 0x3b
- 918 0053 05       		.uleb128 0x5
- 919 0054 39       		.uleb128 0x39
- 920 0055 21       		.uleb128 0x21
- 921 0056 03       		.sleb128 3
- 922 0057 49       		.uleb128 0x49
- 923 0058 13       		.uleb128 0x13
- 924 0059 00       		.byte	0
- 925 005a 00       		.byte	0
- 926 005b 09       		.uleb128 0x9
- 927 005c 13       		.uleb128 0x13
- 928 005d 01       		.byte	0x1
- 929 005e 0B       		.uleb128 0xb
- 930 005f 0B       		.uleb128 0xb
+ 837 03ab 6401     		.2byte	0x164
+ 838 03ad 59020000 		.4byte	0x259
+ 839 03b1 0A       		.uleb128 0xa
+ 840 03b2 58       		.byte	0x58
+ 841 03b3 05       		.byte	0x5
+ 842 03b4 C802     		.2byte	0x2c8
+ 843 03b6 89050000 		.4byte	0x589
+ 844 03ba 01       		.uleb128 0x1
+ 845 03bb 7E030000 		.4byte	.LASF41
+ 846 03bf 05       		.byte	0x5
+ 847 03c0 CA02     		.2byte	0x2ca
+ 848 03c2 14       		.byte	0x14
+ 849 03c3 4E000000 		.4byte	0x4e
+ 850 03c7 00       		.byte	0
+ 851 03c8 01       		.uleb128 0x1
+ 852 03c9 D9010000 		.4byte	.LASF13
+ 853 03cd 05       		.byte	0x5
+ 854 03ce CB02     		.2byte	0x2cb
+ 855 03d0 1A       		.byte	0x1a
+ 856 03d1 1F010000 		.4byte	0x11f
+ 857 03d5 01       		.byte	0x1
+ 858 03d6 01       		.uleb128 0x1
+ 859 03d7 00000000 		.4byte	.LASF42
+ 860 03db 05       		.byte	0x5
+ 861 03dc CC02     		.2byte	0x2cc
+ 862 03de 15       		.byte	0x15
+ 863 03df 88000000 		.4byte	0x88
+ 864 03e3 04       		.byte	0x4
+ 865 03e4 01       		.uleb128 0x1
+ 866 03e5 91020000 		.4byte	.LASF43
+ 867 03e9 05       		.byte	0x5
+ 868 03ea CD02     		.2byte	0x2cd
+ 869 03ec 15       		.byte	0x15
+ 870 03ed 88000000 		.4byte	0x88
+ 871 03f1 08       		.byte	0x8
+ 872 03f2 01       		.uleb128 0x1
+ 873 03f3 FF010000 		.4byte	.LASF44
+ 874 03f7 05       		.byte	0x5
+ 875 03f8 CE02     		.2byte	0x2ce
+ 876 03fa 15       		.byte	0x15
+ 877 03fb 88000000 		.4byte	0x88
+ 878 03ff 0C       		.byte	0xc
+ 879 0400 01       		.uleb128 0x1
+ 880 0401 6C060000 		.4byte	.LASF45
+ 881 0405 05       		.byte	0x5
+ 882 0406 CF02     		.2byte	0x2cf
+ 883 0408 1B       		.byte	0x1b
+ 884 0409 8D000000 		.4byte	0x8d
+ 885 040d 10       		.byte	0x10
+ 886 040e 01       		.uleb128 0x1
+ 887 040f 7D050000 		.4byte	.LASF46
+ 888 0413 05       		.byte	0x5
+ 889 0414 D002     		.2byte	0x2d0
+ 890 0416 15       		.byte	0x15
+ 891 0417 6B000000 		.4byte	0x6b
+ 892 041b 14       		.byte	0x14
+ 893 041c 01       		.uleb128 0x1
 ARM GAS  build/obj/main.s 			page 18
 
 
- 931 0060 3A       		.uleb128 0x3a
- 932 0061 0B       		.uleb128 0xb
- 933 0062 3B       		.uleb128 0x3b
- 934 0063 05       		.uleb128 0x5
- 935 0064 39       		.uleb128 0x39
- 936 0065 21       		.uleb128 0x21
- 937 0066 09       		.sleb128 9
- 938 0067 01       		.uleb128 0x1
- 939 0068 13       		.uleb128 0x13
- 940 0069 00       		.byte	0
- 941 006a 00       		.byte	0
- 942 006b 0A       		.uleb128 0xa
- 943 006c 28       		.uleb128 0x28
- 944 006d 00       		.byte	0
- 945 006e 03       		.uleb128 0x3
- 946 006f 0E       		.uleb128 0xe
- 947 0070 1C       		.uleb128 0x1c
- 948 0071 0B       		.uleb128 0xb
- 949 0072 00       		.byte	0
- 950 0073 00       		.byte	0
- 951 0074 0B       		.uleb128 0xb
- 952 0075 05       		.uleb128 0x5
- 953 0076 00       		.byte	0
- 954 0077 49       		.uleb128 0x49
- 955 0078 13       		.uleb128 0x13
- 956 0079 00       		.byte	0
- 957 007a 00       		.byte	0
- 958 007b 0C       		.uleb128 0xc
- 959 007c 2E       		.uleb128 0x2e
- 960 007d 00       		.byte	0
- 961 007e 3F       		.uleb128 0x3f
- 962 007f 19       		.uleb128 0x19
- 963 0080 03       		.uleb128 0x3
- 964 0081 0E       		.uleb128 0xe
- 965 0082 3A       		.uleb128 0x3a
- 966 0083 21       		.uleb128 0x21
- 967 0084 06       		.sleb128 6
- 968 0085 3B       		.uleb128 0x3b
- 969 0086 0B       		.uleb128 0xb
- 970 0087 39       		.uleb128 0x39
- 971 0088 21       		.uleb128 0x21
- 972 0089 06       		.sleb128 6
- 973 008a 27       		.uleb128 0x27
- 974 008b 19       		.uleb128 0x19
- 975 008c 3C       		.uleb128 0x3c
- 976 008d 19       		.uleb128 0x19
- 977 008e 00       		.byte	0
- 978 008f 00       		.byte	0
- 979 0090 0D       		.uleb128 0xd
- 980 0091 11       		.uleb128 0x11
- 981 0092 01       		.byte	0x1
- 982 0093 25       		.uleb128 0x25
- 983 0094 0E       		.uleb128 0xe
- 984 0095 13       		.uleb128 0x13
- 985 0096 0B       		.uleb128 0xb
- 986 0097 03       		.uleb128 0x3
- 987 0098 0E       		.uleb128 0xe
+ 894 041d F4000000 		.4byte	.LASF47
+ 895 0421 05       		.byte	0x5
+ 896 0422 D102     		.2byte	0x2d1
+ 897 0424 14       		.byte	0x14
+ 898 0425 4E000000 		.4byte	0x4e
+ 899 0429 16       		.byte	0x16
+ 900 042a 01       		.uleb128 0x1
+ 901 042b E3010000 		.4byte	.LASF15
+ 902 042f 05       		.byte	0x5
+ 903 0430 D202     		.2byte	0x2d2
+ 904 0432 1A       		.byte	0x1a
+ 905 0433 CD000000 		.4byte	0xcd
+ 906 0437 17       		.byte	0x17
+ 907 0438 01       		.uleb128 0x1
+ 908 0439 D9030000 		.4byte	.LASF48
+ 909 043d 05       		.byte	0x5
+ 910 043e D302     		.2byte	0x2d3
+ 911 0440 14       		.byte	0x14
+ 912 0441 4E000000 		.4byte	0x4e
+ 913 0445 18       		.byte	0x18
+ 914 0446 01       		.uleb128 0x1
+ 915 0447 73050000 		.4byte	.LASF17
+ 916 044b 05       		.byte	0x5
+ 917 044c D402     		.2byte	0x2d4
+ 918 044e 1A       		.byte	0x1a
+ 919 044f 24010000 		.4byte	0x124
+ 920 0453 19       		.byte	0x19
+ 921 0454 01       		.uleb128 0x1
+ 922 0455 25020000 		.4byte	.LASF49
+ 923 0459 05       		.byte	0x5
+ 924 045a D502     		.2byte	0x2d5
+ 925 045c 15       		.byte	0x15
+ 926 045d 6B000000 		.4byte	0x6b
+ 927 0461 1C       		.byte	0x1c
+ 928 0462 01       		.uleb128 0x1
+ 929 0463 D3050000 		.4byte	.LASF50
+ 930 0467 05       		.byte	0x5
+ 931 0468 D602     		.2byte	0x2d6
+ 932 046a 14       		.byte	0x14
+ 933 046b 4E000000 		.4byte	0x4e
+ 934 046f 1E       		.byte	0x1e
+ 935 0470 01       		.uleb128 0x1
+ 936 0471 1B060000 		.4byte	.LASF51
+ 937 0475 05       		.byte	0x5
+ 938 0476 D702     		.2byte	0x2d7
+ 939 0478 14       		.byte	0x14
+ 940 0479 4E000000 		.4byte	0x4e
+ 941 047d 1F       		.byte	0x1f
+ 942 047e 01       		.uleb128 0x1
+ 943 047f 8D030000 		.4byte	.LASF52
+ 944 0483 05       		.byte	0x5
+ 945 0484 D802     		.2byte	0x2d8
+ 946 0486 15       		.byte	0x15
+ 947 0487 88000000 		.4byte	0x88
+ 948 048b 20       		.byte	0x20
+ 949 048c 01       		.uleb128 0x1
+ 950 048d AC050000 		.4byte	.LASF53
 ARM GAS  build/obj/main.s 			page 19
 
 
- 988 0099 1B       		.uleb128 0x1b
- 989 009a 0E       		.uleb128 0xe
- 990 009b 55       		.uleb128 0x55
- 991 009c 17       		.uleb128 0x17
- 992 009d 11       		.uleb128 0x11
- 993 009e 01       		.uleb128 0x1
- 994 009f 10       		.uleb128 0x10
- 995 00a0 17       		.uleb128 0x17
- 996 00a1 00       		.byte	0
- 997 00a2 00       		.byte	0
- 998 00a3 0E       		.uleb128 0xe
- 999 00a4 24       		.uleb128 0x24
- 1000 00a5 00       		.byte	0
- 1001 00a6 0B       		.uleb128 0xb
- 1002 00a7 0B       		.uleb128 0xb
- 1003 00a8 3E       		.uleb128 0x3e
- 1004 00a9 0B       		.uleb128 0xb
- 1005 00aa 03       		.uleb128 0x3
- 1006 00ab 08       		.uleb128 0x8
- 1007 00ac 00       		.byte	0
- 1008 00ad 00       		.byte	0
- 1009 00ae 0F       		.uleb128 0xf
- 1010 00af 13       		.uleb128 0x13
- 1011 00b0 01       		.byte	0x1
- 1012 00b1 0B       		.uleb128 0xb
- 1013 00b2 05       		.uleb128 0x5
- 1014 00b3 3A       		.uleb128 0x3a
- 1015 00b4 0B       		.uleb128 0xb
- 1016 00b5 3B       		.uleb128 0x3b
- 1017 00b6 05       		.uleb128 0x5
- 1018 00b7 39       		.uleb128 0x39
- 1019 00b8 0B       		.uleb128 0xb
- 1020 00b9 01       		.uleb128 0x1
- 1021 00ba 13       		.uleb128 0x13
- 1022 00bb 00       		.byte	0
- 1023 00bc 00       		.byte	0
- 1024 00bd 10       		.uleb128 0x10
- 1025 00be 04       		.uleb128 0x4
- 1026 00bf 01       		.byte	0x1
- 1027 00c0 3E       		.uleb128 0x3e
- 1028 00c1 0B       		.uleb128 0xb
- 1029 00c2 0B       		.uleb128 0xb
- 1030 00c3 0B       		.uleb128 0xb
- 1031 00c4 49       		.uleb128 0x49
- 1032 00c5 13       		.uleb128 0x13
- 1033 00c6 3A       		.uleb128 0x3a
- 1034 00c7 0B       		.uleb128 0xb
- 1035 00c8 3B       		.uleb128 0x3b
- 1036 00c9 0B       		.uleb128 0xb
- 1037 00ca 39       		.uleb128 0x39
- 1038 00cb 0B       		.uleb128 0xb
- 1039 00cc 01       		.uleb128 0x1
- 1040 00cd 13       		.uleb128 0x13
- 1041 00ce 00       		.byte	0
- 1042 00cf 00       		.byte	0
- 1043 00d0 11       		.uleb128 0x11
- 1044 00d1 2E       		.uleb128 0x2e
+ 951 0491 05       		.byte	0x5
+ 952 0492 D902     		.2byte	0x2d9
+ 953 0494 15       		.byte	0x15
+ 954 0495 88000000 		.4byte	0x88
+ 955 0499 24       		.byte	0x24
+ 956 049a 01       		.uleb128 0x1
+ 957 049b 6E020000 		.4byte	.LASF54
+ 958 049f 05       		.byte	0x5
+ 959 04a0 DA02     		.2byte	0x2da
+ 960 04a2 1B       		.byte	0x1b
+ 961 04a3 8D000000 		.4byte	0x8d
+ 962 04a7 28       		.byte	0x28
+ 963 04a8 01       		.uleb128 0x1
+ 964 04a9 F5010000 		.4byte	.LASF25
+ 965 04ad 05       		.byte	0x5
+ 966 04ae DB02     		.2byte	0x2db
+ 967 04b0 1A       		.byte	0x1a
+ 968 04b1 6C010000 		.4byte	0x16c
+ 969 04b5 2C       		.byte	0x2c
+ 970 04b6 01       		.uleb128 0x1
+ 971 04b7 A3010000 		.4byte	.LASF55
+ 972 04bb 05       		.byte	0x5
+ 973 04bc DC02     		.2byte	0x2dc
+ 974 04be 15       		.byte	0x15
+ 975 04bf 6B000000 		.4byte	0x6b
+ 976 04c3 30       		.byte	0x30
+ 977 04c4 01       		.uleb128 0x1
+ 978 04c5 8E050000 		.4byte	.LASF27
+ 979 04c9 05       		.byte	0x5
+ 980 04ca DD02     		.2byte	0x2dd
+ 981 04cc 1A       		.byte	0x1a
+ 982 04cd F1000000 		.4byte	0xf1
+ 983 04d1 32       		.byte	0x32
+ 984 04d2 01       		.uleb128 0x1
+ 985 04d3 14050000 		.4byte	.LASF56
+ 986 04d7 05       		.byte	0x5
+ 987 04d8 DE02     		.2byte	0x2de
+ 988 04da 15       		.byte	0x15
+ 989 04db 88000000 		.4byte	0x88
+ 990 04df 34       		.byte	0x34
+ 991 04e0 01       		.uleb128 0x1
+ 992 04e1 44000000 		.4byte	.LASF57
+ 993 04e5 05       		.byte	0x5
+ 994 04e6 DF02     		.2byte	0x2df
+ 995 04e8 15       		.byte	0x15
+ 996 04e9 88000000 		.4byte	0x88
+ 997 04ed 38       		.byte	0x38
+ 998 04ee 01       		.uleb128 0x1
+ 999 04ef E8040000 		.4byte	.LASF58
+ 1000 04f3 05       		.byte	0x5
+ 1001 04f4 E002     		.2byte	0x2e0
+ 1002 04f6 14       		.byte	0x14
+ 1003 04f7 4E000000 		.4byte	0x4e
+ 1004 04fb 3C       		.byte	0x3c
+ 1005 04fc 01       		.uleb128 0x1
+ 1006 04fd 98050000 		.4byte	.LASF29
+ 1007 0501 05       		.byte	0x5
 ARM GAS  build/obj/main.s 			page 20
 
 
- 1045 00d2 01       		.byte	0x1
- 1046 00d3 3F       		.uleb128 0x3f
- 1047 00d4 19       		.uleb128 0x19
- 1048 00d5 03       		.uleb128 0x3
- 1049 00d6 0E       		.uleb128 0xe
- 1050 00d7 3A       		.uleb128 0x3a
- 1051 00d8 0B       		.uleb128 0xb
- 1052 00d9 3B       		.uleb128 0x3b
- 1053 00da 0B       		.uleb128 0xb
- 1054 00db 39       		.uleb128 0x39
- 1055 00dc 0B       		.uleb128 0xb
- 1056 00dd 27       		.uleb128 0x27
- 1057 00de 19       		.uleb128 0x19
- 1058 00df 3C       		.uleb128 0x3c
- 1059 00e0 19       		.uleb128 0x19
- 1060 00e1 01       		.uleb128 0x1
- 1061 00e2 13       		.uleb128 0x13
- 1062 00e3 00       		.byte	0
- 1063 00e4 00       		.byte	0
- 1064 00e5 12       		.uleb128 0x12
- 1065 00e6 2E       		.uleb128 0x2e
- 1066 00e7 01       		.byte	0x1
- 1067 00e8 3F       		.uleb128 0x3f
- 1068 00e9 19       		.uleb128 0x19
- 1069 00ea 03       		.uleb128 0x3
- 1070 00eb 0E       		.uleb128 0xe
- 1071 00ec 3A       		.uleb128 0x3a
- 1072 00ed 0B       		.uleb128 0xb
- 1073 00ee 3B       		.uleb128 0x3b
- 1074 00ef 0B       		.uleb128 0xb
- 1075 00f0 39       		.uleb128 0x39
- 1076 00f1 0B       		.uleb128 0xb
- 1077 00f2 27       		.uleb128 0x27
- 1078 00f3 19       		.uleb128 0x19
- 1079 00f4 49       		.uleb128 0x49
- 1080 00f5 13       		.uleb128 0x13
- 1081 00f6 3C       		.uleb128 0x3c
- 1082 00f7 19       		.uleb128 0x19
- 1083 00f8 01       		.uleb128 0x1
- 1084 00f9 13       		.uleb128 0x13
- 1085 00fa 00       		.byte	0
- 1086 00fb 00       		.byte	0
- 1087 00fc 13       		.uleb128 0x13
- 1088 00fd 2E       		.uleb128 0x2e
- 1089 00fe 00       		.byte	0
- 1090 00ff 3F       		.uleb128 0x3f
- 1091 0100 19       		.uleb128 0x19
- 1092 0101 03       		.uleb128 0x3
- 1093 0102 0E       		.uleb128 0xe
- 1094 0103 3A       		.uleb128 0x3a
- 1095 0104 0B       		.uleb128 0xb
- 1096 0105 3B       		.uleb128 0x3b
- 1097 0106 0B       		.uleb128 0xb
- 1098 0107 39       		.uleb128 0x39
- 1099 0108 0B       		.uleb128 0xb
- 1100 0109 27       		.uleb128 0x27
- 1101 010a 19       		.uleb128 0x19
+ 1008 0502 E102     		.2byte	0x2e1
+ 1009 0504 1A       		.byte	0x1a
+ 1010 0505 29010000 		.4byte	0x129
+ 1011 0509 3D       		.byte	0x3d
+ 1012 050a 01       		.uleb128 0x1
+ 1013 050b 4B030000 		.4byte	.LASF59
+ 1014 050f 05       		.byte	0x5
+ 1015 0510 E202     		.2byte	0x2e2
+ 1016 0512 14       		.byte	0x14
+ 1017 0513 4E000000 		.4byte	0x4e
+ 1018 0517 40       		.byte	0x40
+ 1019 0518 01       		.uleb128 0x1
+ 1020 0519 1B020000 		.4byte	.LASF31
+ 1021 051d 05       		.byte	0x5
+ 1022 051e E302     		.2byte	0x2e3
+ 1023 0520 1A       		.byte	0x1a
+ 1024 0521 38010000 		.4byte	0x138
+ 1025 0525 41       		.byte	0x41
+ 1026 0526 01       		.uleb128 0x1
+ 1027 0527 98060000 		.4byte	.LASF60
+ 1028 052b 05       		.byte	0x5
+ 1029 052c E402     		.2byte	0x2e4
+ 1030 052e 15       		.byte	0x15
+ 1031 052f 88000000 		.4byte	0x88
+ 1032 0533 44       		.byte	0x44
+ 1033 0534 01       		.uleb128 0x1
+ 1034 0535 5D030000 		.4byte	.LASF61
+ 1035 0539 05       		.byte	0x5
+ 1036 053a E502     		.2byte	0x2e5
+ 1037 053c 15       		.byte	0x15
+ 1038 053d 88000000 		.4byte	0x88
+ 1039 0541 48       		.byte	0x48
+ 1040 0542 01       		.uleb128 0x1
+ 1041 0543 C1050000 		.4byte	.LASF62
+ 1042 0547 05       		.byte	0x5
+ 1043 0548 E602     		.2byte	0x2e6
+ 1044 054a 14       		.byte	0x14
+ 1045 054b 4E000000 		.4byte	0x4e
+ 1046 054f 4C       		.byte	0x4c
+ 1047 0550 01       		.uleb128 0x1
+ 1048 0551 A2050000 		.4byte	.LASF36
+ 1049 0555 05       		.byte	0x5
+ 1050 0556 E702     		.2byte	0x2e7
+ 1051 0558 1A       		.byte	0x1a
+ 1052 0559 33010000 		.4byte	0x133
+ 1053 055d 4D       		.byte	0x4d
+ 1054 055e 01       		.uleb128 0x1
+ 1055 055f B2020000 		.4byte	.LASF63
+ 1056 0563 05       		.byte	0x5
+ 1057 0564 E802     		.2byte	0x2e8
+ 1058 0566 1A       		.byte	0x1a
+ 1059 0567 53000000 		.4byte	0x53
+ 1060 056b 50       		.byte	0x50
+ 1061 056c 01       		.uleb128 0x1
+ 1062 056d 39020000 		.4byte	.LASF64
+ 1063 0571 05       		.byte	0x5
+ 1064 0572 E902     		.2byte	0x2e9
 ARM GAS  build/obj/main.s 			page 21
 
 
- 1102 010b 49       		.uleb128 0x49
- 1103 010c 13       		.uleb128 0x13
- 1104 010d 11       		.uleb128 0x11
- 1105 010e 01       		.uleb128 0x1
- 1106 010f 12       		.uleb128 0x12
- 1107 0110 06       		.uleb128 0x6
- 1108 0111 40       		.uleb128 0x40
- 1109 0112 18       		.uleb128 0x18
- 1110 0113 7C       		.uleb128 0x7c
- 1111 0114 19       		.uleb128 0x19
- 1112 0115 00       		.byte	0
- 1113 0116 00       		.byte	0
- 1114 0117 14       		.uleb128 0x14
- 1115 0118 2E       		.uleb128 0x2e
- 1116 0119 00       		.byte	0
- 1117 011a 03       		.uleb128 0x3
- 1118 011b 0E       		.uleb128 0xe
- 1119 011c 3A       		.uleb128 0x3a
- 1120 011d 0B       		.uleb128 0xb
- 1121 011e 3B       		.uleb128 0x3b
- 1122 011f 0B       		.uleb128 0xb
- 1123 0120 39       		.uleb128 0x39
- 1124 0121 0B       		.uleb128 0xb
- 1125 0122 27       		.uleb128 0x27
- 1126 0123 19       		.uleb128 0x19
- 1127 0124 11       		.uleb128 0x11
- 1128 0125 01       		.uleb128 0x1
- 1129 0126 12       		.uleb128 0x12
- 1130 0127 06       		.uleb128 0x6
- 1131 0128 40       		.uleb128 0x40
- 1132 0129 18       		.uleb128 0x18
- 1133 012a 7C       		.uleb128 0x7c
- 1134 012b 19       		.uleb128 0x19
- 1135 012c 00       		.byte	0
- 1136 012d 00       		.byte	0
- 1137 012e 00       		.byte	0
- 1138              		.section	.debug_aranges,"",%progbits
- 1139 0000 24000000 		.4byte	0x24
- 1140 0004 0200     		.2byte	0x2
- 1141 0006 00000000 		.4byte	.Ldebug_info0
- 1142 000a 04       		.byte	0x4
- 1143 000b 00       		.byte	0
- 1144 000c 0000     		.2byte	0
- 1145 000e 0000     		.2byte	0
- 1146 0010 00000000 		.4byte	.LFB88
- 1147 0014 A0000000 		.4byte	.LFE88-.LFB88
- 1148 0018 00000000 		.4byte	.LFB89
- 1149 001c 3C000000 		.4byte	.LFE89-.LFB89
- 1150 0020 00000000 		.4byte	0
- 1151 0024 00000000 		.4byte	0
- 1152              		.section	.debug_rnglists,"",%progbits
- 1153              	.Ldebug_ranges0:
- 1154 0000 16000000 		.4byte	.Ldebug_ranges3-.Ldebug_ranges2
- 1155              	.Ldebug_ranges2:
- 1156 0004 0500     		.2byte	0x5
- 1157 0006 04       		.byte	0x4
- 1158 0007 00       		.byte	0
+ 1065 0574 1A       		.byte	0x1a
+ 1066 0575 2E010000 		.4byte	0x12e
+ 1067 0579 51       		.byte	0x51
+ 1068 057a 01       		.uleb128 0x1
+ 1069 057b 5B020000 		.4byte	.LASF65
+ 1070 057f 05       		.byte	0x5
+ 1071 0580 EA02     		.2byte	0x2ea
+ 1072 0582 1A       		.byte	0x1a
+ 1073 0583 53000000 		.4byte	0x53
+ 1074 0587 54       		.byte	0x54
+ 1075 0588 00       		.byte	0
+ 1076 0589 09       		.uleb128 0x9
+ 1077 058a 1A000000 		.4byte	.LASF66
+ 1078 058e 05       		.byte	0x5
+ 1079 058f EB02     		.2byte	0x2eb
+ 1080 0591 B1030000 		.4byte	0x3b1
+ 1081 0595 0A       		.uleb128 0xa
+ 1082 0596 80       		.byte	0x80
+ 1083 0597 06       		.byte	0x6
+ 1084 0598 5101     		.2byte	0x151
+ 1085 059a 71060000 		.4byte	0x671
+ 1086 059e 01       		.uleb128 0x1
+ 1087 059f 8C040000 		.4byte	.LASF67
+ 1088 05a3 06       		.byte	0x6
+ 1089 05a4 5301     		.2byte	0x153
+ 1090 05a6 15       		.byte	0x15
+ 1091 05a7 88000000 		.4byte	0x88
+ 1092 05ab 00       		.byte	0
+ 1093 05ac 01       		.uleb128 0x1
+ 1094 05ad 0F020000 		.4byte	.LASF68
+ 1095 05b1 06       		.byte	0x6
+ 1096 05b2 5401     		.2byte	0x154
+ 1097 05b4 15       		.byte	0x15
+ 1098 05b5 88000000 		.4byte	0x88
+ 1099 05b9 04       		.byte	0x4
+ 1100 05ba 01       		.uleb128 0x1
+ 1101 05bb 59040000 		.4byte	.LASF69
+ 1102 05bf 06       		.byte	0x6
+ 1103 05c0 5501     		.2byte	0x155
+ 1104 05c2 15       		.byte	0x15
+ 1105 05c3 88000000 		.4byte	0x88
+ 1106 05c7 08       		.byte	0x8
+ 1107 05c8 01       		.uleb128 0x1
+ 1108 05c9 2F060000 		.4byte	.LASF70
+ 1109 05cd 06       		.byte	0x6
+ 1110 05ce 5601     		.2byte	0x156
+ 1111 05d0 15       		.byte	0x15
+ 1112 05d1 88000000 		.4byte	0x88
+ 1113 05d5 0C       		.byte	0xc
+ 1114 05d6 01       		.uleb128 0x1
+ 1115 05d7 75030000 		.4byte	.LASF71
+ 1116 05db 06       		.byte	0x6
+ 1117 05dc 5701     		.2byte	0x157
+ 1118 05de 15       		.byte	0x15
+ 1119 05df 88000000 		.4byte	0x88
+ 1120 05e3 10       		.byte	0x10
+ 1121 05e4 01       		.uleb128 0x1
 ARM GAS  build/obj/main.s 			page 22
 
 
- 1159 0008 00000000 		.4byte	0
- 1160              	.LLRL0:
- 1161 000c 07       		.byte	0x7
- 1162 000d 00000000 		.4byte	.LFB88
- 1163 0011 A001     		.uleb128 .LFE88-.LFB88
- 1164 0013 07       		.byte	0x7
- 1165 0014 00000000 		.4byte	.LFB89
- 1166 0018 3C       		.uleb128 .LFE89-.LFB89
- 1167 0019 00       		.byte	0
- 1168              	.Ldebug_ranges3:
- 1169              		.section	.debug_line,"",%progbits
- 1170              	.Ldebug_line0:
- 1171 0000 21010000 		.section	.debug_str,"MS",%progbits,1
- 1171      0300A100 
- 1171      00000201 
- 1171      FB0E0D00 
- 1171      01010101 
- 1172              	.LASF14:
- 1173 0000 4F534343 		.ascii	"OSCCTRL_INTENCLR\000"
- 1173      54524C5F 
- 1173      494E5445 
- 1173      4E434C52 
- 1173      00
- 1174              	.LASF8:
- 1175 0011 75696E74 		.ascii	"uint32_t\000"
- 1175      33325F74 
- 1175      00
- 1176              	.LASF45:
- 1177 001a 6F736363 		.ascii	"oscctrl_registers_t\000"
- 1177      74726C5F 
- 1177      72656769 
- 1177      73746572 
- 1177      735F7400 
- 1178              	.LASF61:
- 1179 002e 47524F55 		.ascii	"GROUP\000"
- 1179      5000
- 1180              	.LASF33:
- 1181 0034 4F534343 		.ascii	"OSCCTRL_DFLLMUL\000"
- 1181      54524C5F 
- 1181      44464C4C 
- 1181      4D554C00 
- 1182              	.LASF53:
- 1183 0044 504F5254 		.ascii	"PORT_OUTTGL\000"
- 1183      5F4F5554 
- 1183      54474C00 
- 1184              	.LASF1:
- 1185 0050 73686F72 		.ascii	"short int\000"
- 1185      7420696E 
- 1185      7400
- 1186              	.LASF68:
- 1187 005a 53595354 		.ascii	"SYSTICK_TimerInitialize\000"
- 1187      49434B5F 
- 1187      54696D65 
- 1187      72496E69 
- 1187      7469616C 
- 1188              	.LASF66:
- 1189 0072 504C4346 		.ascii	"PLCFG_PLSEL\000"
+ 1122 05e5 3F030000 		.4byte	.LASF72
+ 1123 05e9 06       		.byte	0x6
+ 1124 05ea 5801     		.2byte	0x158
+ 1125 05ec 15       		.byte	0x15
+ 1126 05ed 88000000 		.4byte	0x88
+ 1127 05f1 14       		.byte	0x14
+ 1128 05f2 01       		.uleb128 0x1
+ 1129 05f3 08050000 		.4byte	.LASF73
+ 1130 05f7 06       		.byte	0x6
+ 1131 05f8 5901     		.2byte	0x159
+ 1132 05fa 15       		.byte	0x15
+ 1133 05fb 88000000 		.4byte	0x88
+ 1134 05ff 18       		.byte	0x18
+ 1135 0600 01       		.uleb128 0x1
+ 1136 0601 54000000 		.4byte	.LASF74
+ 1137 0605 06       		.byte	0x6
+ 1138 0606 5A01     		.2byte	0x15a
+ 1139 0608 15       		.byte	0x15
+ 1140 0609 88000000 		.4byte	0x88
+ 1141 060d 1C       		.byte	0x1c
+ 1142 060e 01       		.uleb128 0x1
+ 1143 060f 2E050000 		.4byte	.LASF75
+ 1144 0613 06       		.byte	0x6
+ 1145 0614 5B01     		.2byte	0x15b
+ 1146 0616 1B       		.byte	0x1b
+ 1147 0617 8D000000 		.4byte	0x8d
+ 1148 061b 20       		.byte	0x20
+ 1149 061c 01       		.uleb128 0x1
+ 1150 061d 24050000 		.4byte	.LASF76
+ 1151 0621 06       		.byte	0x6
+ 1152 0622 5C01     		.2byte	0x15c
+ 1153 0624 15       		.byte	0x15
+ 1154 0625 88000000 		.4byte	0x88
+ 1155 0629 24       		.byte	0x24
+ 1156 062a 01       		.uleb128 0x1
+ 1157 062b A0030000 		.4byte	.LASF77
+ 1158 062f 06       		.byte	0x6
+ 1159 0630 5D01     		.2byte	0x15d
+ 1160 0632 15       		.byte	0x15
+ 1161 0633 88000000 		.4byte	0x88
+ 1162 0637 28       		.byte	0x28
+ 1163 0638 01       		.uleb128 0x1
+ 1164 0639 4D040000 		.4byte	.LASF78
+ 1165 063d 06       		.byte	0x6
+ 1166 063e 5E01     		.2byte	0x15e
+ 1167 0640 15       		.byte	0x15
+ 1168 0641 88000000 		.4byte	0x88
+ 1169 0645 2C       		.byte	0x2c
+ 1170 0646 01       		.uleb128 0x1
+ 1171 0647 36050000 		.4byte	.LASF79
+ 1172 064b 06       		.byte	0x6
+ 1173 064c 5F01     		.2byte	0x15f
+ 1174 064e 14       		.byte	0x14
+ 1175 064f 81060000 		.4byte	0x681
+ 1176 0653 30       		.byte	0x30
+ 1177 0654 01       		.uleb128 0x1
+ 1178 0655 4F020000 		.4byte	.LASF80
 ARM GAS  build/obj/main.s 			page 23
 
 
- 1189      475F504C 
- 1189      53454C00 
- 1190              	.LASF75:
- 1191 007e 6D61696E 		.ascii	"main\000"
- 1191      00
- 1192              	.LASF64:
- 1193 0083 504C4346 		.ascii	"PLCFG_PLSEL0\000"
- 1193      475F504C 
- 1193      53454C30 
- 1193      00
- 1194              	.LASF65:
- 1195 0090 504C4346 		.ascii	"PLCFG_PLSEL2\000"
- 1195      475F504C 
- 1195      53454C32 
- 1195      00
- 1196              	.LASF19:
- 1197 009d 4F534343 		.ascii	"OSCCTRL_CFDPRESC\000"
- 1197      54524C5F 
- 1197      43464450 
- 1197      52455343 
- 1197      00
- 1198              	.LASF72:
- 1199 00ae 2F686F6D 		.ascii	"/home/sebastian/projects/ASM-60\000"
- 1199      652F7365 
- 1199      62617374 
- 1199      69616E2F 
- 1199      70726F6A 
- 1200              	.LASF70:
- 1201 00ce 474E5520 		.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
- 1201      43393920 
- 1201      31332E32 
- 1201      2E312032 
- 1201      30323331 
- 1202 0101 666C6F61 		.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
- 1202      742D6162 
- 1202      693D736F 
- 1202      6674202D 
- 1202      6D617263 
- 1203 0134 6E637469 		.ascii	"nction-sections -fdata-sections\000"
- 1203      6F6E2D73 
- 1203      65637469 
- 1203      6F6E7320 
- 1203      2D666461 
- 1204              	.LASF30:
- 1205 0154 4F534343 		.ascii	"OSCCTRL_DFLLCTRL\000"
- 1205      54524C5F 
- 1205      44464C4C 
- 1205      4354524C 
- 1205      00
- 1206              	.LASF13:
- 1207 0165 52657365 		.ascii	"Reserved1\000"
- 1207      72766564 
- 1207      3100
- 1208              	.LASF20:
- 1209 016f 52657365 		.ascii	"Reserved2\000"
- 1209      72766564 
- 1209      3200
+ 1179 0659 06       		.byte	0x6
+ 1180 065a 6001     		.2byte	0x160
+ 1181 065c 14       		.byte	0x14
+ 1182 065d 96060000 		.4byte	0x696
+ 1183 0661 40       		.byte	0x40
+ 1184 0662 01       		.uleb128 0x1
+ 1185 0663 D9010000 		.4byte	.LASF13
+ 1186 0667 06       		.byte	0x6
+ 1187 0668 6101     		.2byte	0x161
+ 1188 066a 1A       		.byte	0x1a
+ 1189 066b B0060000 		.4byte	0x6b0
+ 1190 066f 60       		.byte	0x60
+ 1191 0670 00       		.byte	0
+ 1192 0671 03       		.uleb128 0x3
+ 1193 0672 4E000000 		.4byte	0x4e
+ 1194 0676 81060000 		.4byte	0x681
+ 1195 067a 04       		.uleb128 0x4
+ 1196 067b A7000000 		.4byte	0xa7
+ 1197 067f 0F       		.byte	0xf
+ 1198 0680 00       		.byte	0
+ 1199 0681 02       		.uleb128 0x2
+ 1200 0682 71060000 		.4byte	0x671
+ 1201 0686 03       		.uleb128 0x3
+ 1202 0687 4E000000 		.4byte	0x4e
+ 1203 068b 96060000 		.4byte	0x696
+ 1204 068f 04       		.uleb128 0x4
+ 1205 0690 A7000000 		.4byte	0xa7
+ 1206 0694 1F       		.byte	0x1f
+ 1207 0695 00       		.byte	0
+ 1208 0696 02       		.uleb128 0x2
+ 1209 0697 86060000 		.4byte	0x686
+ 1210 069b 03       		.uleb128 0x3
+ 1211 069c 53000000 		.4byte	0x53
+ 1212 06a0 AB060000 		.4byte	0x6ab
+ 1213 06a4 04       		.uleb128 0x4
+ 1214 06a5 A7000000 		.4byte	0xa7
+ 1215 06a9 1F       		.byte	0x1f
+ 1216 06aa 00       		.byte	0
+ 1217 06ab 05       		.uleb128 0x5
+ 1218 06ac 9B060000 		.4byte	0x69b
+ 1219 06b0 02       		.uleb128 0x2
+ 1220 06b1 AB060000 		.4byte	0x6ab
+ 1221 06b5 09       		.uleb128 0x9
+ 1222 06b6 F6050000 		.4byte	.LASF81
+ 1223 06ba 06       		.byte	0x6
+ 1224 06bb 6201     		.2byte	0x162
+ 1225 06bd 95050000 		.4byte	0x595
+ 1226 06c1 12       		.uleb128 0x12
+ 1227 06c2 8001     		.2byte	0x180
+ 1228 06c4 06       		.byte	0x6
+ 1229 06c5 6701     		.2byte	0x167
+ 1230 06c7 09       		.byte	0x9
+ 1231 06c8 DB060000 		.4byte	0x6db
+ 1232 06cc 01       		.uleb128 0x1
+ 1233 06cd 6F030000 		.4byte	.LASF82
+ 1234 06d1 06       		.byte	0x6
+ 1235 06d2 6901     		.2byte	0x169
 ARM GAS  build/obj/main.s 			page 24
 
 
- 1210              	.LASF5:
- 1211 0179 75696E74 		.ascii	"uint8_t\000"
- 1211      385F7400 
- 1212              	.LASF29:
- 1213 0181 52657365 		.ascii	"Reserved4\000"
- 1213      72766564 
- 1213      3400
- 1214              	.LASF16:
- 1215 018b 4F534343 		.ascii	"OSCCTRL_INTFLAG\000"
- 1215      54524C5F 
- 1215      494E5446 
- 1215      4C414700 
- 1216              	.LASF47:
- 1217 019b 504F5254 		.ascii	"PORT_DIRCLR\000"
- 1217      5F444952 
- 1217      434C5200 
- 1218              	.LASF37:
- 1219 01a7 52657365 		.ascii	"Reserved7\000"
- 1219      72766564 
- 1219      3700
- 1220              	.LASF23:
- 1221 01b1 4F534343 		.ascii	"OSCCTRL_DFLLULPCTRL\000"
- 1221      54524C5F 
- 1221      44464C4C 
- 1221      554C5043 
- 1221      54524C00 
- 1222              	.LASF43:
- 1223 01c5 52657365 		.ascii	"Reserved9\000"
- 1223      72766564 
- 1223      3900
- 1224              	.LASF59:
- 1225 01cf 504F5254 		.ascii	"PORT_PINCFG\000"
- 1225      5F50494E 
- 1225      43464700 
- 1226              	.LASF44:
- 1227 01db 4F534343 		.ascii	"OSCCTRL_DPLLSTATUS\000"
- 1227      54524C5F 
- 1227      44504C4C 
- 1227      53544154 
- 1227      555300
- 1228              	.LASF28:
- 1229 01ee 4F534343 		.ascii	"OSCCTRL_DFLLULPSYNCBUSY\000"
- 1229      54524C5F 
- 1229      44464C4C 
- 1229      554C5053 
- 1229      594E4342 
- 1230              	.LASF15:
- 1231 0206 4F534343 		.ascii	"OSCCTRL_INTENSET\000"
- 1231      54524C5F 
- 1231      494E5445 
- 1231      4E534554 
- 1231      00
- 1232              	.LASF42:
- 1233 0217 4F534343 		.ascii	"OSCCTRL_DPLLSYNCBUSY\000"
- 1233      54524C5F 
- 1233      44504C4C 
- 1233      53594E43 
+ 1236 06d4 20       		.byte	0x20
+ 1237 06d5 DB060000 		.4byte	0x6db
+ 1238 06d9 00       		.byte	0
+ 1239 06da 00       		.byte	0
+ 1240 06db 03       		.uleb128 0x3
+ 1241 06dc B5060000 		.4byte	0x6b5
+ 1242 06e0 EB060000 		.4byte	0x6eb
+ 1243 06e4 04       		.uleb128 0x4
+ 1244 06e5 A7000000 		.4byte	0xa7
+ 1245 06e9 02       		.byte	0x2
+ 1246 06ea 00       		.byte	0
+ 1247 06eb 09       		.uleb128 0x9
+ 1248 06ec FA030000 		.4byte	.LASF83
+ 1249 06f0 06       		.byte	0x6
+ 1250 06f1 6A01     		.2byte	0x16a
+ 1251 06f3 C1060000 		.4byte	0x6c1
+ 1252 06f7 0A       		.uleb128 0xa
+ 1253 06f8 30       		.byte	0x30
+ 1254 06f9 07       		.byte	0x7
+ 1255 06fa 3701     		.2byte	0x137
+ 1256 06fc 9B070000 		.4byte	0x79b
+ 1257 0700 01       		.uleb128 0x1
+ 1258 0701 0D060000 		.4byte	.LASF84
+ 1259 0705 07       		.byte	0x7
+ 1260 0706 3901     		.2byte	0x139
+ 1261 0708 15       		.byte	0x15
+ 1262 0709 88000000 		.4byte	0x88
+ 1263 070d 00       		.byte	0
+ 1264 070e 01       		.uleb128 0x1
+ 1265 070f EC030000 		.4byte	.LASF85
+ 1266 0713 07       		.byte	0x7
+ 1267 0714 3A01     		.2byte	0x13a
+ 1268 0716 15       		.byte	0x15
+ 1269 0717 88000000 		.4byte	0x88
+ 1270 071b 04       		.byte	0x4
+ 1271 071c 01       		.uleb128 0x1
+ 1272 071d B5040000 		.4byte	.LASF86
+ 1273 0721 07       		.byte	0x7
+ 1274 0722 3B01     		.2byte	0x13b
+ 1275 0724 15       		.byte	0x15
+ 1276 0725 88000000 		.4byte	0x88
+ 1277 0729 08       		.byte	0x8
+ 1278 072a 01       		.uleb128 0x1
+ 1279 072b 2E000000 		.4byte	.LASF87
+ 1280 072f 07       		.byte	0x7
+ 1281 0730 3C01     		.2byte	0x13c
+ 1282 0732 1B       		.byte	0x1b
+ 1283 0733 8D000000 		.4byte	0x8d
+ 1284 0737 0C       		.byte	0xc
+ 1285 0738 01       		.uleb128 0x1
+ 1286 0739 1C030000 		.4byte	.LASF88
+ 1287 073d 07       		.byte	0x7
+ 1288 073e 3D01     		.2byte	0x13d
+ 1289 0740 15       		.byte	0x15
+ 1290 0741 88000000 		.4byte	0x88
+ 1291 0745 10       		.byte	0x10
+ 1292 0746 01       		.uleb128 0x1
 ARM GAS  build/obj/main.s 			page 25
 
 
- 1233      42555359 
- 1234              	.LASF3:
- 1235 022c 6C6F6E67 		.ascii	"long long int\000"
- 1235      206C6F6E 
- 1235      6720696E 
- 1235      7400
- 1236              	.LASF76:
- 1237 023a 696E6974 		.ascii	"initialize_led\000"
- 1237      69616C69 
- 1237      7A655F6C 
- 1237      656400
- 1238              	.LASF2:
- 1239 0249 6C6F6E67 		.ascii	"long int\000"
- 1239      20696E74 
- 1239      00
- 1240              	.LASF51:
- 1241 0252 504F5254 		.ascii	"PORT_OUTCLR\000"
- 1241      5F4F5554 
- 1241      434C5200 
- 1242              	.LASF36:
- 1243 025e 4F534343 		.ascii	"OSCCTRL_DPLLCTRLA\000"
- 1243      54524C5F 
- 1243      44504C4C 
- 1243      4354524C 
- 1243      4100
- 1244              	.LASF39:
- 1245 0270 4F534343 		.ascii	"OSCCTRL_DPLLCTRLB\000"
- 1245      54524C5F 
- 1245      44504C4C 
- 1245      4354524C 
- 1245      4200
- 1246              	.LASF50:
- 1247 0282 504F5254 		.ascii	"PORT_OUT\000"
- 1247      5F4F5554 
- 1247      00
- 1248              	.LASF12:
- 1249 028b 4F534343 		.ascii	"OSCCTRL_EVCTRL\000"
- 1249      54524C5F 
- 1249      45564354 
- 1249      524C00
- 1250              	.LASF26:
- 1251 029a 4F534343 		.ascii	"OSCCTRL_DFLLULPDLY\000"
- 1251      54524C5F 
- 1251      44464C4C 
- 1251      554C5044 
- 1251      4C5900
- 1252              	.LASF56:
- 1253 02ad 504F5254 		.ascii	"PORT_WRCONFIG\000"
- 1253      5F575243 
- 1253      4F4E4649 
- 1253      4700
- 1254              	.LASF4:
- 1255 02bb 756E7369 		.ascii	"unsigned char\000"
- 1255      676E6564 
- 1255      20636861 
- 1255      7200
- 1256              	.LASF21:
+ 1293 0747 D9010000 		.4byte	.LASF13
+ 1294 074b 07       		.byte	0x7
+ 1295 074c 3E01     		.2byte	0x13e
+ 1296 074e 1A       		.byte	0x1a
+ 1297 074f 71010000 		.4byte	0x171
+ 1298 0753 14       		.byte	0x14
+ 1299 0754 01       		.uleb128 0x1
+ 1300 0755 27030000 		.4byte	.LASF89
+ 1301 0759 07       		.byte	0x7
+ 1302 075a 3F01     		.2byte	0x13f
+ 1303 075c 15       		.byte	0x15
+ 1304 075d 88000000 		.4byte	0x88
+ 1305 0761 18       		.byte	0x18
+ 1306 0762 01       		.uleb128 0x1
+ 1307 0763 3A000000 		.4byte	.LASF90
+ 1308 0767 07       		.byte	0x7
+ 1309 0768 4001     		.2byte	0x140
+ 1310 076a 15       		.byte	0x15
+ 1311 076b 88000000 		.4byte	0x88
+ 1312 076f 1C       		.byte	0x1c
+ 1313 0770 01       		.uleb128 0x1
+ 1314 0771 AD000000 		.4byte	.LASF91
+ 1315 0775 07       		.byte	0x7
+ 1316 0776 4101     		.2byte	0x141
+ 1317 0778 15       		.byte	0x15
+ 1318 0779 88000000 		.4byte	0x88
+ 1319 077d 20       		.byte	0x20
+ 1320 077e 01       		.uleb128 0x1
+ 1321 077f E3010000 		.4byte	.LASF15
+ 1322 0783 07       		.byte	0x7
+ 1323 0784 4201     		.2byte	0x142
+ 1324 0786 1A       		.byte	0x1a
+ 1325 0787 52010000 		.4byte	0x152
+ 1326 078b 24       		.byte	0x24
+ 1327 078c 01       		.uleb128 0x1
+ 1328 078d 40050000 		.4byte	.LASF92
+ 1329 0791 07       		.byte	0x7
+ 1330 0792 4301     		.2byte	0x143
+ 1331 0794 15       		.byte	0x15
+ 1332 0795 88000000 		.4byte	0x88
+ 1333 0799 2C       		.byte	0x2c
+ 1334 079a 00       		.byte	0
+ 1335 079b 09       		.uleb128 0x9
+ 1336 079c 7B040000 		.4byte	.LASF93
+ 1337 07a0 07       		.byte	0x7
+ 1338 07a1 4401     		.2byte	0x144
+ 1339 07a3 F7060000 		.4byte	0x6f7
+ 1340 07a7 06       		.uleb128 0x6
+ 1341 07a8 01       		.byte	0x1
+ 1342 07a9 08       		.byte	0x8
+ 1343 07aa C2040000 		.4byte	.LASF94
+ 1344 07ae 13       		.uleb128 0x13
+ 1345 07af 07       		.byte	0x7
+ 1346 07b0 01       		.byte	0x1
+ 1347 07b1 58000000 		.4byte	0x58
+ 1348 07b5 08       		.byte	0x8
+ 1349 07b6 53       		.byte	0x53
 ARM GAS  build/obj/main.s 			page 26
 
 
- 1257 02c9 4F534343 		.ascii	"OSCCTRL_OSC16MCTRL\000"
- 1257      54524C5F 
- 1257      4F534331 
- 1257      364D4354 
- 1257      524C00
- 1258              	.LASF62:
- 1259 02dc 706F7274 		.ascii	"port_registers_t\000"
- 1259      5F726567 
- 1259      69737465 
- 1259      72735F74 
- 1259      00
- 1260              	.LASF38:
- 1261 02ed 4F534343 		.ascii	"OSCCTRL_DPLLRATIO\000"
- 1261      54524C5F 
- 1261      44504C4C 
- 1261      52415449 
- 1261      4F00
- 1262              	.LASF0:
- 1263 02ff 7369676E 		.ascii	"signed char\000"
- 1263      65642063 
- 1263      68617200 
- 1264              	.LASF10:
- 1265 030b 6C6F6E67 		.ascii	"long long unsigned int\000"
- 1265      206C6F6E 
- 1265      6720756E 
- 1265      7369676E 
- 1265      65642069 
- 1266              	.LASF57:
- 1267 0322 504F5254 		.ascii	"PORT_EVCTRL\000"
- 1267      5F455643 
- 1267      54524C00 
- 1268              	.LASF48:
- 1269 032e 504F5254 		.ascii	"PORT_DIRSET\000"
- 1269      5F444952 
- 1269      53455400 
- 1270              	.LASF11:
- 1271 033a 756E7369 		.ascii	"unsigned int\000"
- 1271      676E6564 
- 1271      20696E74 
- 1271      00
- 1272              	.LASF6:
- 1273 0347 75696E74 		.ascii	"uint16_t\000"
- 1273      31365F74 
- 1273      00
- 1274              	.LASF46:
- 1275 0350 504F5254 		.ascii	"PORT_DIR\000"
- 1275      5F444952 
- 1275      00
- 1276              	.LASF7:
- 1277 0359 73686F72 		.ascii	"short unsigned int\000"
- 1277      7420756E 
- 1277      7369676E 
- 1277      65642069 
- 1277      6E7400
- 1278              	.LASF63:
- 1279 036c 63686172 		.ascii	"char\000"
- 1279      00
+ 1350 07b7 01       		.byte	0x1
+ 1351 07b8 C9070000 		.4byte	0x7c9
+ 1352 07bc 0B       		.uleb128 0xb
+ 1353 07bd CB000000 		.4byte	.LASF95
+ 1354 07c1 00       		.byte	0
+ 1355 07c2 0B       		.uleb128 0xb
+ 1356 07c3 E7000000 		.4byte	.LASF96
+ 1357 07c7 02       		.byte	0x2
+ 1358 07c8 00       		.byte	0
+ 1359 07c9 08       		.uleb128 0x8
+ 1360 07ca BA000000 		.4byte	.LASF97
+ 1361 07ce 08       		.byte	0x8
+ 1362 07cf 56       		.byte	0x56
+ 1363 07d0 02       		.byte	0x2
+ 1364 07d1 AE070000 		.4byte	0x7ae
+ 1365 07d5 14       		.uleb128 0x14
+ 1366 07d6 5C060000 		.4byte	.LASF108
+ 1367 07da 09       		.byte	0x9
+ 1368 07db 56       		.byte	0x56
+ 1369 07dc 06       		.byte	0x6
+ 1370 07dd E7070000 		.4byte	0x7e7
+ 1371 07e1 0C       		.uleb128 0xc
+ 1372 07e2 7C000000 		.4byte	0x7c
+ 1373 07e6 00       		.byte	0
+ 1374 07e7 0D       		.uleb128 0xd
+ 1375 07e8 3B060000 		.4byte	.LASF98
+ 1376 07ec 50       		.byte	0x50
+ 1377 07ed 0D       		.uleb128 0xd
+ 1378 07ee 95000000 		.4byte	.LASF99
+ 1379 07f2 4E       		.byte	0x4e
+ 1380 07f3 15       		.uleb128 0x15
+ 1381 07f4 7B060000 		.4byte	.LASF109
+ 1382 07f8 08       		.byte	0x8
+ 1383 07f9 58       		.byte	0x58
+ 1384 07fa 05       		.byte	0x5
+ 1385 07fb 09080000 		.4byte	0x809
+ 1386 07ff 09080000 		.4byte	0x809
+ 1387 0803 0C       		.uleb128 0xc
+ 1388 0804 C9070000 		.4byte	0x7c9
+ 1389 0808 00       		.byte	0
+ 1390 0809 06       		.uleb128 0x6
+ 1391 080a 01       		.byte	0x1
+ 1392 080b 02       		.byte	0x2
+ 1393 080c C7040000 		.4byte	.LASF100
+ 1394 0810 16       		.uleb128 0x16
+ 1395 0811 C6000000 		.4byte	.LASF110
+ 1396 0815 01       		.byte	0x1
+ 1397 0816 35       		.byte	0x35
+ 1398 0817 05       		.byte	0x5
+ 1399 0818 A0000000 		.4byte	0xa0
+ 1400 081c 00000000 		.4byte	.LFB90
+ 1401 0820 72000000 		.4byte	.LFE90-.LFB90
+ 1402 0824 01       		.uleb128 0x1
+ 1403 0825 9C       		.byte	0x9c
+ 1404 0826 4F080000 		.4byte	0x84f
+ 1405 082a 17       		.uleb128 0x17
+ 1406 082b 22000000 		.4byte	.LBB2
 ARM GAS  build/obj/main.s 			page 27
 
 
- 1280              	.LASF34:
- 1281 0371 4F534343 		.ascii	"OSCCTRL_DFLLSYNC\000"
- 1281      54524C5F 
- 1281      44464C4C 
- 1281      53594E43 
- 1281      00
- 1282              	.LASF69:
- 1283 0382 5F426F6F 		.ascii	"_Bool\000"
- 1283      6C00
- 1284              	.LASF52:
- 1285 0388 504F5254 		.ascii	"PORT_OUTSET\000"
- 1285      5F4F5554 
- 1285      53455400 
- 1286              	.LASF32:
- 1287 0394 4F534343 		.ascii	"OSCCTRL_DFLLVAL\000"
- 1287      54524C5F 
- 1287      44464C4C 
- 1287      56414C00 
- 1288              	.LASF55:
- 1289 03a4 504F5254 		.ascii	"PORT_CTRL\000"
- 1289      5F435452 
- 1289      4C00
- 1290              	.LASF54:
- 1291 03ae 504F5254 		.ascii	"PORT_IN\000"
- 1291      5F494E00 
- 1292              	.LASF58:
- 1293 03b6 504F5254 		.ascii	"PORT_PMUX\000"
- 1293      5F504D55 
- 1293      5800
- 1294              	.LASF71:
- 1295 03c0 6D61696E 		.ascii	"main.c\000"
- 1295      2E6300
- 1296              	.LASF9:
- 1297 03c7 6C6F6E67 		.ascii	"long unsigned int\000"
- 1297      20756E73 
- 1297      69676E65 
- 1297      6420696E 
- 1297      7400
- 1298              	.LASF22:
- 1299 03d9 52657365 		.ascii	"Reserved3\000"
- 1299      72766564 
- 1299      3300
- 1300              	.LASF18:
- 1301 03e3 4F534343 		.ascii	"OSCCTRL_XOSCCTRL\000"
- 1301      54524C5F 
- 1301      584F5343 
- 1301      4354524C 
- 1301      00
- 1302              	.LASF31:
- 1303 03f4 52657365 		.ascii	"Reserved5\000"
- 1303      72766564 
- 1303      3500
- 1304              	.LASF35:
- 1305 03fe 52657365 		.ascii	"Reserved6\000"
- 1305      72766564 
- 1305      3600
- 1306              	.LASF41:
+ 1407 082f 4C000000 		.4byte	.LBE2-.LBB2
+ 1408 0833 0E       		.uleb128 0xe
+ 1409 0834 43020000 		.4byte	.LASF101
+ 1410 0838 49       		.byte	0x49
+ 1411 0839 42000000 		.4byte	0x42
+ 1412 083d 02       		.uleb128 0x2
+ 1413 083e 91       		.byte	0x91
+ 1414 083f 77       		.sleb128 -9
+ 1415 0840 0E       		.uleb128 0xe
+ 1416 0841 60000000 		.4byte	.LASF102
+ 1417 0845 4A       		.byte	0x4a
+ 1418 0846 42000000 		.4byte	0x42
+ 1419 084a 02       		.uleb128 0x2
+ 1420 084b 91       		.byte	0x91
+ 1421 084c 76       		.sleb128 -10
+ 1422 084d 00       		.byte	0
+ 1423 084e 00       		.byte	0
+ 1424 084f 18       		.uleb128 0x18
+ 1425 0850 D5020000 		.4byte	.LASF103
+ 1426 0854 01       		.byte	0x1
+ 1427 0855 26       		.byte	0x26
+ 1428 0856 0D       		.byte	0xd
+ 1429 0857 00000000 		.4byte	.LFB89
+ 1430 085b A0000000 		.4byte	.LFE89-.LFB89
+ 1431 085f 01       		.uleb128 0x1
+ 1432 0860 9C       		.byte	0x9c
+ 1433 0861 19       		.uleb128 0x19
+ 1434 0862 75000000 		.4byte	.LASF104
+ 1435 0866 01       		.byte	0x1
+ 1436 0867 07       		.byte	0x7
+ 1437 0868 0D       		.byte	0xd
+ 1438 0869 00000000 		.4byte	.LFB88
+ 1439 086d A8000000 		.4byte	.LFE88-.LFB88
+ 1440 0871 01       		.uleb128 0x1
+ 1441 0872 9C       		.byte	0x9c
+ 1442 0873 00       		.byte	0
+ 1443              		.section	.debug_abbrev,"",%progbits
+ 1444              	.Ldebug_abbrev0:
+ 1445 0000 01       		.uleb128 0x1
+ 1446 0001 0D       		.uleb128 0xd
+ 1447 0002 00       		.byte	0
+ 1448 0003 03       		.uleb128 0x3
+ 1449 0004 0E       		.uleb128 0xe
+ 1450 0005 3A       		.uleb128 0x3a
+ 1451 0006 0B       		.uleb128 0xb
+ 1452 0007 3B       		.uleb128 0x3b
+ 1453 0008 05       		.uleb128 0x5
+ 1454 0009 39       		.uleb128 0x39
+ 1455 000a 0B       		.uleb128 0xb
+ 1456 000b 49       		.uleb128 0x49
+ 1457 000c 13       		.uleb128 0x13
+ 1458 000d 38       		.uleb128 0x38
+ 1459 000e 0B       		.uleb128 0xb
+ 1460 000f 00       		.byte	0
+ 1461 0010 00       		.byte	0
+ 1462 0011 02       		.uleb128 0x2
+ 1463 0012 35       		.uleb128 0x35
 ARM GAS  build/obj/main.s 			page 28
 
 
- 1307 0408 52657365 		.ascii	"Reserved8\000"
- 1307      72766564 
- 1307      3800
- 1308              	.LASF27:
- 1309 0412 4F534343 		.ascii	"OSCCTRL_DFLLULPRATIO\000"
- 1309      54524C5F 
- 1309      44464C4C 
- 1309      554C5052 
- 1309      4154494F 
- 1310              	.LASF40:
- 1311 0427 4F534343 		.ascii	"OSCCTRL_DPLLPRESC\000"
- 1311      54524C5F 
- 1311      44504C4C 
- 1311      50524553 
- 1311      4300
- 1312              	.LASF24:
- 1313 0439 4F534343 		.ascii	"OSCCTRL_DFLLULPDITHER\000"
- 1313      54524C5F 
- 1313      44464C4C 
- 1313      554C5044 
- 1313      49544845 
- 1314              	.LASF60:
- 1315 044f 706F7274 		.ascii	"port_group_registers_t\000"
- 1315      5F67726F 
- 1315      75705F72 
- 1315      65676973 
- 1315      74657273 
- 1316              	.LASF25:
- 1317 0466 4F534343 		.ascii	"OSCCTRL_DFLLULPRREQ\000"
- 1317      54524C5F 
- 1317      44464C4C 
- 1317      554C5052 
- 1317      52455100 
- 1318              	.LASF49:
- 1319 047a 504F5254 		.ascii	"PORT_DIRTGL\000"
- 1319      5F444952 
- 1319      54474C00 
- 1320              	.LASF67:
- 1321 0486 53595354 		.ascii	"SYSTICK_TimerStart\000"
- 1321      49434B5F 
- 1321      54696D65 
- 1321      72537461 
- 1321      727400
- 1322              	.LASF73:
- 1323 0499 53595354 		.ascii	"SYSTICK_DelayMs\000"
- 1323      49434B5F 
- 1323      44656C61 
- 1323      794D7300 
- 1324              	.LASF17:
- 1325 04a9 4F534343 		.ascii	"OSCCTRL_STATUS\000"
- 1325      54524C5F 
- 1325      53544154 
- 1325      555300
- 1326              	.LASF74:
- 1327 04b8 504D5F43 		.ascii	"PM_ConfigurePerformanceLevel\000"
- 1327      6F6E6669 
- 1327      67757265 
+ 1464 0013 00       		.byte	0
+ 1465 0014 49       		.uleb128 0x49
+ 1466 0015 13       		.uleb128 0x13
+ 1467 0016 00       		.byte	0
+ 1468 0017 00       		.byte	0
+ 1469 0018 03       		.uleb128 0x3
+ 1470 0019 01       		.uleb128 0x1
+ 1471 001a 01       		.byte	0x1
+ 1472 001b 49       		.uleb128 0x49
+ 1473 001c 13       		.uleb128 0x13
+ 1474 001d 01       		.uleb128 0x1
+ 1475 001e 13       		.uleb128 0x13
+ 1476 001f 00       		.byte	0
+ 1477 0020 00       		.byte	0
+ 1478 0021 04       		.uleb128 0x4
+ 1479 0022 21       		.uleb128 0x21
+ 1480 0023 00       		.byte	0
+ 1481 0024 49       		.uleb128 0x49
+ 1482 0025 13       		.uleb128 0x13
+ 1483 0026 2F       		.uleb128 0x2f
+ 1484 0027 0B       		.uleb128 0xb
+ 1485 0028 00       		.byte	0
+ 1486 0029 00       		.byte	0
+ 1487 002a 05       		.uleb128 0x5
+ 1488 002b 26       		.uleb128 0x26
+ 1489 002c 00       		.byte	0
+ 1490 002d 49       		.uleb128 0x49
+ 1491 002e 13       		.uleb128 0x13
+ 1492 002f 00       		.byte	0
+ 1493 0030 00       		.byte	0
+ 1494 0031 06       		.uleb128 0x6
+ 1495 0032 24       		.uleb128 0x24
+ 1496 0033 00       		.byte	0
+ 1497 0034 0B       		.uleb128 0xb
+ 1498 0035 0B       		.uleb128 0xb
+ 1499 0036 3E       		.uleb128 0x3e
+ 1500 0037 0B       		.uleb128 0xb
+ 1501 0038 03       		.uleb128 0x3
+ 1502 0039 0E       		.uleb128 0xe
+ 1503 003a 00       		.byte	0
+ 1504 003b 00       		.byte	0
+ 1505 003c 07       		.uleb128 0x7
+ 1506 003d 0D       		.uleb128 0xd
+ 1507 003e 00       		.byte	0
+ 1508 003f 03       		.uleb128 0x3
+ 1509 0040 0E       		.uleb128 0xe
+ 1510 0041 3A       		.uleb128 0x3a
+ 1511 0042 21       		.uleb128 0x21
+ 1512 0043 03       		.sleb128 3
+ 1513 0044 3B       		.uleb128 0x3b
+ 1514 0045 0B       		.uleb128 0xb
+ 1515 0046 39       		.uleb128 0x39
+ 1516 0047 0B       		.uleb128 0xb
+ 1517 0048 49       		.uleb128 0x49
+ 1518 0049 13       		.uleb128 0x13
+ 1519 004a 38       		.uleb128 0x38
+ 1520 004b 0B       		.uleb128 0xb
 ARM GAS  build/obj/main.s 			page 29
 
 
- 1327      50657266 
- 1327      6F726D61 
- 1328              		.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
+ 1521 004c 00       		.byte	0
+ 1522 004d 00       		.byte	0
+ 1523 004e 08       		.uleb128 0x8
+ 1524 004f 16       		.uleb128 0x16
+ 1525 0050 00       		.byte	0
+ 1526 0051 03       		.uleb128 0x3
+ 1527 0052 0E       		.uleb128 0xe
+ 1528 0053 3A       		.uleb128 0x3a
+ 1529 0054 0B       		.uleb128 0xb
+ 1530 0055 3B       		.uleb128 0x3b
+ 1531 0056 0B       		.uleb128 0xb
+ 1532 0057 39       		.uleb128 0x39
+ 1533 0058 0B       		.uleb128 0xb
+ 1534 0059 49       		.uleb128 0x49
+ 1535 005a 13       		.uleb128 0x13
+ 1536 005b 00       		.byte	0
+ 1537 005c 00       		.byte	0
+ 1538 005d 09       		.uleb128 0x9
+ 1539 005e 16       		.uleb128 0x16
+ 1540 005f 00       		.byte	0
+ 1541 0060 03       		.uleb128 0x3
+ 1542 0061 0E       		.uleb128 0xe
+ 1543 0062 3A       		.uleb128 0x3a
+ 1544 0063 0B       		.uleb128 0xb
+ 1545 0064 3B       		.uleb128 0x3b
+ 1546 0065 05       		.uleb128 0x5
+ 1547 0066 39       		.uleb128 0x39
+ 1548 0067 21       		.uleb128 0x21
+ 1549 0068 03       		.sleb128 3
+ 1550 0069 49       		.uleb128 0x49
+ 1551 006a 13       		.uleb128 0x13
+ 1552 006b 00       		.byte	0
+ 1553 006c 00       		.byte	0
+ 1554 006d 0A       		.uleb128 0xa
+ 1555 006e 13       		.uleb128 0x13
+ 1556 006f 01       		.byte	0x1
+ 1557 0070 0B       		.uleb128 0xb
+ 1558 0071 0B       		.uleb128 0xb
+ 1559 0072 3A       		.uleb128 0x3a
+ 1560 0073 0B       		.uleb128 0xb
+ 1561 0074 3B       		.uleb128 0x3b
+ 1562 0075 05       		.uleb128 0x5
+ 1563 0076 39       		.uleb128 0x39
+ 1564 0077 21       		.uleb128 0x21
+ 1565 0078 09       		.sleb128 9
+ 1566 0079 01       		.uleb128 0x1
+ 1567 007a 13       		.uleb128 0x13
+ 1568 007b 00       		.byte	0
+ 1569 007c 00       		.byte	0
+ 1570 007d 0B       		.uleb128 0xb
+ 1571 007e 28       		.uleb128 0x28
+ 1572 007f 00       		.byte	0
+ 1573 0080 03       		.uleb128 0x3
+ 1574 0081 0E       		.uleb128 0xe
+ 1575 0082 1C       		.uleb128 0x1c
+ 1576 0083 0B       		.uleb128 0xb
+ 1577 0084 00       		.byte	0
 ARM GAS  build/obj/main.s 			page 30
+
+
+ 1578 0085 00       		.byte	0
+ 1579 0086 0C       		.uleb128 0xc
+ 1580 0087 05       		.uleb128 0x5
+ 1581 0088 00       		.byte	0
+ 1582 0089 49       		.uleb128 0x49
+ 1583 008a 13       		.uleb128 0x13
+ 1584 008b 00       		.byte	0
+ 1585 008c 00       		.byte	0
+ 1586 008d 0D       		.uleb128 0xd
+ 1587 008e 2E       		.uleb128 0x2e
+ 1588 008f 00       		.byte	0
+ 1589 0090 3F       		.uleb128 0x3f
+ 1590 0091 19       		.uleb128 0x19
+ 1591 0092 03       		.uleb128 0x3
+ 1592 0093 0E       		.uleb128 0xe
+ 1593 0094 3A       		.uleb128 0x3a
+ 1594 0095 21       		.uleb128 0x21
+ 1595 0096 09       		.sleb128 9
+ 1596 0097 3B       		.uleb128 0x3b
+ 1597 0098 0B       		.uleb128 0xb
+ 1598 0099 39       		.uleb128 0x39
+ 1599 009a 21       		.uleb128 0x21
+ 1600 009b 06       		.sleb128 6
+ 1601 009c 27       		.uleb128 0x27
+ 1602 009d 19       		.uleb128 0x19
+ 1603 009e 3C       		.uleb128 0x3c
+ 1604 009f 19       		.uleb128 0x19
+ 1605 00a0 00       		.byte	0
+ 1606 00a1 00       		.byte	0
+ 1607 00a2 0E       		.uleb128 0xe
+ 1608 00a3 34       		.uleb128 0x34
+ 1609 00a4 00       		.byte	0
+ 1610 00a5 03       		.uleb128 0x3
+ 1611 00a6 0E       		.uleb128 0xe
+ 1612 00a7 3A       		.uleb128 0x3a
+ 1613 00a8 21       		.uleb128 0x21
+ 1614 00a9 01       		.sleb128 1
+ 1615 00aa 3B       		.uleb128 0x3b
+ 1616 00ab 0B       		.uleb128 0xb
+ 1617 00ac 39       		.uleb128 0x39
+ 1618 00ad 21       		.uleb128 0x21
+ 1619 00ae 11       		.sleb128 17
+ 1620 00af 49       		.uleb128 0x49
+ 1621 00b0 13       		.uleb128 0x13
+ 1622 00b1 02       		.uleb128 0x2
+ 1623 00b2 18       		.uleb128 0x18
+ 1624 00b3 00       		.byte	0
+ 1625 00b4 00       		.byte	0
+ 1626 00b5 0F       		.uleb128 0xf
+ 1627 00b6 11       		.uleb128 0x11
+ 1628 00b7 01       		.byte	0x1
+ 1629 00b8 25       		.uleb128 0x25
+ 1630 00b9 0E       		.uleb128 0xe
+ 1631 00ba 13       		.uleb128 0x13
+ 1632 00bb 0B       		.uleb128 0xb
+ 1633 00bc 03       		.uleb128 0x3
+ 1634 00bd 0E       		.uleb128 0xe
+ARM GAS  build/obj/main.s 			page 31
+
+
+ 1635 00be 1B       		.uleb128 0x1b
+ 1636 00bf 0E       		.uleb128 0xe
+ 1637 00c0 55       		.uleb128 0x55
+ 1638 00c1 17       		.uleb128 0x17
+ 1639 00c2 11       		.uleb128 0x11
+ 1640 00c3 01       		.uleb128 0x1
+ 1641 00c4 10       		.uleb128 0x10
+ 1642 00c5 17       		.uleb128 0x17
+ 1643 00c6 00       		.byte	0
+ 1644 00c7 00       		.byte	0
+ 1645 00c8 10       		.uleb128 0x10
+ 1646 00c9 24       		.uleb128 0x24
+ 1647 00ca 00       		.byte	0
+ 1648 00cb 0B       		.uleb128 0xb
+ 1649 00cc 0B       		.uleb128 0xb
+ 1650 00cd 3E       		.uleb128 0x3e
+ 1651 00ce 0B       		.uleb128 0xb
+ 1652 00cf 03       		.uleb128 0x3
+ 1653 00d0 08       		.uleb128 0x8
+ 1654 00d1 00       		.byte	0
+ 1655 00d2 00       		.byte	0
+ 1656 00d3 11       		.uleb128 0x11
+ 1657 00d4 13       		.uleb128 0x13
+ 1658 00d5 01       		.byte	0x1
+ 1659 00d6 0B       		.uleb128 0xb
+ 1660 00d7 05       		.uleb128 0x5
+ 1661 00d8 3A       		.uleb128 0x3a
+ 1662 00d9 0B       		.uleb128 0xb
+ 1663 00da 3B       		.uleb128 0x3b
+ 1664 00db 0B       		.uleb128 0xb
+ 1665 00dc 39       		.uleb128 0x39
+ 1666 00dd 0B       		.uleb128 0xb
+ 1667 00de 01       		.uleb128 0x1
+ 1668 00df 13       		.uleb128 0x13
+ 1669 00e0 00       		.byte	0
+ 1670 00e1 00       		.byte	0
+ 1671 00e2 12       		.uleb128 0x12
+ 1672 00e3 13       		.uleb128 0x13
+ 1673 00e4 01       		.byte	0x1
+ 1674 00e5 0B       		.uleb128 0xb
+ 1675 00e6 05       		.uleb128 0x5
+ 1676 00e7 3A       		.uleb128 0x3a
+ 1677 00e8 0B       		.uleb128 0xb
+ 1678 00e9 3B       		.uleb128 0x3b
+ 1679 00ea 05       		.uleb128 0x5
+ 1680 00eb 39       		.uleb128 0x39
+ 1681 00ec 0B       		.uleb128 0xb
+ 1682 00ed 01       		.uleb128 0x1
+ 1683 00ee 13       		.uleb128 0x13
+ 1684 00ef 00       		.byte	0
+ 1685 00f0 00       		.byte	0
+ 1686 00f1 13       		.uleb128 0x13
+ 1687 00f2 04       		.uleb128 0x4
+ 1688 00f3 01       		.byte	0x1
+ 1689 00f4 3E       		.uleb128 0x3e
+ 1690 00f5 0B       		.uleb128 0xb
+ 1691 00f6 0B       		.uleb128 0xb
+ARM GAS  build/obj/main.s 			page 32
+
+
+ 1692 00f7 0B       		.uleb128 0xb
+ 1693 00f8 49       		.uleb128 0x49
+ 1694 00f9 13       		.uleb128 0x13
+ 1695 00fa 3A       		.uleb128 0x3a
+ 1696 00fb 0B       		.uleb128 0xb
+ 1697 00fc 3B       		.uleb128 0x3b
+ 1698 00fd 0B       		.uleb128 0xb
+ 1699 00fe 39       		.uleb128 0x39
+ 1700 00ff 0B       		.uleb128 0xb
+ 1701 0100 01       		.uleb128 0x1
+ 1702 0101 13       		.uleb128 0x13
+ 1703 0102 00       		.byte	0
+ 1704 0103 00       		.byte	0
+ 1705 0104 14       		.uleb128 0x14
+ 1706 0105 2E       		.uleb128 0x2e
+ 1707 0106 01       		.byte	0x1
+ 1708 0107 3F       		.uleb128 0x3f
+ 1709 0108 19       		.uleb128 0x19
+ 1710 0109 03       		.uleb128 0x3
+ 1711 010a 0E       		.uleb128 0xe
+ 1712 010b 3A       		.uleb128 0x3a
+ 1713 010c 0B       		.uleb128 0xb
+ 1714 010d 3B       		.uleb128 0x3b
+ 1715 010e 0B       		.uleb128 0xb
+ 1716 010f 39       		.uleb128 0x39
+ 1717 0110 0B       		.uleb128 0xb
+ 1718 0111 27       		.uleb128 0x27
+ 1719 0112 19       		.uleb128 0x19
+ 1720 0113 3C       		.uleb128 0x3c
+ 1721 0114 19       		.uleb128 0x19
+ 1722 0115 01       		.uleb128 0x1
+ 1723 0116 13       		.uleb128 0x13
+ 1724 0117 00       		.byte	0
+ 1725 0118 00       		.byte	0
+ 1726 0119 15       		.uleb128 0x15
+ 1727 011a 2E       		.uleb128 0x2e
+ 1728 011b 01       		.byte	0x1
+ 1729 011c 3F       		.uleb128 0x3f
+ 1730 011d 19       		.uleb128 0x19
+ 1731 011e 03       		.uleb128 0x3
+ 1732 011f 0E       		.uleb128 0xe
+ 1733 0120 3A       		.uleb128 0x3a
+ 1734 0121 0B       		.uleb128 0xb
+ 1735 0122 3B       		.uleb128 0x3b
+ 1736 0123 0B       		.uleb128 0xb
+ 1737 0124 39       		.uleb128 0x39
+ 1738 0125 0B       		.uleb128 0xb
+ 1739 0126 27       		.uleb128 0x27
+ 1740 0127 19       		.uleb128 0x19
+ 1741 0128 49       		.uleb128 0x49
+ 1742 0129 13       		.uleb128 0x13
+ 1743 012a 3C       		.uleb128 0x3c
+ 1744 012b 19       		.uleb128 0x19
+ 1745 012c 01       		.uleb128 0x1
+ 1746 012d 13       		.uleb128 0x13
+ 1747 012e 00       		.byte	0
+ 1748 012f 00       		.byte	0
+ARM GAS  build/obj/main.s 			page 33
+
+
+ 1749 0130 16       		.uleb128 0x16
+ 1750 0131 2E       		.uleb128 0x2e
+ 1751 0132 01       		.byte	0x1
+ 1752 0133 3F       		.uleb128 0x3f
+ 1753 0134 19       		.uleb128 0x19
+ 1754 0135 03       		.uleb128 0x3
+ 1755 0136 0E       		.uleb128 0xe
+ 1756 0137 3A       		.uleb128 0x3a
+ 1757 0138 0B       		.uleb128 0xb
+ 1758 0139 3B       		.uleb128 0x3b
+ 1759 013a 0B       		.uleb128 0xb
+ 1760 013b 39       		.uleb128 0x39
+ 1761 013c 0B       		.uleb128 0xb
+ 1762 013d 27       		.uleb128 0x27
+ 1763 013e 19       		.uleb128 0x19
+ 1764 013f 49       		.uleb128 0x49
+ 1765 0140 13       		.uleb128 0x13
+ 1766 0141 11       		.uleb128 0x11
+ 1767 0142 01       		.uleb128 0x1
+ 1768 0143 12       		.uleb128 0x12
+ 1769 0144 06       		.uleb128 0x6
+ 1770 0145 40       		.uleb128 0x40
+ 1771 0146 18       		.uleb128 0x18
+ 1772 0147 7C       		.uleb128 0x7c
+ 1773 0148 19       		.uleb128 0x19
+ 1774 0149 01       		.uleb128 0x1
+ 1775 014a 13       		.uleb128 0x13
+ 1776 014b 00       		.byte	0
+ 1777 014c 00       		.byte	0
+ 1778 014d 17       		.uleb128 0x17
+ 1779 014e 0B       		.uleb128 0xb
+ 1780 014f 01       		.byte	0x1
+ 1781 0150 11       		.uleb128 0x11
+ 1782 0151 01       		.uleb128 0x1
+ 1783 0152 12       		.uleb128 0x12
+ 1784 0153 06       		.uleb128 0x6
+ 1785 0154 00       		.byte	0
+ 1786 0155 00       		.byte	0
+ 1787 0156 18       		.uleb128 0x18
+ 1788 0157 2E       		.uleb128 0x2e
+ 1789 0158 00       		.byte	0
+ 1790 0159 03       		.uleb128 0x3
+ 1791 015a 0E       		.uleb128 0xe
+ 1792 015b 3A       		.uleb128 0x3a
+ 1793 015c 0B       		.uleb128 0xb
+ 1794 015d 3B       		.uleb128 0x3b
+ 1795 015e 0B       		.uleb128 0xb
+ 1796 015f 39       		.uleb128 0x39
+ 1797 0160 0B       		.uleb128 0xb
+ 1798 0161 27       		.uleb128 0x27
+ 1799 0162 19       		.uleb128 0x19
+ 1800 0163 11       		.uleb128 0x11
+ 1801 0164 01       		.uleb128 0x1
+ 1802 0165 12       		.uleb128 0x12
+ 1803 0166 06       		.uleb128 0x6
+ 1804 0167 40       		.uleb128 0x40
+ 1805 0168 18       		.uleb128 0x18
+ARM GAS  build/obj/main.s 			page 34
+
+
+ 1806 0169 7C       		.uleb128 0x7c
+ 1807 016a 19       		.uleb128 0x19
+ 1808 016b 00       		.byte	0
+ 1809 016c 00       		.byte	0
+ 1810 016d 19       		.uleb128 0x19
+ 1811 016e 2E       		.uleb128 0x2e
+ 1812 016f 00       		.byte	0
+ 1813 0170 03       		.uleb128 0x3
+ 1814 0171 0E       		.uleb128 0xe
+ 1815 0172 3A       		.uleb128 0x3a
+ 1816 0173 0B       		.uleb128 0xb
+ 1817 0174 3B       		.uleb128 0x3b
+ 1818 0175 0B       		.uleb128 0xb
+ 1819 0176 39       		.uleb128 0x39
+ 1820 0177 0B       		.uleb128 0xb
+ 1821 0178 27       		.uleb128 0x27
+ 1822 0179 19       		.uleb128 0x19
+ 1823 017a 11       		.uleb128 0x11
+ 1824 017b 01       		.uleb128 0x1
+ 1825 017c 12       		.uleb128 0x12
+ 1826 017d 06       		.uleb128 0x6
+ 1827 017e 40       		.uleb128 0x40
+ 1828 017f 18       		.uleb128 0x18
+ 1829 0180 7A       		.uleb128 0x7a
+ 1830 0181 19       		.uleb128 0x19
+ 1831 0182 00       		.byte	0
+ 1832 0183 00       		.byte	0
+ 1833 0184 00       		.byte	0
+ 1834              		.section	.debug_aranges,"",%progbits
+ 1835 0000 2C000000 		.4byte	0x2c
+ 1836 0004 0200     		.2byte	0x2
+ 1837 0006 00000000 		.4byte	.Ldebug_info0
+ 1838 000a 04       		.byte	0x4
+ 1839 000b 00       		.byte	0
+ 1840 000c 0000     		.2byte	0
+ 1841 000e 0000     		.2byte	0
+ 1842 0010 00000000 		.4byte	.LFB88
+ 1843 0014 A8000000 		.4byte	.LFE88-.LFB88
+ 1844 0018 00000000 		.4byte	.LFB89
+ 1845 001c A0000000 		.4byte	.LFE89-.LFB89
+ 1846 0020 00000000 		.4byte	.LFB90
+ 1847 0024 72000000 		.4byte	.LFE90-.LFB90
+ 1848 0028 00000000 		.4byte	0
+ 1849 002c 00000000 		.4byte	0
+ 1850              		.section	.debug_rnglists,"",%progbits
+ 1851              	.Ldebug_ranges0:
+ 1852 0000 1D000000 		.4byte	.Ldebug_ranges3-.Ldebug_ranges2
+ 1853              	.Ldebug_ranges2:
+ 1854 0004 0500     		.2byte	0x5
+ 1855 0006 04       		.byte	0x4
+ 1856 0007 00       		.byte	0
+ 1857 0008 00000000 		.4byte	0
+ 1858              	.LLRL0:
+ 1859 000c 07       		.byte	0x7
+ 1860 000d 00000000 		.4byte	.LFB88
+ 1861 0011 A801     		.uleb128 .LFE88-.LFB88
+ 1862 0013 07       		.byte	0x7
+ARM GAS  build/obj/main.s 			page 35
+
+
+ 1863 0014 00000000 		.4byte	.LFB89
+ 1864 0018 A001     		.uleb128 .LFE89-.LFB89
+ 1865 001a 07       		.byte	0x7
+ 1866 001b 00000000 		.4byte	.LFB90
+ 1867 001f 72       		.uleb128 .LFE90-.LFB90
+ 1868 0020 00       		.byte	0
+ 1869              	.Ldebug_ranges3:
+ 1870              		.section	.debug_line,"",%progbits
+ 1871              	.Ldebug_line0:
+ 1872 0000 E7010000 		.section	.debug_str,"MS",%progbits,1
+ 1872      0300C200 
+ 1872      00000201 
+ 1872      FB0E0D00 
+ 1872      01010101 
+ 1873              	.LASF42:
+ 1874 0000 4F534343 		.ascii	"OSCCTRL_INTENCLR\000"
+ 1874      54524C5F 
+ 1874      494E5445 
+ 1874      4E434C52 
+ 1874      00
+ 1875              	.LASF8:
+ 1876 0011 75696E74 		.ascii	"uint32_t\000"
+ 1876      33325F74 
+ 1876      00
+ 1877              	.LASF66:
+ 1878 001a 6F736363 		.ascii	"oscctrl_registers_t\000"
+ 1878      74726C5F 
+ 1878      72656769 
+ 1878      73746572 
+ 1878      735F7400 
+ 1879              	.LASF87:
+ 1880 002e 53555043 		.ascii	"SUPC_STATUS\000"
+ 1880      5F535441 
+ 1880      54555300 
+ 1881              	.LASF90:
+ 1882 003a 53555043 		.ascii	"SUPC_VREF\000"
+ 1882      5F565245 
+ 1882      4600
+ 1883              	.LASF57:
+ 1884 0044 4F534343 		.ascii	"OSCCTRL_DFLLMUL\000"
+ 1884      54524C5F 
+ 1884      44464C4C 
+ 1884      4D554C00 
+ 1885              	.LASF74:
+ 1886 0054 504F5254 		.ascii	"PORT_OUTTGL\000"
+ 1886      5F4F5554 
+ 1886      54474C00 
+ 1887              	.LASF102:
+ 1888 0060 74656D70 		.ascii	"temp\000"
+ 1888      00
+ 1889              	.LASF37:
+ 1890 0065 4E564D43 		.ascii	"NVMCTRL_SECCTRL\000"
+ 1890      54524C5F 
+ 1890      53454343 
+ 1890      54524C00 
+ 1891              	.LASF104:
+ 1892 0075 696E6974 		.ascii	"init_48M_clock\000"
+ARM GAS  build/obj/main.s 			page 36
+
+
+ 1892      5F34384D 
+ 1892      5F636C6F 
+ 1892      636B00
+ 1893              	.LASF19:
+ 1894 0084 67636C6B 		.ascii	"gclk_registers_t\000"
+ 1894      5F726567 
+ 1894      69737465 
+ 1894      72735F74 
+ 1894      00
+ 1895              	.LASF99:
+ 1896 0095 53595354 		.ascii	"SYSTICK_TimerInitialize\000"
+ 1896      49434B5F 
+ 1896      54696D65 
+ 1896      72496E69 
+ 1896      7469616C 
+ 1897              	.LASF91:
+ 1898 00ad 53555043 		.ascii	"SUPC_VREGPLL\000"
+ 1898      5F565245 
+ 1898      47504C4C 
+ 1898      00
+ 1899              	.LASF97:
+ 1900 00ba 504C4346 		.ascii	"PLCFG_PLSEL\000"
+ 1900      475F504C 
+ 1900      53454C00 
+ 1901              	.LASF110:
+ 1902 00c6 6D61696E 		.ascii	"main\000"
+ 1902      00
+ 1903              	.LASF95:
+ 1904 00cb 504C4346 		.ascii	"PLCFG_PLSEL0\000"
+ 1904      475F504C 
+ 1904      53454C30 
+ 1904      00
+ 1905              	.LASF39:
+ 1906 00d8 4E564D43 		.ascii	"NVMCTRL_SCFGAD\000"
+ 1906      54524C5F 
+ 1906      53434647 
+ 1906      414400
+ 1907              	.LASF96:
+ 1908 00e7 504C4346 		.ascii	"PLCFG_PLSEL2\000"
+ 1908      475F504C 
+ 1908      53454C32 
+ 1908      00
+ 1909              	.LASF47:
+ 1910 00f4 4F534343 		.ascii	"OSCCTRL_CFDPRESC\000"
+ 1910      54524C5F 
+ 1910      43464450 
+ 1910      52455343 
+ 1910      00
+ 1911              	.LASF33:
+ 1912 0105 4E564D43 		.ascii	"NVMCTRL_SULCK\000"
+ 1912      54524C5F 
+ 1912      53554C43 
+ 1912      4B00
+ 1913              	.LASF1:
+ 1914 0113 73686F72 		.ascii	"short int\000"
+ 1914      7420696E 
+ 1914      7400
+ARM GAS  build/obj/main.s 			page 37
+
+
+ 1915              	.LASF105:
+ 1916 011d 474E5520 		.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
+ 1916      43393920 
+ 1916      31332E32 
+ 1916      2E312032 
+ 1916      30323331 
+ 1917 0150 666C6F61 		.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
+ 1917      742D6162 
+ 1917      693D736F 
+ 1917      6674202D 
+ 1917      6D617263 
+ 1918 0183 6E637469 		.ascii	"nction-sections -fdata-sections\000"
+ 1918      6F6E2D73 
+ 1918      65637469 
+ 1918      6F6E7320 
+ 1918      2D666461 
+ 1919              	.LASF55:
+ 1920 01a3 4F534343 		.ascii	"OSCCTRL_DFLLCTRL\000"
+ 1920      54524C5F 
+ 1920      44464C4C 
+ 1920      4354524C 
+ 1920      00
+ 1921              	.LASF40:
+ 1922 01b4 6E766D63 		.ascii	"nvmctrl_registers_t\000"
+ 1922      74726C5F 
+ 1922      72656769 
+ 1922      73746572 
+ 1922      735F7400 
+ 1923              	.LASF24:
+ 1924 01c8 4E564D43 		.ascii	"NVMCTRL_INTENCLR\000"
+ 1924      54524C5F 
+ 1924      494E5445 
+ 1924      4E434C52 
+ 1924      00
+ 1925              	.LASF13:
+ 1926 01d9 52657365 		.ascii	"Reserved1\000"
+ 1926      72766564 
+ 1926      3100
+ 1927              	.LASF15:
+ 1928 01e3 52657365 		.ascii	"Reserved2\000"
+ 1928      72766564 
+ 1928      3200
+ 1929              	.LASF5:
+ 1930 01ed 75696E74 		.ascii	"uint8_t\000"
+ 1930      385F7400 
+ 1931              	.LASF25:
+ 1932 01f5 52657365 		.ascii	"Reserved4\000"
+ 1932      72766564 
+ 1932      3400
+ 1933              	.LASF44:
+ 1934 01ff 4F534343 		.ascii	"OSCCTRL_INTFLAG\000"
+ 1934      54524C5F 
+ 1934      494E5446 
+ 1934      4C414700 
+ 1935              	.LASF68:
+ 1936 020f 504F5254 		.ascii	"PORT_DIRCLR\000"
+ 1936      5F444952 
+ARM GAS  build/obj/main.s 			page 38
+
+
+ 1936      434C5200 
+ 1937              	.LASF31:
+ 1938 021b 52657365 		.ascii	"Reserved7\000"
+ 1938      72766564 
+ 1938      3700
+ 1939              	.LASF49:
+ 1940 0225 4F534343 		.ascii	"OSCCTRL_DFLLULPCTRL\000"
+ 1940      54524C5F 
+ 1940      44464C4C 
+ 1940      554C5043 
+ 1940      54524C00 
+ 1941              	.LASF64:
+ 1942 0239 52657365 		.ascii	"Reserved9\000"
+ 1942      72766564 
+ 1942      3900
+ 1943              	.LASF101:
+ 1944 0243 63616C69 		.ascii	"calibCoarse\000"
+ 1944      62436F61 
+ 1944      72736500 
+ 1945              	.LASF80:
+ 1946 024f 504F5254 		.ascii	"PORT_PINCFG\000"
+ 1946      5F50494E 
+ 1946      43464700 
+ 1947              	.LASF65:
+ 1948 025b 4F534343 		.ascii	"OSCCTRL_DPLLSTATUS\000"
+ 1948      54524C5F 
+ 1948      44504C4C 
+ 1948      53544154 
+ 1948      555300
+ 1949              	.LASF54:
+ 1950 026e 4F534343 		.ascii	"OSCCTRL_DFLLULPSYNCBUSY\000"
+ 1950      54524C5F 
+ 1950      44464C4C 
+ 1950      554C5053 
+ 1950      594E4342 
+ 1951              	.LASF12:
+ 1952 0286 47434C4B 		.ascii	"GCLK_CTRLA\000"
+ 1952      5F435452 
+ 1952      4C4100
+ 1953              	.LASF43:
+ 1954 0291 4F534343 		.ascii	"OSCCTRL_INTENSET\000"
+ 1954      54524C5F 
+ 1954      494E5445 
+ 1954      4E534554 
+ 1954      00
+ 1955              	.LASF28:
+ 1956 02a2 4E564D43 		.ascii	"NVMCTRL_INTFLAG\000"
+ 1956      54524C5F 
+ 1956      494E5446 
+ 1956      4C414700 
+ 1957              	.LASF63:
+ 1958 02b2 4F534343 		.ascii	"OSCCTRL_DPLLSYNCBUSY\000"
+ 1958      54524C5F 
+ 1958      44504C4C 
+ 1958      53594E43 
+ 1958      42555359 
+ 1959              	.LASF3:
+ARM GAS  build/obj/main.s 			page 39
+
+
+ 1960 02c7 6C6F6E67 		.ascii	"long long int\000"
+ 1960      206C6F6E 
+ 1960      6720696E 
+ 1960      7400
+ 1961              	.LASF103:
+ 1962 02d5 696E6974 		.ascii	"initialize_led\000"
+ 1962      69616C69 
+ 1962      7A655F6C 
+ 1962      656400
+ 1963              	.LASF30:
+ 1964 02e4 4E564D43 		.ascii	"NVMCTRL_STATUS\000"
+ 1964      54524C5F 
+ 1964      53544154 
+ 1964      555300
+ 1965              	.LASF2:
+ 1966 02f3 6C6F6E67 		.ascii	"long int\000"
+ 1966      20696E74 
+ 1966      00
+ 1967              	.LASF107:
+ 1968 02fc 2F686F6D 		.ascii	"/home/sebastian/projects/ASM-60\000"
+ 1968      652F7365 
+ 1968      62617374 
+ 1968      69616E2F 
+ 1968      70726F6A 
+ 1969              	.LASF88:
+ 1970 031c 53555043 		.ascii	"SUPC_BOD33\000"
+ 1970      5F424F44 
+ 1970      333300
+ 1971              	.LASF89:
+ 1972 0327 53555043 		.ascii	"SUPC_VREG\000"
+ 1972      5F565245 
+ 1972      4700
+ 1973              	.LASF22:
+ 1974 0331 4E564D43 		.ascii	"NVMCTRL_CTRLC\000"
+ 1974      54524C5F 
+ 1974      4354524C 
+ 1974      4300
+ 1975              	.LASF72:
+ 1976 033f 504F5254 		.ascii	"PORT_OUTCLR\000"
+ 1976      5F4F5554 
+ 1976      434C5200 
+ 1977              	.LASF59:
+ 1978 034b 4F534343 		.ascii	"OSCCTRL_DPLLCTRLA\000"
+ 1978      54524C5F 
+ 1978      44504C4C 
+ 1978      4354524C 
+ 1978      4100
+ 1979              	.LASF61:
+ 1980 035d 4F534343 		.ascii	"OSCCTRL_DPLLCTRLB\000"
+ 1980      54524C5F 
+ 1980      44504C4C 
+ 1980      4354524C 
+ 1980      4200
+ 1981              	.LASF82:
+ 1982 036f 47524F55 		.ascii	"GROUP\000"
+ 1982      5000
+ 1983              	.LASF71:
+ARM GAS  build/obj/main.s 			page 40
+
+
+ 1984 0375 504F5254 		.ascii	"PORT_OUT\000"
+ 1984      5F4F5554 
+ 1984      00
+ 1985              	.LASF41:
+ 1986 037e 4F534343 		.ascii	"OSCCTRL_EVCTRL\000"
+ 1986      54524C5F 
+ 1986      45564354 
+ 1986      524C00
+ 1987              	.LASF52:
+ 1988 038d 4F534343 		.ascii	"OSCCTRL_DFLLULPDLY\000"
+ 1988      54524C5F 
+ 1988      44464C4C 
+ 1988      554C5044 
+ 1988      4C5900
+ 1989              	.LASF77:
+ 1990 03a0 504F5254 		.ascii	"PORT_WRCONFIG\000"
+ 1990      5F575243 
+ 1990      4F4E4649 
+ 1990      4700
+ 1991              	.LASF23:
+ 1992 03ae 4E564D43 		.ascii	"NVMCTRL_EVCTRL\000"
+ 1992      54524C5F 
+ 1992      45564354 
+ 1992      524C00
+ 1993              	.LASF20:
+ 1994 03bd 4E564D43 		.ascii	"NVMCTRL_CTRLA\000"
+ 1994      54524C5F 
+ 1994      4354524C 
+ 1994      4100
+ 1995              	.LASF4:
+ 1996 03cb 756E7369 		.ascii	"unsigned char\000"
+ 1996      676E6564 
+ 1996      20636861 
+ 1996      7200
+ 1997              	.LASF48:
+ 1998 03d9 4F534343 		.ascii	"OSCCTRL_OSC16MCTRL\000"
+ 1998      54524C5F 
+ 1998      4F534331 
+ 1998      364D4354 
+ 1998      524C00
+ 1999              	.LASF85:
+ 2000 03ec 53555043 		.ascii	"SUPC_INTENSET\000"
+ 2000      5F494E54 
+ 2000      454E5345 
+ 2000      5400
+ 2001              	.LASF83:
+ 2002 03fa 706F7274 		.ascii	"port_registers_t\000"
+ 2002      5F726567 
+ 2002      69737465 
+ 2002      72735F74 
+ 2002      00
+ 2003              	.LASF38:
+ 2004 040b 4E564D43 		.ascii	"NVMCTRL_SCFGB\000"
+ 2004      54524C5F 
+ 2004      53434647 
+ 2004      4200
+ 2005              	.LASF26:
+ARM GAS  build/obj/main.s 			page 41
+
+
+ 2006 0419 4E564D43 		.ascii	"NVMCTRL_INTENSET\000"
+ 2006      54524C5F 
+ 2006      494E5445 
+ 2006      4E534554 
+ 2006      00
+ 2007              	.LASF0:
+ 2008 042a 7369676E 		.ascii	"signed char\000"
+ 2008      65642063 
+ 2008      68617200 
+ 2009              	.LASF10:
+ 2010 0436 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 2010      206C6F6E 
+ 2010      6720756E 
+ 2010      7369676E 
+ 2010      65642069 
+ 2011              	.LASF78:
+ 2012 044d 504F5254 		.ascii	"PORT_EVCTRL\000"
+ 2012      5F455643 
+ 2012      54524C00 
+ 2013              	.LASF69:
+ 2014 0459 504F5254 		.ascii	"PORT_DIRSET\000"
+ 2014      5F444952 
+ 2014      53455400 
+ 2015              	.LASF11:
+ 2016 0465 756E7369 		.ascii	"unsigned int\000"
+ 2016      676E6564 
+ 2016      20696E74 
+ 2016      00
+ 2017              	.LASF6:
+ 2018 0472 75696E74 		.ascii	"uint16_t\000"
+ 2018      31365F74 
+ 2018      00
+ 2019              	.LASF93:
+ 2020 047b 73757063 		.ascii	"supc_registers_t\000"
+ 2020      5F726567 
+ 2020      69737465 
+ 2020      72735F74 
+ 2020      00
+ 2021              	.LASF67:
+ 2022 048c 504F5254 		.ascii	"PORT_DIR\000"
+ 2022      5F444952 
+ 2022      00
+ 2023              	.LASF32:
+ 2024 0495 4E564D43 		.ascii	"NVMCTRL_ADDR\000"
+ 2024      54524C5F 
+ 2024      41444452 
+ 2024      00
+ 2025              	.LASF7:
+ 2026 04a2 73686F72 		.ascii	"short unsigned int\000"
+ 2026      7420756E 
+ 2026      7369676E 
+ 2026      65642069 
+ 2026      6E7400
+ 2027              	.LASF86:
+ 2028 04b5 53555043 		.ascii	"SUPC_INTFLAG\000"
+ 2028      5F494E54 
+ 2028      464C4147 
+ARM GAS  build/obj/main.s 			page 42
+
+
+ 2028      00
+ 2029              	.LASF94:
+ 2030 04c2 63686172 		.ascii	"char\000"
+ 2030      00
+ 2031              	.LASF100:
+ 2032 04c7 5F426F6F 		.ascii	"_Bool\000"
+ 2032      6C00
+ 2033              	.LASF14:
+ 2034 04cd 47434C4B 		.ascii	"GCLK_SYNCBUSY\000"
+ 2034      5F53594E 
+ 2034      43425553 
+ 2034      5900
+ 2035              	.LASF18:
+ 2036 04db 47434C4B 		.ascii	"GCLK_PCHCTRL\000"
+ 2036      5F504348 
+ 2036      4354524C 
+ 2036      00
+ 2037              	.LASF58:
+ 2038 04e8 4F534343 		.ascii	"OSCCTRL_DFLLSYNC\000"
+ 2038      54524C5F 
+ 2038      44464C4C 
+ 2038      53594E43 
+ 2038      00
+ 2039              	.LASF34:
+ 2040 04f9 4E564D43 		.ascii	"NVMCTRL_NSULCK\000"
+ 2040      54524C5F 
+ 2040      4E53554C 
+ 2040      434B00
+ 2041              	.LASF73:
+ 2042 0508 504F5254 		.ascii	"PORT_OUTSET\000"
+ 2042      5F4F5554 
+ 2042      53455400 
+ 2043              	.LASF56:
+ 2044 0514 4F534343 		.ascii	"OSCCTRL_DFLLVAL\000"
+ 2044      54524C5F 
+ 2044      44464C4C 
+ 2044      56414C00 
+ 2045              	.LASF76:
+ 2046 0524 504F5254 		.ascii	"PORT_CTRL\000"
+ 2046      5F435452 
+ 2046      4C00
+ 2047              	.LASF75:
+ 2048 052e 504F5254 		.ascii	"PORT_IN\000"
+ 2048      5F494E00 
+ 2049              	.LASF79:
+ 2050 0536 504F5254 		.ascii	"PORT_PMUX\000"
+ 2050      5F504D55 
+ 2050      5800
+ 2051              	.LASF92:
+ 2052 0540 53555043 		.ascii	"SUPC_EVCTRL\000"
+ 2052      5F455643 
+ 2052      54524C00 
+ 2053              	.LASF35:
+ 2054 054c 4E564D43 		.ascii	"NVMCTRL_PARAM\000"
+ 2054      54524C5F 
+ 2054      50415241 
+ 2054      4D00
+ARM GAS  build/obj/main.s 			page 43
+
+
+ 2055              	.LASF106:
+ 2056 055a 6D61696E 		.ascii	"main.c\000"
+ 2056      2E6300
+ 2057              	.LASF9:
+ 2058 0561 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2058      20756E73 
+ 2058      69676E65 
+ 2058      6420696E 
+ 2058      7400
+ 2059              	.LASF17:
+ 2060 0573 52657365 		.ascii	"Reserved3\000"
+ 2060      72766564 
+ 2060      3300
+ 2061              	.LASF46:
+ 2062 057d 4F534343 		.ascii	"OSCCTRL_XOSCCTRL\000"
+ 2062      54524C5F 
+ 2062      584F5343 
+ 2062      4354524C 
+ 2062      00
+ 2063              	.LASF27:
+ 2064 058e 52657365 		.ascii	"Reserved5\000"
+ 2064      72766564 
+ 2064      3500
+ 2065              	.LASF29:
+ 2066 0598 52657365 		.ascii	"Reserved6\000"
+ 2066      72766564 
+ 2066      3600
+ 2067              	.LASF36:
+ 2068 05a2 52657365 		.ascii	"Reserved8\000"
+ 2068      72766564 
+ 2068      3800
+ 2069              	.LASF53:
+ 2070 05ac 4F534343 		.ascii	"OSCCTRL_DFLLULPRATIO\000"
+ 2070      54524C5F 
+ 2070      44464C4C 
+ 2070      554C5052 
+ 2070      4154494F 
+ 2071              	.LASF62:
+ 2072 05c1 4F534343 		.ascii	"OSCCTRL_DPLLPRESC\000"
+ 2072      54524C5F 
+ 2072      44504C4C 
+ 2072      50524553 
+ 2072      4300
+ 2073              	.LASF50:
+ 2074 05d3 4F534343 		.ascii	"OSCCTRL_DFLLULPDITHER\000"
+ 2074      54524C5F 
+ 2074      44464C4C 
+ 2074      554C5044 
+ 2074      49544845 
+ 2075              	.LASF16:
+ 2076 05e9 47434C4B 		.ascii	"GCLK_GENCTRL\000"
+ 2076      5F47454E 
+ 2076      4354524C 
+ 2076      00
+ 2077              	.LASF81:
+ 2078 05f6 706F7274 		.ascii	"port_group_registers_t\000"
+ 2078      5F67726F 
+ARM GAS  build/obj/main.s 			page 44
+
+
+ 2078      75705F72 
+ 2078      65676973 
+ 2078      74657273 
+ 2079              	.LASF84:
+ 2080 060d 53555043 		.ascii	"SUPC_INTENCLR\000"
+ 2080      5F494E54 
+ 2080      454E434C 
+ 2080      5200
+ 2081              	.LASF51:
+ 2082 061b 4F534343 		.ascii	"OSCCTRL_DFLLULPRREQ\000"
+ 2082      54524C5F 
+ 2082      44464C4C 
+ 2082      554C5052 
+ 2082      52455100 
+ 2083              	.LASF70:
+ 2084 062f 504F5254 		.ascii	"PORT_DIRTGL\000"
+ 2084      5F444952 
+ 2084      54474C00 
+ 2085              	.LASF98:
+ 2086 063b 53595354 		.ascii	"SYSTICK_TimerStart\000"
+ 2086      49434B5F 
+ 2086      54696D65 
+ 2086      72537461 
+ 2086      727400
+ 2087              	.LASF21:
+ 2088 064e 4E564D43 		.ascii	"NVMCTRL_CTRLB\000"
+ 2088      54524C5F 
+ 2088      4354524C 
+ 2088      4200
+ 2089              	.LASF108:
+ 2090 065c 53595354 		.ascii	"SYSTICK_DelayMs\000"
+ 2090      49434B5F 
+ 2090      44656C61 
+ 2090      794D7300 
+ 2091              	.LASF45:
+ 2092 066c 4F534343 		.ascii	"OSCCTRL_STATUS\000"
+ 2092      54524C5F 
+ 2092      53544154 
+ 2092      555300
+ 2093              	.LASF109:
+ 2094 067b 504D5F43 		.ascii	"PM_ConfigurePerformanceLevel\000"
+ 2094      6F6E6669 
+ 2094      67757265 
+ 2094      50657266 
+ 2094      6F726D61 
+ 2095              	.LASF60:
+ 2096 0698 4F534343 		.ascii	"OSCCTRL_DPLLRATIO\000"
+ 2096      54524C5F 
+ 2096      44504C4C 
+ 2096      52415449 
+ 2096      4F00
+ 2097              		.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
+ARM GAS  build/obj/main.s 			page 45
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 main.c
-    build/obj/main.s:24     .text.initialize_led:00000000 $t
-    build/obj/main.s:29     .text.initialize_led:00000000 initialize_led
-    build/obj/main.s:143    .text.main:00000000 $t
-    build/obj/main.s:149    .text.main:00000000 main
+    build/obj/main.s:24     .text.init_48M_clock:00000000 $t
+    build/obj/main.s:29     .text.init_48M_clock:00000000 init_48M_clock
+    build/obj/main.s:162    .text.initialize_led:00000000 $t
+    build/obj/main.s:167    .text.initialize_led:00000000 initialize_led
+    build/obj/main.s:281    .text.main:00000000 $t
+    build/obj/main.s:287    .text.main:00000000 main
 
 UNDEFINED SYMBOLS
 PM_ConfigurePerformanceLevel

@@ -20,13 +20,13 @@
 .Ltext0:
 	.cfi_sections	.debug_frame
 	.file 1 "main.c"
-	.section	.text.initialize_led,"ax",%progbits
+	.section	.text.init_48M_clock,"ax",%progbits
 	.align	1
 	.syntax unified
 	.code	16
 	.thumb_func
-	.type	initialize_led, %function
-initialize_led:
+	.type	init_48M_clock, %function
+init_48M_clock:
 .LFB88:
 	.loc 1 8 1
 	.cfi_startproc
@@ -38,117 +38,135 @@ initialize_led:
 	.cfi_offset 14, -4
 	add	r7, sp, #0	@,,
 	.cfi_def_cfa_register 7
-@ main.c:9:     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
-	.loc 1 9 5
-	movs	r0, #2	@,
-	bl	PM_ConfigurePerformanceLevel		@
-@ main.c:12:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
-	.loc 1 12 39
-	movw	r3, #4096	@ _1,
+@ main.c:9:     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
+	.loc 1 9 36
+	movw	r3, #6144	@ _1,
 	movt	r3, 16384	@ _1,
-	ldrb	r3, [r3, #24]	@ tmp131,
-	uxtb	r2, r3	@ _2, tmp131
-	movw	r3, #4096	@ _3,
-	movt	r3, 16384	@ _3,
-@ main.c:12:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
-	.loc 1 12 60
-	movs	r1, #12	@ tmp133,
-	orrs	r2, r1	@ tmp132, tmp133
-	uxtb	r2, r2	@ _4, tmp132
-	strb	r2, [r3, #24]	@ tmp134, _3->OSCCTRL_OSC16MCTRL
-@ main.c:14:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
-	.loc 1 14 36
-	movw	r3, #12288	@ _5,
+@ main.c:9:     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
+	.loc 1 9 51
+	movs	r2, #2	@ tmp133,
+	str	r2, [r3, #32]	@ tmp133, _1->SUPC_VREGPLL
+@ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 10 11
+	nop	
+.L2:
+@ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 10 47 discriminator 1
+	movw	r3, #4096	@ _2,
+	movt	r3, 16384	@ _2,
+	ldr	r2, [r3, #16]	@ _3, _2->OSCCTRL_STATUS
+@ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 10 64 discriminator 1
+	movs	r3, #128	@ tmp148,
+	lsls	r3, r3, #17	@ tmp134, tmp148,
+	ands	r3, r2	@ _4, _3
+@ main.c:10:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 10 107 discriminator 1
+	cmp	r3, #0	@ _4
+	beq	.L2		@,
+@ main.c:13:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL &= ~OSCCTRL_DFLLCTRL_ONDEMAND_Msk;
+	.loc 1 13 39
+	movw	r3, #4096	@ _5,
 	movt	r3, 16384	@ _5,
-@ main.c:14:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
-	.loc 1 14 56
-	movs	r2, #3	@ tmp135,
-	str	r2, [r3]	@ tmp135, _5->GROUP[0].PORT_DIR
-@ main.c:15:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-	.loc 1 15 36
-	movw	r3, #12288	@ _6,
-	movt	r3, 16384	@ _6,
-@ main.c:15:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-	.loc 1 15 58
-	movs	r2, #64	@ tmp136,
-	ldrb	r3, [r3, r2]	@ tmp138,
-	uxtb	r2, r3	@ _7, tmp138
-@ main.c:15:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-	.loc 1 15 36
-	movw	r3, #12288	@ _8,
-	movt	r3, 16384	@ _8,
-@ main.c:15:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
-	.loc 1 15 62
-	movs	r1, #64	@ tmp140,
-	orrs	r2, r1	@ tmp139, tmp140
-	uxtb	r1, r2	@ _9, tmp139
-	movs	r2, #64	@ tmp141,
-	strb	r1, [r3, r2]	@ tmp142, _8->GROUP[0].PORT_PINCFG[0]
-@ main.c:16:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-	.loc 1 16 36
-	movw	r3, #12288	@ _10,
-	movt	r3, 16384	@ _10,
-@ main.c:16:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-	.loc 1 16 58
-	movs	r2, #65	@ tmp143,
-	ldrb	r3, [r3, r2]	@ tmp145,
-	uxtb	r2, r3	@ _11, tmp145
-@ main.c:16:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-	.loc 1 16 36
-	movw	r3, #12288	@ _12,
+	ldrh	r3, [r3, #48]	@ tmp136,
+	uxth	r2, r3	@ _6, tmp136
+	movw	r3, #4096	@ _7,
+	movt	r3, 16384	@ _7,
+@ main.c:13:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL &= ~OSCCTRL_DFLLCTRL_ONDEMAND_Msk;
+	.loc 1 13 58
+	movs	r1, #128	@ tmp138,
+	bics	r2, r1	@ tmp137, tmp138
+	uxth	r2, r2	@ _8, tmp137
+	strh	r2, [r3, #48]	@ tmp139, _7->OSCCTRL_DFLLCTRL
+@ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 16 11
+	nop	
+.L3:
+@ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 16 47 discriminator 1
+	movw	r3, #4096	@ _9,
+	movt	r3, 16384	@ _9,
+	ldr	r2, [r3, #16]	@ _10, _9->OSCCTRL_STATUS
+@ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 16 64 discriminator 1
+	movs	r3, #128	@ tmp147,
+	lsls	r3, r3, #17	@ tmp140, tmp147,
+	ands	r3, r2	@ _11, _10
+@ main.c:16:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 16 107 discriminator 1
+	cmp	r3, #0	@ _11
+	beq	.L3		@,
+@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+	.loc 1 20 39
+	movw	r3, #4096	@ _12,
 	movt	r3, 16384	@ _12,
-@ main.c:16:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
-	.loc 1 16 62
-	movs	r1, #64	@ tmp147,
-	orrs	r2, r1	@ tmp146, tmp147
-	uxtb	r1, r2	@ _13, tmp146
-	movs	r2, #65	@ tmp148,
-	strb	r1, [r3, r2]	@ tmp149, _12->GROUP[0].PORT_PINCFG[1]
-@ main.c:17:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
-	.loc 1 17 36
-	movw	r3, #12288	@ _14,
-	movt	r3, 16384	@ _14,
-@ main.c:17:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
-	.loc 1 17 60
-	movs	r2, #48	@ tmp150,
-	movs	r1, #0	@ tmp151,
-	strb	r1, [r3, r2]	@ tmp152, _14->GROUP[0].PORT_PMUX[0]
-@ main.c:18:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
-	.loc 1 18 36
-	movw	r3, #12288	@ _15,
-	movt	r3, 16384	@ _15,
-@ main.c:18:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
-	.loc 1 18 60
-	movs	r2, #49	@ tmp153,
-	movs	r1, #0	@ tmp154,
-	strb	r1, [r3, r2]	@ tmp155, _15->GROUP[0].PORT_PMUX[1]
-@ main.c:19:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 19 36
-	movw	r3, #12288	@ _16,
+@ main.c:20:     OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
+	.loc 1 20 58
+	movs	r2, #2	@ tmp141,
+	strh	r2, [r3, #48]	@ tmp142, _12->OSCCTRL_DFLLCTRL
+@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 24 11
+	nop	
+.L4:
+@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 24 47 discriminator 1
+	movw	r3, #4096	@ _13,
+	movt	r3, 16384	@ _13,
+	ldr	r2, [r3, #16]	@ _14, _13->OSCCTRL_STATUS
+@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 24 64 discriminator 1
+	movs	r3, #128	@ tmp146,
+	lsls	r3, r3, #17	@ tmp143, tmp146,
+	ands	r3, r2	@ _15, _14
+@ main.c:24:     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
+	.loc 1 24 107 discriminator 1
+	cmp	r3, #0	@ _15
+	beq	.L4		@,
+@ main.c:27:     GCLK_REGS->GCLK_GENCTRL[0] = 
+	.loc 1 27 36
+	movw	r3, #7168	@ _16,
 	movt	r3, 16384	@ _16,
-@ main.c:19:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 19 56
-	movs	r2, #3	@ tmp156,
-	str	r2, [r3, #16]	@ tmp156, _16->GROUP[0].PORT_OUT
-@ main.c:20: }
-	.loc 1 20 1
+@ main.c:27:     GCLK_REGS->GCLK_GENCTRL[0] = 
+	.loc 1 27 54
+	movw	r2, #263	@ tmp144,
+	movt	r2, 1	@ tmp144,
+	str	r2, [r3, #32]	@ tmp144, _16->GCLK_GENCTRL[0]
+@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+	.loc 1 32 11
+	nop	
+.L5:
+@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+	.loc 1 32 44 discriminator 1
+	movw	r3, #7168	@ _17,
+	movt	r3, 16384	@ _17,
+	ldr	r3, [r3, #4]	@ _18, _17->GCLK_SYNCBUSY
+@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+	.loc 1 32 60 discriminator 1
+	movs	r2, #4	@ tmp145,
+	ands	r3, r2	@ _19, tmp145
+@ main.c:32:     while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL0_Msk));
+	.loc 1 32 12 discriminator 1
+	cmp	r3, #0	@ _19
+	bne	.L5		@,
+@ main.c:36: }
+	.loc 1 36 1
+	nop	
 	nop	
 	mov	sp, r7	@,
 	@ sp needed	@
 	pop	{r7, pc}
 	.cfi_endproc
 .LFE88:
-	.size	initialize_led, .-initialize_led
-	.section	.text.main,"ax",%progbits
+	.size	init_48M_clock, .-init_48M_clock
+	.section	.text.initialize_led,"ax",%progbits
 	.align	1
-	.global	main
 	.syntax unified
 	.code	16
 	.thumb_func
-	.type	main, %function
-main:
+	.type	initialize_led, %function
+initialize_led:
 .LFB89:
-	.loc 1 23 1
+	.loc 1 39 1
 	.cfi_startproc
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 1, uses_anonymous_args = 0
@@ -158,86 +176,252 @@ main:
 	.cfi_offset 14, -4
 	add	r7, sp, #0	@,,
 	.cfi_def_cfa_register 7
-@ main.c:25:     SYSTICK_TimerInitialize();
-	.loc 1 25 5
-	bl	SYSTICK_TimerInitialize		@
-@ main.c:26:     SYSTICK_TimerStart();
-	.loc 1 26 5
-	bl	SYSTICK_TimerStart		@
-@ main.c:31:     initialize_led();
-	.loc 1 31 5
-	bl	initialize_led		@
-.L3:
-@ main.c:35:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-	.loc 1 35 40
-	movw	r3, #12288	@ _1,
+@ main.c:40:     PM_ConfigurePerformanceLevel(PLCFG_PLSEL2);
+	.loc 1 40 5
+	movs	r0, #2	@,
+	bl	PM_ConfigurePerformanceLevel		@
+@ main.c:43:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
+	.loc 1 43 39
+	movw	r3, #4096	@ _1,
 	movt	r3, 16384	@ _1,
-@ main.c:35:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-	.loc 1 35 60
-	movs	r2, #0	@ tmp117,
-	str	r2, [r3, #16]	@ tmp117, _1->GROUP[0].PORT_OUT
-@ main.c:36:         SYSTICK_DelayMs(1000);
-	.loc 1 36 9
-	movw	r0, #1000	@,
-	bl	SYSTICK_DelayMs		@
-@ main.c:37:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 37 40
-	movw	r3, #12288	@ _2,
-	movt	r3, 16384	@ _2,
-@ main.c:37:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 37 60
-	movs	r2, #3	@ tmp118,
-	str	r2, [r3, #16]	@ tmp118, _2->GROUP[0].PORT_OUT
-@ main.c:38:         SYSTICK_DelayMs(1000);
-	.loc 1 38 9 discriminator 1
-	movw	r0, #1000	@,
-	bl	SYSTICK_DelayMs		@
-@ main.c:35:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-	.loc 1 35 60
+	ldrb	r3, [r3, #24]	@ tmp131,
+	uxtb	r2, r3	@ _2, tmp131
+	movw	r3, #4096	@ _3,
+	movt	r3, 16384	@ _3,
+@ main.c:43:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
+	.loc 1 43 60
+	movs	r1, #12	@ tmp133,
+	orrs	r2, r1	@ tmp132, tmp133
+	uxtb	r2, r2	@ _4, tmp132
+	strb	r2, [r3, #24]	@ tmp134, _3->OSCCTRL_OSC16MCTRL
+@ main.c:45:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
+	.loc 1 45 36
+	movw	r3, #12288	@ _5,
+	movt	r3, 16384	@ _5,
+@ main.c:45:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
+	.loc 1 45 56
+	movs	r2, #3	@ tmp135,
+	str	r2, [r3]	@ tmp135, _5->GROUP[0].PORT_DIR
+@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+	.loc 1 46 36
+	movw	r3, #12288	@ _6,
+	movt	r3, 16384	@ _6,
+@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+	.loc 1 46 58
+	movs	r2, #64	@ tmp136,
+	ldrb	r3, [r3, r2]	@ tmp138,
+	uxtb	r2, r3	@ _7, tmp138
+@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+	.loc 1 46 36
+	movw	r3, #12288	@ _8,
+	movt	r3, 16384	@ _8,
+@ main.c:46:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
+	.loc 1 46 62
+	movs	r1, #64	@ tmp140,
+	orrs	r2, r1	@ tmp139, tmp140
+	uxtb	r1, r2	@ _9, tmp139
+	movs	r2, #64	@ tmp141,
+	strb	r1, [r3, r2]	@ tmp142, _8->GROUP[0].PORT_PINCFG[0]
+@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+	.loc 1 47 36
+	movw	r3, #12288	@ _10,
+	movt	r3, 16384	@ _10,
+@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+	.loc 1 47 58
+	movs	r2, #65	@ tmp143,
+	ldrb	r3, [r3, r2]	@ tmp145,
+	uxtb	r2, r3	@ _11, tmp145
+@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+	.loc 1 47 36
+	movw	r3, #12288	@ _12,
+	movt	r3, 16384	@ _12,
+@ main.c:47:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
+	.loc 1 47 62
+	movs	r1, #64	@ tmp147,
+	orrs	r2, r1	@ tmp146, tmp147
+	uxtb	r1, r2	@ _13, tmp146
+	movs	r2, #65	@ tmp148,
+	strb	r1, [r3, r2]	@ tmp149, _12->GROUP[0].PORT_PINCFG[1]
+@ main.c:48:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+	.loc 1 48 36
+	movw	r3, #12288	@ _14,
+	movt	r3, 16384	@ _14,
+@ main.c:48:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+	.loc 1 48 60
+	movs	r2, #48	@ tmp150,
+	movs	r1, #0	@ tmp151,
+	strb	r1, [r3, r2]	@ tmp152, _14->GROUP[0].PORT_PMUX[0]
+@ main.c:49:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
+	.loc 1 49 36
+	movw	r3, #12288	@ _15,
+	movt	r3, 16384	@ _15,
+@ main.c:49:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
+	.loc 1 49 60
+	movs	r2, #49	@ tmp153,
+	movs	r1, #0	@ tmp154,
+	strb	r1, [r3, r2]	@ tmp155, _15->GROUP[0].PORT_PMUX[1]
+@ main.c:50:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+	.loc 1 50 36
+	movw	r3, #12288	@ _16,
+	movt	r3, 16384	@ _16,
+@ main.c:50:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+	.loc 1 50 56
+	movs	r2, #3	@ tmp156,
+	str	r2, [r3, #16]	@ tmp156, _16->GROUP[0].PORT_OUT
+@ main.c:51: }
+	.loc 1 51 1
 	nop	
-	b	.L3		@
+	mov	sp, r7	@,
+	@ sp needed	@
+	pop	{r7, pc}
 	.cfi_endproc
 .LFE89:
+	.size	initialize_led, .-initialize_led
+	.section	.text.main,"ax",%progbits
+	.align	1
+	.global	main
+	.syntax unified
+	.code	16
+	.thumb_func
+	.type	main, %function
+main:
+.LFB90:
+	.loc 1 54 1
+	.cfi_startproc
+	@ args = 0, pretend = 0, frame = 8
+	@ frame_needed = 1, uses_anonymous_args = 0
+	push	{r7, lr}	@
+	.cfi_def_cfa_offset 8
+	.cfi_offset 7, -8
+	.cfi_offset 14, -4
+	sub	sp, sp, #8	@,,
+	.cfi_def_cfa_offset 16
+	add	r7, sp, #0	@,,
+	.cfi_def_cfa_register 7
+@ main.c:55:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+	.loc 1 55 39
+	movw	r3, #16384	@ _1,
+	movt	r3, 16640	@ _1,
+@ main.c:55:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+	.loc 1 55 55
+	movs	r2, #6	@ tmp122,
+	str	r2, [r3, #4]	@ tmp122, _1->NVMCTRL_CTRLB
+@ main.c:56:     init_48M_clock();
+	.loc 1 56 5
+	bl	init_48M_clock		@
+@ main.c:58:     SYSTICK_TimerInitialize();
+	.loc 1 58 5
+	bl	SYSTICK_TimerInitialize		@
+@ main.c:59:     SYSTICK_TimerStart();
+	.loc 1 59 5
+	bl	SYSTICK_TimerStart		@
+@ main.c:64:     initialize_led();
+	.loc 1 64 5
+	bl	initialize_led		@
+.L8:
+.LBB2:
+@ main.c:68:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+	.loc 1 68 40
+	movw	r3, #12288	@ _2,
+	movt	r3, 16384	@ _2,
+@ main.c:68:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+	.loc 1 68 60
+	movs	r2, #0	@ tmp123,
+	str	r2, [r3, #16]	@ tmp123, _2->GROUP[0].PORT_OUT
+@ main.c:69:         SYSTICK_DelayMs(1000);
+	.loc 1 69 9
+	movw	r0, #1000	@,
+	bl	SYSTICK_DelayMs		@
+@ main.c:70:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+	.loc 1 70 40
+	movw	r3, #12288	@ _3,
+	movt	r3, 16384	@ _3,
+@ main.c:70:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+	.loc 1 70 60
+	movs	r2, #3	@ tmp124,
+	str	r2, [r3, #16]	@ tmp124, _3->GROUP[0].PORT_OUT
+@ main.c:71:         SYSTICK_DelayMs(1000);
+	.loc 1 71 9
+	movw	r0, #1000	@,
+	bl	SYSTICK_DelayMs		@
+@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+	.loc 1 73 43
+	movw	r3, #24608	@ _4,
+	movt	r3, 128	@ _4,
+	ldr	r3, [r3]	@ _5, *_4
+@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+	.loc 1 73 68
+	lsrs	r3, r3, #25	@ _6, _5,
+@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+	.loc 1 73 31
+	uxtb	r2, r3	@ _7, _6
+@ main.c:73:         uint8_t calibCoarse = (uint8_t)(((*(uint32_t*)0x00806020U) >> 25U ) & 0x3fU);
+	.loc 1 73 17
+	adds	r3, r7, #7	@ tmp125,,
+	movs	r1, #63	@ tmp127,
+	ands	r2, r1	@ tmp126, tmp127
+	strb	r2, [r3]	@ tmp128, calibCoarse
+@ main.c:74:         uint8_t temp = 0;
+	.loc 1 74 17
+	adds	r3, r7, #6	@ tmp129,,
+	movs	r2, #0	@ tmp130,
+	strb	r2, [r3]	@ tmp131, temp
+@ main.c:75:         temp = calibCoarse;
+	.loc 1 75 14 discriminator 1
+	adds	r3, r7, #6	@ tmp132,,
+	adds	r2, r7, #7	@ tmp133,,
+	ldrb	r2, [r2]	@ tmp134, calibCoarse
+	strb	r2, [r3]	@ tmp134, temp
+.LBE2:
+@ main.c:67:     {
+	.loc 1 67 5
+	nop	
+	b	.L8		@
+	.cfi_endproc
+.LFE90:
 	.size	main, .-main
 	.text
 .Letext0:
 	.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
-	.file 3 "driver/component/oscctrl.h"
-	.file 4 "driver/component/port.h"
-	.file 5 "driver/plib_pm.h"
-	.file 6 "driver/plib_systick.h"
+	.file 3 "driver/component/gclk.h"
+	.file 4 "driver/component/nvmctrl.h"
+	.file 5 "driver/component/oscctrl.h"
+	.file 6 "driver/component/port.h"
+	.file 7 "driver/component/supc.h"
+	.file 8 "driver/plib_pm.h"
+	.file 9 "driver/plib_systick.h"
 	.section	.debug_info,"",%progbits
 .Ldebug_info0:
-	.4byte	0x4fe
+	.4byte	0x870
 	.2byte	0x5
 	.byte	0x1
 	.byte	0x4
 	.4byte	.Ldebug_abbrev0
-	.uleb128 0xd
-	.4byte	.LASF70
+	.uleb128 0xf
+	.4byte	.LASF105
 	.byte	0xc
-	.4byte	.LASF71
-	.4byte	.LASF72
+	.4byte	.LASF106
+	.4byte	.LASF107
 	.4byte	.LLRL0
 	.4byte	0
 	.4byte	.Ldebug_line0
-	.uleb128 0x3
+	.uleb128 0x6
 	.byte	0x1
 	.byte	0x6
 	.4byte	.LASF0
-	.uleb128 0x3
+	.uleb128 0x6
 	.byte	0x2
 	.byte	0x5
 	.4byte	.LASF1
-	.uleb128 0x3
+	.uleb128 0x6
 	.byte	0x4
 	.byte	0x5
 	.4byte	.LASF2
-	.uleb128 0x3
+	.uleb128 0x6
 	.byte	0x8
 	.byte	0x5
 	.4byte	.LASF3
-	.uleb128 0x7
+	.uleb128 0x8
 	.4byte	.LASF5
 	.byte	0x2
 	.byte	0x2e
@@ -245,583 +429,1009 @@ main:
 	.4byte	0x58
 	.uleb128 0x2
 	.4byte	0x42
-	.uleb128 0x6
+	.uleb128 0x5
 	.4byte	0x4e
-	.uleb128 0x3
+	.uleb128 0x6
 	.byte	0x1
 	.byte	0x8
 	.4byte	.LASF4
-	.uleb128 0x7
+	.uleb128 0x8
 	.4byte	.LASF6
 	.byte	0x2
 	.byte	0x31
 	.byte	0x1c
-	.4byte	0x70
+	.4byte	0x75
 	.uleb128 0x2
 	.4byte	0x5f
-	.uleb128 0x3
+	.uleb128 0x5
+	.4byte	0x6b
+	.uleb128 0x6
 	.byte	0x2
 	.byte	0x7
 	.4byte	.LASF7
-	.uleb128 0x7
+	.uleb128 0x8
 	.4byte	.LASF8
 	.byte	0x2
 	.byte	0x34
 	.byte	0x1b
-	.4byte	0x8d
+	.4byte	0x92
 	.uleb128 0x2
-	.4byte	0x77
+	.4byte	0x7c
+	.uleb128 0x5
+	.4byte	0x88
 	.uleb128 0x6
-	.4byte	0x83
-	.uleb128 0x3
 	.byte	0x4
 	.byte	0x7
 	.4byte	.LASF9
-	.uleb128 0x3
+	.uleb128 0x6
 	.byte	0x8
 	.byte	0x7
 	.4byte	.LASF10
-	.uleb128 0xe
+	.uleb128 0x10
 	.byte	0x4
 	.byte	0x5
 	.ascii	"int\000"
-	.uleb128 0x3
+	.uleb128 0x6
 	.byte	0x4
 	.byte	0x7
 	.4byte	.LASF11
-	.uleb128 0x4
+	.uleb128 0x3
 	.4byte	0x53
-	.4byte	0xb9
+	.4byte	0xbe
+	.uleb128 0x4
+	.4byte	0xa7
+	.byte	0
+	.byte	0
 	.uleb128 0x5
-	.4byte	0xa2
-	.byte	0
-	.byte	0
-	.uleb128 0x6
-	.4byte	0xa9
+	.4byte	0xae
 	.uleb128 0x2
-	.4byte	0xb9
-	.uleb128 0x4
+	.4byte	0xbe
+	.uleb128 0x2
+	.4byte	0xbe
+	.uleb128 0x2
+	.4byte	0xbe
+	.uleb128 0x3
 	.4byte	0x53
-	.4byte	0xd3
-	.uleb128 0x5
-	.4byte	0xa2
+	.4byte	0xe2
+	.uleb128 0x4
+	.4byte	0xa7
 	.byte	0x1
 	.byte	0
-	.uleb128 0x6
-	.4byte	0xc3
-	.uleb128 0x2
-	.4byte	0xd3
-	.uleb128 0x4
-	.4byte	0x53
-	.4byte	0xed
 	.uleb128 0x5
-	.4byte	0xa2
+	.4byte	0xd2
+	.uleb128 0x2
+	.4byte	0xe2
+	.uleb128 0x2
+	.4byte	0xe2
+	.uleb128 0x2
+	.4byte	0xe2
+	.uleb128 0x3
+	.4byte	0x53
+	.4byte	0x106
+	.uleb128 0x4
+	.4byte	0xa7
 	.byte	0x2
 	.byte	0
-	.uleb128 0x6
-	.4byte	0xdd
-	.uleb128 0x2
-	.4byte	0xed
-	.uleb128 0x2
-	.4byte	0xed
-	.uleb128 0x2
-	.4byte	0xed
-	.uleb128 0x2
-	.4byte	0xed
-	.uleb128 0x2
-	.4byte	0xed
-	.uleb128 0x2
-	.4byte	0xed
-	.uleb128 0x4
-	.4byte	0x53
-	.4byte	0x120
 	.uleb128 0x5
-	.4byte	0xa2
+	.4byte	0xf6
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x2
+	.4byte	0x106
+	.uleb128 0x3
+	.4byte	0x53
+	.4byte	0x14d
+	.uleb128 0x4
+	.4byte	0xa7
+	.byte	0x7
+	.byte	0
+	.uleb128 0x5
+	.4byte	0x13d
+	.uleb128 0x2
+	.4byte	0x14d
+	.uleb128 0x3
+	.4byte	0x53
+	.4byte	0x167
+	.uleb128 0x4
+	.4byte	0xa7
 	.byte	0x3
 	.byte	0
-	.uleb128 0x6
-	.4byte	0x110
+	.uleb128 0x5
+	.4byte	0x157
 	.uleb128 0x2
-	.4byte	0x120
-	.uleb128 0x9
-	.byte	0x58
+	.4byte	0x167
+	.uleb128 0x2
+	.4byte	0x167
+	.uleb128 0x3
+	.4byte	0x53
+	.4byte	0x186
+	.uleb128 0x4
+	.4byte	0xa7
+	.byte	0xb
+	.byte	0
+	.uleb128 0x5
+	.4byte	0x176
+	.uleb128 0x2
+	.4byte	0x186
+	.uleb128 0x11
+	.2byte	0x10c
 	.byte	0x3
-	.2byte	0x2c8
-	.4byte	0x302
-	.uleb128 0x1
+	.byte	0xcf
+	.byte	0x9
+	.4byte	0x1ef
+	.uleb128 0x7
 	.4byte	.LASF12
+	.byte	0xd1
+	.byte	0x14
+	.4byte	0x4e
+	.byte	0
+	.uleb128 0x7
+	.4byte	.LASF13
+	.byte	0xd2
+	.byte	0x1a
+	.4byte	0x10b
+	.byte	0x1
+	.uleb128 0x7
+	.4byte	.LASF14
+	.byte	0xd3
+	.byte	0x1b
+	.4byte	0x8d
+	.byte	0x4
+	.uleb128 0x7
+	.4byte	.LASF15
+	.byte	0xd4
+	.byte	0x1a
+	.4byte	0x204
+	.byte	0x8
+	.uleb128 0x7
+	.4byte	.LASF16
+	.byte	0xd5
+	.byte	0x15
+	.4byte	0x219
+	.byte	0x20
+	.uleb128 0x7
+	.4byte	.LASF17
+	.byte	0xd6
+	.byte	0x1a
+	.4byte	0x233
+	.byte	0x40
+	.uleb128 0x7
+	.4byte	.LASF18
+	.byte	0xd7
+	.byte	0x15
+	.4byte	0x248
+	.byte	0x80
+	.byte	0
+	.uleb128 0x3
+	.4byte	0x53
+	.4byte	0x1ff
+	.uleb128 0x4
+	.4byte	0xa7
+	.byte	0x17
+	.byte	0
+	.uleb128 0x5
+	.4byte	0x1ef
+	.uleb128 0x2
+	.4byte	0x1ff
+	.uleb128 0x3
+	.4byte	0x88
+	.4byte	0x219
+	.uleb128 0x4
+	.4byte	0xa7
+	.byte	0x7
+	.byte	0
+	.uleb128 0x2
+	.4byte	0x209
+	.uleb128 0x3
+	.4byte	0x53
+	.4byte	0x22e
+	.uleb128 0x4
+	.4byte	0xa7
+	.byte	0x3f
+	.byte	0
+	.uleb128 0x5
+	.4byte	0x21e
+	.uleb128 0x2
+	.4byte	0x22e
+	.uleb128 0x3
+	.4byte	0x88
+	.4byte	0x248
+	.uleb128 0x4
+	.4byte	0xa7
+	.byte	0x22
+	.byte	0
+	.uleb128 0x2
+	.4byte	0x238
+	.uleb128 0x8
+	.4byte	.LASF19
 	.byte	0x3
+	.byte	0xd8
+	.byte	0x3
+	.4byte	0x190
+	.uleb128 0xa
+	.byte	0x40
+	.byte	0x4
+	.2byte	0x14b
+	.4byte	0x3a5
+	.uleb128 0x1
+	.4byte	.LASF20
+	.byte	0x4
+	.2byte	0x14d
+	.byte	0x15
+	.4byte	0x6b
+	.byte	0
+	.uleb128 0x1
+	.4byte	.LASF13
+	.byte	0x4
+	.2byte	0x14e
+	.byte	0x1a
+	.4byte	0xe7
+	.byte	0x2
+	.uleb128 0x1
+	.4byte	.LASF21
+	.byte	0x4
+	.2byte	0x14f
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x4
+	.uleb128 0x1
+	.4byte	.LASF22
+	.byte	0x4
+	.2byte	0x150
+	.byte	0x14
+	.4byte	0x4e
+	.byte	0x8
+	.uleb128 0x1
+	.4byte	.LASF15
+	.byte	0x4
+	.2byte	0x151
+	.byte	0x1a
+	.4byte	0xc3
+	.byte	0x9
+	.uleb128 0x1
+	.4byte	.LASF23
+	.byte	0x4
+	.2byte	0x152
+	.byte	0x14
+	.4byte	0x4e
+	.byte	0xa
+	.uleb128 0x1
+	.4byte	.LASF17
+	.byte	0x4
+	.2byte	0x153
+	.byte	0x1a
+	.4byte	0xc8
+	.byte	0xb
+	.uleb128 0x1
+	.4byte	.LASF24
+	.byte	0x4
+	.2byte	0x154
+	.byte	0x14
+	.4byte	0x4e
+	.byte	0xc
+	.uleb128 0x1
+	.4byte	.LASF25
+	.byte	0x4
+	.2byte	0x155
+	.byte	0x1a
+	.4byte	0x110
+	.byte	0xd
+	.uleb128 0x1
+	.4byte	.LASF26
+	.byte	0x4
+	.2byte	0x156
+	.byte	0x14
+	.4byte	0x4e
+	.byte	0x10
+	.uleb128 0x1
+	.4byte	.LASF27
+	.byte	0x4
+	.2byte	0x157
+	.byte	0x1a
+	.4byte	0x115
+	.byte	0x11
+	.uleb128 0x1
+	.4byte	.LASF28
+	.byte	0x4
+	.2byte	0x158
+	.byte	0x14
+	.4byte	0x4e
+	.byte	0x14
+	.uleb128 0x1
+	.4byte	.LASF29
+	.byte	0x4
+	.2byte	0x159
+	.byte	0x1a
+	.4byte	0x11a
+	.byte	0x15
+	.uleb128 0x1
+	.4byte	.LASF30
+	.byte	0x4
+	.2byte	0x15a
+	.byte	0x1b
+	.4byte	0x70
+	.byte	0x18
+	.uleb128 0x1
+	.4byte	.LASF31
+	.byte	0x4
+	.2byte	0x15b
+	.byte	0x1a
+	.4byte	0xec
+	.byte	0x1a
+	.uleb128 0x1
+	.4byte	.LASF32
+	.byte	0x4
+	.2byte	0x15c
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x1c
+	.uleb128 0x1
+	.4byte	.LASF33
+	.byte	0x4
+	.2byte	0x15d
+	.byte	0x15
+	.4byte	0x6b
+	.byte	0x20
+	.uleb128 0x1
+	.4byte	.LASF34
+	.byte	0x4
+	.2byte	0x15e
+	.byte	0x15
+	.4byte	0x6b
+	.byte	0x22
+	.uleb128 0x1
+	.4byte	.LASF35
+	.byte	0x4
+	.2byte	0x15f
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x24
+	.uleb128 0x1
+	.4byte	.LASF36
+	.byte	0x4
+	.2byte	0x160
+	.byte	0x1a
+	.4byte	0x18b
+	.byte	0x28
+	.uleb128 0x1
+	.4byte	.LASF37
+	.byte	0x4
+	.2byte	0x161
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x34
+	.uleb128 0x1
+	.4byte	.LASF38
+	.byte	0x4
+	.2byte	0x162
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x38
+	.uleb128 0x1
+	.4byte	.LASF39
+	.byte	0x4
+	.2byte	0x163
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x3c
+	.byte	0
+	.uleb128 0x9
+	.4byte	.LASF40
+	.byte	0x4
+	.2byte	0x164
+	.4byte	0x259
+	.uleb128 0xa
+	.byte	0x58
+	.byte	0x5
+	.2byte	0x2c8
+	.4byte	0x589
+	.uleb128 0x1
+	.4byte	.LASF41
+	.byte	0x5
 	.2byte	0x2ca
 	.byte	0x14
 	.4byte	0x4e
 	.byte	0
 	.uleb128 0x1
 	.4byte	.LASF13
-	.byte	0x3
+	.byte	0x5
 	.2byte	0x2cb
 	.byte	0x1a
-	.4byte	0xf2
+	.4byte	0x11f
 	.byte	0x1
 	.uleb128 0x1
-	.4byte	.LASF14
-	.byte	0x3
+	.4byte	.LASF42
+	.byte	0x5
 	.2byte	0x2cc
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x4
 	.uleb128 0x1
-	.4byte	.LASF15
-	.byte	0x3
+	.4byte	.LASF43
+	.byte	0x5
 	.2byte	0x2cd
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x8
 	.uleb128 0x1
-	.4byte	.LASF16
-	.byte	0x3
+	.4byte	.LASF44
+	.byte	0x5
 	.2byte	0x2ce
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0xc
 	.uleb128 0x1
-	.4byte	.LASF17
-	.byte	0x3
+	.4byte	.LASF45
+	.byte	0x5
 	.2byte	0x2cf
 	.byte	0x1b
-	.4byte	0x88
+	.4byte	0x8d
 	.byte	0x10
 	.uleb128 0x1
-	.4byte	.LASF18
-	.byte	0x3
+	.4byte	.LASF46
+	.byte	0x5
 	.2byte	0x2d0
 	.byte	0x15
 	.4byte	0x6b
 	.byte	0x14
 	.uleb128 0x1
-	.4byte	.LASF19
-	.byte	0x3
+	.4byte	.LASF47
+	.byte	0x5
 	.2byte	0x2d1
 	.byte	0x14
 	.4byte	0x4e
 	.byte	0x16
 	.uleb128 0x1
-	.4byte	.LASF20
-	.byte	0x3
+	.4byte	.LASF15
+	.byte	0x5
 	.2byte	0x2d2
 	.byte	0x1a
-	.4byte	0xbe
+	.4byte	0xcd
 	.byte	0x17
 	.uleb128 0x1
-	.4byte	.LASF21
-	.byte	0x3
+	.4byte	.LASF48
+	.byte	0x5
 	.2byte	0x2d3
 	.byte	0x14
 	.4byte	0x4e
 	.byte	0x18
 	.uleb128 0x1
-	.4byte	.LASF22
-	.byte	0x3
+	.4byte	.LASF17
+	.byte	0x5
 	.2byte	0x2d4
 	.byte	0x1a
-	.4byte	0xf7
+	.4byte	0x124
 	.byte	0x19
 	.uleb128 0x1
-	.4byte	.LASF23
-	.byte	0x3
+	.4byte	.LASF49
+	.byte	0x5
 	.2byte	0x2d5
 	.byte	0x15
 	.4byte	0x6b
 	.byte	0x1c
 	.uleb128 0x1
-	.4byte	.LASF24
-	.byte	0x3
+	.4byte	.LASF50
+	.byte	0x5
 	.2byte	0x2d6
 	.byte	0x14
 	.4byte	0x4e
 	.byte	0x1e
 	.uleb128 0x1
-	.4byte	.LASF25
-	.byte	0x3
+	.4byte	.LASF51
+	.byte	0x5
 	.2byte	0x2d7
 	.byte	0x14
 	.4byte	0x4e
 	.byte	0x1f
 	.uleb128 0x1
-	.4byte	.LASF26
-	.byte	0x3
+	.4byte	.LASF52
+	.byte	0x5
 	.2byte	0x2d8
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x20
 	.uleb128 0x1
-	.4byte	.LASF27
-	.byte	0x3
+	.4byte	.LASF53
+	.byte	0x5
 	.2byte	0x2d9
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x24
 	.uleb128 0x1
-	.4byte	.LASF28
-	.byte	0x3
+	.4byte	.LASF54
+	.byte	0x5
 	.2byte	0x2da
 	.byte	0x1b
-	.4byte	0x88
+	.4byte	0x8d
 	.byte	0x28
 	.uleb128 0x1
-	.4byte	.LASF29
-	.byte	0x3
+	.4byte	.LASF25
+	.byte	0x5
 	.2byte	0x2db
 	.byte	0x1a
-	.4byte	0x125
+	.4byte	0x16c
 	.byte	0x2c
 	.uleb128 0x1
-	.4byte	.LASF30
-	.byte	0x3
+	.4byte	.LASF55
+	.byte	0x5
 	.2byte	0x2dc
 	.byte	0x15
 	.4byte	0x6b
 	.byte	0x30
 	.uleb128 0x1
-	.4byte	.LASF31
-	.byte	0x3
+	.4byte	.LASF27
+	.byte	0x5
 	.2byte	0x2dd
 	.byte	0x1a
-	.4byte	0xd8
+	.4byte	0xf1
 	.byte	0x32
 	.uleb128 0x1
-	.4byte	.LASF32
-	.byte	0x3
+	.4byte	.LASF56
+	.byte	0x5
 	.2byte	0x2de
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x34
 	.uleb128 0x1
-	.4byte	.LASF33
-	.byte	0x3
+	.4byte	.LASF57
+	.byte	0x5
 	.2byte	0x2df
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x38
 	.uleb128 0x1
-	.4byte	.LASF34
-	.byte	0x3
+	.4byte	.LASF58
+	.byte	0x5
 	.2byte	0x2e0
 	.byte	0x14
 	.4byte	0x4e
 	.byte	0x3c
 	.uleb128 0x1
-	.4byte	.LASF35
-	.byte	0x3
+	.4byte	.LASF29
+	.byte	0x5
 	.2byte	0x2e1
 	.byte	0x1a
-	.4byte	0xfc
+	.4byte	0x129
 	.byte	0x3d
 	.uleb128 0x1
-	.4byte	.LASF36
-	.byte	0x3
+	.4byte	.LASF59
+	.byte	0x5
 	.2byte	0x2e2
 	.byte	0x14
 	.4byte	0x4e
 	.byte	0x40
 	.uleb128 0x1
-	.4byte	.LASF37
-	.byte	0x3
+	.4byte	.LASF31
+	.byte	0x5
 	.2byte	0x2e3
 	.byte	0x1a
-	.4byte	0x10b
+	.4byte	0x138
 	.byte	0x41
 	.uleb128 0x1
-	.4byte	.LASF38
-	.byte	0x3
+	.4byte	.LASF60
+	.byte	0x5
 	.2byte	0x2e4
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x44
 	.uleb128 0x1
-	.4byte	.LASF39
-	.byte	0x3
+	.4byte	.LASF61
+	.byte	0x5
 	.2byte	0x2e5
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x48
 	.uleb128 0x1
-	.4byte	.LASF40
-	.byte	0x3
+	.4byte	.LASF62
+	.byte	0x5
 	.2byte	0x2e6
 	.byte	0x14
 	.4byte	0x4e
 	.byte	0x4c
 	.uleb128 0x1
-	.4byte	.LASF41
-	.byte	0x3
+	.4byte	.LASF36
+	.byte	0x5
 	.2byte	0x2e7
 	.byte	0x1a
-	.4byte	0x106
+	.4byte	0x133
 	.byte	0x4d
 	.uleb128 0x1
-	.4byte	.LASF42
-	.byte	0x3
+	.4byte	.LASF63
+	.byte	0x5
 	.2byte	0x2e8
 	.byte	0x1a
 	.4byte	0x53
 	.byte	0x50
 	.uleb128 0x1
-	.4byte	.LASF43
-	.byte	0x3
+	.4byte	.LASF64
+	.byte	0x5
 	.2byte	0x2e9
 	.byte	0x1a
-	.4byte	0x101
+	.4byte	0x12e
 	.byte	0x51
 	.uleb128 0x1
-	.4byte	.LASF44
-	.byte	0x3
+	.4byte	.LASF65
+	.byte	0x5
 	.2byte	0x2ea
 	.byte	0x1a
 	.4byte	0x53
 	.byte	0x54
 	.byte	0
-	.uleb128 0x8
-	.4byte	.LASF45
-	.byte	0x3
-	.2byte	0x2eb
-	.4byte	0x12a
 	.uleb128 0x9
+	.4byte	.LASF66
+	.byte	0x5
+	.2byte	0x2eb
+	.4byte	0x3b1
+	.uleb128 0xa
 	.byte	0x80
-	.byte	0x4
+	.byte	0x6
 	.2byte	0x151
-	.4byte	0x3ea
+	.4byte	0x671
 	.uleb128 0x1
-	.4byte	.LASF46
-	.byte	0x4
+	.4byte	.LASF67
+	.byte	0x6
 	.2byte	0x153
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0
 	.uleb128 0x1
-	.4byte	.LASF47
-	.byte	0x4
+	.4byte	.LASF68
+	.byte	0x6
 	.2byte	0x154
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x4
 	.uleb128 0x1
-	.4byte	.LASF48
-	.byte	0x4
+	.4byte	.LASF69
+	.byte	0x6
 	.2byte	0x155
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x8
 	.uleb128 0x1
-	.4byte	.LASF49
-	.byte	0x4
+	.4byte	.LASF70
+	.byte	0x6
 	.2byte	0x156
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0xc
 	.uleb128 0x1
-	.4byte	.LASF50
-	.byte	0x4
+	.4byte	.LASF71
+	.byte	0x6
 	.2byte	0x157
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x10
 	.uleb128 0x1
-	.4byte	.LASF51
-	.byte	0x4
+	.4byte	.LASF72
+	.byte	0x6
 	.2byte	0x158
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x14
 	.uleb128 0x1
-	.4byte	.LASF52
-	.byte	0x4
+	.4byte	.LASF73
+	.byte	0x6
 	.2byte	0x159
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x18
 	.uleb128 0x1
-	.4byte	.LASF53
-	.byte	0x4
+	.4byte	.LASF74
+	.byte	0x6
 	.2byte	0x15a
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x1c
 	.uleb128 0x1
-	.4byte	.LASF54
-	.byte	0x4
+	.4byte	.LASF75
+	.byte	0x6
 	.2byte	0x15b
 	.byte	0x1b
-	.4byte	0x88
+	.4byte	0x8d
 	.byte	0x20
 	.uleb128 0x1
-	.4byte	.LASF55
-	.byte	0x4
+	.4byte	.LASF76
+	.byte	0x6
 	.2byte	0x15c
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x24
 	.uleb128 0x1
-	.4byte	.LASF56
-	.byte	0x4
+	.4byte	.LASF77
+	.byte	0x6
 	.2byte	0x15d
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x28
 	.uleb128 0x1
-	.4byte	.LASF57
-	.byte	0x4
+	.4byte	.LASF78
+	.byte	0x6
 	.2byte	0x15e
 	.byte	0x15
-	.4byte	0x83
+	.4byte	0x88
 	.byte	0x2c
 	.uleb128 0x1
-	.4byte	.LASF58
-	.byte	0x4
+	.4byte	.LASF79
+	.byte	0x6
 	.2byte	0x15f
 	.byte	0x14
-	.4byte	0x3fa
+	.4byte	0x681
 	.byte	0x30
 	.uleb128 0x1
-	.4byte	.LASF59
-	.byte	0x4
+	.4byte	.LASF80
+	.byte	0x6
 	.2byte	0x160
 	.byte	0x14
-	.4byte	0x40f
+	.4byte	0x696
 	.byte	0x40
 	.uleb128 0x1
 	.4byte	.LASF13
-	.byte	0x4
+	.byte	0x6
 	.2byte	0x161
 	.byte	0x1a
-	.4byte	0x429
+	.4byte	0x6b0
 	.byte	0x60
 	.byte	0
-	.uleb128 0x4
+	.uleb128 0x3
 	.4byte	0x4e
-	.4byte	0x3fa
-	.uleb128 0x5
-	.4byte	0xa2
+	.4byte	0x681
+	.uleb128 0x4
+	.4byte	0xa7
 	.byte	0xf
 	.byte	0
 	.uleb128 0x2
-	.4byte	0x3ea
-	.uleb128 0x4
+	.4byte	0x671
+	.uleb128 0x3
 	.4byte	0x4e
-	.4byte	0x40f
-	.uleb128 0x5
-	.4byte	0xa2
-	.byte	0x1f
-	.byte	0
-	.uleb128 0x2
-	.4byte	0x3ff
+	.4byte	0x696
 	.uleb128 0x4
-	.4byte	0x53
-	.4byte	0x424
-	.uleb128 0x5
-	.4byte	0xa2
+	.4byte	0xa7
 	.byte	0x1f
 	.byte	0
-	.uleb128 0x6
-	.4byte	0x414
 	.uleb128 0x2
-	.4byte	0x424
-	.uleb128 0x8
-	.4byte	.LASF60
-	.byte	0x4
+	.4byte	0x686
+	.uleb128 0x3
+	.4byte	0x53
+	.4byte	0x6ab
+	.uleb128 0x4
+	.4byte	0xa7
+	.byte	0x1f
+	.byte	0
+	.uleb128 0x5
+	.4byte	0x69b
+	.uleb128 0x2
+	.4byte	0x6ab
+	.uleb128 0x9
+	.4byte	.LASF81
+	.byte	0x6
 	.2byte	0x162
-	.4byte	0x30e
-	.uleb128 0xf
+	.4byte	0x595
+	.uleb128 0x12
 	.2byte	0x180
-	.byte	0x4
+	.byte	0x6
 	.2byte	0x167
 	.byte	0x9
-	.4byte	0x454
+	.4byte	0x6db
 	.uleb128 0x1
-	.4byte	.LASF61
-	.byte	0x4
+	.4byte	.LASF82
+	.byte	0x6
 	.2byte	0x169
 	.byte	0x20
-	.4byte	0x454
+	.4byte	0x6db
 	.byte	0
 	.byte	0
+	.uleb128 0x3
+	.4byte	0x6b5
+	.4byte	0x6eb
 	.uleb128 0x4
-	.4byte	0x42e
-	.4byte	0x464
-	.uleb128 0x5
-	.4byte	0xa2
+	.4byte	0xa7
 	.byte	0x2
 	.byte	0
-	.uleb128 0x8
-	.4byte	.LASF62
-	.byte	0x4
+	.uleb128 0x9
+	.4byte	.LASF83
+	.byte	0x6
 	.2byte	0x16a
-	.4byte	0x43a
-	.uleb128 0x3
+	.4byte	0x6c1
+	.uleb128 0xa
+	.byte	0x30
+	.byte	0x7
+	.2byte	0x137
+	.4byte	0x79b
+	.uleb128 0x1
+	.4byte	.LASF84
+	.byte	0x7
+	.2byte	0x139
+	.byte	0x15
+	.4byte	0x88
+	.byte	0
+	.uleb128 0x1
+	.4byte	.LASF85
+	.byte	0x7
+	.2byte	0x13a
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x4
+	.uleb128 0x1
+	.4byte	.LASF86
+	.byte	0x7
+	.2byte	0x13b
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x8
+	.uleb128 0x1
+	.4byte	.LASF87
+	.byte	0x7
+	.2byte	0x13c
+	.byte	0x1b
+	.4byte	0x8d
+	.byte	0xc
+	.uleb128 0x1
+	.4byte	.LASF88
+	.byte	0x7
+	.2byte	0x13d
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x10
+	.uleb128 0x1
+	.4byte	.LASF13
+	.byte	0x7
+	.2byte	0x13e
+	.byte	0x1a
+	.4byte	0x171
+	.byte	0x14
+	.uleb128 0x1
+	.4byte	.LASF89
+	.byte	0x7
+	.2byte	0x13f
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x18
+	.uleb128 0x1
+	.4byte	.LASF90
+	.byte	0x7
+	.2byte	0x140
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x1c
+	.uleb128 0x1
+	.4byte	.LASF91
+	.byte	0x7
+	.2byte	0x141
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x20
+	.uleb128 0x1
+	.4byte	.LASF15
+	.byte	0x7
+	.2byte	0x142
+	.byte	0x1a
+	.4byte	0x152
+	.byte	0x24
+	.uleb128 0x1
+	.4byte	.LASF92
+	.byte	0x7
+	.2byte	0x143
+	.byte	0x15
+	.4byte	0x88
+	.byte	0x2c
+	.byte	0
+	.uleb128 0x9
+	.4byte	.LASF93
+	.byte	0x7
+	.2byte	0x144
+	.4byte	0x6f7
+	.uleb128 0x6
 	.byte	0x1
 	.byte	0x8
-	.4byte	.LASF63
-	.uleb128 0x10
+	.4byte	.LASF94
+	.uleb128 0x13
 	.byte	0x7
 	.byte	0x1
 	.4byte	0x58
-	.byte	0x5
+	.byte	0x8
 	.byte	0x53
 	.byte	0x1
-	.4byte	0x492
-	.uleb128 0xa
-	.4byte	.LASF64
-	.byte	0
-	.uleb128 0xa
-	.4byte	.LASF65
-	.byte	0x2
-	.byte	0
-	.uleb128 0x7
-	.4byte	.LASF66
-	.byte	0x5
-	.byte	0x56
-	.byte	0x2
-	.4byte	0x477
-	.uleb128 0x11
-	.4byte	.LASF73
-	.byte	0x6
-	.byte	0x56
-	.byte	0x6
-	.4byte	0x4b0
+	.4byte	0x7c9
 	.uleb128 0xb
-	.4byte	0x77
+	.4byte	.LASF95
 	.byte	0
+	.uleb128 0xb
+	.4byte	.LASF96
+	.byte	0x2
+	.byte	0
+	.uleb128 0x8
+	.4byte	.LASF97
+	.byte	0x8
+	.byte	0x56
+	.byte	0x2
+	.4byte	0x7ae
+	.uleb128 0x14
+	.4byte	.LASF108
+	.byte	0x9
+	.byte	0x56
+	.byte	0x6
+	.4byte	0x7e7
 	.uleb128 0xc
-	.4byte	.LASF67
+	.4byte	0x7c
+	.byte	0
+	.uleb128 0xd
+	.4byte	.LASF98
 	.byte	0x50
-	.uleb128 0xc
-	.4byte	.LASF68
+	.uleb128 0xd
+	.4byte	.LASF99
 	.byte	0x4e
-	.uleb128 0x12
-	.4byte	.LASF74
-	.byte	0x5
+	.uleb128 0x15
+	.4byte	.LASF109
+	.byte	0x8
 	.byte	0x58
 	.byte	0x5
-	.4byte	0x4d2
-	.4byte	0x4d2
-	.uleb128 0xb
-	.4byte	0x492
+	.4byte	0x809
+	.4byte	0x809
+	.uleb128 0xc
+	.4byte	0x7c9
 	.byte	0
-	.uleb128 0x3
+	.uleb128 0x6
 	.byte	0x1
 	.byte	0x2
-	.4byte	.LASF69
-	.uleb128 0x13
-	.4byte	.LASF75
+	.4byte	.LASF100
+	.uleb128 0x16
+	.4byte	.LASF110
 	.byte	0x1
-	.byte	0x16
+	.byte	0x35
 	.byte	0x5
-	.4byte	0x9b
+	.4byte	0xa0
+	.4byte	.LFB90
+	.4byte	.LFE90-.LFB90
+	.uleb128 0x1
+	.byte	0x9c
+	.4byte	0x84f
+	.uleb128 0x17
+	.4byte	.LBB2
+	.4byte	.LBE2-.LBB2
+	.uleb128 0xe
+	.4byte	.LASF101
+	.byte	0x49
+	.4byte	0x42
+	.uleb128 0x2
+	.byte	0x91
+	.sleb128 -9
+	.uleb128 0xe
+	.4byte	.LASF102
+	.byte	0x4a
+	.4byte	0x42
+	.uleb128 0x2
+	.byte	0x91
+	.sleb128 -10
+	.byte	0
+	.byte	0
+	.uleb128 0x18
+	.4byte	.LASF103
+	.byte	0x1
+	.byte	0x26
+	.byte	0xd
 	.4byte	.LFB89
 	.4byte	.LFE89-.LFB89
 	.uleb128 0x1
 	.byte	0x9c
-	.uleb128 0x14
-	.4byte	.LASF76
+	.uleb128 0x19
+	.4byte	.LASF104
 	.byte	0x1
 	.byte	0x7
 	.byte	0xd
@@ -857,6 +1467,31 @@ main:
 	.byte	0
 	.byte	0
 	.uleb128 0x3
+	.uleb128 0x1
+	.byte	0x1
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x4
+	.uleb128 0x21
+	.byte	0
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2f
+	.uleb128 0xb
+	.byte	0
+	.byte	0
+	.uleb128 0x5
+	.uleb128 0x26
+	.byte	0
+	.uleb128 0x49
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x6
 	.uleb128 0x24
 	.byte	0
 	.uleb128 0xb
@@ -867,32 +1502,25 @@ main:
 	.uleb128 0xe
 	.byte	0
 	.byte	0
-	.uleb128 0x4
-	.uleb128 0x1
-	.byte	0x1
-	.uleb128 0x49
-	.uleb128 0x13
-	.uleb128 0x1
-	.uleb128 0x13
+	.uleb128 0x7
+	.uleb128 0xd
 	.byte	0
-	.byte	0
-	.uleb128 0x5
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
 	.uleb128 0x21
-	.byte	0
+	.sleb128 3
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
 	.uleb128 0x49
 	.uleb128 0x13
-	.uleb128 0x2f
+	.uleb128 0x38
 	.uleb128 0xb
 	.byte	0
 	.byte	0
-	.uleb128 0x6
-	.uleb128 0x26
-	.byte	0
-	.uleb128 0x49
-	.uleb128 0x13
-	.byte	0
-	.byte	0
-	.uleb128 0x7
+	.uleb128 0x8
 	.uleb128 0x16
 	.byte	0
 	.uleb128 0x3
@@ -907,7 +1535,7 @@ main:
 	.uleb128 0x13
 	.byte	0
 	.byte	0
-	.uleb128 0x8
+	.uleb128 0x9
 	.uleb128 0x16
 	.byte	0
 	.uleb128 0x3
@@ -923,7 +1551,7 @@ main:
 	.uleb128 0x13
 	.byte	0
 	.byte	0
-	.uleb128 0x9
+	.uleb128 0xa
 	.uleb128 0x13
 	.byte	0x1
 	.uleb128 0xb
@@ -939,7 +1567,7 @@ main:
 	.uleb128 0x13
 	.byte	0
 	.byte	0
-	.uleb128 0xa
+	.uleb128 0xb
 	.uleb128 0x28
 	.byte	0
 	.uleb128 0x3
@@ -948,14 +1576,14 @@ main:
 	.uleb128 0xb
 	.byte	0
 	.byte	0
-	.uleb128 0xb
+	.uleb128 0xc
 	.uleb128 0x5
 	.byte	0
 	.uleb128 0x49
 	.uleb128 0x13
 	.byte	0
 	.byte	0
-	.uleb128 0xc
+	.uleb128 0xd
 	.uleb128 0x2e
 	.byte	0
 	.uleb128 0x3f
@@ -964,7 +1592,7 @@ main:
 	.uleb128 0xe
 	.uleb128 0x3a
 	.uleb128 0x21
-	.sleb128 6
+	.sleb128 9
 	.uleb128 0x3b
 	.uleb128 0xb
 	.uleb128 0x39
@@ -976,7 +1604,26 @@ main:
 	.uleb128 0x19
 	.byte	0
 	.byte	0
-	.uleb128 0xd
+	.uleb128 0xe
+	.uleb128 0x34
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0x21
+	.sleb128 1
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0x21
+	.sleb128 17
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x2
+	.uleb128 0x18
+	.byte	0
+	.byte	0
+	.uleb128 0xf
 	.uleb128 0x11
 	.byte	0x1
 	.uleb128 0x25
@@ -995,7 +1642,7 @@ main:
 	.uleb128 0x17
 	.byte	0
 	.byte	0
-	.uleb128 0xe
+	.uleb128 0x10
 	.uleb128 0x24
 	.byte	0
 	.uleb128 0xb
@@ -1006,7 +1653,22 @@ main:
 	.uleb128 0x8
 	.byte	0
 	.byte	0
-	.uleb128 0xf
+	.uleb128 0x11
+	.uleb128 0x13
+	.byte	0x1
+	.uleb128 0xb
+	.uleb128 0x5
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x12
 	.uleb128 0x13
 	.byte	0x1
 	.uleb128 0xb
@@ -1021,7 +1683,7 @@ main:
 	.uleb128 0x13
 	.byte	0
 	.byte	0
-	.uleb128 0x10
+	.uleb128 0x13
 	.uleb128 0x4
 	.byte	0x1
 	.uleb128 0x3e
@@ -1040,79 +1702,90 @@ main:
 	.uleb128 0x13
 	.byte	0
 	.byte	0
-	.uleb128 0x11
-	.uleb128 0x2e
-	.byte	0x1
-	.uleb128 0x3f
-	.uleb128 0x19
-	.uleb128 0x3
-	.uleb128 0xe
-	.uleb128 0x3a
-	.uleb128 0xb
-	.uleb128 0x3b
-	.uleb128 0xb
-	.uleb128 0x39
-	.uleb128 0xb
-	.uleb128 0x27
-	.uleb128 0x19
-	.uleb128 0x3c
-	.uleb128 0x19
-	.uleb128 0x1
-	.uleb128 0x13
-	.byte	0
-	.byte	0
-	.uleb128 0x12
-	.uleb128 0x2e
-	.byte	0x1
-	.uleb128 0x3f
-	.uleb128 0x19
-	.uleb128 0x3
-	.uleb128 0xe
-	.uleb128 0x3a
-	.uleb128 0xb
-	.uleb128 0x3b
-	.uleb128 0xb
-	.uleb128 0x39
-	.uleb128 0xb
-	.uleb128 0x27
-	.uleb128 0x19
-	.uleb128 0x49
-	.uleb128 0x13
-	.uleb128 0x3c
-	.uleb128 0x19
-	.uleb128 0x1
-	.uleb128 0x13
-	.byte	0
-	.byte	0
-	.uleb128 0x13
-	.uleb128 0x2e
-	.byte	0
-	.uleb128 0x3f
-	.uleb128 0x19
-	.uleb128 0x3
-	.uleb128 0xe
-	.uleb128 0x3a
-	.uleb128 0xb
-	.uleb128 0x3b
-	.uleb128 0xb
-	.uleb128 0x39
-	.uleb128 0xb
-	.uleb128 0x27
-	.uleb128 0x19
-	.uleb128 0x49
-	.uleb128 0x13
-	.uleb128 0x11
-	.uleb128 0x1
-	.uleb128 0x12
-	.uleb128 0x6
-	.uleb128 0x40
-	.uleb128 0x18
-	.uleb128 0x7c
-	.uleb128 0x19
-	.byte	0
-	.byte	0
 	.uleb128 0x14
 	.uleb128 0x2e
+	.byte	0x1
+	.uleb128 0x3f
+	.uleb128 0x19
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
+	.uleb128 0x27
+	.uleb128 0x19
+	.uleb128 0x3c
+	.uleb128 0x19
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x15
+	.uleb128 0x2e
+	.byte	0x1
+	.uleb128 0x3f
+	.uleb128 0x19
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
+	.uleb128 0x27
+	.uleb128 0x19
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x3c
+	.uleb128 0x19
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x16
+	.uleb128 0x2e
+	.byte	0x1
+	.uleb128 0x3f
+	.uleb128 0x19
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
+	.uleb128 0x27
+	.uleb128 0x19
+	.uleb128 0x49
+	.uleb128 0x13
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x6
+	.uleb128 0x40
+	.uleb128 0x18
+	.uleb128 0x7c
+	.uleb128 0x19
+	.uleb128 0x1
+	.uleb128 0x13
+	.byte	0
+	.byte	0
+	.uleb128 0x17
+	.uleb128 0xb
+	.byte	0x1
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x6
+	.byte	0
+	.byte	0
+	.uleb128 0x18
+	.uleb128 0x2e
 	.byte	0
 	.uleb128 0x3
 	.uleb128 0xe
@@ -1131,12 +1804,35 @@ main:
 	.uleb128 0x40
 	.uleb128 0x18
 	.uleb128 0x7c
+	.uleb128 0x19
+	.byte	0
+	.byte	0
+	.uleb128 0x19
+	.uleb128 0x2e
+	.byte	0
+	.uleb128 0x3
+	.uleb128 0xe
+	.uleb128 0x3a
+	.uleb128 0xb
+	.uleb128 0x3b
+	.uleb128 0xb
+	.uleb128 0x39
+	.uleb128 0xb
+	.uleb128 0x27
+	.uleb128 0x19
+	.uleb128 0x11
+	.uleb128 0x1
+	.uleb128 0x12
+	.uleb128 0x6
+	.uleb128 0x40
+	.uleb128 0x18
+	.uleb128 0x7a
 	.uleb128 0x19
 	.byte	0
 	.byte	0
 	.byte	0
 	.section	.debug_aranges,"",%progbits
-	.4byte	0x24
+	.4byte	0x2c
 	.2byte	0x2
 	.4byte	.Ldebug_info0
 	.byte	0x4
@@ -1147,6 +1843,8 @@ main:
 	.4byte	.LFE88-.LFB88
 	.4byte	.LFB89
 	.4byte	.LFE89-.LFB89
+	.4byte	.LFB90
+	.4byte	.LFE90-.LFB90
 	.4byte	0
 	.4byte	0
 	.section	.debug_rnglists,"",%progbits
@@ -1164,165 +1862,236 @@ main:
 	.byte	0x7
 	.4byte	.LFB89
 	.uleb128 .LFE89-.LFB89
+	.byte	0x7
+	.4byte	.LFB90
+	.uleb128 .LFE90-.LFB90
 	.byte	0
 .Ldebug_ranges3:
 	.section	.debug_line,"",%progbits
 .Ldebug_line0:
 	.section	.debug_str,"MS",%progbits,1
-.LASF14:
+.LASF42:
 	.ascii	"OSCCTRL_INTENCLR\000"
 .LASF8:
 	.ascii	"uint32_t\000"
-.LASF45:
+.LASF66:
 	.ascii	"oscctrl_registers_t\000"
-.LASF61:
-	.ascii	"GROUP\000"
-.LASF33:
+.LASF87:
+	.ascii	"SUPC_STATUS\000"
+.LASF90:
+	.ascii	"SUPC_VREF\000"
+.LASF57:
 	.ascii	"OSCCTRL_DFLLMUL\000"
-.LASF53:
+.LASF74:
 	.ascii	"PORT_OUTTGL\000"
+.LASF102:
+	.ascii	"temp\000"
+.LASF37:
+	.ascii	"NVMCTRL_SECCTRL\000"
+.LASF104:
+	.ascii	"init_48M_clock\000"
+.LASF19:
+	.ascii	"gclk_registers_t\000"
+.LASF99:
+	.ascii	"SYSTICK_TimerInitialize\000"
+.LASF91:
+	.ascii	"SUPC_VREGPLL\000"
+.LASF97:
+	.ascii	"PLCFG_PLSEL\000"
+.LASF110:
+	.ascii	"main\000"
+.LASF95:
+	.ascii	"PLCFG_PLSEL0\000"
+.LASF39:
+	.ascii	"NVMCTRL_SCFGAD\000"
+.LASF96:
+	.ascii	"PLCFG_PLSEL2\000"
+.LASF47:
+	.ascii	"OSCCTRL_CFDPRESC\000"
+.LASF33:
+	.ascii	"NVMCTRL_SULCK\000"
 .LASF1:
 	.ascii	"short int\000"
-.LASF68:
-	.ascii	"SYSTICK_TimerInitialize\000"
-.LASF66:
-	.ascii	"PLCFG_PLSEL\000"
-.LASF75:
-	.ascii	"main\000"
-.LASF64:
-	.ascii	"PLCFG_PLSEL0\000"
-.LASF65:
-	.ascii	"PLCFG_PLSEL2\000"
-.LASF19:
-	.ascii	"OSCCTRL_CFDPRESC\000"
-.LASF72:
-	.ascii	"/home/sebastian/projects/ASM-60\000"
-.LASF70:
+.LASF105:
 	.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
 	.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
 	.ascii	"nction-sections -fdata-sections\000"
-.LASF30:
+.LASF55:
 	.ascii	"OSCCTRL_DFLLCTRL\000"
+.LASF40:
+	.ascii	"nvmctrl_registers_t\000"
+.LASF24:
+	.ascii	"NVMCTRL_INTENCLR\000"
 .LASF13:
 	.ascii	"Reserved1\000"
-.LASF20:
+.LASF15:
 	.ascii	"Reserved2\000"
 .LASF5:
 	.ascii	"uint8_t\000"
-.LASF29:
+.LASF25:
 	.ascii	"Reserved4\000"
-.LASF16:
-	.ascii	"OSCCTRL_INTFLAG\000"
-.LASF47:
-	.ascii	"PORT_DIRCLR\000"
-.LASF37:
-	.ascii	"Reserved7\000"
-.LASF23:
-	.ascii	"OSCCTRL_DFLLULPCTRL\000"
-.LASF43:
-	.ascii	"Reserved9\000"
-.LASF59:
-	.ascii	"PORT_PINCFG\000"
 .LASF44:
+	.ascii	"OSCCTRL_INTFLAG\000"
+.LASF68:
+	.ascii	"PORT_DIRCLR\000"
+.LASF31:
+	.ascii	"Reserved7\000"
+.LASF49:
+	.ascii	"OSCCTRL_DFLLULPCTRL\000"
+.LASF64:
+	.ascii	"Reserved9\000"
+.LASF101:
+	.ascii	"calibCoarse\000"
+.LASF80:
+	.ascii	"PORT_PINCFG\000"
+.LASF65:
 	.ascii	"OSCCTRL_DPLLSTATUS\000"
-.LASF28:
+.LASF54:
 	.ascii	"OSCCTRL_DFLLULPSYNCBUSY\000"
-.LASF15:
+.LASF12:
+	.ascii	"GCLK_CTRLA\000"
+.LASF43:
 	.ascii	"OSCCTRL_INTENSET\000"
-.LASF42:
+.LASF28:
+	.ascii	"NVMCTRL_INTFLAG\000"
+.LASF63:
 	.ascii	"OSCCTRL_DPLLSYNCBUSY\000"
 .LASF3:
 	.ascii	"long long int\000"
-.LASF76:
+.LASF103:
 	.ascii	"initialize_led\000"
+.LASF30:
+	.ascii	"NVMCTRL_STATUS\000"
 .LASF2:
 	.ascii	"long int\000"
-.LASF51:
+.LASF107:
+	.ascii	"/home/sebastian/projects/ASM-60\000"
+.LASF88:
+	.ascii	"SUPC_BOD33\000"
+.LASF89:
+	.ascii	"SUPC_VREG\000"
+.LASF22:
+	.ascii	"NVMCTRL_CTRLC\000"
+.LASF72:
 	.ascii	"PORT_OUTCLR\000"
-.LASF36:
+.LASF59:
 	.ascii	"OSCCTRL_DPLLCTRLA\000"
-.LASF39:
+.LASF61:
 	.ascii	"OSCCTRL_DPLLCTRLB\000"
-.LASF50:
+.LASF82:
+	.ascii	"GROUP\000"
+.LASF71:
 	.ascii	"PORT_OUT\000"
-.LASF12:
+.LASF41:
 	.ascii	"OSCCTRL_EVCTRL\000"
-.LASF26:
+.LASF52:
 	.ascii	"OSCCTRL_DFLLULPDLY\000"
-.LASF56:
+.LASF77:
 	.ascii	"PORT_WRCONFIG\000"
+.LASF23:
+	.ascii	"NVMCTRL_EVCTRL\000"
+.LASF20:
+	.ascii	"NVMCTRL_CTRLA\000"
 .LASF4:
 	.ascii	"unsigned char\000"
-.LASF21:
+.LASF48:
 	.ascii	"OSCCTRL_OSC16MCTRL\000"
-.LASF62:
+.LASF85:
+	.ascii	"SUPC_INTENSET\000"
+.LASF83:
 	.ascii	"port_registers_t\000"
 .LASF38:
-	.ascii	"OSCCTRL_DPLLRATIO\000"
+	.ascii	"NVMCTRL_SCFGB\000"
+.LASF26:
+	.ascii	"NVMCTRL_INTENSET\000"
 .LASF0:
 	.ascii	"signed char\000"
 .LASF10:
 	.ascii	"long long unsigned int\000"
-.LASF57:
+.LASF78:
 	.ascii	"PORT_EVCTRL\000"
-.LASF48:
+.LASF69:
 	.ascii	"PORT_DIRSET\000"
 .LASF11:
 	.ascii	"unsigned int\000"
 .LASF6:
 	.ascii	"uint16_t\000"
-.LASF46:
+.LASF93:
+	.ascii	"supc_registers_t\000"
+.LASF67:
 	.ascii	"PORT_DIR\000"
+.LASF32:
+	.ascii	"NVMCTRL_ADDR\000"
 .LASF7:
 	.ascii	"short unsigned int\000"
-.LASF63:
+.LASF86:
+	.ascii	"SUPC_INTFLAG\000"
+.LASF94:
 	.ascii	"char\000"
-.LASF34:
-	.ascii	"OSCCTRL_DFLLSYNC\000"
-.LASF69:
+.LASF100:
 	.ascii	"_Bool\000"
-.LASF52:
-	.ascii	"PORT_OUTSET\000"
-.LASF32:
-	.ascii	"OSCCTRL_DFLLVAL\000"
-.LASF55:
-	.ascii	"PORT_CTRL\000"
-.LASF54:
-	.ascii	"PORT_IN\000"
+.LASF14:
+	.ascii	"GCLK_SYNCBUSY\000"
+.LASF18:
+	.ascii	"GCLK_PCHCTRL\000"
 .LASF58:
+	.ascii	"OSCCTRL_DFLLSYNC\000"
+.LASF34:
+	.ascii	"NVMCTRL_NSULCK\000"
+.LASF73:
+	.ascii	"PORT_OUTSET\000"
+.LASF56:
+	.ascii	"OSCCTRL_DFLLVAL\000"
+.LASF76:
+	.ascii	"PORT_CTRL\000"
+.LASF75:
+	.ascii	"PORT_IN\000"
+.LASF79:
 	.ascii	"PORT_PMUX\000"
-.LASF71:
+.LASF92:
+	.ascii	"SUPC_EVCTRL\000"
+.LASF35:
+	.ascii	"NVMCTRL_PARAM\000"
+.LASF106:
 	.ascii	"main.c\000"
 .LASF9:
 	.ascii	"long unsigned int\000"
-.LASF22:
-	.ascii	"Reserved3\000"
-.LASF18:
-	.ascii	"OSCCTRL_XOSCCTRL\000"
-.LASF31:
-	.ascii	"Reserved5\000"
-.LASF35:
-	.ascii	"Reserved6\000"
-.LASF41:
-	.ascii	"Reserved8\000"
-.LASF27:
-	.ascii	"OSCCTRL_DFLLULPRATIO\000"
-.LASF40:
-	.ascii	"OSCCTRL_DPLLPRESC\000"
-.LASF24:
-	.ascii	"OSCCTRL_DFLLULPDITHER\000"
-.LASF60:
-	.ascii	"port_group_registers_t\000"
-.LASF25:
-	.ascii	"OSCCTRL_DFLLULPRREQ\000"
-.LASF49:
-	.ascii	"PORT_DIRTGL\000"
-.LASF67:
-	.ascii	"SYSTICK_TimerStart\000"
-.LASF73:
-	.ascii	"SYSTICK_DelayMs\000"
 .LASF17:
+	.ascii	"Reserved3\000"
+.LASF46:
+	.ascii	"OSCCTRL_XOSCCTRL\000"
+.LASF27:
+	.ascii	"Reserved5\000"
+.LASF29:
+	.ascii	"Reserved6\000"
+.LASF36:
+	.ascii	"Reserved8\000"
+.LASF53:
+	.ascii	"OSCCTRL_DFLLULPRATIO\000"
+.LASF62:
+	.ascii	"OSCCTRL_DPLLPRESC\000"
+.LASF50:
+	.ascii	"OSCCTRL_DFLLULPDITHER\000"
+.LASF16:
+	.ascii	"GCLK_GENCTRL\000"
+.LASF81:
+	.ascii	"port_group_registers_t\000"
+.LASF84:
+	.ascii	"SUPC_INTENCLR\000"
+.LASF51:
+	.ascii	"OSCCTRL_DFLLULPRREQ\000"
+.LASF70:
+	.ascii	"PORT_DIRTGL\000"
+.LASF98:
+	.ascii	"SYSTICK_TimerStart\000"
+.LASF21:
+	.ascii	"NVMCTRL_CTRLB\000"
+.LASF108:
+	.ascii	"SYSTICK_DelayMs\000"
+.LASF45:
 	.ascii	"OSCCTRL_STATUS\000"
-.LASF74:
+.LASF109:
 	.ascii	"PM_ConfigurePerformanceLevel\000"
+.LASF60:
+	.ascii	"OSCCTRL_DPLLRATIO\000"
 	.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
