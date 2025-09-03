@@ -1,0 +1,3331 @@
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 1
+
+
+   1              		.cpu cortex-m23
+   2              		.arch armv8-m.base
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1	@ Tag_ABI_FP_denormal
+   5              		.eabi_attribute 21, 1	@ Tag_ABI_FP_exceptions
+   6              		.eabi_attribute 23, 3	@ Tag_ABI_FP_number_model
+   7              		.eabi_attribute 24, 1	@ Tag_ABI_align8_needed
+   8              		.eabi_attribute 25, 1	@ Tag_ABI_align8_preserved
+   9              		.eabi_attribute 26, 1	@ Tag_ABI_enum_size
+  10              		.eabi_attribute 30, 6	@ Tag_ABI_optimization_goals
+  11              		.eabi_attribute 34, 0	@ Tag_CPU_unaligned_access
+  12              		.eabi_attribute 18, 4	@ Tag_ABI_PCS_wchar_t
+  13              		.file	"plib_nvmctrl.c"
+  14              	@ GNU C99 (15:13.2.rel1-2) version 13.2.1 20231009 (arm-none-eabi)
+  15              	@	compiled by GNU C version 13.2.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl v
+  16              	
+  17              	@ GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+  18              	@ options passed: -mthumb -mcpu=cortex-m23 -mfloat-abi=soft -march=armv8-m.base -g -std=c99 -ffunct
+  19              		.text
+  20              	.Ltext0:
+  21              		.cfi_sections	.debug_frame
+  22              		.file 1 "driver/plib_nvmctrl.c"
+  23              		.section	.text.NVMCTRL_Initialize,"ax",%progbits
+  24              		.align	1
+  25              		.global	NVMCTRL_Initialize
+  26              		.syntax unified
+  27              		.code	16
+  28              		.thumb_func
+  29              		.type	NVMCTRL_Initialize, %function
+  30              	NVMCTRL_Initialize:
+  31              	.LFB80:
+   1:driver/plib_nvmctrl.c **** /*******************************************************************************
+   2:driver/plib_nvmctrl.c ****   Non-Volatile Memory Controller(NVMCTRL) PLIB.
+   3:driver/plib_nvmctrl.c **** 
+   4:driver/plib_nvmctrl.c ****   Company:
+   5:driver/plib_nvmctrl.c ****     Microchip Technology Inc.
+   6:driver/plib_nvmctrl.c **** 
+   7:driver/plib_nvmctrl.c ****   File Name:
+   8:driver/plib_nvmctrl.c ****     plib_nvmctrl.c
+   9:driver/plib_nvmctrl.c **** 
+  10:driver/plib_nvmctrl.c ****   Summary:
+  11:driver/plib_nvmctrl.c ****     Interface definition of NVMCTRL Plib.
+  12:driver/plib_nvmctrl.c **** 
+  13:driver/plib_nvmctrl.c ****   Description:
+  14:driver/plib_nvmctrl.c ****     This file defines the interface for the NVMCTRL Plib.
+  15:driver/plib_nvmctrl.c ****     It allows user to Program, Erase and lock the on-chip Non Volatile Flash
+  16:driver/plib_nvmctrl.c ****     Memory.
+  17:driver/plib_nvmctrl.c **** *******************************************************************************/
+  18:driver/plib_nvmctrl.c **** 
+  19:driver/plib_nvmctrl.c **** // DOM-IGNORE-BEGIN
+  20:driver/plib_nvmctrl.c **** /*******************************************************************************
+  21:driver/plib_nvmctrl.c **** * Copyright (C) 2019 Microchip Technology Inc. and its subsidiaries.
+  22:driver/plib_nvmctrl.c **** *
+  23:driver/plib_nvmctrl.c **** * Subject to your compliance with these terms, you may use Microchip software
+  24:driver/plib_nvmctrl.c **** * and any derivatives exclusively with Microchip products. It is your
+  25:driver/plib_nvmctrl.c **** * responsibility to comply with third party license terms applicable to your
+  26:driver/plib_nvmctrl.c **** * use of third party software (including open source software) that may
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 2
+
+
+  27:driver/plib_nvmctrl.c **** * accompany Microchip software.
+  28:driver/plib_nvmctrl.c **** *
+  29:driver/plib_nvmctrl.c **** * THIS SOFTWARE IS SUPPLIED BY MICROCHIP "AS IS". NO WARRANTIES, WHETHER
+  30:driver/plib_nvmctrl.c **** * EXPRESS, IMPLIED OR STATUTORY, APPLY TO THIS SOFTWARE, INCLUDING ANY IMPLIED
+  31:driver/plib_nvmctrl.c **** * WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A
+  32:driver/plib_nvmctrl.c **** * PARTICULAR PURPOSE.
+  33:driver/plib_nvmctrl.c **** *
+  34:driver/plib_nvmctrl.c **** * IN NO EVENT WILL MICROCHIP BE LIABLE FOR ANY INDIRECT, SPECIAL, PUNITIVE,
+  35:driver/plib_nvmctrl.c **** * INCIDENTAL OR CONSEQUENTIAL LOSS, DAMAGE, COST OR EXPENSE OF ANY KIND
+  36:driver/plib_nvmctrl.c **** * WHATSOEVER RELATED TO THE SOFTWARE, HOWEVER CAUSED, EVEN IF MICROCHIP HAS
+  37:driver/plib_nvmctrl.c **** * BEEN ADVISED OF THE POSSIBILITY OR THE DAMAGES ARE FORESEEABLE. TO THE
+  38:driver/plib_nvmctrl.c **** * FULLEST EXTENT ALLOWED BY LAW, MICROCHIP'S TOTAL LIABILITY ON ALL CLAIMS IN
+  39:driver/plib_nvmctrl.c **** * ANY WAY RELATED TO THIS SOFTWARE WILL NOT EXCEED THE AMOUNT OF FEES, IF ANY,
+  40:driver/plib_nvmctrl.c **** * THAT YOU HAVE PAID DIRECTLY TO MICROCHIP FOR THIS SOFTWARE.
+  41:driver/plib_nvmctrl.c **** *******************************************************************************/
+  42:driver/plib_nvmctrl.c **** // DOM-IGNORE-END
+  43:driver/plib_nvmctrl.c **** 
+  44:driver/plib_nvmctrl.c **** // *****************************************************************************
+  45:driver/plib_nvmctrl.c **** // *****************************************************************************
+  46:driver/plib_nvmctrl.c **** // Section: Included Files
+  47:driver/plib_nvmctrl.c **** // *****************************************************************************
+  48:driver/plib_nvmctrl.c **** // *****************************************************************************
+  49:driver/plib_nvmctrl.c **** 
+  50:driver/plib_nvmctrl.c **** #include <string.h>
+  51:driver/plib_nvmctrl.c **** #include "plib_nvmctrl.h"
+  52:driver/plib_nvmctrl.c **** // #include "interrupts.h"
+  53:driver/plib_nvmctrl.c **** 
+  54:driver/plib_nvmctrl.c **** // *****************************************************************************
+  55:driver/plib_nvmctrl.c **** // *****************************************************************************
+  56:driver/plib_nvmctrl.c **** // Section: NVMCTRL Implementation
+  57:driver/plib_nvmctrl.c **** // *****************************************************************************
+  58:driver/plib_nvmctrl.c **** // *****************************************************************************
+  59:driver/plib_nvmctrl.c **** 
+  60:driver/plib_nvmctrl.c **** 
+  61:driver/plib_nvmctrl.c **** void NVMCTRL_Initialize(void)
+  62:driver/plib_nvmctrl.c **** {
+  32              		.loc 1 62 1
+  33              		.cfi_startproc
+  34              		@ args = 0, pretend = 0, frame = 0
+  35              		@ frame_needed = 1, uses_anonymous_args = 0
+  36 0000 80B5     		push	{r7, lr}	@
+  37              		.cfi_def_cfa_offset 8
+  38              		.cfi_offset 7, -8
+  39              		.cfi_offset 14, -4
+  40 0002 00AF     		add	r7, sp, #0	@,,
+  41              		.cfi_def_cfa_register 7
+  42              	@ driver/plib_nvmctrl.c:63:     NVMCTRL_REGS->NVMCTRL_CTRLB = NVMCTRL_CTRLB_READMODE_NO_MISS_PENALT
+  63:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_CTRLB = NVMCTRL_CTRLB_READMODE_NO_MISS_PENALTY | NVMCTRL_CTRLB_SLEEPPRM_W
+  43              		.loc 1 63 39
+  44 0004 44F20003 		movw	r3, #16384	@ _1,
+  45 0008 C4F20013 		movt	r3, 16640	@ _1,
+  46              	@ driver/plib_nvmctrl.c:63:     NVMCTRL_REGS->NVMCTRL_CTRLB = NVMCTRL_CTRLB_READMODE_NO_MISS_PENALT
+  47              		.loc 1 63 55
+  48 000c 0622     		movs	r2, #6	@ tmp116,
+  49 000e 5A60     		str	r2, [r3, #4]	@ tmp116, _1->NVMCTRL_CTRLB
+  50              	@ driver/plib_nvmctrl.c:64:     NVMCTRL_REGS->NVMCTRL_CTRLC = NVMCTRL_CTRLC_MANW_Msk;
+  64:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_CTRLC = NVMCTRL_CTRLC_MANW_Msk;
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 3
+
+
+  51              		.loc 1 64 39
+  52 0010 44F20003 		movw	r3, #16384	@ _2,
+  53 0014 C4F20013 		movt	r3, 16640	@ _2,
+  54              	@ driver/plib_nvmctrl.c:64:     NVMCTRL_REGS->NVMCTRL_CTRLC = NVMCTRL_CTRLC_MANW_Msk;
+  55              		.loc 1 64 55
+  56 0018 0122     		movs	r2, #1	@ tmp117,
+  57 001a 1A72     		strb	r2, [r3, #8]	@ tmp118, _2->NVMCTRL_CTRLC
+  58              	@ driver/plib_nvmctrl.c:65: }
+  65:driver/plib_nvmctrl.c **** }
+  59              		.loc 1 65 1
+  60 001c C046     		nop	
+  61 001e BD46     		mov	sp, r7	@,
+  62              		@ sp needed	@
+  63 0020 80BD     		pop	{r7, pc}
+  64              		.cfi_endproc
+  65              	.LFE80:
+  66              		.size	NVMCTRL_Initialize, .-NVMCTRL_Initialize
+  67              		.section	.text.NVMCTRL_CacheInvalidate,"ax",%progbits
+  68              		.align	1
+  69              		.global	NVMCTRL_CacheInvalidate
+  70              		.syntax unified
+  71              		.code	16
+  72              		.thumb_func
+  73              		.type	NVMCTRL_CacheInvalidate, %function
+  74              	NVMCTRL_CacheInvalidate:
+  75              	.LFB81:
+  66:driver/plib_nvmctrl.c **** 
+  67:driver/plib_nvmctrl.c **** void NVMCTRL_CacheInvalidate(void)
+  68:driver/plib_nvmctrl.c **** {
+  76              		.loc 1 68 1
+  77              		.cfi_startproc
+  78              		@ args = 0, pretend = 0, frame = 0
+  79              		@ frame_needed = 1, uses_anonymous_args = 0
+  80 0000 80B5     		push	{r7, lr}	@
+  81              		.cfi_def_cfa_offset 8
+  82              		.cfi_offset 7, -8
+  83              		.cfi_offset 14, -4
+  84 0002 00AF     		add	r7, sp, #0	@,,
+  85              		.cfi_def_cfa_register 7
+  86              	@ driver/plib_nvmctrl.c:69:     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_INVALL | NVMCTRL_CT
+  69:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_INVALL | NVMCTRL_CTRLA_CMDEX_KEY;
+  87              		.loc 1 69 39
+  88 0004 44F20003 		movw	r3, #16384	@ _1,
+  89 0008 C4F20013 		movt	r3, 16640	@ _1,
+  90              	@ driver/plib_nvmctrl.c:69:     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_INVALL | NVMCTRL_CT
+  91              		.loc 1 69 55
+  92 000c 024A     		ldr	r2, .L3	@ tmp115,
+  93 000e 1A80     		strh	r2, [r3]	@ tmp116, _1->NVMCTRL_CTRLA
+  94              	@ driver/plib_nvmctrl.c:70: }
+  70:driver/plib_nvmctrl.c **** }
+  95              		.loc 1 70 1
+  96 0010 C046     		nop	
+  97 0012 BD46     		mov	sp, r7	@,
+  98              		@ sp needed	@
+  99 0014 80BD     		pop	{r7, pc}
+ 100              	.L4:
+ 101 0016 C046     		.align	2
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 4
+
+
+ 102              	.L3:
+ 103 0018 46A5FFFF 		.word	-23226
+ 104              		.cfi_endproc
+ 105              	.LFE81:
+ 106              		.size	NVMCTRL_CacheInvalidate, .-NVMCTRL_CacheInvalidate
+ 107              		.section	.text.NVMCTRL_Read,"ax",%progbits
+ 108              		.align	1
+ 109              		.global	NVMCTRL_Read
+ 110              		.syntax unified
+ 111              		.code	16
+ 112              		.thumb_func
+ 113              		.type	NVMCTRL_Read, %function
+ 114              	NVMCTRL_Read:
+ 115              	.LFB82:
+  71:driver/plib_nvmctrl.c **** 
+  72:driver/plib_nvmctrl.c **** bool NVMCTRL_Read( uint32_t *data, uint32_t length, const uint32_t address )
+  73:driver/plib_nvmctrl.c **** {
+ 116              		.loc 1 73 1
+ 117              		.cfi_startproc
+ 118              		@ args = 0, pretend = 0, frame = 24
+ 119              		@ frame_needed = 1, uses_anonymous_args = 0
+ 120 0000 80B5     		push	{r7, lr}	@
+ 121              		.cfi_def_cfa_offset 8
+ 122              		.cfi_offset 7, -8
+ 123              		.cfi_offset 14, -4
+ 124 0002 86B0     		sub	sp, sp, #24	@,,
+ 125              		.cfi_def_cfa_offset 32
+ 126 0004 00AF     		add	r7, sp, #0	@,,
+ 127              		.cfi_def_cfa_register 7
+ 128 0006 F860     		str	r0, [r7, #12]	@ data, data
+ 129 0008 B960     		str	r1, [r7, #8]	@ length, length
+ 130 000a 7A60     		str	r2, [r7, #4]	@ address, address
+ 131              	@ driver/plib_nvmctrl.c:74:     uint32_t *pAddress = (uint32_t *)address;
+  74:driver/plib_nvmctrl.c ****     uint32_t *pAddress = (uint32_t *)address;
+ 132              		.loc 1 74 15
+ 133 000c 7B68     		ldr	r3, [r7, #4]	@ tmp116, address
+ 134 000e 7B61     		str	r3, [r7, #20]	@ tmp116, pAddress
+ 135              	@ driver/plib_nvmctrl.c:75:     (void)memcpy(data, pAddress, length);
+  75:driver/plib_nvmctrl.c ****     (void)memcpy(data, pAddress, length);
+ 136              		.loc 1 75 11
+ 137 0010 BA68     		ldr	r2, [r7, #8]	@ tmp117, length
+ 138 0012 7969     		ldr	r1, [r7, #20]	@ tmp118, pAddress
+ 139 0014 FB68     		ldr	r3, [r7, #12]	@ tmp119, data
+ 140 0016 1800     		movs	r0, r3	@, tmp119
+ 141 0018 FFF7FEFF 		bl	memcpy		@
+ 142              	@ driver/plib_nvmctrl.c:76:     return true;
+  76:driver/plib_nvmctrl.c ****     return true;
+ 143              		.loc 1 76 11
+ 144 001c 0123     		movs	r3, #1	@ _7,
+ 145              	@ driver/plib_nvmctrl.c:77: }
+  77:driver/plib_nvmctrl.c **** }
+ 146              		.loc 1 77 1
+ 147 001e 1800     		movs	r0, r3	@, <retval>
+ 148 0020 BD46     		mov	sp, r7	@,
+ 149 0022 06B0     		add	sp, sp, #24	@,,
+ 150              		@ sp needed	@
+ 151 0024 80BD     		pop	{r7, pc}
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 5
+
+
+ 152              		.cfi_endproc
+ 153              	.LFE82:
+ 154              		.size	NVMCTRL_Read, .-NVMCTRL_Read
+ 155              		.section	.text.NVMCTRL_PageWrite,"ax",%progbits
+ 156              		.align	1
+ 157              		.global	NVMCTRL_PageWrite
+ 158              		.syntax unified
+ 159              		.code	16
+ 160              		.thumb_func
+ 161              		.type	NVMCTRL_PageWrite, %function
+ 162              	NVMCTRL_PageWrite:
+ 163              	.LFB83:
+  78:driver/plib_nvmctrl.c **** 
+  79:driver/plib_nvmctrl.c **** bool NVMCTRL_PageWrite( uint32_t *data, const uint32_t address )
+  80:driver/plib_nvmctrl.c **** {
+ 164              		.loc 1 80 1
+ 165              		.cfi_startproc
+ 166              		@ args = 0, pretend = 0, frame = 16
+ 167              		@ frame_needed = 1, uses_anonymous_args = 0
+ 168 0000 80B5     		push	{r7, lr}	@
+ 169              		.cfi_def_cfa_offset 8
+ 170              		.cfi_offset 7, -8
+ 171              		.cfi_offset 14, -4
+ 172 0002 84B0     		sub	sp, sp, #16	@,,
+ 173              		.cfi_def_cfa_offset 24
+ 174 0004 00AF     		add	r7, sp, #0	@,,
+ 175              		.cfi_def_cfa_register 7
+ 176 0006 7860     		str	r0, [r7, #4]	@ data, data
+ 177 0008 3960     		str	r1, [r7]	@ address, address
+ 178              	@ driver/plib_nvmctrl.c:81:     uint32_t i = 0;
+  81:driver/plib_nvmctrl.c ****     uint32_t i = 0;
+ 179              		.loc 1 81 14
+ 180 000a 0023     		movs	r3, #0	@ tmp127,
+ 181 000c FB60     		str	r3, [r7, #12]	@ tmp127, i
+ 182              	@ driver/plib_nvmctrl.c:82:     uint32_t * paddress = (uint32_t *)address;
+  82:driver/plib_nvmctrl.c ****     uint32_t * paddress = (uint32_t *)address;
+ 183              		.loc 1 82 16
+ 184 000e 3B68     		ldr	r3, [r7]	@ tmp128, address
+ 185 0010 BB60     		str	r3, [r7, #8]	@ tmp128, paddress
+ 186              	@ driver/plib_nvmctrl.c:84:     NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+  83:driver/plib_nvmctrl.c **** 
+  84:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+ 187              		.loc 1 84 39
+ 188 0012 44F20003 		movw	r3, #16384	@ _1,
+ 189 0016 C4F20013 		movt	r3, 16640	@ _1,
+ 190              	@ driver/plib_nvmctrl.c:84:     NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+ 191              		.loc 1 84 54
+ 192 001a 0022     		movs	r2, #0	@ tmp129,
+ 193 001c DA61     		str	r2, [r3, #28]	@ tmp129, _1->NVMCTRL_ADDR
+ 194              	@ driver/plib_nvmctrl.c:86:     if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+  85:driver/plib_nvmctrl.c **** 
+  86:driver/plib_nvmctrl.c ****     if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+ 195              		.loc 1 86 17
+ 196 001e 3A68     		ldr	r2, [r7]	@ tmp130, address
+ 197 0020 8023     		movs	r3, #128	@ tmp147,
+ 198 0022 DB03     		lsls	r3, r3, #15	@ tmp131, tmp147,
+ 199 0024 1340     		ands	r3, r2	@ _2, tmp130
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 6
+
+
+ 200              	@ driver/plib_nvmctrl.c:86:     if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+ 201              		.loc 1 86 7
+ 202 0026 33B1     		cbz	r3, .L8	@ _2,
+ 203              	@ driver/plib_nvmctrl.c:88:         NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+  87:driver/plib_nvmctrl.c ****     {
+  88:driver/plib_nvmctrl.c ****         NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+ 204              		.loc 1 88 43
+ 205 0028 44F20003 		movw	r3, #16384	@ _3,
+ 206 002c C4F20013 		movt	r3, 16640	@ _3,
+ 207              	@ driver/plib_nvmctrl.c:88:         NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+ 208              		.loc 1 88 58
+ 209 0030 8022     		movs	r2, #128	@ tmp146,
+ 210 0032 D203     		lsls	r2, r2, #15	@ tmp132, tmp146,
+ 211 0034 DA61     		str	r2, [r3, #28]	@ tmp132, _3->NVMCTRL_ADDR
+ 212              	.L8:
+ 213              	@ driver/plib_nvmctrl.c:92:     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+  89:driver/plib_nvmctrl.c ****     }
+  90:driver/plib_nvmctrl.c **** 
+  91:driver/plib_nvmctrl.c ****     /* writing 32-bit data into the given address */
+  92:driver/plib_nvmctrl.c ****     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+ 214              		.loc 1 92 12
+ 215 0036 0023     		movs	r3, #0	@ tmp133,
+ 216 0038 FB60     		str	r3, [r7, #12]	@ tmp133, i
+ 217              	@ driver/plib_nvmctrl.c:92:     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+ 218              		.loc 1 92 5
+ 219 003a 0CE0     		b	.L9		@
+ 220              	.L10:
+ 221              	@ driver/plib_nvmctrl.c:94:         *paddress = data[i];
+  93:driver/plib_nvmctrl.c ****     {
+  94:driver/plib_nvmctrl.c ****         *paddress = data[i];
+ 222              		.loc 1 94 25
+ 223 003c FB68     		ldr	r3, [r7, #12]	@ tmp134, i
+ 224 003e 9B00     		lsls	r3, r3, #2	@ _4, tmp134,
+ 225 0040 7A68     		ldr	r2, [r7, #4]	@ tmp135, data
+ 226 0042 D318     		adds	r3, r2, r3	@ _5, tmp135, _4
+ 227 0044 1A68     		ldr	r2, [r3]	@ _6, *_5
+ 228              	@ driver/plib_nvmctrl.c:94:         *paddress = data[i];
+ 229              		.loc 1 94 19
+ 230 0046 BB68     		ldr	r3, [r7, #8]	@ tmp136, paddress
+ 231 0048 1A60     		str	r2, [r3]	@ _6, *paddress_13
+ 232              	@ driver/plib_nvmctrl.c:95:          paddress++;
+  95:driver/plib_nvmctrl.c ****          paddress++;
+ 233              		.loc 1 95 18
+ 234 004a BB68     		ldr	r3, [r7, #8]	@ tmp138, paddress
+ 235 004c 0433     		adds	r3, r3, #4	@ tmp137,
+ 236 004e BB60     		str	r3, [r7, #8]	@ tmp137, paddress
+ 237              	@ driver/plib_nvmctrl.c:92:     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+  92:driver/plib_nvmctrl.c ****     {
+ 238              		.loc 1 92 34 discriminator 3
+ 239 0050 FB68     		ldr	r3, [r7, #12]	@ tmp140, i
+ 240 0052 0133     		adds	r3, r3, #1	@ tmp139,
+ 241 0054 FB60     		str	r3, [r7, #12]	@ tmp139, i
+ 242              	.L9:
+ 243              	@ driver/plib_nvmctrl.c:92:     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+  92:driver/plib_nvmctrl.c ****     {
+ 244              		.loc 1 92 19 discriminator 1
+ 245 0056 FB68     		ldr	r3, [r7, #12]	@ tmp141, i
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 7
+
+
+ 246 0058 0F2B     		cmp	r3, #15	@ tmp141,
+ 247 005a EFD9     		bls	.L10		@,
+ 248              	@ driver/plib_nvmctrl.c:99:     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+  96:driver/plib_nvmctrl.c ****     }
+  97:driver/plib_nvmctrl.c **** 
+  98:driver/plib_nvmctrl.c ****      /* Set address and command */
+  99:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+ 249              		.loc 1 99 39
+ 250 005c 44F20003 		movw	r3, #16384	@ _7,
+ 251 0060 C4F20013 		movt	r3, 16640	@ _7,
+ 252 0064 D969     		ldr	r1, [r3, #28]	@ _8, _7->NVMCTRL_ADDR
+ 253 0066 44F20003 		movw	r3, #16384	@ _9,
+ 254 006a C4F20013 		movt	r3, 16640	@ _9,
+ 255              	@ driver/plib_nvmctrl.c:99:     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+ 256              		.loc 1 99 54
+ 257 006e 3A68     		ldr	r2, [r7]	@ tmp142, address
+ 258 0070 0A43     		orrs	r2, r1	@ _10, _8
+ 259 0072 DA61     		str	r2, [r3, #28]	@ _10, _9->NVMCTRL_ADDR
+ 260              	@ driver/plib_nvmctrl.c:101:     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_WP_Val | NVMCTRL_C
+ 100:driver/plib_nvmctrl.c **** 
+ 101:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_WP_Val | NVMCTRL_CTRLA_CMDEX_KEY;
+ 261              		.loc 1 101 39
+ 262 0074 44F20003 		movw	r3, #16384	@ _11,
+ 263 0078 C4F20013 		movt	r3, 16640	@ _11,
+ 264              	@ driver/plib_nvmctrl.c:101:     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_WP_Val | NVMCTRL_C
+ 265              		.loc 1 101 55
+ 266 007c 034A     		ldr	r2, .L12	@ tmp143,
+ 267 007e 1A80     		strh	r2, [r3]	@ tmp144, _11->NVMCTRL_CTRLA
+ 268              	@ driver/plib_nvmctrl.c:103:     return true;
+ 102:driver/plib_nvmctrl.c **** 
+ 103:driver/plib_nvmctrl.c ****     return true;
+ 269              		.loc 1 103 11
+ 270 0080 0123     		movs	r3, #1	@ _25,
+ 271              	@ driver/plib_nvmctrl.c:104: }
+ 104:driver/plib_nvmctrl.c **** }
+ 272              		.loc 1 104 1
+ 273 0082 1800     		movs	r0, r3	@, <retval>
+ 274 0084 BD46     		mov	sp, r7	@,
+ 275 0086 04B0     		add	sp, sp, #16	@,,
+ 276              		@ sp needed	@
+ 277 0088 80BD     		pop	{r7, pc}
+ 278              	.L13:
+ 279 008a C046     		.align	2
+ 280              	.L12:
+ 281 008c 04A5FFFF 		.word	-23292
+ 282              		.cfi_endproc
+ 283              	.LFE83:
+ 284              		.size	NVMCTRL_PageWrite, .-NVMCTRL_PageWrite
+ 285              		.section	.text.NVMCTRL_RowErase,"ax",%progbits
+ 286              		.align	1
+ 287              		.global	NVMCTRL_RowErase
+ 288              		.syntax unified
+ 289              		.code	16
+ 290              		.thumb_func
+ 291              		.type	NVMCTRL_RowErase, %function
+ 292              	NVMCTRL_RowErase:
+ 293              	.LFB84:
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 8
+
+
+ 105:driver/plib_nvmctrl.c **** 
+ 106:driver/plib_nvmctrl.c **** bool NVMCTRL_RowErase( uint32_t address )
+ 107:driver/plib_nvmctrl.c **** {
+ 294              		.loc 1 107 1
+ 295              		.cfi_startproc
+ 296              		@ args = 0, pretend = 0, frame = 8
+ 297              		@ frame_needed = 1, uses_anonymous_args = 0
+ 298 0000 80B5     		push	{r7, lr}	@
+ 299              		.cfi_def_cfa_offset 8
+ 300              		.cfi_offset 7, -8
+ 301              		.cfi_offset 14, -4
+ 302 0002 82B0     		sub	sp, sp, #8	@,,
+ 303              		.cfi_def_cfa_offset 16
+ 304 0004 00AF     		add	r7, sp, #0	@,,
+ 305              		.cfi_def_cfa_register 7
+ 306 0006 7860     		str	r0, [r7, #4]	@ address, address
+ 307              	@ driver/plib_nvmctrl.c:108:     NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+ 108:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+ 308              		.loc 1 108 39
+ 309 0008 44F20003 		movw	r3, #16384	@ _1,
+ 310 000c C4F20013 		movt	r3, 16640	@ _1,
+ 311              	@ driver/plib_nvmctrl.c:108:     NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+ 312              		.loc 1 108 54
+ 313 0010 0022     		movs	r2, #0	@ tmp124,
+ 314 0012 DA61     		str	r2, [r3, #28]	@ tmp124, _1->NVMCTRL_ADDR
+ 315              	@ driver/plib_nvmctrl.c:109:     if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+ 109:driver/plib_nvmctrl.c ****     if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+ 316              		.loc 1 109 17
+ 317 0014 7A68     		ldr	r2, [r7, #4]	@ tmp125, address
+ 318 0016 8023     		movs	r3, #128	@ tmp133,
+ 319 0018 DB03     		lsls	r3, r3, #15	@ tmp126, tmp133,
+ 320 001a 1340     		ands	r3, r2	@ _2, tmp125
+ 321              	@ driver/plib_nvmctrl.c:109:     if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+ 322              		.loc 1 109 7
+ 323 001c 33B1     		cbz	r3, .L15	@ _2,
+ 324              	@ driver/plib_nvmctrl.c:111:         NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+ 110:driver/plib_nvmctrl.c ****     {
+ 111:driver/plib_nvmctrl.c ****         NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+ 325              		.loc 1 111 43
+ 326 001e 44F20003 		movw	r3, #16384	@ _3,
+ 327 0022 C4F20013 		movt	r3, 16640	@ _3,
+ 328              	@ driver/plib_nvmctrl.c:111:         NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+ 329              		.loc 1 111 58
+ 330 0026 8022     		movs	r2, #128	@ tmp132,
+ 331 0028 D203     		lsls	r2, r2, #15	@ tmp127, tmp132,
+ 332 002a DA61     		str	r2, [r3, #28]	@ tmp127, _3->NVMCTRL_ADDR
+ 333              	.L15:
+ 334              	@ driver/plib_nvmctrl.c:114:     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+ 112:driver/plib_nvmctrl.c ****     }
+ 113:driver/plib_nvmctrl.c ****     /* Set address and command */
+ 114:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+ 335              		.loc 1 114 39
+ 336 002c 44F20003 		movw	r3, #16384	@ _4,
+ 337 0030 C4F20013 		movt	r3, 16640	@ _4,
+ 338 0034 D969     		ldr	r1, [r3, #28]	@ _5, _4->NVMCTRL_ADDR
+ 339 0036 44F20003 		movw	r3, #16384	@ _6,
+ 340 003a C4F20013 		movt	r3, 16640	@ _6,
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 9
+
+
+ 341              	@ driver/plib_nvmctrl.c:114:     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+ 342              		.loc 1 114 54
+ 343 003e 7A68     		ldr	r2, [r7, #4]	@ tmp128, address
+ 344 0040 0A43     		orrs	r2, r1	@ _7, _5
+ 345 0042 DA61     		str	r2, [r3, #28]	@ _7, _6->NVMCTRL_ADDR
+ 346              	@ driver/plib_nvmctrl.c:116:     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_ER_Val | NVMCTRL_C
+ 115:driver/plib_nvmctrl.c **** 
+ 116:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_ER_Val | NVMCTRL_CTRLA_CMDEX_KEY;
+ 347              		.loc 1 116 39
+ 348 0044 44F20003 		movw	r3, #16384	@ _8,
+ 349 0048 C4F20013 		movt	r3, 16640	@ _8,
+ 350              	@ driver/plib_nvmctrl.c:116:     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_ER_Val | NVMCTRL_C
+ 351              		.loc 1 116 55
+ 352 004c 034A     		ldr	r2, .L17	@ tmp129,
+ 353 004e 1A80     		strh	r2, [r3]	@ tmp130, _8->NVMCTRL_CTRLA
+ 354              	@ driver/plib_nvmctrl.c:118:     return true;
+ 117:driver/plib_nvmctrl.c **** 
+ 118:driver/plib_nvmctrl.c ****     return true;
+ 355              		.loc 1 118 11
+ 356 0050 0123     		movs	r3, #1	@ _16,
+ 357              	@ driver/plib_nvmctrl.c:119: }
+ 119:driver/plib_nvmctrl.c **** }
+ 358              		.loc 1 119 1
+ 359 0052 1800     		movs	r0, r3	@, <retval>
+ 360 0054 BD46     		mov	sp, r7	@,
+ 361 0056 02B0     		add	sp, sp, #8	@,,
+ 362              		@ sp needed	@
+ 363 0058 80BD     		pop	{r7, pc}
+ 364              	.L18:
+ 365 005a C046     		.align	2
+ 366              	.L17:
+ 367 005c 02A5FFFF 		.word	-23294
+ 368              		.cfi_endproc
+ 369              	.LFE84:
+ 370              		.size	NVMCTRL_RowErase, .-NVMCTRL_RowErase
+ 371              		.section	.text.NVMCTRL_PageBufferWrite,"ax",%progbits
+ 372              		.align	1
+ 373              		.global	NVMCTRL_PageBufferWrite
+ 374              		.syntax unified
+ 375              		.code	16
+ 376              		.thumb_func
+ 377              		.type	NVMCTRL_PageBufferWrite, %function
+ 378              	NVMCTRL_PageBufferWrite:
+ 379              	.LFB85:
+ 120:driver/plib_nvmctrl.c **** 
+ 121:driver/plib_nvmctrl.c **** bool NVMCTRL_PageBufferWrite( uint32_t *data, const uint32_t address)
+ 122:driver/plib_nvmctrl.c **** {
+ 380              		.loc 1 122 1
+ 381              		.cfi_startproc
+ 382              		@ args = 0, pretend = 0, frame = 16
+ 383              		@ frame_needed = 1, uses_anonymous_args = 0
+ 384 0000 80B5     		push	{r7, lr}	@
+ 385              		.cfi_def_cfa_offset 8
+ 386              		.cfi_offset 7, -8
+ 387              		.cfi_offset 14, -4
+ 388 0002 84B0     		sub	sp, sp, #16	@,,
+ 389              		.cfi_def_cfa_offset 24
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 10
+
+
+ 390 0004 00AF     		add	r7, sp, #0	@,,
+ 391              		.cfi_def_cfa_register 7
+ 392 0006 7860     		str	r0, [r7, #4]	@ data, data
+ 393 0008 3960     		str	r1, [r7]	@ address, address
+ 394              	@ driver/plib_nvmctrl.c:123:     uint32_t i = 0;
+ 123:driver/plib_nvmctrl.c ****     uint32_t i = 0;
+ 395              		.loc 1 123 14
+ 396 000a 0023     		movs	r3, #0	@ tmp126,
+ 397 000c FB60     		str	r3, [r7, #12]	@ tmp126, i
+ 398              	@ driver/plib_nvmctrl.c:124:     uint32_t * paddress = (uint32_t *)address;
+ 124:driver/plib_nvmctrl.c ****     uint32_t * paddress = (uint32_t *)address;
+ 399              		.loc 1 124 16
+ 400 000e 3B68     		ldr	r3, [r7]	@ tmp127, address
+ 401 0010 BB60     		str	r3, [r7, #8]	@ tmp127, paddress
+ 402              	@ driver/plib_nvmctrl.c:126:     if ((NVMCTRL_REGS->NVMCTRL_STATUS & NVMCTRL_STATUS_LOAD_Msk) == 0U
+ 125:driver/plib_nvmctrl.c **** 
+ 126:driver/plib_nvmctrl.c ****     if ((NVMCTRL_REGS->NVMCTRL_STATUS & NVMCTRL_STATUS_LOAD_Msk) == 0U)
+ 403              		.loc 1 126 44
+ 404 0012 44F20003 		movw	r3, #16384	@ _1,
+ 405 0016 C4F20013 		movt	r3, 16640	@ _1,
+ 406 001a 1B8B     		ldrh	r3, [r3, #24]	@ tmp129,
+ 407 001c 9BB2     		uxth	r3, r3	@ _2, tmp129
+ 408              	@ driver/plib_nvmctrl.c:126:     if ((NVMCTRL_REGS->NVMCTRL_STATUS & NVMCTRL_STATUS_LOAD_Msk) == 0U
+ 409              		.loc 1 126 61
+ 410 001e 1A00     		movs	r2, r3	@ _3, _2
+ 411 0020 0223     		movs	r3, #2	@ tmp130,
+ 412 0022 1340     		ands	r3, r2	@ _4, _3
+ 413              	@ driver/plib_nvmctrl.c:126:     if ((NVMCTRL_REGS->NVMCTRL_STATUS & NVMCTRL_STATUS_LOAD_Msk) == 0U
+ 414              		.loc 1 126 8
+ 415 0024 8BB9     		cbnz	r3, .L20	@ _4,
+ 416              	@ driver/plib_nvmctrl.c:128:         NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+ 127:driver/plib_nvmctrl.c ****     {
+ 128:driver/plib_nvmctrl.c ****         NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+ 417              		.loc 1 128 43
+ 418 0026 44F20003 		movw	r3, #16384	@ _5,
+ 419 002a C4F20013 		movt	r3, 16640	@ _5,
+ 420              	@ driver/plib_nvmctrl.c:128:         NVMCTRL_REGS->NVMCTRL_ADDR = 0;
+ 421              		.loc 1 128 58
+ 422 002e 0022     		movs	r2, #0	@ tmp131,
+ 423 0030 DA61     		str	r2, [r3, #28]	@ tmp131, _5->NVMCTRL_ADDR
+ 424              	@ driver/plib_nvmctrl.c:130:         if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+ 129:driver/plib_nvmctrl.c **** 
+ 130:driver/plib_nvmctrl.c ****         if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+ 425              		.loc 1 130 21
+ 426 0032 3A68     		ldr	r2, [r7]	@ tmp132, address
+ 427 0034 8023     		movs	r3, #128	@ tmp146,
+ 428 0036 DB03     		lsls	r3, r3, #15	@ tmp133, tmp146,
+ 429 0038 1340     		ands	r3, r2	@ _6, tmp132
+ 430              	@ driver/plib_nvmctrl.c:130:         if((address & DATAFLASH_ADDR) == DATAFLASH_ADDR)
+ 431              		.loc 1 130 11
+ 432 003a 33B1     		cbz	r3, .L20	@ _6,
+ 433              	@ driver/plib_nvmctrl.c:132:             NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+ 131:driver/plib_nvmctrl.c ****         {
+ 132:driver/plib_nvmctrl.c ****             NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+ 434              		.loc 1 132 47
+ 435 003c 44F20003 		movw	r3, #16384	@ _7,
+ 436 0040 C4F20013 		movt	r3, 16640	@ _7,
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 11
+
+
+ 437              	@ driver/plib_nvmctrl.c:132:             NVMCTRL_REGS->NVMCTRL_ADDR = NVMCTRL_ADDR_ARRAY_DATAFLASH;
+ 438              		.loc 1 132 62
+ 439 0044 8022     		movs	r2, #128	@ tmp145,
+ 440 0046 D203     		lsls	r2, r2, #15	@ tmp134, tmp145,
+ 441 0048 DA61     		str	r2, [r3, #28]	@ tmp134, _7->NVMCTRL_ADDR
+ 442              	.L20:
+ 443              	@ driver/plib_nvmctrl.c:137:     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+ 133:driver/plib_nvmctrl.c ****         }
+ 134:driver/plib_nvmctrl.c ****     }
+ 135:driver/plib_nvmctrl.c **** 
+ 136:driver/plib_nvmctrl.c ****     /* writing 32-bit data into the given address */
+ 137:driver/plib_nvmctrl.c ****     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+ 444              		.loc 1 137 12
+ 445 004a 0023     		movs	r3, #0	@ tmp135,
+ 446 004c FB60     		str	r3, [r7, #12]	@ tmp135, i
+ 447              	@ driver/plib_nvmctrl.c:137:     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+ 448              		.loc 1 137 5
+ 449 004e 0CE0     		b	.L21		@
+ 450              	.L22:
+ 451              	@ driver/plib_nvmctrl.c:139:         *paddress = data[i];
+ 138:driver/plib_nvmctrl.c ****     {
+ 139:driver/plib_nvmctrl.c ****         *paddress = data[i];
+ 452              		.loc 1 139 25
+ 453 0050 FB68     		ldr	r3, [r7, #12]	@ tmp136, i
+ 454 0052 9B00     		lsls	r3, r3, #2	@ _8, tmp136,
+ 455 0054 7A68     		ldr	r2, [r7, #4]	@ tmp137, data
+ 456 0056 D318     		adds	r3, r2, r3	@ _9, tmp137, _8
+ 457 0058 1A68     		ldr	r2, [r3]	@ _10, *_9
+ 458              	@ driver/plib_nvmctrl.c:139:         *paddress = data[i];
+ 459              		.loc 1 139 19
+ 460 005a BB68     		ldr	r3, [r7, #8]	@ tmp138, paddress
+ 461 005c 1A60     		str	r2, [r3]	@ _10, *paddress_12
+ 462              	@ driver/plib_nvmctrl.c:140:          paddress++;
+ 140:driver/plib_nvmctrl.c ****          paddress++;
+ 463              		.loc 1 140 18
+ 464 005e BB68     		ldr	r3, [r7, #8]	@ tmp140, paddress
+ 465 0060 0433     		adds	r3, r3, #4	@ tmp139,
+ 466 0062 BB60     		str	r3, [r7, #8]	@ tmp139, paddress
+ 467              	@ driver/plib_nvmctrl.c:137:     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+ 137:driver/plib_nvmctrl.c ****     {
+ 468              		.loc 1 137 34 discriminator 3
+ 469 0064 FB68     		ldr	r3, [r7, #12]	@ tmp142, i
+ 470 0066 0133     		adds	r3, r3, #1	@ tmp141,
+ 471 0068 FB60     		str	r3, [r7, #12]	@ tmp141, i
+ 472              	.L21:
+ 473              	@ driver/plib_nvmctrl.c:137:     for (i = 0; i < (NVMCTRL_FLASH_PAGESIZE/4U); i++)
+ 137:driver/plib_nvmctrl.c ****     {
+ 474              		.loc 1 137 19 discriminator 1
+ 475 006a FB68     		ldr	r3, [r7, #12]	@ tmp143, i
+ 476 006c 0F2B     		cmp	r3, #15	@ tmp143,
+ 477 006e EFD9     		bls	.L22		@,
+ 478              	@ driver/plib_nvmctrl.c:143:     return true;
+ 141:driver/plib_nvmctrl.c ****     }
+ 142:driver/plib_nvmctrl.c **** 
+ 143:driver/plib_nvmctrl.c ****     return true;
+ 479              		.loc 1 143 11
+ 480 0070 0123     		movs	r3, #1	@ _22,
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 12
+
+
+ 481              	@ driver/plib_nvmctrl.c:144: }
+ 144:driver/plib_nvmctrl.c **** }
+ 482              		.loc 1 144 1
+ 483 0072 1800     		movs	r0, r3	@, <retval>
+ 484 0074 BD46     		mov	sp, r7	@,
+ 485 0076 04B0     		add	sp, sp, #16	@,,
+ 486              		@ sp needed	@
+ 487 0078 80BD     		pop	{r7, pc}
+ 488              		.cfi_endproc
+ 489              	.LFE85:
+ 490              		.size	NVMCTRL_PageBufferWrite, .-NVMCTRL_PageBufferWrite
+ 491              		.section	.text.NVMCTRL_PageBufferCommit,"ax",%progbits
+ 492              		.align	1
+ 493              		.global	NVMCTRL_PageBufferCommit
+ 494              		.syntax unified
+ 495              		.code	16
+ 496              		.thumb_func
+ 497              		.type	NVMCTRL_PageBufferCommit, %function
+ 498              	NVMCTRL_PageBufferCommit:
+ 499              	.LFB86:
+ 145:driver/plib_nvmctrl.c **** 
+ 146:driver/plib_nvmctrl.c **** bool NVMCTRL_PageBufferCommit( const uint32_t address)
+ 147:driver/plib_nvmctrl.c **** {
+ 500              		.loc 1 147 1
+ 501              		.cfi_startproc
+ 502              		@ args = 0, pretend = 0, frame = 8
+ 503              		@ frame_needed = 1, uses_anonymous_args = 0
+ 504 0000 80B5     		push	{r7, lr}	@
+ 505              		.cfi_def_cfa_offset 8
+ 506              		.cfi_offset 7, -8
+ 507              		.cfi_offset 14, -4
+ 508 0002 82B0     		sub	sp, sp, #8	@,,
+ 509              		.cfi_def_cfa_offset 16
+ 510 0004 00AF     		add	r7, sp, #0	@,,
+ 511              		.cfi_def_cfa_register 7
+ 512 0006 7860     		str	r0, [r7, #4]	@ address, address
+ 513              	@ driver/plib_nvmctrl.c:149:     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+ 148:driver/plib_nvmctrl.c ****      /* Set address and command */
+ 149:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+ 514              		.loc 1 149 39
+ 515 0008 44F20003 		movw	r3, #16384	@ _1,
+ 516 000c C4F20013 		movt	r3, 16640	@ _1,
+ 517 0010 D969     		ldr	r1, [r3, #28]	@ _2, _1->NVMCTRL_ADDR
+ 518 0012 44F20003 		movw	r3, #16384	@ _3,
+ 519 0016 C4F20013 		movt	r3, 16640	@ _3,
+ 520              	@ driver/plib_nvmctrl.c:149:     NVMCTRL_REGS->NVMCTRL_ADDR |= address;
+ 521              		.loc 1 149 54
+ 522 001a 7A68     		ldr	r2, [r7, #4]	@ tmp121, address
+ 523 001c 0A43     		orrs	r2, r1	@ _4, _2
+ 524 001e DA61     		str	r2, [r3, #28]	@ _4, _3->NVMCTRL_ADDR
+ 525              	@ driver/plib_nvmctrl.c:151:     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_WP_Val | NVMCTRL_C
+ 150:driver/plib_nvmctrl.c **** 
+ 151:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_WP_Val | NVMCTRL_CTRLA_CMDEX_KEY;
+ 526              		.loc 1 151 39
+ 527 0020 44F20003 		movw	r3, #16384	@ _5,
+ 528 0024 C4F20013 		movt	r3, 16640	@ _5,
+ 529              	@ driver/plib_nvmctrl.c:151:     NVMCTRL_REGS->NVMCTRL_CTRLA = NVMCTRL_CTRLA_CMD_WP_Val | NVMCTRL_C
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 13
+
+
+ 530              		.loc 1 151 55
+ 531 0028 034A     		ldr	r2, .L26	@ tmp122,
+ 532 002a 1A80     		strh	r2, [r3]	@ tmp123, _5->NVMCTRL_CTRLA
+ 533              	@ driver/plib_nvmctrl.c:154:     return true;
+ 152:driver/plib_nvmctrl.c **** 
+ 153:driver/plib_nvmctrl.c **** 
+ 154:driver/plib_nvmctrl.c ****     return true;
+ 534              		.loc 1 154 11
+ 535 002c 0123     		movs	r3, #1	@ _10,
+ 536              	@ driver/plib_nvmctrl.c:155: }
+ 155:driver/plib_nvmctrl.c **** }
+ 537              		.loc 1 155 1
+ 538 002e 1800     		movs	r0, r3	@, <retval>
+ 539 0030 BD46     		mov	sp, r7	@,
+ 540 0032 02B0     		add	sp, sp, #8	@,,
+ 541              		@ sp needed	@
+ 542 0034 80BD     		pop	{r7, pc}
+ 543              	.L27:
+ 544 0036 C046     		.align	2
+ 545              	.L26:
+ 546 0038 04A5FFFF 		.word	-23292
+ 547              		.cfi_endproc
+ 548              	.LFE86:
+ 549              		.size	NVMCTRL_PageBufferCommit, .-NVMCTRL_PageBufferCommit
+ 550              		.section	.text.NVMCTRL_USER_ROW_PageWrite,"ax",%progbits
+ 551              		.align	1
+ 552              		.global	NVMCTRL_USER_ROW_PageWrite
+ 553              		.syntax unified
+ 554              		.code	16
+ 555              		.thumb_func
+ 556              		.type	NVMCTRL_USER_ROW_PageWrite, %function
+ 557              	NVMCTRL_USER_ROW_PageWrite:
+ 558              	.LFB87:
+ 156:driver/plib_nvmctrl.c **** 
+ 157:driver/plib_nvmctrl.c **** bool NVMCTRL_USER_ROW_PageWrite( uint32_t *data, const uint32_t address )
+ 158:driver/plib_nvmctrl.c **** {
+ 559              		.loc 1 158 1
+ 560              		.cfi_startproc
+ 561              		@ args = 0, pretend = 0, frame = 16
+ 562              		@ frame_needed = 1, uses_anonymous_args = 0
+ 563 0000 90B5     		push	{r4, r7, lr}	@
+ 564              		.cfi_def_cfa_offset 12
+ 565              		.cfi_offset 4, -12
+ 566              		.cfi_offset 7, -8
+ 567              		.cfi_offset 14, -4
+ 568 0002 85B0     		sub	sp, sp, #20	@,,
+ 569              		.cfi_def_cfa_offset 32
+ 570 0004 00AF     		add	r7, sp, #0	@,,
+ 571              		.cfi_def_cfa_register 7
+ 572 0006 7860     		str	r0, [r7, #4]	@ data, data
+ 573 0008 3960     		str	r1, [r7]	@ address, address
+ 574              	@ driver/plib_nvmctrl.c:159:     bool status = false;
+ 159:driver/plib_nvmctrl.c ****     bool status = false;
+ 575              		.loc 1 159 9
+ 576 000a 0F21     		movs	r1, #15	@ tmp132,
+ 577 000c 7B18     		adds	r3, r7, r1	@ tmp116,, tmp132
+ 578 000e 0022     		movs	r2, #0	@ tmp117,
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 14
+
+
+ 579 0010 1A70     		strb	r2, [r3]	@ tmp118, status
+ 580              	@ driver/plib_nvmctrl.c:161:     if ((address >= NVMCTRL_USERROW_START_ADDRESS) && (address <= ((NV
+ 160:driver/plib_nvmctrl.c **** 
+ 161:driver/plib_nvmctrl.c ****     if ((address >= NVMCTRL_USERROW_START_ADDRESS) && (address <= ((NVMCTRL_USERROW_START_ADDRESS +
+ 581              		.loc 1 161 8
+ 582 0012 3A68     		ldr	r2, [r7]	@ tmp119, address
+ 583 0014 43F6FF73 		movw	r3, #16383	@ tmp120,
+ 584 0018 C0F28003 		movt	r3, 128	@ tmp120,
+ 585 001c 9A42     		cmp	r2, r3	@ tmp119, tmp120
+ 586 001e 0FD9     		bls	.L29		@,
+ 587              	@ driver/plib_nvmctrl.c:161:     if ((address >= NVMCTRL_USERROW_START_ADDRESS) && (address <= ((NV
+ 588              		.loc 1 161 36 discriminator 1
+ 589 0020 3A68     		ldr	r2, [r7]	@ tmp121, address
+ 590 0022 44F2C003 		movw	r3, #16576	@ tmp122,
+ 591 0026 C0F28003 		movt	r3, 128	@ tmp122,
+ 592 002a 9A42     		cmp	r2, r3	@ tmp121, tmp122
+ 593 002c 08D8     		bhi	.L29		@,
+ 594              	@ driver/plib_nvmctrl.c:163:         status = NVMCTRL_PageWrite(data, address);
+ 162:driver/plib_nvmctrl.c ****     {
+ 163:driver/plib_nvmctrl.c ****         status = NVMCTRL_PageWrite(data, address);
+ 595              		.loc 1 163 18
+ 596 002e 7C18     		adds	r4, r7, r1	@ tmp123,, tmp133
+ 597 0030 3A68     		ldr	r2, [r7]	@ tmp124, address
+ 598 0032 7B68     		ldr	r3, [r7, #4]	@ tmp125, data
+ 599 0034 1100     		movs	r1, r2	@, tmp124
+ 600 0036 1800     		movs	r0, r3	@, tmp125
+ 601 0038 FFF7FEFF 		bl	NVMCTRL_PageWrite		@
+ 602 003c 0300     		movs	r3, r0	@ tmp126,
+ 603 003e 2370     		strb	r3, [r4]	@ tmp128, status
+ 604              	.L29:
+ 605              	@ driver/plib_nvmctrl.c:166:     return status;
+ 164:driver/plib_nvmctrl.c ****     }
+ 165:driver/plib_nvmctrl.c **** 
+ 166:driver/plib_nvmctrl.c ****     return status;
+ 606              		.loc 1 166 12
+ 607 0040 0F23     		movs	r3, #15	@ tmp134,
+ 608 0042 FB18     		adds	r3, r7, r3	@ tmp129,, tmp134
+ 609 0044 1B78     		ldrb	r3, [r3]	@ _9, status
+ 610              	@ driver/plib_nvmctrl.c:167: }
+ 167:driver/plib_nvmctrl.c **** }
+ 611              		.loc 1 167 1
+ 612 0046 1800     		movs	r0, r3	@, <retval>
+ 613 0048 BD46     		mov	sp, r7	@,
+ 614 004a 05B0     		add	sp, sp, #20	@,,
+ 615              		@ sp needed	@
+ 616 004c 90BD     		pop	{r4, r7, pc}
+ 617              		.cfi_endproc
+ 618              	.LFE87:
+ 619              		.size	NVMCTRL_USER_ROW_PageWrite, .-NVMCTRL_USER_ROW_PageWrite
+ 620              		.section	.text.NVMCTRL_USER_ROW_RowErase,"ax",%progbits
+ 621              		.align	1
+ 622              		.global	NVMCTRL_USER_ROW_RowErase
+ 623              		.syntax unified
+ 624              		.code	16
+ 625              		.thumb_func
+ 626              		.type	NVMCTRL_USER_ROW_RowErase, %function
+ 627              	NVMCTRL_USER_ROW_RowErase:
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 15
+
+
+ 628              	.LFB88:
+ 168:driver/plib_nvmctrl.c **** 
+ 169:driver/plib_nvmctrl.c **** bool NVMCTRL_USER_ROW_RowErase( uint32_t address )
+ 170:driver/plib_nvmctrl.c **** {
+ 629              		.loc 1 170 1
+ 630              		.cfi_startproc
+ 631              		@ args = 0, pretend = 0, frame = 16
+ 632              		@ frame_needed = 1, uses_anonymous_args = 0
+ 633 0000 90B5     		push	{r4, r7, lr}	@
+ 634              		.cfi_def_cfa_offset 12
+ 635              		.cfi_offset 4, -12
+ 636              		.cfi_offset 7, -8
+ 637              		.cfi_offset 14, -4
+ 638 0002 85B0     		sub	sp, sp, #20	@,,
+ 639              		.cfi_def_cfa_offset 32
+ 640 0004 00AF     		add	r7, sp, #0	@,,
+ 641              		.cfi_def_cfa_register 7
+ 642 0006 7860     		str	r0, [r7, #4]	@ address, address
+ 643              	@ driver/plib_nvmctrl.c:171:     bool status = false;
+ 171:driver/plib_nvmctrl.c ****     bool status = false;
+ 644              		.loc 1 171 9
+ 645 0008 0F21     		movs	r1, #15	@ tmp131,
+ 646 000a 7B18     		adds	r3, r7, r1	@ tmp116,, tmp131
+ 647 000c 0022     		movs	r2, #0	@ tmp117,
+ 648 000e 1A70     		strb	r2, [r3]	@ tmp118, status
+ 649              	@ driver/plib_nvmctrl.c:173:     if ((address >= NVMCTRL_USERROW_START_ADDRESS) && (address <= (NVM
+ 172:driver/plib_nvmctrl.c **** 
+ 173:driver/plib_nvmctrl.c ****     if ((address >= NVMCTRL_USERROW_START_ADDRESS) && (address <= (NVMCTRL_USERROW_START_ADDRESS + 
+ 650              		.loc 1 173 8
+ 651 0010 7A68     		ldr	r2, [r7, #4]	@ tmp119, address
+ 652 0012 43F6FF73 		movw	r3, #16383	@ tmp120,
+ 653 0016 C0F28003 		movt	r3, 128	@ tmp120,
+ 654 001a 9A42     		cmp	r2, r3	@ tmp119, tmp120
+ 655 001c 0DD9     		bls	.L32		@,
+ 656              	@ driver/plib_nvmctrl.c:173:     if ((address >= NVMCTRL_USERROW_START_ADDRESS) && (address <= (NVM
+ 657              		.loc 1 173 36 discriminator 1
+ 658 001e 7A68     		ldr	r2, [r7, #4]	@ tmp121, address
+ 659 0020 44F20013 		movw	r3, #16640	@ tmp122,
+ 660 0024 C0F28003 		movt	r3, 128	@ tmp122,
+ 661 0028 9A42     		cmp	r2, r3	@ tmp121, tmp122
+ 662 002a 06D8     		bhi	.L32		@,
+ 663              	@ driver/plib_nvmctrl.c:175:         status = NVMCTRL_RowErase(address);
+ 174:driver/plib_nvmctrl.c ****     {
+ 175:driver/plib_nvmctrl.c ****         status = NVMCTRL_RowErase(address);
+ 664              		.loc 1 175 18
+ 665 002c 7C18     		adds	r4, r7, r1	@ tmp123,, tmp132
+ 666 002e 7B68     		ldr	r3, [r7, #4]	@ tmp124, address
+ 667 0030 1800     		movs	r0, r3	@, tmp124
+ 668 0032 FFF7FEFF 		bl	NVMCTRL_RowErase		@
+ 669 0036 0300     		movs	r3, r0	@ tmp125,
+ 670 0038 2370     		strb	r3, [r4]	@ tmp127, status
+ 671              	.L32:
+ 672              	@ driver/plib_nvmctrl.c:178:     return status;
+ 176:driver/plib_nvmctrl.c ****     }
+ 177:driver/plib_nvmctrl.c **** 
+ 178:driver/plib_nvmctrl.c ****     return status;
+ 673              		.loc 1 178 12
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 16
+
+
+ 674 003a 0F23     		movs	r3, #15	@ tmp133,
+ 675 003c FB18     		adds	r3, r7, r3	@ tmp128,, tmp133
+ 676 003e 1B78     		ldrb	r3, [r3]	@ _8, status
+ 677              	@ driver/plib_nvmctrl.c:179: }
+ 179:driver/plib_nvmctrl.c **** }
+ 678              		.loc 1 179 1
+ 679 0040 1800     		movs	r0, r3	@, <retval>
+ 680 0042 BD46     		mov	sp, r7	@,
+ 681 0044 05B0     		add	sp, sp, #20	@,,
+ 682              		@ sp needed	@
+ 683 0046 90BD     		pop	{r4, r7, pc}
+ 684              		.cfi_endproc
+ 685              	.LFE88:
+ 686              		.size	NVMCTRL_USER_ROW_RowErase, .-NVMCTRL_USER_ROW_RowErase
+ 687              		.section	.text.NVMCTRL_BOCOR_ROW_PageWrite,"ax",%progbits
+ 688              		.align	1
+ 689              		.global	NVMCTRL_BOCOR_ROW_PageWrite
+ 690              		.syntax unified
+ 691              		.code	16
+ 692              		.thumb_func
+ 693              		.type	NVMCTRL_BOCOR_ROW_PageWrite, %function
+ 694              	NVMCTRL_BOCOR_ROW_PageWrite:
+ 695              	.LFB89:
+ 180:driver/plib_nvmctrl.c **** 
+ 181:driver/plib_nvmctrl.c **** bool NVMCTRL_BOCOR_ROW_PageWrite( uint32_t *data, const uint32_t address )
+ 182:driver/plib_nvmctrl.c **** {
+ 696              		.loc 1 182 1
+ 697              		.cfi_startproc
+ 698              		@ args = 0, pretend = 0, frame = 16
+ 699              		@ frame_needed = 1, uses_anonymous_args = 0
+ 700 0000 90B5     		push	{r4, r7, lr}	@
+ 701              		.cfi_def_cfa_offset 12
+ 702              		.cfi_offset 4, -12
+ 703              		.cfi_offset 7, -8
+ 704              		.cfi_offset 14, -4
+ 705 0002 85B0     		sub	sp, sp, #20	@,,
+ 706              		.cfi_def_cfa_offset 32
+ 707 0004 00AF     		add	r7, sp, #0	@,,
+ 708              		.cfi_def_cfa_register 7
+ 709 0006 7860     		str	r0, [r7, #4]	@ data, data
+ 710 0008 3960     		str	r1, [r7]	@ address, address
+ 711              	@ driver/plib_nvmctrl.c:183:     bool status = false;
+ 183:driver/plib_nvmctrl.c ****     bool status = false;
+ 712              		.loc 1 183 9
+ 713 000a 0F21     		movs	r1, #15	@ tmp132,
+ 714 000c 7B18     		adds	r3, r7, r1	@ tmp116,, tmp132
+ 715 000e 0022     		movs	r2, #0	@ tmp117,
+ 716 0010 1A70     		strb	r2, [r3]	@ tmp118, status
+ 717              	@ driver/plib_nvmctrl.c:185:     if ((address >= NVMCTRL_BOCORROW_START_ADDRESS) && (address <= ((N
+ 184:driver/plib_nvmctrl.c **** 
+ 185:driver/plib_nvmctrl.c ****     if ((address >= NVMCTRL_BOCORROW_START_ADDRESS) && (address <= ((NVMCTRL_BOCORROW_START_ADDRESS
+ 718              		.loc 1 185 8
+ 719 0012 3A68     		ldr	r2, [r7]	@ tmp119, address
+ 720 0014 4BF6FF73 		movw	r3, #49151	@ tmp120,
+ 721 0018 C0F28003 		movt	r3, 128	@ tmp120,
+ 722 001c 9A42     		cmp	r2, r3	@ tmp119, tmp120
+ 723 001e 0FD9     		bls	.L35		@,
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 17
+
+
+ 724              	@ driver/plib_nvmctrl.c:185:     if ((address >= NVMCTRL_BOCORROW_START_ADDRESS) && (address <= ((N
+ 725              		.loc 1 185 36 discriminator 1
+ 726 0020 3A68     		ldr	r2, [r7]	@ tmp121, address
+ 727 0022 4CF2C003 		movw	r3, #49344	@ tmp122,
+ 728 0026 C0F28003 		movt	r3, 128	@ tmp122,
+ 729 002a 9A42     		cmp	r2, r3	@ tmp121, tmp122
+ 730 002c 08D8     		bhi	.L35		@,
+ 731              	@ driver/plib_nvmctrl.c:187:         status = NVMCTRL_PageWrite(data, address);
+ 186:driver/plib_nvmctrl.c ****     {
+ 187:driver/plib_nvmctrl.c ****         status = NVMCTRL_PageWrite(data, address);
+ 732              		.loc 1 187 18
+ 733 002e 7C18     		adds	r4, r7, r1	@ tmp123,, tmp133
+ 734 0030 3A68     		ldr	r2, [r7]	@ tmp124, address
+ 735 0032 7B68     		ldr	r3, [r7, #4]	@ tmp125, data
+ 736 0034 1100     		movs	r1, r2	@, tmp124
+ 737 0036 1800     		movs	r0, r3	@, tmp125
+ 738 0038 FFF7FEFF 		bl	NVMCTRL_PageWrite		@
+ 739 003c 0300     		movs	r3, r0	@ tmp126,
+ 740 003e 2370     		strb	r3, [r4]	@ tmp128, status
+ 741              	.L35:
+ 742              	@ driver/plib_nvmctrl.c:190:     return status;
+ 188:driver/plib_nvmctrl.c ****     }
+ 189:driver/plib_nvmctrl.c **** 
+ 190:driver/plib_nvmctrl.c ****     return status;
+ 743              		.loc 1 190 12
+ 744 0040 0F23     		movs	r3, #15	@ tmp134,
+ 745 0042 FB18     		adds	r3, r7, r3	@ tmp129,, tmp134
+ 746 0044 1B78     		ldrb	r3, [r3]	@ _9, status
+ 747              	@ driver/plib_nvmctrl.c:191: }
+ 191:driver/plib_nvmctrl.c **** }
+ 748              		.loc 1 191 1
+ 749 0046 1800     		movs	r0, r3	@, <retval>
+ 750 0048 BD46     		mov	sp, r7	@,
+ 751 004a 05B0     		add	sp, sp, #20	@,,
+ 752              		@ sp needed	@
+ 753 004c 90BD     		pop	{r4, r7, pc}
+ 754              		.cfi_endproc
+ 755              	.LFE89:
+ 756              		.size	NVMCTRL_BOCOR_ROW_PageWrite, .-NVMCTRL_BOCOR_ROW_PageWrite
+ 757              		.section	.text.NVMCTRL_BOCOR_ROW_RowErase,"ax",%progbits
+ 758              		.align	1
+ 759              		.global	NVMCTRL_BOCOR_ROW_RowErase
+ 760              		.syntax unified
+ 761              		.code	16
+ 762              		.thumb_func
+ 763              		.type	NVMCTRL_BOCOR_ROW_RowErase, %function
+ 764              	NVMCTRL_BOCOR_ROW_RowErase:
+ 765              	.LFB90:
+ 192:driver/plib_nvmctrl.c **** 
+ 193:driver/plib_nvmctrl.c **** bool NVMCTRL_BOCOR_ROW_RowErase( uint32_t address )
+ 194:driver/plib_nvmctrl.c **** {
+ 766              		.loc 1 194 1
+ 767              		.cfi_startproc
+ 768              		@ args = 0, pretend = 0, frame = 16
+ 769              		@ frame_needed = 1, uses_anonymous_args = 0
+ 770 0000 90B5     		push	{r4, r7, lr}	@
+ 771              		.cfi_def_cfa_offset 12
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 18
+
+
+ 772              		.cfi_offset 4, -12
+ 773              		.cfi_offset 7, -8
+ 774              		.cfi_offset 14, -4
+ 775 0002 85B0     		sub	sp, sp, #20	@,,
+ 776              		.cfi_def_cfa_offset 32
+ 777 0004 00AF     		add	r7, sp, #0	@,,
+ 778              		.cfi_def_cfa_register 7
+ 779 0006 7860     		str	r0, [r7, #4]	@ address, address
+ 780              	@ driver/plib_nvmctrl.c:195:     bool status = false;
+ 195:driver/plib_nvmctrl.c ****     bool status = false;
+ 781              		.loc 1 195 9
+ 782 0008 0F21     		movs	r1, #15	@ tmp131,
+ 783 000a 7B18     		adds	r3, r7, r1	@ tmp116,, tmp131
+ 784 000c 0022     		movs	r2, #0	@ tmp117,
+ 785 000e 1A70     		strb	r2, [r3]	@ tmp118, status
+ 786              	@ driver/plib_nvmctrl.c:197:     if ((address >= NVMCTRL_BOCORROW_START_ADDRESS) && (address <= (NV
+ 196:driver/plib_nvmctrl.c **** 
+ 197:driver/plib_nvmctrl.c ****     if ((address >= NVMCTRL_BOCORROW_START_ADDRESS) && (address <= (NVMCTRL_BOCORROW_START_ADDRESS 
+ 787              		.loc 1 197 8
+ 788 0010 7A68     		ldr	r2, [r7, #4]	@ tmp119, address
+ 789 0012 4BF6FF73 		movw	r3, #49151	@ tmp120,
+ 790 0016 C0F28003 		movt	r3, 128	@ tmp120,
+ 791 001a 9A42     		cmp	r2, r3	@ tmp119, tmp120
+ 792 001c 0DD9     		bls	.L38		@,
+ 793              	@ driver/plib_nvmctrl.c:197:     if ((address >= NVMCTRL_BOCORROW_START_ADDRESS) && (address <= (NV
+ 794              		.loc 1 197 36 discriminator 1
+ 795 001e 7A68     		ldr	r2, [r7, #4]	@ tmp121, address
+ 796 0020 4CF20013 		movw	r3, #49408	@ tmp122,
+ 797 0024 C0F28003 		movt	r3, 128	@ tmp122,
+ 798 0028 9A42     		cmp	r2, r3	@ tmp121, tmp122
+ 799 002a 06D8     		bhi	.L38		@,
+ 800              	@ driver/plib_nvmctrl.c:199:         status = NVMCTRL_RowErase(address);
+ 198:driver/plib_nvmctrl.c ****     {
+ 199:driver/plib_nvmctrl.c ****         status = NVMCTRL_RowErase(address);
+ 801              		.loc 1 199 18
+ 802 002c 7C18     		adds	r4, r7, r1	@ tmp123,, tmp132
+ 803 002e 7B68     		ldr	r3, [r7, #4]	@ tmp124, address
+ 804 0030 1800     		movs	r0, r3	@, tmp124
+ 805 0032 FFF7FEFF 		bl	NVMCTRL_RowErase		@
+ 806 0036 0300     		movs	r3, r0	@ tmp125,
+ 807 0038 2370     		strb	r3, [r4]	@ tmp127, status
+ 808              	.L38:
+ 809              	@ driver/plib_nvmctrl.c:202:     return status;
+ 200:driver/plib_nvmctrl.c ****     }
+ 201:driver/plib_nvmctrl.c **** 
+ 202:driver/plib_nvmctrl.c ****     return status;
+ 810              		.loc 1 202 12
+ 811 003a 0F23     		movs	r3, #15	@ tmp133,
+ 812 003c FB18     		adds	r3, r7, r3	@ tmp128,, tmp133
+ 813 003e 1B78     		ldrb	r3, [r3]	@ _8, status
+ 814              	@ driver/plib_nvmctrl.c:203: }
+ 203:driver/plib_nvmctrl.c **** }
+ 815              		.loc 1 203 1
+ 816 0040 1800     		movs	r0, r3	@, <retval>
+ 817 0042 BD46     		mov	sp, r7	@,
+ 818 0044 05B0     		add	sp, sp, #20	@,,
+ 819              		@ sp needed	@
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 19
+
+
+ 820 0046 90BD     		pop	{r4, r7, pc}
+ 821              		.cfi_endproc
+ 822              	.LFE90:
+ 823              		.size	NVMCTRL_BOCOR_ROW_RowErase, .-NVMCTRL_BOCOR_ROW_RowErase
+ 824              		.section	.text.NVMCTRL_ErrorGet,"ax",%progbits
+ 825              		.align	1
+ 826              		.global	NVMCTRL_ErrorGet
+ 827              		.syntax unified
+ 828              		.code	16
+ 829              		.thumb_func
+ 830              		.type	NVMCTRL_ErrorGet, %function
+ 831              	NVMCTRL_ErrorGet:
+ 832              	.LFB91:
+ 204:driver/plib_nvmctrl.c **** 
+ 205:driver/plib_nvmctrl.c **** NVMCTRL_ERROR NVMCTRL_ErrorGet( void )
+ 206:driver/plib_nvmctrl.c **** {
+ 833              		.loc 1 206 1
+ 834              		.cfi_startproc
+ 835              		@ args = 0, pretend = 0, frame = 8
+ 836              		@ frame_needed = 1, uses_anonymous_args = 0
+ 837 0000 80B5     		push	{r7, lr}	@
+ 838              		.cfi_def_cfa_offset 8
+ 839              		.cfi_offset 7, -8
+ 840              		.cfi_offset 14, -4
+ 841 0002 82B0     		sub	sp, sp, #8	@,,
+ 842              		.cfi_def_cfa_offset 16
+ 843 0004 00AF     		add	r7, sp, #0	@,,
+ 844              		.cfi_def_cfa_register 7
+ 845              	@ driver/plib_nvmctrl.c:207:     volatile uint32_t nvm_error = 0;
+ 207:driver/plib_nvmctrl.c ****     volatile uint32_t nvm_error = 0;
+ 846              		.loc 1 207 23
+ 847 0006 0023     		movs	r3, #0	@ tmp127,
+ 848 0008 7B60     		str	r3, [r7, #4]	@ tmp127, nvm_error
+ 849              	@ driver/plib_nvmctrl.c:210:     nvm_error = (uint32_t)((uint32_t)NVMCTRL_REGS->NVMCTRL_INTFLAG & (
+ 208:driver/plib_nvmctrl.c **** 
+ 209:driver/plib_nvmctrl.c ****     /* Get the error bits set */
+ 210:driver/plib_nvmctrl.c ****     nvm_error = (uint32_t)((uint32_t)NVMCTRL_REGS->NVMCTRL_INTFLAG & (NVMCTRL_INTFLAG_PROGE_Msk | N
+ 850              		.loc 1 210 72
+ 851 000a 44F20003 		movw	r3, #16384	@ _1,
+ 852 000e C4F20013 		movt	r3, 16640	@ _1,
+ 853 0012 1B7D     		ldrb	r3, [r3, #20]	@ tmp129,
+ 854 0014 DBB2     		uxtb	r3, r3	@ _2, tmp129
+ 855              	@ driver/plib_nvmctrl.c:210:     nvm_error = (uint32_t)((uint32_t)NVMCTRL_REGS->NVMCTRL_INTFLAG & (
+ 856              		.loc 1 210 17
+ 857 0016 1A00     		movs	r2, r3	@ _3, _2
+ 858 0018 1E23     		movs	r3, #30	@ tmp130,
+ 859 001a 1340     		ands	r3, r2	@ _4, _3
+ 860              	@ driver/plib_nvmctrl.c:210:     nvm_error = (uint32_t)((uint32_t)NVMCTRL_REGS->NVMCTRL_INTFLAG & (
+ 861              		.loc 1 210 15
+ 862 001c 7B60     		str	r3, [r7, #4]	@ _4, nvm_error
+ 863              	@ driver/plib_nvmctrl.c:213:     NVMCTRL_REGS->NVMCTRL_INTFLAG |= (uint8_t)nvm_error;
+ 211:driver/plib_nvmctrl.c **** 
+ 212:driver/plib_nvmctrl.c ****     /* Clear the error bits in INTFLAG register */
+ 213:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_INTFLAG |= (uint8_t)nvm_error;
+ 864              		.loc 1 213 60
+ 865 001e 7B68     		ldr	r3, [r7, #4]	@ nvm_error.0_5, nvm_error
+ 866 0020 D9B2     		uxtb	r1, r3	@ _14, nvm_error.0_5
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 20
+
+
+ 867              	@ driver/plib_nvmctrl.c:213:     NVMCTRL_REGS->NVMCTRL_INTFLAG |= (uint8_t)nvm_error;
+ 868              		.loc 1 213 39
+ 869 0022 44F20003 		movw	r3, #16384	@ _6,
+ 870 0026 C4F20013 		movt	r3, 16640	@ _6,
+ 871 002a 1B7D     		ldrb	r3, [r3, #20]	@ tmp132,
+ 872 002c DAB2     		uxtb	r2, r3	@ _7, tmp132
+ 873 002e 44F20003 		movw	r3, #16384	@ _8,
+ 874 0032 C4F20013 		movt	r3, 16640	@ _8,
+ 875              	@ driver/plib_nvmctrl.c:213:     NVMCTRL_REGS->NVMCTRL_INTFLAG |= (uint8_t)nvm_error;
+ 876              		.loc 1 213 57
+ 877 0036 0A43     		orrs	r2, r1	@ tmp133, _14
+ 878 0038 D2B2     		uxtb	r2, r2	@ _9, tmp133
+ 879 003a 1A75     		strb	r2, [r3, #20]	@ tmp134, _8->NVMCTRL_INTFLAG
+ 880              	@ driver/plib_nvmctrl.c:215:     return ((NVMCTRL_ERROR) nvm_error);
+ 214:driver/plib_nvmctrl.c **** 
+ 215:driver/plib_nvmctrl.c ****     return ((NVMCTRL_ERROR) nvm_error);
+ 881              		.loc 1 215 13
+ 882 003c 7B68     		ldr	r3, [r7, #4]	@ nvm_error.1_10, nvm_error
+ 883 003e DBB2     		uxtb	r3, r3	@ _16, nvm_error.1_10
+ 884              	@ driver/plib_nvmctrl.c:216: }
+ 216:driver/plib_nvmctrl.c **** }
+ 885              		.loc 1 216 1
+ 886 0040 1800     		movs	r0, r3	@, <retval>
+ 887 0042 BD46     		mov	sp, r7	@,
+ 888 0044 02B0     		add	sp, sp, #8	@,,
+ 889              		@ sp needed	@
+ 890 0046 80BD     		pop	{r7, pc}
+ 891              		.cfi_endproc
+ 892              	.LFE91:
+ 893              		.size	NVMCTRL_ErrorGet, .-NVMCTRL_ErrorGet
+ 894              		.section	.text.NVMCTRL_IsBusy,"ax",%progbits
+ 895              		.align	1
+ 896              		.global	NVMCTRL_IsBusy
+ 897              		.syntax unified
+ 898              		.code	16
+ 899              		.thumb_func
+ 900              		.type	NVMCTRL_IsBusy, %function
+ 901              	NVMCTRL_IsBusy:
+ 902              	.LFB92:
+ 217:driver/plib_nvmctrl.c **** 
+ 218:driver/plib_nvmctrl.c **** bool NVMCTRL_IsBusy(void)
+ 219:driver/plib_nvmctrl.c **** {
+ 903              		.loc 1 219 1
+ 904              		.cfi_startproc
+ 905              		@ args = 0, pretend = 0, frame = 0
+ 906              		@ frame_needed = 1, uses_anonymous_args = 0
+ 907 0000 80B5     		push	{r7, lr}	@
+ 908              		.cfi_def_cfa_offset 8
+ 909              		.cfi_offset 7, -8
+ 910              		.cfi_offset 14, -4
+ 911 0002 00AF     		add	r7, sp, #0	@,,
+ 912              		.cfi_def_cfa_register 7
+ 913              	@ driver/plib_nvmctrl.c:220:     return (bool)((NVMCTRL_REGS->NVMCTRL_STATUS & NVMCTRL_STATUS_READY
+ 220:driver/plib_nvmctrl.c ****     return (bool)((NVMCTRL_REGS->NVMCTRL_STATUS & NVMCTRL_STATUS_READY_Msk) == 0U);
+ 914              		.loc 1 220 53
+ 915 0004 44F20003 		movw	r3, #16384	@ _1,
+ 916 0008 C4F20013 		movt	r3, 16640	@ _1,
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 21
+
+
+ 917 000c 1B8B     		ldrh	r3, [r3, #24]	@ tmp121,
+ 918 000e 9BB2     		uxth	r3, r3	@ _2, tmp121
+ 919              	@ driver/plib_nvmctrl.c:220:     return (bool)((NVMCTRL_REGS->NVMCTRL_STATUS & NVMCTRL_STATUS_READY
+ 920              		.loc 1 220 70
+ 921 0010 1A00     		movs	r2, r3	@ _3, _2
+ 922 0012 0423     		movs	r3, #4	@ tmp122,
+ 923 0014 1340     		ands	r3, r2	@ _4, _3
+ 924              	@ driver/plib_nvmctrl.c:220:     return (bool)((NVMCTRL_REGS->NVMCTRL_STATUS & NVMCTRL_STATUS_READY
+ 925              		.loc 1 220 12
+ 926 0016 5A42     		rsbs	r2, r3, #0	@ tmp125, _4
+ 927 0018 5341     		adcs	r3, r3, r2	@ tmp124, _4, tmp125
+ 928 001a DBB2     		uxtb	r3, r3	@ _6, tmp123
+ 929              	@ driver/plib_nvmctrl.c:221: }
+ 221:driver/plib_nvmctrl.c **** }
+ 930              		.loc 1 221 1
+ 931 001c 1800     		movs	r0, r3	@, <retval>
+ 932 001e BD46     		mov	sp, r7	@,
+ 933              		@ sp needed	@
+ 934 0020 80BD     		pop	{r7, pc}
+ 935              		.cfi_endproc
+ 936              	.LFE92:
+ 937              		.size	NVMCTRL_IsBusy, .-NVMCTRL_IsBusy
+ 938              		.section	.text.NVMCTRL_RegionLock,"ax",%progbits
+ 939              		.align	1
+ 940              		.global	NVMCTRL_RegionLock
+ 941              		.syntax unified
+ 942              		.code	16
+ 943              		.thumb_func
+ 944              		.type	NVMCTRL_RegionLock, %function
+ 945              	NVMCTRL_RegionLock:
+ 946              	.LFB93:
+ 222:driver/plib_nvmctrl.c **** 
+ 223:driver/plib_nvmctrl.c **** void NVMCTRL_RegionLock(NVMCTRL_MEMORY_REGION region)
+ 224:driver/plib_nvmctrl.c **** {
+ 947              		.loc 1 224 1
+ 948              		.cfi_startproc
+ 949              		@ args = 0, pretend = 0, frame = 8
+ 950              		@ frame_needed = 1, uses_anonymous_args = 0
+ 951 0000 80B5     		push	{r7, lr}	@
+ 952              		.cfi_def_cfa_offset 8
+ 953              		.cfi_offset 7, -8
+ 954              		.cfi_offset 14, -4
+ 955 0002 82B0     		sub	sp, sp, #8	@,,
+ 956              		.cfi_def_cfa_offset 16
+ 957 0004 00AF     		add	r7, sp, #0	@,,
+ 958              		.cfi_def_cfa_register 7
+ 959 0006 0200     		movs	r2, r0	@ tmp124, region
+ 960 0008 FB1D     		adds	r3, r7, #7	@ tmp125,,
+ 961 000a 1A70     		strb	r2, [r3]	@ tmp126, region
+ 962              	@ driver/plib_nvmctrl.c:225:     NVMCTRL_REGS->NVMCTRL_NSULCK = (NVMCTRL_REGS->NVMCTRL_NSULCK & ~((
+ 225:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_NSULCK = (NVMCTRL_REGS->NVMCTRL_NSULCK & ~((uint16_t)region)) | NVMCTRL_N
+ 963              		.loc 1 225 93
+ 964 000c 44F20003 		movw	r3, #16384	@ _1,
+ 965 0010 C4F20013 		movt	r3, 16640	@ _1,
+ 966 0014 5B8C     		ldrh	r3, [r3, #34]	@ tmp128,
+ 967 0016 9BB2     		uxth	r3, r3	@ _2, tmp128
+ 968 0018 1BB2     		sxth	r3, r3	@ _3, _2
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 22
+
+
+ 969              	@ driver/plib_nvmctrl.c:225:     NVMCTRL_REGS->NVMCTRL_NSULCK = (NVMCTRL_REGS->NVMCTRL_NSULCK & ~((
+ 970              		.loc 1 225 110
+ 971 001a FA1D     		adds	r2, r7, #7	@ tmp129,,
+ 972 001c 1278     		ldrb	r2, [r2]	@ tmp131, region
+ 973 001e 92B2     		uxth	r2, r2	@ _4, tmp130
+ 974 0020 D243     		mvns	r2, r2	@ tmp132, _4
+ 975 0022 92B2     		uxth	r2, r2	@ _5, tmp132
+ 976 0024 12B2     		sxth	r2, r2	@ _6, _5
+ 977 0026 1340     		ands	r3, r2	@ tmp133, _6
+ 978 0028 1BB2     		sxth	r3, r3	@ _7, tmp133
+ 979              	@ driver/plib_nvmctrl.c:225:     NVMCTRL_REGS->NVMCTRL_NSULCK = (NVMCTRL_REGS->NVMCTRL_NSULCK & ~((
+ 980              		.loc 1 225 133
+ 981 002a 064A     		ldr	r2, .L45	@ tmp135,
+ 982 002c 1343     		orrs	r3, r2	@ tmp134, tmp135
+ 983 002e 1AB2     		sxth	r2, r3	@ _8, tmp134
+ 984              	@ driver/plib_nvmctrl.c:225:     NVMCTRL_REGS->NVMCTRL_NSULCK = (NVMCTRL_REGS->NVMCTRL_NSULCK & ~((
+ 985              		.loc 1 225 39
+ 986 0030 44F20003 		movw	r3, #16384	@ _9,
+ 987 0034 C4F20013 		movt	r3, 16640	@ _9,
+ 988              	@ driver/plib_nvmctrl.c:225:     NVMCTRL_REGS->NVMCTRL_NSULCK = (NVMCTRL_REGS->NVMCTRL_NSULCK & ~((
+ 989              		.loc 1 225 133
+ 990 0038 92B2     		uxth	r2, r2	@ _10, _8
+ 991              	@ driver/plib_nvmctrl.c:225:     NVMCTRL_REGS->NVMCTRL_NSULCK = (NVMCTRL_REGS->NVMCTRL_NSULCK & ~((
+ 992              		.loc 1 225 56
+ 993 003a 5A84     		strh	r2, [r3, #34]	@ tmp136, _9->NVMCTRL_NSULCK
+ 994              	@ driver/plib_nvmctrl.c:226: }
+ 226:driver/plib_nvmctrl.c **** }
+ 995              		.loc 1 226 1
+ 996 003c C046     		nop	
+ 997 003e BD46     		mov	sp, r7	@,
+ 998 0040 02B0     		add	sp, sp, #8	@,,
+ 999              		@ sp needed	@
+ 1000 0042 80BD     		pop	{r7, pc}
+ 1001              	.L46:
+ 1002              		.align	2
+ 1003              	.L45:
+ 1004 0044 00A5FFFF 		.word	-23296
+ 1005              		.cfi_endproc
+ 1006              	.LFE93:
+ 1007              		.size	NVMCTRL_RegionLock, .-NVMCTRL_RegionLock
+ 1008              		.section	.text.NVMCTRL_RegionUnlock,"ax",%progbits
+ 1009              		.align	1
+ 1010              		.global	NVMCTRL_RegionUnlock
+ 1011              		.syntax unified
+ 1012              		.code	16
+ 1013              		.thumb_func
+ 1014              		.type	NVMCTRL_RegionUnlock, %function
+ 1015              	NVMCTRL_RegionUnlock:
+ 1016              	.LFB94:
+ 227:driver/plib_nvmctrl.c **** 
+ 228:driver/plib_nvmctrl.c **** void NVMCTRL_RegionUnlock(NVMCTRL_MEMORY_REGION region)
+ 229:driver/plib_nvmctrl.c **** {
+ 1017              		.loc 1 229 1
+ 1018              		.cfi_startproc
+ 1019              		@ args = 0, pretend = 0, frame = 8
+ 1020              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1021 0000 80B5     		push	{r7, lr}	@
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 23
+
+
+ 1022              		.cfi_def_cfa_offset 8
+ 1023              		.cfi_offset 7, -8
+ 1024              		.cfi_offset 14, -4
+ 1025 0002 82B0     		sub	sp, sp, #8	@,,
+ 1026              		.cfi_def_cfa_offset 16
+ 1027 0004 00AF     		add	r7, sp, #0	@,,
+ 1028              		.cfi_def_cfa_register 7
+ 1029 0006 0200     		movs	r2, r0	@ tmp120, region
+ 1030 0008 FB1D     		adds	r3, r7, #7	@ tmp121,,
+ 1031 000a 1A70     		strb	r2, [r3]	@ tmp122, region
+ 1032              	@ driver/plib_nvmctrl.c:230:     NVMCTRL_REGS->NVMCTRL_NSULCK |= NVMCTRL_NSULCK_NSLKEY_KEY | (uint1
+ 230:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_NSULCK |= NVMCTRL_NSULCK_NSLKEY_KEY | (uint16_t)region;
+ 1033              		.loc 1 230 39
+ 1034 000c 44F20003 		movw	r3, #16384	@ _1,
+ 1035 0010 C4F20013 		movt	r3, 16640	@ _1,
+ 1036 0014 5B8C     		ldrh	r3, [r3, #34]	@ tmp124,
+ 1037 0016 9AB2     		uxth	r2, r3	@ _2, tmp124
+ 1038              	@ driver/plib_nvmctrl.c:230:     NVMCTRL_REGS->NVMCTRL_NSULCK |= NVMCTRL_NSULCK_NSLKEY_KEY | (uint1
+ 1039              		.loc 1 230 56
+ 1040 0018 FB1D     		adds	r3, r7, #7	@ tmp125,,
+ 1041 001a 1B78     		ldrb	r3, [r3]	@ tmp127, region
+ 1042 001c 9BB2     		uxth	r3, r3	@ _3, tmp126
+ 1043 001e 1343     		orrs	r3, r2	@ tmp128, _2
+ 1044 0020 9AB2     		uxth	r2, r3	@ _4, tmp128
+ 1045              	@ driver/plib_nvmctrl.c:230:     NVMCTRL_REGS->NVMCTRL_NSULCK |= NVMCTRL_NSULCK_NSLKEY_KEY | (uint1
+ 1046              		.loc 1 230 39
+ 1047 0022 44F20003 		movw	r3, #16384	@ _5,
+ 1048 0026 C4F20013 		movt	r3, 16640	@ _5,
+ 1049              	@ driver/plib_nvmctrl.c:230:     NVMCTRL_REGS->NVMCTRL_NSULCK |= NVMCTRL_NSULCK_NSLKEY_KEY | (uint1
+ 1050              		.loc 1 230 56
+ 1051 002a 0449     		ldr	r1, .L48	@ tmp130,
+ 1052 002c 0A43     		orrs	r2, r1	@ tmp129, tmp130
+ 1053 002e 92B2     		uxth	r2, r2	@ _6, tmp129
+ 1054 0030 5A84     		strh	r2, [r3, #34]	@ tmp131, _5->NVMCTRL_NSULCK
+ 1055              	@ driver/plib_nvmctrl.c:231: }
+ 231:driver/plib_nvmctrl.c **** }
+ 1056              		.loc 1 231 1
+ 1057 0032 C046     		nop	
+ 1058 0034 BD46     		mov	sp, r7	@,
+ 1059 0036 02B0     		add	sp, sp, #8	@,,
+ 1060              		@ sp needed	@
+ 1061 0038 80BD     		pop	{r7, pc}
+ 1062              	.L49:
+ 1063 003a C046     		.align	2
+ 1064              	.L48:
+ 1065 003c 00A5FFFF 		.word	-23296
+ 1066              		.cfi_endproc
+ 1067              	.LFE94:
+ 1068              		.size	NVMCTRL_RegionUnlock, .-NVMCTRL_RegionUnlock
+ 1069              		.section	.text.NVMCTRL_SecureRegionLock,"ax",%progbits
+ 1070              		.align	1
+ 1071              		.global	NVMCTRL_SecureRegionLock
+ 1072              		.syntax unified
+ 1073              		.code	16
+ 1074              		.thumb_func
+ 1075              		.type	NVMCTRL_SecureRegionLock, %function
+ 1076              	NVMCTRL_SecureRegionLock:
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 24
+
+
+ 1077              	.LFB95:
+ 232:driver/plib_nvmctrl.c **** 
+ 233:driver/plib_nvmctrl.c **** void NVMCTRL_SecureRegionLock (NVMCTRL_SECURE_MEMORY_REGION region)
+ 234:driver/plib_nvmctrl.c **** {
+ 1078              		.loc 1 234 1
+ 1079              		.cfi_startproc
+ 1080              		@ args = 0, pretend = 0, frame = 8
+ 1081              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1082 0000 80B5     		push	{r7, lr}	@
+ 1083              		.cfi_def_cfa_offset 8
+ 1084              		.cfi_offset 7, -8
+ 1085              		.cfi_offset 14, -4
+ 1086 0002 82B0     		sub	sp, sp, #8	@,,
+ 1087              		.cfi_def_cfa_offset 16
+ 1088 0004 00AF     		add	r7, sp, #0	@,,
+ 1089              		.cfi_def_cfa_register 7
+ 1090 0006 0200     		movs	r2, r0	@ tmp124, region
+ 1091 0008 FB1D     		adds	r3, r7, #7	@ tmp125,,
+ 1092 000a 1A70     		strb	r2, [r3]	@ tmp126, region
+ 1093              	@ driver/plib_nvmctrl.c:235:     NVMCTRL_REGS->NVMCTRL_SULCK = (NVMCTRL_REGS->NVMCTRL_SULCK & ~((ui
+ 235:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_SULCK = (NVMCTRL_REGS->NVMCTRL_SULCK & ~((uint16_t)region)) | NVMCTRL_SUL
+ 1094              		.loc 1 235 92
+ 1095 000c 44F20003 		movw	r3, #16384	@ _1,
+ 1096 0010 C4F20013 		movt	r3, 16640	@ _1,
+ 1097 0014 1B8C     		ldrh	r3, [r3, #32]	@ tmp128,
+ 1098 0016 9BB2     		uxth	r3, r3	@ _2, tmp128
+ 1099 0018 1BB2     		sxth	r3, r3	@ _3, _2
+ 1100              	@ driver/plib_nvmctrl.c:235:     NVMCTRL_REGS->NVMCTRL_SULCK = (NVMCTRL_REGS->NVMCTRL_SULCK & ~((ui
+ 1101              		.loc 1 235 108
+ 1102 001a FA1D     		adds	r2, r7, #7	@ tmp129,,
+ 1103 001c 1278     		ldrb	r2, [r2]	@ tmp131, region
+ 1104 001e 92B2     		uxth	r2, r2	@ _4, tmp130
+ 1105 0020 D243     		mvns	r2, r2	@ tmp132, _4
+ 1106 0022 92B2     		uxth	r2, r2	@ _5, tmp132
+ 1107 0024 12B2     		sxth	r2, r2	@ _6, _5
+ 1108 0026 1340     		ands	r3, r2	@ tmp133, _6
+ 1109 0028 1BB2     		sxth	r3, r3	@ _7, tmp133
+ 1110              	@ driver/plib_nvmctrl.c:235:     NVMCTRL_REGS->NVMCTRL_SULCK = (NVMCTRL_REGS->NVMCTRL_SULCK & ~((ui
+ 1111              		.loc 1 235 131
+ 1112 002a 064A     		ldr	r2, .L51	@ tmp135,
+ 1113 002c 1343     		orrs	r3, r2	@ tmp134, tmp135
+ 1114 002e 1AB2     		sxth	r2, r3	@ _8, tmp134
+ 1115              	@ driver/plib_nvmctrl.c:235:     NVMCTRL_REGS->NVMCTRL_SULCK = (NVMCTRL_REGS->NVMCTRL_SULCK & ~((ui
+ 1116              		.loc 1 235 39
+ 1117 0030 44F20003 		movw	r3, #16384	@ _9,
+ 1118 0034 C4F20013 		movt	r3, 16640	@ _9,
+ 1119              	@ driver/plib_nvmctrl.c:235:     NVMCTRL_REGS->NVMCTRL_SULCK = (NVMCTRL_REGS->NVMCTRL_SULCK & ~((ui
+ 1120              		.loc 1 235 131
+ 1121 0038 92B2     		uxth	r2, r2	@ _10, _8
+ 1122              	@ driver/plib_nvmctrl.c:235:     NVMCTRL_REGS->NVMCTRL_SULCK = (NVMCTRL_REGS->NVMCTRL_SULCK & ~((ui
+ 1123              		.loc 1 235 55
+ 1124 003a 1A84     		strh	r2, [r3, #32]	@ tmp136, _9->NVMCTRL_SULCK
+ 1125              	@ driver/plib_nvmctrl.c:236: }
+ 236:driver/plib_nvmctrl.c **** }
+ 1126              		.loc 1 236 1
+ 1127 003c C046     		nop	
+ 1128 003e BD46     		mov	sp, r7	@,
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 25
+
+
+ 1129 0040 02B0     		add	sp, sp, #8	@,,
+ 1130              		@ sp needed	@
+ 1131 0042 80BD     		pop	{r7, pc}
+ 1132              	.L52:
+ 1133              		.align	2
+ 1134              	.L51:
+ 1135 0044 00A5FFFF 		.word	-23296
+ 1136              		.cfi_endproc
+ 1137              	.LFE95:
+ 1138              		.size	NVMCTRL_SecureRegionLock, .-NVMCTRL_SecureRegionLock
+ 1139              		.section	.text.NVMCTRL_SecureRegionUnlock,"ax",%progbits
+ 1140              		.align	1
+ 1141              		.global	NVMCTRL_SecureRegionUnlock
+ 1142              		.syntax unified
+ 1143              		.code	16
+ 1144              		.thumb_func
+ 1145              		.type	NVMCTRL_SecureRegionUnlock, %function
+ 1146              	NVMCTRL_SecureRegionUnlock:
+ 1147              	.LFB96:
+ 237:driver/plib_nvmctrl.c **** 
+ 238:driver/plib_nvmctrl.c **** void NVMCTRL_SecureRegionUnlock (NVMCTRL_SECURE_MEMORY_REGION region)
+ 239:driver/plib_nvmctrl.c **** {
+ 1148              		.loc 1 239 1
+ 1149              		.cfi_startproc
+ 1150              		@ args = 0, pretend = 0, frame = 8
+ 1151              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1152 0000 80B5     		push	{r7, lr}	@
+ 1153              		.cfi_def_cfa_offset 8
+ 1154              		.cfi_offset 7, -8
+ 1155              		.cfi_offset 14, -4
+ 1156 0002 82B0     		sub	sp, sp, #8	@,,
+ 1157              		.cfi_def_cfa_offset 16
+ 1158 0004 00AF     		add	r7, sp, #0	@,,
+ 1159              		.cfi_def_cfa_register 7
+ 1160 0006 0200     		movs	r2, r0	@ tmp120, region
+ 1161 0008 FB1D     		adds	r3, r7, #7	@ tmp121,,
+ 1162 000a 1A70     		strb	r2, [r3]	@ tmp122, region
+ 1163              	@ driver/plib_nvmctrl.c:240:     NVMCTRL_REGS->NVMCTRL_SULCK |= NVMCTRL_SULCK_SLKEY_KEY | (uint16_t
+ 240:driver/plib_nvmctrl.c ****     NVMCTRL_REGS->NVMCTRL_SULCK |= NVMCTRL_SULCK_SLKEY_KEY | (uint16_t)region;
+ 1164              		.loc 1 240 39
+ 1165 000c 44F20003 		movw	r3, #16384	@ _1,
+ 1166 0010 C4F20013 		movt	r3, 16640	@ _1,
+ 1167 0014 1B8C     		ldrh	r3, [r3, #32]	@ tmp124,
+ 1168 0016 9AB2     		uxth	r2, r3	@ _2, tmp124
+ 1169              	@ driver/plib_nvmctrl.c:240:     NVMCTRL_REGS->NVMCTRL_SULCK |= NVMCTRL_SULCK_SLKEY_KEY | (uint16_t
+ 1170              		.loc 1 240 55
+ 1171 0018 FB1D     		adds	r3, r7, #7	@ tmp125,,
+ 1172 001a 1B78     		ldrb	r3, [r3]	@ tmp127, region
+ 1173 001c 9BB2     		uxth	r3, r3	@ _3, tmp126
+ 1174 001e 1343     		orrs	r3, r2	@ tmp128, _2
+ 1175 0020 9AB2     		uxth	r2, r3	@ _4, tmp128
+ 1176              	@ driver/plib_nvmctrl.c:240:     NVMCTRL_REGS->NVMCTRL_SULCK |= NVMCTRL_SULCK_SLKEY_KEY | (uint16_t
+ 1177              		.loc 1 240 39
+ 1178 0022 44F20003 		movw	r3, #16384	@ _5,
+ 1179 0026 C4F20013 		movt	r3, 16640	@ _5,
+ 1180              	@ driver/plib_nvmctrl.c:240:     NVMCTRL_REGS->NVMCTRL_SULCK |= NVMCTRL_SULCK_SLKEY_KEY | (uint16_t
+ 1181              		.loc 1 240 55
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 26
+
+
+ 1182 002a 0449     		ldr	r1, .L54	@ tmp130,
+ 1183 002c 0A43     		orrs	r2, r1	@ tmp129, tmp130
+ 1184 002e 92B2     		uxth	r2, r2	@ _6, tmp129
+ 1185 0030 1A84     		strh	r2, [r3, #32]	@ tmp131, _5->NVMCTRL_SULCK
+ 1186              	@ driver/plib_nvmctrl.c:241: }
+ 241:driver/plib_nvmctrl.c **** }
+ 1187              		.loc 1 241 1
+ 1188 0032 C046     		nop	
+ 1189 0034 BD46     		mov	sp, r7	@,
+ 1190 0036 02B0     		add	sp, sp, #8	@,,
+ 1191              		@ sp needed	@
+ 1192 0038 80BD     		pop	{r7, pc}
+ 1193              	.L55:
+ 1194 003a C046     		.align	2
+ 1195              	.L54:
+ 1196 003c 00A5FFFF 		.word	-23296
+ 1197              		.cfi_endproc
+ 1198              	.LFE96:
+ 1199              		.size	NVMCTRL_SecureRegionUnlock, .-NVMCTRL_SecureRegionUnlock
+ 1200              		.text
+ 1201              	.Letext0:
+ 1202              		.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stddef.h"
+ 1203              		.file 3 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
+ 1204              		.file 4 "driver/component/nvmctrl.h"
+ 1205              		.file 5 "driver/plib_nvmctrl.h"
+ 1206              		.file 6 "/usr/include/newlib/string.h"
+ 1207              		.section	.debug_info,"",%progbits
+ 1208              	.Ldebug_info0:
+ 1209 0000 16060000 		.4byte	0x616
+ 1210 0004 0500     		.2byte	0x5
+ 1211 0006 01       		.byte	0x1
+ 1212 0007 04       		.byte	0x4
+ 1213 0008 00000000 		.4byte	.Ldebug_abbrev0
+ 1214 000c 13       		.uleb128 0x13
+ 1215 000d C0000000 		.4byte	.LASF69
+ 1216 0011 0C       		.byte	0xc
+ 1217 0012 57040000 		.4byte	.LASF70
+ 1218 0016 FB010000 		.4byte	.LASF71
+ 1219 001a 0C000000 		.4byte	.LLRL0
+ 1220 001e 00000000 		.4byte	0
+ 1221 0022 00000000 		.4byte	.Ldebug_line0
+ 1222 0026 14       		.uleb128 0x14
+ 1223 0027 04       		.byte	0x4
+ 1224 0028 05       		.byte	0x5
+ 1225 0029 696E7400 		.ascii	"int\000"
+ 1226 002d 06       		.uleb128 0x6
+ 1227 002e 68000000 		.4byte	.LASF10
+ 1228 0032 02       		.byte	0x2
+ 1229 0033 D6       		.byte	0xd6
+ 1230 0034 16       		.byte	0x16
+ 1231 0035 39000000 		.4byte	0x39
+ 1232 0039 03       		.uleb128 0x3
+ 1233 003a 04       		.byte	0x4
+ 1234 003b 07       		.byte	0x7
+ 1235 003c 9B020000 		.4byte	.LASF0
+ 1236 0040 03       		.uleb128 0x3
+ 1237 0041 01       		.byte	0x1
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 27
+
+
+ 1238 0042 06       		.byte	0x6
+ 1239 0043 70020000 		.4byte	.LASF1
+ 1240 0047 03       		.uleb128 0x3
+ 1241 0048 01       		.byte	0x1
+ 1242 0049 08       		.byte	0x8
+ 1243 004a 43020000 		.4byte	.LASF2
+ 1244 004e 03       		.uleb128 0x3
+ 1245 004f 02       		.byte	0x2
+ 1246 0050 05       		.byte	0x5
+ 1247 0051 B6000000 		.4byte	.LASF3
+ 1248 0055 03       		.uleb128 0x3
+ 1249 0056 02       		.byte	0x2
+ 1250 0057 07       		.byte	0x7
+ 1251 0058 F1020000 		.4byte	.LASF4
+ 1252 005c 03       		.uleb128 0x3
+ 1253 005d 04       		.byte	0x4
+ 1254 005e 05       		.byte	0x5
+ 1255 005f F2010000 		.4byte	.LASF5
+ 1256 0063 03       		.uleb128 0x3
+ 1257 0064 04       		.byte	0x4
+ 1258 0065 07       		.byte	0x7
+ 1259 0066 CA030000 		.4byte	.LASF6
+ 1260 006a 03       		.uleb128 0x3
+ 1261 006b 08       		.byte	0x8
+ 1262 006c 05       		.byte	0x5
+ 1263 006d CD010000 		.4byte	.LASF7
+ 1264 0071 03       		.uleb128 0x3
+ 1265 0072 08       		.byte	0x8
+ 1266 0073 07       		.byte	0x7
+ 1267 0074 DB010000 		.4byte	.LASF8
+ 1268 0078 15       		.uleb128 0x15
+ 1269 0079 04       		.byte	0x4
+ 1270 007a 03       		.uleb128 0x3
+ 1271 007b 01       		.byte	0x1
+ 1272 007c 08       		.byte	0x8
+ 1273 007d 0B030000 		.4byte	.LASF9
+ 1274 0081 06       		.uleb128 0x6
+ 1275 0082 8F010000 		.4byte	.LASF11
+ 1276 0086 03       		.byte	0x3
+ 1277 0087 2E       		.byte	0x2e
+ 1278 0088 17       		.byte	0x17
+ 1279 0089 47000000 		.4byte	0x47
+ 1280 008d 04       		.uleb128 0x4
+ 1281 008e 81000000 		.4byte	0x81
+ 1282 0092 07       		.uleb128 0x7
+ 1283 0093 8D000000 		.4byte	0x8d
+ 1284 0097 06       		.uleb128 0x6
+ 1285 0098 A8020000 		.4byte	.LASF12
+ 1286 009c 03       		.byte	0x3
+ 1287 009d 31       		.byte	0x31
+ 1288 009e 1C       		.byte	0x1c
+ 1289 009f 55000000 		.4byte	0x55
+ 1290 00a3 04       		.uleb128 0x4
+ 1291 00a4 97000000 		.4byte	0x97
+ 1292 00a8 07       		.uleb128 0x7
+ 1293 00a9 A3000000 		.4byte	0xa3
+ 1294 00ad 06       		.uleb128 0x6
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 28
+
+
+ 1295 00ae 92020000 		.4byte	.LASF13
+ 1296 00b2 03       		.byte	0x3
+ 1297 00b3 34       		.byte	0x34
+ 1298 00b4 1B       		.byte	0x1b
+ 1299 00b5 63000000 		.4byte	0x63
+ 1300 00b9 04       		.uleb128 0x4
+ 1301 00ba AD000000 		.4byte	0xad
+ 1302 00be 07       		.uleb128 0x7
+ 1303 00bf AD000000 		.4byte	0xad
+ 1304 00c3 0A       		.uleb128 0xa
+ 1305 00c4 92000000 		.4byte	0x92
+ 1306 00c8 D3000000 		.4byte	0xd3
+ 1307 00cc 0B       		.uleb128 0xb
+ 1308 00cd 39000000 		.4byte	0x39
+ 1309 00d1 00       		.byte	0
+ 1310 00d2 00       		.byte	0
+ 1311 00d3 07       		.uleb128 0x7
+ 1312 00d4 C3000000 		.4byte	0xc3
+ 1313 00d8 04       		.uleb128 0x4
+ 1314 00d9 D3000000 		.4byte	0xd3
+ 1315 00dd 04       		.uleb128 0x4
+ 1316 00de D3000000 		.4byte	0xd3
+ 1317 00e2 0A       		.uleb128 0xa
+ 1318 00e3 92000000 		.4byte	0x92
+ 1319 00e7 F2000000 		.4byte	0xf2
+ 1320 00eb 0B       		.uleb128 0xb
+ 1321 00ec 39000000 		.4byte	0x39
+ 1322 00f0 01       		.byte	0x1
+ 1323 00f1 00       		.byte	0
+ 1324 00f2 07       		.uleb128 0x7
+ 1325 00f3 E2000000 		.4byte	0xe2
+ 1326 00f7 04       		.uleb128 0x4
+ 1327 00f8 F2000000 		.4byte	0xf2
+ 1328 00fc 04       		.uleb128 0x4
+ 1329 00fd F2000000 		.4byte	0xf2
+ 1330 0101 0A       		.uleb128 0xa
+ 1331 0102 92000000 		.4byte	0x92
+ 1332 0106 11010000 		.4byte	0x111
+ 1333 010a 0B       		.uleb128 0xb
+ 1334 010b 39000000 		.4byte	0x39
+ 1335 010f 02       		.byte	0x2
+ 1336 0110 00       		.byte	0
+ 1337 0111 07       		.uleb128 0x7
+ 1338 0112 01010000 		.4byte	0x101
+ 1339 0116 04       		.uleb128 0x4
+ 1340 0117 11010000 		.4byte	0x111
+ 1341 011b 04       		.uleb128 0x4
+ 1342 011c 11010000 		.4byte	0x111
+ 1343 0120 04       		.uleb128 0x4
+ 1344 0121 11010000 		.4byte	0x111
+ 1345 0125 0A       		.uleb128 0xa
+ 1346 0126 92000000 		.4byte	0x92
+ 1347 012a 35010000 		.4byte	0x135
+ 1348 012e 0B       		.uleb128 0xb
+ 1349 012f 39000000 		.4byte	0x39
+ 1350 0133 0B       		.byte	0xb
+ 1351 0134 00       		.byte	0
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 29
+
+
+ 1352 0135 07       		.uleb128 0x7
+ 1353 0136 25010000 		.4byte	0x125
+ 1354 013a 04       		.uleb128 0x4
+ 1355 013b 35010000 		.4byte	0x135
+ 1356 013f 16       		.uleb128 0x16
+ 1357 0140 40       		.byte	0x40
+ 1358 0141 04       		.byte	0x4
+ 1359 0142 4B01     		.2byte	0x14b
+ 1360 0144 09       		.byte	0x9
+ 1361 0145 75020000 		.4byte	0x275
+ 1362 0149 01       		.uleb128 0x1
+ 1363 014a 35020000 		.4byte	.LASF14
+ 1364 014e 4D01     		.2byte	0x14d
+ 1365 0150 15       		.byte	0x15
+ 1366 0151 A3000000 		.4byte	0xa3
+ 1367 0155 00       		.byte	0
+ 1368 0156 01       		.uleb128 0x1
+ 1369 0157 7B010000 		.4byte	.LASF15
+ 1370 015b 4E01     		.2byte	0x14e
+ 1371 015d 1A       		.byte	0x1a
+ 1372 015e F7000000 		.4byte	0xf7
+ 1373 0162 02       		.byte	0x2
+ 1374 0163 01       		.uleb128 0x1
+ 1375 0164 F6040000 		.4byte	.LASF16
+ 1376 0168 4F01     		.2byte	0x14f
+ 1377 016a 15       		.byte	0x15
+ 1378 016b B9000000 		.4byte	0xb9
+ 1379 016f 04       		.byte	0x4
+ 1380 0170 01       		.uleb128 0x1
+ 1381 0171 51020000 		.4byte	.LASF17
+ 1382 0175 5001     		.2byte	0x150
+ 1383 0177 14       		.byte	0x14
+ 1384 0178 8D000000 		.4byte	0x8d
+ 1385 017c 08       		.byte	0x8
+ 1386 017d 01       		.uleb128 0x1
+ 1387 017e 85010000 		.4byte	.LASF18
+ 1388 0182 5101     		.2byte	0x151
+ 1389 0184 1A       		.byte	0x1a
+ 1390 0185 D8000000 		.4byte	0xd8
+ 1391 0189 09       		.byte	0x9
+ 1392 018a 01       		.uleb128 0x1
+ 1393 018b 87040000 		.4byte	.LASF19
+ 1394 018f 5201     		.2byte	0x152
+ 1395 0191 14       		.byte	0x14
+ 1396 0192 8D000000 		.4byte	0x8d
+ 1397 0196 0A       		.byte	0xa
+ 1398 0197 01       		.uleb128 0x1
+ 1399 0198 DC030000 		.4byte	.LASF20
+ 1400 019c 5301     		.2byte	0x153
+ 1401 019e 1A       		.byte	0x1a
+ 1402 019f DD000000 		.4byte	0xdd
+ 1403 01a3 0B       		.byte	0xb
+ 1404 01a4 01       		.uleb128 0x1
+ 1405 01a5 6A010000 		.4byte	.LASF21
+ 1406 01a9 5401     		.2byte	0x154
+ 1407 01ab 14       		.byte	0x14
+ 1408 01ac 8D000000 		.4byte	0x8d
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 30
+
+
+ 1409 01b0 0C       		.byte	0xc
+ 1410 01b1 01       		.uleb128 0x1
+ 1411 01b2 97010000 		.4byte	.LASF22
+ 1412 01b6 5501     		.2byte	0x155
+ 1413 01b8 1A       		.byte	0x1a
+ 1414 01b9 16010000 		.4byte	0x116
+ 1415 01bd 0D       		.byte	0xd
+ 1416 01be 01       		.uleb128 0x1
+ 1417 01bf 5F020000 		.4byte	.LASF23
+ 1418 01c3 5601     		.2byte	0x156
+ 1419 01c5 14       		.byte	0x14
+ 1420 01c6 8D000000 		.4byte	0x8d
+ 1421 01ca 10       		.byte	0x10
+ 1422 01cb 01       		.uleb128 0x1
+ 1423 01cc A1010000 		.4byte	.LASF24
+ 1424 01d0 5701     		.2byte	0x157
+ 1425 01d2 1A       		.byte	0x1a
+ 1426 01d3 1B010000 		.4byte	0x11b
+ 1427 01d7 11       		.byte	0x11
+ 1428 01d8 01       		.uleb128 0x1
+ 1429 01d9 46010000 		.4byte	.LASF25
+ 1430 01dd 5801     		.2byte	0x158
+ 1431 01df 14       		.byte	0x14
+ 1432 01e0 8D000000 		.4byte	0x8d
+ 1433 01e4 14       		.byte	0x14
+ 1434 01e5 01       		.uleb128 0x1
+ 1435 01e6 AB010000 		.4byte	.LASF26
+ 1436 01ea 5901     		.2byte	0x159
+ 1437 01ec 1A       		.byte	0x1a
+ 1438 01ed 20010000 		.4byte	0x120
+ 1439 01f1 15       		.byte	0x15
+ 1440 01f2 01       		.uleb128 0x1
+ 1441 01f3 94030000 		.4byte	.LASF27
+ 1442 01f7 5A01     		.2byte	0x15a
+ 1443 01f9 1B       		.byte	0x1b
+ 1444 01fa A8000000 		.4byte	0xa8
+ 1445 01fe 18       		.byte	0x18
+ 1446 01ff 01       		.uleb128 0x1
+ 1447 0200 B5010000 		.4byte	.LASF28
+ 1448 0204 5B01     		.2byte	0x15b
+ 1449 0206 1A       		.byte	0x1a
+ 1450 0207 FC000000 		.4byte	0xfc
+ 1451 020b 1A       		.byte	0x1a
+ 1452 020c 01       		.uleb128 0x1
+ 1453 020d CC020000 		.4byte	.LASF29
+ 1454 0211 5C01     		.2byte	0x15c
+ 1455 0213 15       		.byte	0x15
+ 1456 0214 B9000000 		.4byte	0xb9
+ 1457 0218 1C       		.byte	0x1c
+ 1458 0219 01       		.uleb128 0x1
+ 1459 021a A8000000 		.4byte	.LASF30
+ 1460 021e 5D01     		.2byte	0x15d
+ 1461 0220 15       		.byte	0x15
+ 1462 0221 A3000000 		.4byte	0xa3
+ 1463 0225 20       		.byte	0x20
+ 1464 0226 01       		.uleb128 0x1
+ 1465 0227 67030000 		.4byte	.LASF31
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 31
+
+
+ 1466 022b 5E01     		.2byte	0x15e
+ 1467 022d 15       		.byte	0x15
+ 1468 022e A3000000 		.4byte	0xa3
+ 1469 0232 22       		.byte	0x22
+ 1470 0233 01       		.uleb128 0x1
+ 1471 0234 BC030000 		.4byte	.LASF32
+ 1472 0238 5F01     		.2byte	0x15f
+ 1473 023a 15       		.byte	0x15
+ 1474 023b B9000000 		.4byte	0xb9
+ 1475 023f 24       		.byte	0x24
+ 1476 0240 01       		.uleb128 0x1
+ 1477 0241 10040000 		.4byte	.LASF33
+ 1478 0245 6001     		.2byte	0x160
+ 1479 0247 1A       		.byte	0x1a
+ 1480 0248 3A010000 		.4byte	0x13a
+ 1481 024c 28       		.byte	0x28
+ 1482 024d 01       		.uleb128 0x1
+ 1483 024e 58000000 		.4byte	.LASF34
+ 1484 0252 6101     		.2byte	0x161
+ 1485 0254 15       		.byte	0x15
+ 1486 0255 B9000000 		.4byte	0xb9
+ 1487 0259 34       		.byte	0x34
+ 1488 025a 01       		.uleb128 0x1
+ 1489 025b BF010000 		.4byte	.LASF35
+ 1490 025f 6201     		.2byte	0x162
+ 1491 0261 15       		.byte	0x15
+ 1492 0262 B9000000 		.4byte	0xb9
+ 1493 0266 38       		.byte	0x38
+ 1494 0267 01       		.uleb128 0x1
+ 1495 0268 90000000 		.4byte	.LASF36
+ 1496 026c 6301     		.2byte	0x163
+ 1497 026e 15       		.byte	0x15
+ 1498 026f B9000000 		.4byte	0xb9
+ 1499 0273 3C       		.byte	0x3c
+ 1500 0274 00       		.byte	0
+ 1501 0275 17       		.uleb128 0x17
+ 1502 0276 56010000 		.4byte	.LASF37
+ 1503 027a 04       		.byte	0x4
+ 1504 027b 6401     		.2byte	0x164
+ 1505 027d 03       		.byte	0x3
+ 1506 027e 3F010000 		.4byte	0x13f
+ 1507 0282 06       		.uleb128 0x6
+ 1508 0283 84020000 		.4byte	.LASF38
+ 1509 0287 05       		.byte	0x5
+ 1510 0288 5D       		.byte	0x5d
+ 1511 0289 11       		.byte	0x11
+ 1512 028a 81000000 		.4byte	0x81
+ 1513 028e 0F       		.uleb128 0xf
+ 1514 028f 47000000 		.4byte	0x47
+ 1515 0293 60       		.byte	0x60
+ 1516 0294 A5020000 		.4byte	0x2a5
+ 1517 0298 0D       		.uleb128 0xd
+ 1518 0299 32030000 		.4byte	.LASF39
+ 1519 029d 02       		.byte	0x2
+ 1520 029e 0D       		.uleb128 0xd
+ 1521 029f 25000000 		.4byte	.LASF40
+ 1522 02a3 04       		.byte	0x4
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 32
+
+
+ 1523 02a4 00       		.byte	0
+ 1524 02a5 06       		.uleb128 0x6
+ 1525 02a6 C3040000 		.4byte	.LASF41
+ 1526 02aa 05       		.byte	0x5
+ 1527 02ab 63       		.byte	0x63
+ 1528 02ac 03       		.byte	0x3
+ 1529 02ad 8E020000 		.4byte	0x28e
+ 1530 02b1 0F       		.uleb128 0xf
+ 1531 02b2 47000000 		.4byte	0x47
+ 1532 02b6 66       		.byte	0x66
+ 1533 02b7 C2020000 		.4byte	0x2c2
+ 1534 02bb 0D       		.uleb128 0xd
+ 1535 02bc 2F040000 		.4byte	.LASF42
+ 1536 02c0 01       		.byte	0x1
+ 1537 02c1 00       		.byte	0
+ 1538 02c2 06       		.uleb128 0x6
+ 1539 02c3 D9040000 		.4byte	.LASF43
+ 1540 02c7 05       		.byte	0x5
+ 1541 02c8 68       		.byte	0x68
+ 1542 02c9 03       		.byte	0x3
+ 1543 02ca B1020000 		.4byte	0x2b1
+ 1544 02ce 18       		.uleb128 0x18
+ 1545 02cf 89000000 		.4byte	.LASF72
+ 1546 02d3 06       		.byte	0x6
+ 1547 02d4 1F       		.byte	0x1f
+ 1548 02d5 08       		.byte	0x8
+ 1549 02d6 78000000 		.4byte	0x78
+ 1550 02da EE020000 		.4byte	0x2ee
+ 1551 02de 0E       		.uleb128 0xe
+ 1552 02df 78000000 		.4byte	0x78
+ 1553 02e3 0E       		.uleb128 0xe
+ 1554 02e4 EE020000 		.4byte	0x2ee
+ 1555 02e8 0E       		.uleb128 0xe
+ 1556 02e9 2D000000 		.4byte	0x2d
+ 1557 02ed 00       		.byte	0
+ 1558 02ee 10       		.uleb128 0x10
+ 1559 02ef F3020000 		.4byte	0x2f3
+ 1560 02f3 19       		.uleb128 0x19
+ 1561 02f4 0C       		.uleb128 0xc
+ 1562 02f5 F5030000 		.4byte	.LASF44
+ 1563 02f9 EE       		.byte	0xee
+ 1564 02fa 00000000 		.4byte	.LFB96
+ 1565 02fe 40000000 		.4byte	.LFE96-.LFB96
+ 1566 0302 01       		.uleb128 0x1
+ 1567 0303 9C       		.byte	0x9c
+ 1568 0304 17030000 		.4byte	0x317
+ 1569 0308 02       		.uleb128 0x2
+ 1570 0309 51000000 		.4byte	.LASF46
+ 1571 030d EE       		.byte	0xee
+ 1572 030e 3F       		.byte	0x3f
+ 1573 030f C2020000 		.4byte	0x2c2
+ 1574 0313 02       		.uleb128 0x2
+ 1575 0314 91       		.byte	0x91
+ 1576 0315 77       		.sleb128 -9
+ 1577 0316 00       		.byte	0
+ 1578 0317 0C       		.uleb128 0xc
+ 1579 0318 76030000 		.4byte	.LASF45
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 33
+
+
+ 1580 031c E9       		.byte	0xe9
+ 1581 031d 00000000 		.4byte	.LFB95
+ 1582 0321 48000000 		.4byte	.LFE95-.LFB95
+ 1583 0325 01       		.uleb128 0x1
+ 1584 0326 9C       		.byte	0x9c
+ 1585 0327 3A030000 		.4byte	0x33a
+ 1586 032b 02       		.uleb128 0x2
+ 1587 032c 51000000 		.4byte	.LASF46
+ 1588 0330 E9       		.byte	0xe9
+ 1589 0331 3D       		.byte	0x3d
+ 1590 0332 C2020000 		.4byte	0x2c2
+ 1591 0336 02       		.uleb128 0x2
+ 1592 0337 91       		.byte	0x91
+ 1593 0338 77       		.sleb128 -9
+ 1594 0339 00       		.byte	0
+ 1595 033a 0C       		.uleb128 0xc
+ 1596 033b 1A040000 		.4byte	.LASF47
+ 1597 033f E4       		.byte	0xe4
+ 1598 0340 00000000 		.4byte	.LFB94
+ 1599 0344 40000000 		.4byte	.LFE94-.LFB94
+ 1600 0348 01       		.uleb128 0x1
+ 1601 0349 9C       		.byte	0x9c
+ 1602 034a 5D030000 		.4byte	0x35d
+ 1603 034e 02       		.uleb128 0x2
+ 1604 034f 51000000 		.4byte	.LASF46
+ 1605 0353 E4       		.byte	0xe4
+ 1606 0354 31       		.byte	0x31
+ 1607 0355 A5020000 		.4byte	0x2a5
+ 1608 0359 02       		.uleb128 0x2
+ 1609 035a 91       		.byte	0x91
+ 1610 035b 77       		.sleb128 -9
+ 1611 035c 00       		.byte	0
+ 1612 035d 0C       		.uleb128 0xc
+ 1613 035e 1B020000 		.4byte	.LASF48
+ 1614 0362 DF       		.byte	0xdf
+ 1615 0363 00000000 		.4byte	.LFB93
+ 1616 0367 48000000 		.4byte	.LFE93-.LFB93
+ 1617 036b 01       		.uleb128 0x1
+ 1618 036c 9C       		.byte	0x9c
+ 1619 036d 80030000 		.4byte	0x380
+ 1620 0371 02       		.uleb128 0x2
+ 1621 0372 51000000 		.4byte	.LASF46
+ 1622 0376 DF       		.byte	0xdf
+ 1623 0377 2F       		.byte	0x2f
+ 1624 0378 A5020000 		.4byte	0x2a5
+ 1625 037c 02       		.uleb128 0x2
+ 1626 037d 91       		.byte	0x91
+ 1627 037e 77       		.sleb128 -9
+ 1628 037f 00       		.byte	0
+ 1629 0380 1A       		.uleb128 0x1a
+ 1630 0381 E6030000 		.4byte	.LASF73
+ 1631 0385 01       		.byte	0x1
+ 1632 0386 DA       		.byte	0xda
+ 1633 0387 05       		.byte	0x5
+ 1634 0388 96030000 		.4byte	0x396
+ 1635 038c 00000000 		.4byte	.LFB92
+ 1636 0390 22000000 		.4byte	.LFE92-.LFB92
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 34
+
+
+ 1637 0394 01       		.uleb128 0x1
+ 1638 0395 9C       		.byte	0x9c
+ 1639 0396 03       		.uleb128 0x3
+ 1640 0397 01       		.byte	0x1
+ 1641 0398 02       		.byte	0x2
+ 1642 0399 10030000 		.4byte	.LASF49
+ 1643 039d 08       		.uleb128 0x8
+ 1644 039e 40000000 		.4byte	.LASF50
+ 1645 03a2 CD       		.byte	0xcd
+ 1646 03a3 0F       		.byte	0xf
+ 1647 03a4 82020000 		.4byte	0x282
+ 1648 03a8 00000000 		.4byte	.LFB91
+ 1649 03ac 48000000 		.4byte	.LFE91-.LFB91
+ 1650 03b0 01       		.uleb128 0x1
+ 1651 03b1 9C       		.byte	0x9c
+ 1652 03b2 C5030000 		.4byte	0x3c5
+ 1653 03b6 05       		.uleb128 0x5
+ 1654 03b7 04050000 		.4byte	.LASF53
+ 1655 03bb CF       		.byte	0xcf
+ 1656 03bc 17       		.byte	0x17
+ 1657 03bd B9000000 		.4byte	0xb9
+ 1658 03c1 02       		.uleb128 0x2
+ 1659 03c2 91       		.byte	0x91
+ 1660 03c3 74       		.sleb128 -12
+ 1661 03c4 00       		.byte	0
+ 1662 03c5 09       		.uleb128 0x9
+ 1663 03c6 96040000 		.4byte	.LASF51
+ 1664 03ca C1       		.byte	0xc1
+ 1665 03cb 96030000 		.4byte	0x396
+ 1666 03cf 00000000 		.4byte	.LFB90
+ 1667 03d3 48000000 		.4byte	.LFE90-.LFB90
+ 1668 03d7 01       		.uleb128 0x1
+ 1669 03d8 9C       		.byte	0x9c
+ 1670 03d9 FA030000 		.4byte	0x3fa
+ 1671 03dd 02       		.uleb128 0x2
+ 1672 03de 7C020000 		.4byte	.LASF52
+ 1673 03e2 C1       		.byte	0xc1
+ 1674 03e3 2A       		.byte	0x2a
+ 1675 03e4 AD000000 		.4byte	0xad
+ 1676 03e8 02       		.uleb128 0x2
+ 1677 03e9 91       		.byte	0x91
+ 1678 03ea 64       		.sleb128 -28
+ 1679 03eb 05       		.uleb128 0x5
+ 1680 03ec 04030000 		.4byte	.LASF54
+ 1681 03f0 C3       		.byte	0xc3
+ 1682 03f1 09       		.byte	0x9
+ 1683 03f2 96030000 		.4byte	0x396
+ 1684 03f6 02       		.uleb128 0x2
+ 1685 03f7 91       		.byte	0x91
+ 1686 03f8 6F       		.sleb128 -17
+ 1687 03f9 00       		.byte	0
+ 1688 03fa 09       		.uleb128 0x9
+ 1689 03fb 16030000 		.4byte	.LASF55
+ 1690 03ff B5       		.byte	0xb5
+ 1691 0400 96030000 		.4byte	0x396
+ 1692 0404 00000000 		.4byte	.LFB89
+ 1693 0408 4E000000 		.4byte	.LFE89-.LFB89
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 35
+
+
+ 1694 040c 01       		.uleb128 0x1
+ 1695 040d 9C       		.byte	0x9c
+ 1696 040e 3D040000 		.4byte	0x43d
+ 1697 0412 02       		.uleb128 0x2
+ 1698 0413 8F030000 		.4byte	.LASF56
+ 1699 0417 B5       		.byte	0xb5
+ 1700 0418 2C       		.byte	0x2c
+ 1701 0419 3D040000 		.4byte	0x43d
+ 1702 041d 02       		.uleb128 0x2
+ 1703 041e 91       		.byte	0x91
+ 1704 041f 64       		.sleb128 -28
+ 1705 0420 02       		.uleb128 0x2
+ 1706 0421 7C020000 		.4byte	.LASF52
+ 1707 0425 B5       		.byte	0xb5
+ 1708 0426 41       		.byte	0x41
+ 1709 0427 BE000000 		.4byte	0xbe
+ 1710 042b 02       		.uleb128 0x2
+ 1711 042c 91       		.byte	0x91
+ 1712 042d 60       		.sleb128 -32
+ 1713 042e 05       		.uleb128 0x5
+ 1714 042f 04030000 		.4byte	.LASF54
+ 1715 0433 B7       		.byte	0xb7
+ 1716 0434 09       		.byte	0x9
+ 1717 0435 96030000 		.4byte	0x396
+ 1718 0439 02       		.uleb128 0x2
+ 1719 043a 91       		.byte	0x91
+ 1720 043b 6F       		.sleb128 -17
+ 1721 043c 00       		.byte	0
+ 1722 043d 10       		.uleb128 0x10
+ 1723 043e AD000000 		.4byte	0xad
+ 1724 0442 09       		.uleb128 0x9
+ 1725 0443 6F000000 		.4byte	.LASF57
+ 1726 0447 A9       		.byte	0xa9
+ 1727 0448 96030000 		.4byte	0x396
+ 1728 044c 00000000 		.4byte	.LFB88
+ 1729 0450 48000000 		.4byte	.LFE88-.LFB88
+ 1730 0454 01       		.uleb128 0x1
+ 1731 0455 9C       		.byte	0x9c
+ 1732 0456 77040000 		.4byte	0x477
+ 1733 045a 02       		.uleb128 0x2
+ 1734 045b 7C020000 		.4byte	.LASF52
+ 1735 045f A9       		.byte	0xa9
+ 1736 0460 29       		.byte	0x29
+ 1737 0461 AD000000 		.4byte	0xad
+ 1738 0465 02       		.uleb128 0x2
+ 1739 0466 91       		.byte	0x91
+ 1740 0467 64       		.sleb128 -28
+ 1741 0468 05       		.uleb128 0x5
+ 1742 0469 04030000 		.4byte	.LASF54
+ 1743 046d AB       		.byte	0xab
+ 1744 046e 09       		.byte	0x9
+ 1745 046f 96030000 		.4byte	0x396
+ 1746 0473 02       		.uleb128 0x2
+ 1747 0474 91       		.byte	0x91
+ 1748 0475 6F       		.sleb128 -17
+ 1749 0476 00       		.byte	0
+ 1750 0477 09       		.uleb128 0x9
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 36
+
+
+ 1751 0478 B1020000 		.4byte	.LASF58
+ 1752 047c 9D       		.byte	0x9d
+ 1753 047d 96030000 		.4byte	0x396
+ 1754 0481 00000000 		.4byte	.LFB87
+ 1755 0485 4E000000 		.4byte	.LFE87-.LFB87
+ 1756 0489 01       		.uleb128 0x1
+ 1757 048a 9C       		.byte	0x9c
+ 1758 048b BA040000 		.4byte	0x4ba
+ 1759 048f 02       		.uleb128 0x2
+ 1760 0490 8F030000 		.4byte	.LASF56
+ 1761 0494 9D       		.byte	0x9d
+ 1762 0495 2B       		.byte	0x2b
+ 1763 0496 3D040000 		.4byte	0x43d
+ 1764 049a 02       		.uleb128 0x2
+ 1765 049b 91       		.byte	0x91
+ 1766 049c 64       		.sleb128 -28
+ 1767 049d 02       		.uleb128 0x2
+ 1768 049e 7C020000 		.4byte	.LASF52
+ 1769 04a2 9D       		.byte	0x9d
+ 1770 04a3 40       		.byte	0x40
+ 1771 04a4 BE000000 		.4byte	0xbe
+ 1772 04a8 02       		.uleb128 0x2
+ 1773 04a9 91       		.byte	0x91
+ 1774 04aa 60       		.sleb128 -32
+ 1775 04ab 05       		.uleb128 0x5
+ 1776 04ac 04030000 		.4byte	.LASF54
+ 1777 04b0 9F       		.byte	0x9f
+ 1778 04b1 09       		.byte	0x9
+ 1779 04b2 96030000 		.4byte	0x396
+ 1780 04b6 02       		.uleb128 0x2
+ 1781 04b7 91       		.byte	0x91
+ 1782 04b8 6F       		.sleb128 -17
+ 1783 04b9 00       		.byte	0
+ 1784 04ba 08       		.uleb128 0x8
+ 1785 04bb A3030000 		.4byte	.LASF59
+ 1786 04bf 92       		.byte	0x92
+ 1787 04c0 05       		.byte	0x5
+ 1788 04c1 96030000 		.4byte	0x396
+ 1789 04c5 00000000 		.4byte	.LFB86
+ 1790 04c9 3C000000 		.4byte	.LFE86-.LFB86
+ 1791 04cd 01       		.uleb128 0x1
+ 1792 04ce 9C       		.byte	0x9c
+ 1793 04cf E2040000 		.4byte	0x4e2
+ 1794 04d3 02       		.uleb128 0x2
+ 1795 04d4 7C020000 		.4byte	.LASF52
+ 1796 04d8 92       		.byte	0x92
+ 1797 04d9 2E       		.byte	0x2e
+ 1798 04da BE000000 		.4byte	0xbe
+ 1799 04de 02       		.uleb128 0x2
+ 1800 04df 91       		.byte	0x91
+ 1801 04e0 74       		.sleb128 -12
+ 1802 04e1 00       		.byte	0
+ 1803 04e2 08       		.uleb128 0x8
+ 1804 04e3 D9020000 		.4byte	.LASF60
+ 1805 04e7 79       		.byte	0x79
+ 1806 04e8 05       		.byte	0x5
+ 1807 04e9 96030000 		.4byte	0x396
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 37
+
+
+ 1808 04ed 00000000 		.4byte	.LFB85
+ 1809 04f1 7A000000 		.4byte	.LFE85-.LFB85
+ 1810 04f5 01       		.uleb128 0x1
+ 1811 04f6 9C       		.byte	0x9c
+ 1812 04f7 31050000 		.4byte	0x531
+ 1813 04fb 02       		.uleb128 0x2
+ 1814 04fc 8F030000 		.4byte	.LASF56
+ 1815 0500 79       		.byte	0x79
+ 1816 0501 28       		.byte	0x28
+ 1817 0502 3D040000 		.4byte	0x43d
+ 1818 0506 02       		.uleb128 0x2
+ 1819 0507 91       		.byte	0x91
+ 1820 0508 6C       		.sleb128 -20
+ 1821 0509 02       		.uleb128 0x2
+ 1822 050a 7C020000 		.4byte	.LASF52
+ 1823 050e 79       		.byte	0x79
+ 1824 050f 3D       		.byte	0x3d
+ 1825 0510 BE000000 		.4byte	0xbe
+ 1826 0514 02       		.uleb128 0x2
+ 1827 0515 91       		.byte	0x91
+ 1828 0516 68       		.sleb128 -24
+ 1829 0517 11       		.uleb128 0x11
+ 1830 0518 6900     		.ascii	"i\000"
+ 1831 051a 7B       		.byte	0x7b
+ 1832 051b AD000000 		.4byte	0xad
+ 1833 051f 02       		.uleb128 0x2
+ 1834 0520 91       		.byte	0x91
+ 1835 0521 74       		.sleb128 -12
+ 1836 0522 05       		.uleb128 0x5
+ 1837 0523 9F000000 		.4byte	.LASF61
+ 1838 0527 7C       		.byte	0x7c
+ 1839 0528 10       		.byte	0x10
+ 1840 0529 3D040000 		.4byte	0x43d
+ 1841 052d 02       		.uleb128 0x2
+ 1842 052e 91       		.byte	0x91
+ 1843 052f 70       		.sleb128 -16
+ 1844 0530 00       		.byte	0
+ 1845 0531 08       		.uleb128 0x8
+ 1846 0532 6D040000 		.4byte	.LASF62
+ 1847 0536 6A       		.byte	0x6a
+ 1848 0537 05       		.byte	0x5
+ 1849 0538 96030000 		.4byte	0x396
+ 1850 053c 00000000 		.4byte	.LFB84
+ 1851 0540 60000000 		.4byte	.LFE84-.LFB84
+ 1852 0544 01       		.uleb128 0x1
+ 1853 0545 9C       		.byte	0x9c
+ 1854 0546 59050000 		.4byte	0x559
+ 1855 054a 02       		.uleb128 0x2
+ 1856 054b 7C020000 		.4byte	.LASF52
+ 1857 054f 6A       		.byte	0x6a
+ 1858 0550 20       		.byte	0x20
+ 1859 0551 AD000000 		.4byte	0xad
+ 1860 0555 02       		.uleb128 0x2
+ 1861 0556 91       		.byte	0x91
+ 1862 0557 74       		.sleb128 -12
+ 1863 0558 00       		.byte	0
+ 1864 0559 08       		.uleb128 0x8
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 38
+
+
+ 1865 055a B1040000 		.4byte	.LASF63
+ 1866 055e 4F       		.byte	0x4f
+ 1867 055f 05       		.byte	0x5
+ 1868 0560 96030000 		.4byte	0x396
+ 1869 0564 00000000 		.4byte	.LFB83
+ 1870 0568 90000000 		.4byte	.LFE83-.LFB83
+ 1871 056c 01       		.uleb128 0x1
+ 1872 056d 9C       		.byte	0x9c
+ 1873 056e A8050000 		.4byte	0x5a8
+ 1874 0572 02       		.uleb128 0x2
+ 1875 0573 8F030000 		.4byte	.LASF56
+ 1876 0577 4F       		.byte	0x4f
+ 1877 0578 22       		.byte	0x22
+ 1878 0579 3D040000 		.4byte	0x43d
+ 1879 057d 02       		.uleb128 0x2
+ 1880 057e 91       		.byte	0x91
+ 1881 057f 6C       		.sleb128 -20
+ 1882 0580 02       		.uleb128 0x2
+ 1883 0581 7C020000 		.4byte	.LASF52
+ 1884 0585 4F       		.byte	0x4f
+ 1885 0586 37       		.byte	0x37
+ 1886 0587 BE000000 		.4byte	0xbe
+ 1887 058b 02       		.uleb128 0x2
+ 1888 058c 91       		.byte	0x91
+ 1889 058d 68       		.sleb128 -24
+ 1890 058e 11       		.uleb128 0x11
+ 1891 058f 6900     		.ascii	"i\000"
+ 1892 0591 51       		.byte	0x51
+ 1893 0592 AD000000 		.4byte	0xad
+ 1894 0596 02       		.uleb128 0x2
+ 1895 0597 91       		.byte	0x91
+ 1896 0598 74       		.sleb128 -12
+ 1897 0599 05       		.uleb128 0x5
+ 1898 059a 9F000000 		.4byte	.LASF61
+ 1899 059e 52       		.byte	0x52
+ 1900 059f 10       		.byte	0x10
+ 1901 05a0 3D040000 		.4byte	0x43d
+ 1902 05a4 02       		.uleb128 0x2
+ 1903 05a5 91       		.byte	0x91
+ 1904 05a6 70       		.sleb128 -16
+ 1905 05a7 00       		.byte	0
+ 1906 05a8 09       		.uleb128 0x9
+ 1907 05a9 00000000 		.4byte	.LASF64
+ 1908 05ad 48       		.byte	0x48
+ 1909 05ae 96030000 		.4byte	0x396
+ 1910 05b2 00000000 		.4byte	.LFB82
+ 1911 05b6 26000000 		.4byte	.LFE82-.LFB82
+ 1912 05ba 01       		.uleb128 0x1
+ 1913 05bb 9C       		.byte	0x9c
+ 1914 05bc F9050000 		.4byte	0x5f9
+ 1915 05c0 02       		.uleb128 0x2
+ 1916 05c1 8F030000 		.4byte	.LASF56
+ 1917 05c5 48       		.byte	0x48
+ 1918 05c6 1D       		.byte	0x1d
+ 1919 05c7 3D040000 		.4byte	0x43d
+ 1920 05cb 02       		.uleb128 0x2
+ 1921 05cc 91       		.byte	0x91
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 39
+
+
+ 1922 05cd 6C       		.sleb128 -20
+ 1923 05ce 02       		.uleb128 0x2
+ 1924 05cf 2E020000 		.4byte	.LASF65
+ 1925 05d3 48       		.byte	0x48
+ 1926 05d4 2C       		.byte	0x2c
+ 1927 05d5 AD000000 		.4byte	0xad
+ 1928 05d9 02       		.uleb128 0x2
+ 1929 05da 91       		.byte	0x91
+ 1930 05db 68       		.sleb128 -24
+ 1931 05dc 02       		.uleb128 0x2
+ 1932 05dd 7C020000 		.4byte	.LASF52
+ 1933 05e1 48       		.byte	0x48
+ 1934 05e2 43       		.byte	0x43
+ 1935 05e3 BE000000 		.4byte	0xbe
+ 1936 05e7 02       		.uleb128 0x2
+ 1937 05e8 91       		.byte	0x91
+ 1938 05e9 64       		.sleb128 -28
+ 1939 05ea 05       		.uleb128 0x5
+ 1940 05eb 7E040000 		.4byte	.LASF66
+ 1941 05ef 4A       		.byte	0x4a
+ 1942 05f0 0F       		.byte	0xf
+ 1943 05f1 3D040000 		.4byte	0x43d
+ 1944 05f5 02       		.uleb128 0x2
+ 1945 05f6 91       		.byte	0x91
+ 1946 05f7 74       		.sleb128 -12
+ 1947 05f8 00       		.byte	0
+ 1948 05f9 12       		.uleb128 0x12
+ 1949 05fa 0D000000 		.4byte	.LASF67
+ 1950 05fe 43       		.byte	0x43
+ 1951 05ff 00000000 		.4byte	.LFB81
+ 1952 0603 1C000000 		.4byte	.LFE81-.LFB81
+ 1953 0607 01       		.uleb128 0x1
+ 1954 0608 9C       		.byte	0x9c
+ 1955 0609 12       		.uleb128 0x12
+ 1956 060a 54030000 		.4byte	.LASF68
+ 1957 060e 3D       		.byte	0x3d
+ 1958 060f 00000000 		.4byte	.LFB80
+ 1959 0613 22000000 		.4byte	.LFE80-.LFB80
+ 1960 0617 01       		.uleb128 0x1
+ 1961 0618 9C       		.byte	0x9c
+ 1962 0619 00       		.byte	0
+ 1963              		.section	.debug_abbrev,"",%progbits
+ 1964              	.Ldebug_abbrev0:
+ 1965 0000 01       		.uleb128 0x1
+ 1966 0001 0D       		.uleb128 0xd
+ 1967 0002 00       		.byte	0
+ 1968 0003 03       		.uleb128 0x3
+ 1969 0004 0E       		.uleb128 0xe
+ 1970 0005 3A       		.uleb128 0x3a
+ 1971 0006 21       		.uleb128 0x21
+ 1972 0007 04       		.sleb128 4
+ 1973 0008 3B       		.uleb128 0x3b
+ 1974 0009 05       		.uleb128 0x5
+ 1975 000a 39       		.uleb128 0x39
+ 1976 000b 0B       		.uleb128 0xb
+ 1977 000c 49       		.uleb128 0x49
+ 1978 000d 13       		.uleb128 0x13
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 40
+
+
+ 1979 000e 38       		.uleb128 0x38
+ 1980 000f 0B       		.uleb128 0xb
+ 1981 0010 00       		.byte	0
+ 1982 0011 00       		.byte	0
+ 1983 0012 02       		.uleb128 0x2
+ 1984 0013 05       		.uleb128 0x5
+ 1985 0014 00       		.byte	0
+ 1986 0015 03       		.uleb128 0x3
+ 1987 0016 0E       		.uleb128 0xe
+ 1988 0017 3A       		.uleb128 0x3a
+ 1989 0018 21       		.uleb128 0x21
+ 1990 0019 01       		.sleb128 1
+ 1991 001a 3B       		.uleb128 0x3b
+ 1992 001b 0B       		.uleb128 0xb
+ 1993 001c 39       		.uleb128 0x39
+ 1994 001d 0B       		.uleb128 0xb
+ 1995 001e 49       		.uleb128 0x49
+ 1996 001f 13       		.uleb128 0x13
+ 1997 0020 02       		.uleb128 0x2
+ 1998 0021 18       		.uleb128 0x18
+ 1999 0022 00       		.byte	0
+ 2000 0023 00       		.byte	0
+ 2001 0024 03       		.uleb128 0x3
+ 2002 0025 24       		.uleb128 0x24
+ 2003 0026 00       		.byte	0
+ 2004 0027 0B       		.uleb128 0xb
+ 2005 0028 0B       		.uleb128 0xb
+ 2006 0029 3E       		.uleb128 0x3e
+ 2007 002a 0B       		.uleb128 0xb
+ 2008 002b 03       		.uleb128 0x3
+ 2009 002c 0E       		.uleb128 0xe
+ 2010 002d 00       		.byte	0
+ 2011 002e 00       		.byte	0
+ 2012 002f 04       		.uleb128 0x4
+ 2013 0030 35       		.uleb128 0x35
+ 2014 0031 00       		.byte	0
+ 2015 0032 49       		.uleb128 0x49
+ 2016 0033 13       		.uleb128 0x13
+ 2017 0034 00       		.byte	0
+ 2018 0035 00       		.byte	0
+ 2019 0036 05       		.uleb128 0x5
+ 2020 0037 34       		.uleb128 0x34
+ 2021 0038 00       		.byte	0
+ 2022 0039 03       		.uleb128 0x3
+ 2023 003a 0E       		.uleb128 0xe
+ 2024 003b 3A       		.uleb128 0x3a
+ 2025 003c 21       		.uleb128 0x21
+ 2026 003d 01       		.sleb128 1
+ 2027 003e 3B       		.uleb128 0x3b
+ 2028 003f 0B       		.uleb128 0xb
+ 2029 0040 39       		.uleb128 0x39
+ 2030 0041 0B       		.uleb128 0xb
+ 2031 0042 49       		.uleb128 0x49
+ 2032 0043 13       		.uleb128 0x13
+ 2033 0044 02       		.uleb128 0x2
+ 2034 0045 18       		.uleb128 0x18
+ 2035 0046 00       		.byte	0
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 41
+
+
+ 2036 0047 00       		.byte	0
+ 2037 0048 06       		.uleb128 0x6
+ 2038 0049 16       		.uleb128 0x16
+ 2039 004a 00       		.byte	0
+ 2040 004b 03       		.uleb128 0x3
+ 2041 004c 0E       		.uleb128 0xe
+ 2042 004d 3A       		.uleb128 0x3a
+ 2043 004e 0B       		.uleb128 0xb
+ 2044 004f 3B       		.uleb128 0x3b
+ 2045 0050 0B       		.uleb128 0xb
+ 2046 0051 39       		.uleb128 0x39
+ 2047 0052 0B       		.uleb128 0xb
+ 2048 0053 49       		.uleb128 0x49
+ 2049 0054 13       		.uleb128 0x13
+ 2050 0055 00       		.byte	0
+ 2051 0056 00       		.byte	0
+ 2052 0057 07       		.uleb128 0x7
+ 2053 0058 26       		.uleb128 0x26
+ 2054 0059 00       		.byte	0
+ 2055 005a 49       		.uleb128 0x49
+ 2056 005b 13       		.uleb128 0x13
+ 2057 005c 00       		.byte	0
+ 2058 005d 00       		.byte	0
+ 2059 005e 08       		.uleb128 0x8
+ 2060 005f 2E       		.uleb128 0x2e
+ 2061 0060 01       		.byte	0x1
+ 2062 0061 3F       		.uleb128 0x3f
+ 2063 0062 19       		.uleb128 0x19
+ 2064 0063 03       		.uleb128 0x3
+ 2065 0064 0E       		.uleb128 0xe
+ 2066 0065 3A       		.uleb128 0x3a
+ 2067 0066 21       		.uleb128 0x21
+ 2068 0067 01       		.sleb128 1
+ 2069 0068 3B       		.uleb128 0x3b
+ 2070 0069 0B       		.uleb128 0xb
+ 2071 006a 39       		.uleb128 0x39
+ 2072 006b 0B       		.uleb128 0xb
+ 2073 006c 27       		.uleb128 0x27
+ 2074 006d 19       		.uleb128 0x19
+ 2075 006e 49       		.uleb128 0x49
+ 2076 006f 13       		.uleb128 0x13
+ 2077 0070 11       		.uleb128 0x11
+ 2078 0071 01       		.uleb128 0x1
+ 2079 0072 12       		.uleb128 0x12
+ 2080 0073 06       		.uleb128 0x6
+ 2081 0074 40       		.uleb128 0x40
+ 2082 0075 18       		.uleb128 0x18
+ 2083 0076 7A       		.uleb128 0x7a
+ 2084 0077 19       		.uleb128 0x19
+ 2085 0078 01       		.uleb128 0x1
+ 2086 0079 13       		.uleb128 0x13
+ 2087 007a 00       		.byte	0
+ 2088 007b 00       		.byte	0
+ 2089 007c 09       		.uleb128 0x9
+ 2090 007d 2E       		.uleb128 0x2e
+ 2091 007e 01       		.byte	0x1
+ 2092 007f 3F       		.uleb128 0x3f
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 42
+
+
+ 2093 0080 19       		.uleb128 0x19
+ 2094 0081 03       		.uleb128 0x3
+ 2095 0082 0E       		.uleb128 0xe
+ 2096 0083 3A       		.uleb128 0x3a
+ 2097 0084 21       		.uleb128 0x21
+ 2098 0085 01       		.sleb128 1
+ 2099 0086 3B       		.uleb128 0x3b
+ 2100 0087 0B       		.uleb128 0xb
+ 2101 0088 39       		.uleb128 0x39
+ 2102 0089 21       		.uleb128 0x21
+ 2103 008a 05       		.sleb128 5
+ 2104 008b 27       		.uleb128 0x27
+ 2105 008c 19       		.uleb128 0x19
+ 2106 008d 49       		.uleb128 0x49
+ 2107 008e 13       		.uleb128 0x13
+ 2108 008f 11       		.uleb128 0x11
+ 2109 0090 01       		.uleb128 0x1
+ 2110 0091 12       		.uleb128 0x12
+ 2111 0092 06       		.uleb128 0x6
+ 2112 0093 40       		.uleb128 0x40
+ 2113 0094 18       		.uleb128 0x18
+ 2114 0095 7C       		.uleb128 0x7c
+ 2115 0096 19       		.uleb128 0x19
+ 2116 0097 01       		.uleb128 0x1
+ 2117 0098 13       		.uleb128 0x13
+ 2118 0099 00       		.byte	0
+ 2119 009a 00       		.byte	0
+ 2120 009b 0A       		.uleb128 0xa
+ 2121 009c 01       		.uleb128 0x1
+ 2122 009d 01       		.byte	0x1
+ 2123 009e 49       		.uleb128 0x49
+ 2124 009f 13       		.uleb128 0x13
+ 2125 00a0 01       		.uleb128 0x1
+ 2126 00a1 13       		.uleb128 0x13
+ 2127 00a2 00       		.byte	0
+ 2128 00a3 00       		.byte	0
+ 2129 00a4 0B       		.uleb128 0xb
+ 2130 00a5 21       		.uleb128 0x21
+ 2131 00a6 00       		.byte	0
+ 2132 00a7 49       		.uleb128 0x49
+ 2133 00a8 13       		.uleb128 0x13
+ 2134 00a9 2F       		.uleb128 0x2f
+ 2135 00aa 0B       		.uleb128 0xb
+ 2136 00ab 00       		.byte	0
+ 2137 00ac 00       		.byte	0
+ 2138 00ad 0C       		.uleb128 0xc
+ 2139 00ae 2E       		.uleb128 0x2e
+ 2140 00af 01       		.byte	0x1
+ 2141 00b0 3F       		.uleb128 0x3f
+ 2142 00b1 19       		.uleb128 0x19
+ 2143 00b2 03       		.uleb128 0x3
+ 2144 00b3 0E       		.uleb128 0xe
+ 2145 00b4 3A       		.uleb128 0x3a
+ 2146 00b5 21       		.uleb128 0x21
+ 2147 00b6 01       		.sleb128 1
+ 2148 00b7 3B       		.uleb128 0x3b
+ 2149 00b8 0B       		.uleb128 0xb
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 43
+
+
+ 2150 00b9 39       		.uleb128 0x39
+ 2151 00ba 21       		.uleb128 0x21
+ 2152 00bb 06       		.sleb128 6
+ 2153 00bc 27       		.uleb128 0x27
+ 2154 00bd 19       		.uleb128 0x19
+ 2155 00be 11       		.uleb128 0x11
+ 2156 00bf 01       		.uleb128 0x1
+ 2157 00c0 12       		.uleb128 0x12
+ 2158 00c1 06       		.uleb128 0x6
+ 2159 00c2 40       		.uleb128 0x40
+ 2160 00c3 18       		.uleb128 0x18
+ 2161 00c4 7A       		.uleb128 0x7a
+ 2162 00c5 19       		.uleb128 0x19
+ 2163 00c6 01       		.uleb128 0x1
+ 2164 00c7 13       		.uleb128 0x13
+ 2165 00c8 00       		.byte	0
+ 2166 00c9 00       		.byte	0
+ 2167 00ca 0D       		.uleb128 0xd
+ 2168 00cb 28       		.uleb128 0x28
+ 2169 00cc 00       		.byte	0
+ 2170 00cd 03       		.uleb128 0x3
+ 2171 00ce 0E       		.uleb128 0xe
+ 2172 00cf 1C       		.uleb128 0x1c
+ 2173 00d0 0B       		.uleb128 0xb
+ 2174 00d1 00       		.byte	0
+ 2175 00d2 00       		.byte	0
+ 2176 00d3 0E       		.uleb128 0xe
+ 2177 00d4 05       		.uleb128 0x5
+ 2178 00d5 00       		.byte	0
+ 2179 00d6 49       		.uleb128 0x49
+ 2180 00d7 13       		.uleb128 0x13
+ 2181 00d8 00       		.byte	0
+ 2182 00d9 00       		.byte	0
+ 2183 00da 0F       		.uleb128 0xf
+ 2184 00db 04       		.uleb128 0x4
+ 2185 00dc 01       		.byte	0x1
+ 2186 00dd 3E       		.uleb128 0x3e
+ 2187 00de 21       		.uleb128 0x21
+ 2188 00df 07       		.sleb128 7
+ 2189 00e0 0B       		.uleb128 0xb
+ 2190 00e1 21       		.uleb128 0x21
+ 2191 00e2 01       		.sleb128 1
+ 2192 00e3 49       		.uleb128 0x49
+ 2193 00e4 13       		.uleb128 0x13
+ 2194 00e5 3A       		.uleb128 0x3a
+ 2195 00e6 21       		.uleb128 0x21
+ 2196 00e7 05       		.sleb128 5
+ 2197 00e8 3B       		.uleb128 0x3b
+ 2198 00e9 0B       		.uleb128 0xb
+ 2199 00ea 39       		.uleb128 0x39
+ 2200 00eb 21       		.uleb128 0x21
+ 2201 00ec 01       		.sleb128 1
+ 2202 00ed 01       		.uleb128 0x1
+ 2203 00ee 13       		.uleb128 0x13
+ 2204 00ef 00       		.byte	0
+ 2205 00f0 00       		.byte	0
+ 2206 00f1 10       		.uleb128 0x10
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 44
+
+
+ 2207 00f2 0F       		.uleb128 0xf
+ 2208 00f3 00       		.byte	0
+ 2209 00f4 0B       		.uleb128 0xb
+ 2210 00f5 21       		.uleb128 0x21
+ 2211 00f6 04       		.sleb128 4
+ 2212 00f7 49       		.uleb128 0x49
+ 2213 00f8 13       		.uleb128 0x13
+ 2214 00f9 00       		.byte	0
+ 2215 00fa 00       		.byte	0
+ 2216 00fb 11       		.uleb128 0x11
+ 2217 00fc 34       		.uleb128 0x34
+ 2218 00fd 00       		.byte	0
+ 2219 00fe 03       		.uleb128 0x3
+ 2220 00ff 08       		.uleb128 0x8
+ 2221 0100 3A       		.uleb128 0x3a
+ 2222 0101 21       		.uleb128 0x21
+ 2223 0102 01       		.sleb128 1
+ 2224 0103 3B       		.uleb128 0x3b
+ 2225 0104 0B       		.uleb128 0xb
+ 2226 0105 39       		.uleb128 0x39
+ 2227 0106 21       		.uleb128 0x21
+ 2228 0107 0E       		.sleb128 14
+ 2229 0108 49       		.uleb128 0x49
+ 2230 0109 13       		.uleb128 0x13
+ 2231 010a 02       		.uleb128 0x2
+ 2232 010b 18       		.uleb128 0x18
+ 2233 010c 00       		.byte	0
+ 2234 010d 00       		.byte	0
+ 2235 010e 12       		.uleb128 0x12
+ 2236 010f 2E       		.uleb128 0x2e
+ 2237 0110 00       		.byte	0
+ 2238 0111 3F       		.uleb128 0x3f
+ 2239 0112 19       		.uleb128 0x19
+ 2240 0113 03       		.uleb128 0x3
+ 2241 0114 0E       		.uleb128 0xe
+ 2242 0115 3A       		.uleb128 0x3a
+ 2243 0116 21       		.uleb128 0x21
+ 2244 0117 01       		.sleb128 1
+ 2245 0118 3B       		.uleb128 0x3b
+ 2246 0119 0B       		.uleb128 0xb
+ 2247 011a 39       		.uleb128 0x39
+ 2248 011b 21       		.uleb128 0x21
+ 2249 011c 06       		.sleb128 6
+ 2250 011d 27       		.uleb128 0x27
+ 2251 011e 19       		.uleb128 0x19
+ 2252 011f 11       		.uleb128 0x11
+ 2253 0120 01       		.uleb128 0x1
+ 2254 0121 12       		.uleb128 0x12
+ 2255 0122 06       		.uleb128 0x6
+ 2256 0123 40       		.uleb128 0x40
+ 2257 0124 18       		.uleb128 0x18
+ 2258 0125 7A       		.uleb128 0x7a
+ 2259 0126 19       		.uleb128 0x19
+ 2260 0127 00       		.byte	0
+ 2261 0128 00       		.byte	0
+ 2262 0129 13       		.uleb128 0x13
+ 2263 012a 11       		.uleb128 0x11
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 45
+
+
+ 2264 012b 01       		.byte	0x1
+ 2265 012c 25       		.uleb128 0x25
+ 2266 012d 0E       		.uleb128 0xe
+ 2267 012e 13       		.uleb128 0x13
+ 2268 012f 0B       		.uleb128 0xb
+ 2269 0130 03       		.uleb128 0x3
+ 2270 0131 0E       		.uleb128 0xe
+ 2271 0132 1B       		.uleb128 0x1b
+ 2272 0133 0E       		.uleb128 0xe
+ 2273 0134 55       		.uleb128 0x55
+ 2274 0135 17       		.uleb128 0x17
+ 2275 0136 11       		.uleb128 0x11
+ 2276 0137 01       		.uleb128 0x1
+ 2277 0138 10       		.uleb128 0x10
+ 2278 0139 17       		.uleb128 0x17
+ 2279 013a 00       		.byte	0
+ 2280 013b 00       		.byte	0
+ 2281 013c 14       		.uleb128 0x14
+ 2282 013d 24       		.uleb128 0x24
+ 2283 013e 00       		.byte	0
+ 2284 013f 0B       		.uleb128 0xb
+ 2285 0140 0B       		.uleb128 0xb
+ 2286 0141 3E       		.uleb128 0x3e
+ 2287 0142 0B       		.uleb128 0xb
+ 2288 0143 03       		.uleb128 0x3
+ 2289 0144 08       		.uleb128 0x8
+ 2290 0145 00       		.byte	0
+ 2291 0146 00       		.byte	0
+ 2292 0147 15       		.uleb128 0x15
+ 2293 0148 0F       		.uleb128 0xf
+ 2294 0149 00       		.byte	0
+ 2295 014a 0B       		.uleb128 0xb
+ 2296 014b 0B       		.uleb128 0xb
+ 2297 014c 00       		.byte	0
+ 2298 014d 00       		.byte	0
+ 2299 014e 16       		.uleb128 0x16
+ 2300 014f 13       		.uleb128 0x13
+ 2301 0150 01       		.byte	0x1
+ 2302 0151 0B       		.uleb128 0xb
+ 2303 0152 0B       		.uleb128 0xb
+ 2304 0153 3A       		.uleb128 0x3a
+ 2305 0154 0B       		.uleb128 0xb
+ 2306 0155 3B       		.uleb128 0x3b
+ 2307 0156 05       		.uleb128 0x5
+ 2308 0157 39       		.uleb128 0x39
+ 2309 0158 0B       		.uleb128 0xb
+ 2310 0159 01       		.uleb128 0x1
+ 2311 015a 13       		.uleb128 0x13
+ 2312 015b 00       		.byte	0
+ 2313 015c 00       		.byte	0
+ 2314 015d 17       		.uleb128 0x17
+ 2315 015e 16       		.uleb128 0x16
+ 2316 015f 00       		.byte	0
+ 2317 0160 03       		.uleb128 0x3
+ 2318 0161 0E       		.uleb128 0xe
+ 2319 0162 3A       		.uleb128 0x3a
+ 2320 0163 0B       		.uleb128 0xb
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 46
+
+
+ 2321 0164 3B       		.uleb128 0x3b
+ 2322 0165 05       		.uleb128 0x5
+ 2323 0166 39       		.uleb128 0x39
+ 2324 0167 0B       		.uleb128 0xb
+ 2325 0168 49       		.uleb128 0x49
+ 2326 0169 13       		.uleb128 0x13
+ 2327 016a 00       		.byte	0
+ 2328 016b 00       		.byte	0
+ 2329 016c 18       		.uleb128 0x18
+ 2330 016d 2E       		.uleb128 0x2e
+ 2331 016e 01       		.byte	0x1
+ 2332 016f 3F       		.uleb128 0x3f
+ 2333 0170 19       		.uleb128 0x19
+ 2334 0171 03       		.uleb128 0x3
+ 2335 0172 0E       		.uleb128 0xe
+ 2336 0173 3A       		.uleb128 0x3a
+ 2337 0174 0B       		.uleb128 0xb
+ 2338 0175 3B       		.uleb128 0x3b
+ 2339 0176 0B       		.uleb128 0xb
+ 2340 0177 39       		.uleb128 0x39
+ 2341 0178 0B       		.uleb128 0xb
+ 2342 0179 27       		.uleb128 0x27
+ 2343 017a 19       		.uleb128 0x19
+ 2344 017b 49       		.uleb128 0x49
+ 2345 017c 13       		.uleb128 0x13
+ 2346 017d 3C       		.uleb128 0x3c
+ 2347 017e 19       		.uleb128 0x19
+ 2348 017f 01       		.uleb128 0x1
+ 2349 0180 13       		.uleb128 0x13
+ 2350 0181 00       		.byte	0
+ 2351 0182 00       		.byte	0
+ 2352 0183 19       		.uleb128 0x19
+ 2353 0184 26       		.uleb128 0x26
+ 2354 0185 00       		.byte	0
+ 2355 0186 00       		.byte	0
+ 2356 0187 00       		.byte	0
+ 2357 0188 1A       		.uleb128 0x1a
+ 2358 0189 2E       		.uleb128 0x2e
+ 2359 018a 00       		.byte	0
+ 2360 018b 3F       		.uleb128 0x3f
+ 2361 018c 19       		.uleb128 0x19
+ 2362 018d 03       		.uleb128 0x3
+ 2363 018e 0E       		.uleb128 0xe
+ 2364 018f 3A       		.uleb128 0x3a
+ 2365 0190 0B       		.uleb128 0xb
+ 2366 0191 3B       		.uleb128 0x3b
+ 2367 0192 0B       		.uleb128 0xb
+ 2368 0193 39       		.uleb128 0x39
+ 2369 0194 0B       		.uleb128 0xb
+ 2370 0195 27       		.uleb128 0x27
+ 2371 0196 19       		.uleb128 0x19
+ 2372 0197 49       		.uleb128 0x49
+ 2373 0198 13       		.uleb128 0x13
+ 2374 0199 11       		.uleb128 0x11
+ 2375 019a 01       		.uleb128 0x1
+ 2376 019b 12       		.uleb128 0x12
+ 2377 019c 06       		.uleb128 0x6
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 47
+
+
+ 2378 019d 40       		.uleb128 0x40
+ 2379 019e 18       		.uleb128 0x18
+ 2380 019f 7A       		.uleb128 0x7a
+ 2381 01a0 19       		.uleb128 0x19
+ 2382 01a1 00       		.byte	0
+ 2383 01a2 00       		.byte	0
+ 2384 01a3 00       		.byte	0
+ 2385              		.section	.debug_aranges,"",%progbits
+ 2386 0000 9C000000 		.4byte	0x9c
+ 2387 0004 0200     		.2byte	0x2
+ 2388 0006 00000000 		.4byte	.Ldebug_info0
+ 2389 000a 04       		.byte	0x4
+ 2390 000b 00       		.byte	0
+ 2391 000c 0000     		.2byte	0
+ 2392 000e 0000     		.2byte	0
+ 2393 0010 00000000 		.4byte	.LFB80
+ 2394 0014 22000000 		.4byte	.LFE80-.LFB80
+ 2395 0018 00000000 		.4byte	.LFB81
+ 2396 001c 1C000000 		.4byte	.LFE81-.LFB81
+ 2397 0020 00000000 		.4byte	.LFB82
+ 2398 0024 26000000 		.4byte	.LFE82-.LFB82
+ 2399 0028 00000000 		.4byte	.LFB83
+ 2400 002c 90000000 		.4byte	.LFE83-.LFB83
+ 2401 0030 00000000 		.4byte	.LFB84
+ 2402 0034 60000000 		.4byte	.LFE84-.LFB84
+ 2403 0038 00000000 		.4byte	.LFB85
+ 2404 003c 7A000000 		.4byte	.LFE85-.LFB85
+ 2405 0040 00000000 		.4byte	.LFB86
+ 2406 0044 3C000000 		.4byte	.LFE86-.LFB86
+ 2407 0048 00000000 		.4byte	.LFB87
+ 2408 004c 4E000000 		.4byte	.LFE87-.LFB87
+ 2409 0050 00000000 		.4byte	.LFB88
+ 2410 0054 48000000 		.4byte	.LFE88-.LFB88
+ 2411 0058 00000000 		.4byte	.LFB89
+ 2412 005c 4E000000 		.4byte	.LFE89-.LFB89
+ 2413 0060 00000000 		.4byte	.LFB90
+ 2414 0064 48000000 		.4byte	.LFE90-.LFB90
+ 2415 0068 00000000 		.4byte	.LFB91
+ 2416 006c 48000000 		.4byte	.LFE91-.LFB91
+ 2417 0070 00000000 		.4byte	.LFB92
+ 2418 0074 22000000 		.4byte	.LFE92-.LFB92
+ 2419 0078 00000000 		.4byte	.LFB93
+ 2420 007c 48000000 		.4byte	.LFE93-.LFB93
+ 2421 0080 00000000 		.4byte	.LFB94
+ 2422 0084 40000000 		.4byte	.LFE94-.LFB94
+ 2423 0088 00000000 		.4byte	.LFB95
+ 2424 008c 48000000 		.4byte	.LFE95-.LFB95
+ 2425 0090 00000000 		.4byte	.LFB96
+ 2426 0094 40000000 		.4byte	.LFE96-.LFB96
+ 2427 0098 00000000 		.4byte	0
+ 2428 009c 00000000 		.4byte	0
+ 2429              		.section	.debug_rnglists,"",%progbits
+ 2430              	.Ldebug_ranges0:
+ 2431 0000 70000000 		.4byte	.Ldebug_ranges3-.Ldebug_ranges2
+ 2432              	.Ldebug_ranges2:
+ 2433 0004 0500     		.2byte	0x5
+ 2434 0006 04       		.byte	0x4
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 48
+
+
+ 2435 0007 00       		.byte	0
+ 2436 0008 00000000 		.4byte	0
+ 2437              	.LLRL0:
+ 2438 000c 07       		.byte	0x7
+ 2439 000d 00000000 		.4byte	.LFB80
+ 2440 0011 22       		.uleb128 .LFE80-.LFB80
+ 2441 0012 07       		.byte	0x7
+ 2442 0013 00000000 		.4byte	.LFB81
+ 2443 0017 1C       		.uleb128 .LFE81-.LFB81
+ 2444 0018 07       		.byte	0x7
+ 2445 0019 00000000 		.4byte	.LFB82
+ 2446 001d 26       		.uleb128 .LFE82-.LFB82
+ 2447 001e 07       		.byte	0x7
+ 2448 001f 00000000 		.4byte	.LFB83
+ 2449 0023 9001     		.uleb128 .LFE83-.LFB83
+ 2450 0025 07       		.byte	0x7
+ 2451 0026 00000000 		.4byte	.LFB84
+ 2452 002a 60       		.uleb128 .LFE84-.LFB84
+ 2453 002b 07       		.byte	0x7
+ 2454 002c 00000000 		.4byte	.LFB85
+ 2455 0030 7A       		.uleb128 .LFE85-.LFB85
+ 2456 0031 07       		.byte	0x7
+ 2457 0032 00000000 		.4byte	.LFB86
+ 2458 0036 3C       		.uleb128 .LFE86-.LFB86
+ 2459 0037 07       		.byte	0x7
+ 2460 0038 00000000 		.4byte	.LFB87
+ 2461 003c 4E       		.uleb128 .LFE87-.LFB87
+ 2462 003d 07       		.byte	0x7
+ 2463 003e 00000000 		.4byte	.LFB88
+ 2464 0042 48       		.uleb128 .LFE88-.LFB88
+ 2465 0043 07       		.byte	0x7
+ 2466 0044 00000000 		.4byte	.LFB89
+ 2467 0048 4E       		.uleb128 .LFE89-.LFB89
+ 2468 0049 07       		.byte	0x7
+ 2469 004a 00000000 		.4byte	.LFB90
+ 2470 004e 48       		.uleb128 .LFE90-.LFB90
+ 2471 004f 07       		.byte	0x7
+ 2472 0050 00000000 		.4byte	.LFB91
+ 2473 0054 48       		.uleb128 .LFE91-.LFB91
+ 2474 0055 07       		.byte	0x7
+ 2475 0056 00000000 		.4byte	.LFB92
+ 2476 005a 22       		.uleb128 .LFE92-.LFB92
+ 2477 005b 07       		.byte	0x7
+ 2478 005c 00000000 		.4byte	.LFB93
+ 2479 0060 48       		.uleb128 .LFE93-.LFB93
+ 2480 0061 07       		.byte	0x7
+ 2481 0062 00000000 		.4byte	.LFB94
+ 2482 0066 40       		.uleb128 .LFE94-.LFB94
+ 2483 0067 07       		.byte	0x7
+ 2484 0068 00000000 		.4byte	.LFB95
+ 2485 006c 48       		.uleb128 .LFE95-.LFB95
+ 2486 006d 07       		.byte	0x7
+ 2487 006e 00000000 		.4byte	.LFB96
+ 2488 0072 40       		.uleb128 .LFE96-.LFB96
+ 2489 0073 00       		.byte	0
+ 2490              	.Ldebug_ranges3:
+ 2491              		.section	.debug_line,"",%progbits
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 49
+
+
+ 2492              	.Ldebug_line0:
+ 2493 0000 A3030000 		.section	.debug_str,"MS",%progbits,1
+ 2493      0300BE00 
+ 2493      00000201 
+ 2493      FB0E0D00 
+ 2493      01010101 
+ 2494              	.LASF64:
+ 2495 0000 4E564D43 		.ascii	"NVMCTRL_Read\000"
+ 2495      54524C5F 
+ 2495      52656164 
+ 2495      00
+ 2496              	.LASF67:
+ 2497 000d 4E564D43 		.ascii	"NVMCTRL_CacheInvalidate\000"
+ 2497      54524C5F 
+ 2497      43616368 
+ 2497      65496E76 
+ 2497      616C6964 
+ 2498              	.LASF40:
+ 2499 0025 4E564D43 		.ascii	"NVMCTRL_MEMORY_REGION_DATA\000"
+ 2499      54524C5F 
+ 2499      4D454D4F 
+ 2499      52595F52 
+ 2499      4547494F 
+ 2500              	.LASF50:
+ 2501 0040 4E564D43 		.ascii	"NVMCTRL_ErrorGet\000"
+ 2501      54524C5F 
+ 2501      4572726F 
+ 2501      72476574 
+ 2501      00
+ 2502              	.LASF46:
+ 2503 0051 72656769 		.ascii	"region\000"
+ 2503      6F6E00
+ 2504              	.LASF34:
+ 2505 0058 4E564D43 		.ascii	"NVMCTRL_SECCTRL\000"
+ 2505      54524C5F 
+ 2505      53454343 
+ 2505      54524C00 
+ 2506              	.LASF10:
+ 2507 0068 73697A65 		.ascii	"size_t\000"
+ 2507      5F7400
+ 2508              	.LASF57:
+ 2509 006f 4E564D43 		.ascii	"NVMCTRL_USER_ROW_RowErase\000"
+ 2509      54524C5F 
+ 2509      55534552 
+ 2509      5F524F57 
+ 2509      5F526F77 
+ 2510              	.LASF72:
+ 2511 0089 6D656D63 		.ascii	"memcpy\000"
+ 2511      707900
+ 2512              	.LASF36:
+ 2513 0090 4E564D43 		.ascii	"NVMCTRL_SCFGAD\000"
+ 2513      54524C5F 
+ 2513      53434647 
+ 2513      414400
+ 2514              	.LASF61:
+ 2515 009f 70616464 		.ascii	"paddress\000"
+ 2515      72657373 
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 50
+
+
+ 2515      00
+ 2516              	.LASF30:
+ 2517 00a8 4E564D43 		.ascii	"NVMCTRL_SULCK\000"
+ 2517      54524C5F 
+ 2517      53554C43 
+ 2517      4B00
+ 2518              	.LASF3:
+ 2519 00b6 73686F72 		.ascii	"short int\000"
+ 2519      7420696E 
+ 2519      7400
+ 2520              	.LASF69:
+ 2521 00c0 474E5520 		.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
+ 2521      43393920 
+ 2521      31332E32 
+ 2521      2E312032 
+ 2521      30323331 
+ 2522 00f3 666C6F61 		.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
+ 2522      742D6162 
+ 2522      693D736F 
+ 2522      6674202D 
+ 2522      6D617263 
+ 2523 0126 6E637469 		.ascii	"nction-sections -fdata-sections\000"
+ 2523      6F6E2D73 
+ 2523      65637469 
+ 2523      6F6E7320 
+ 2523      2D666461 
+ 2524              	.LASF25:
+ 2525 0146 4E564D43 		.ascii	"NVMCTRL_INTFLAG\000"
+ 2525      54524C5F 
+ 2525      494E5446 
+ 2525      4C414700 
+ 2526              	.LASF37:
+ 2527 0156 6E766D63 		.ascii	"nvmctrl_registers_t\000"
+ 2527      74726C5F 
+ 2527      72656769 
+ 2527      73746572 
+ 2527      735F7400 
+ 2528              	.LASF21:
+ 2529 016a 4E564D43 		.ascii	"NVMCTRL_INTENCLR\000"
+ 2529      54524C5F 
+ 2529      494E5445 
+ 2529      4E434C52 
+ 2529      00
+ 2530              	.LASF15:
+ 2531 017b 52657365 		.ascii	"Reserved1\000"
+ 2531      72766564 
+ 2531      3100
+ 2532              	.LASF18:
+ 2533 0185 52657365 		.ascii	"Reserved2\000"
+ 2533      72766564 
+ 2533      3200
+ 2534              	.LASF11:
+ 2535 018f 75696E74 		.ascii	"uint8_t\000"
+ 2535      385F7400 
+ 2536              	.LASF22:
+ 2537 0197 52657365 		.ascii	"Reserved4\000"
+ 2537      72766564 
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 51
+
+
+ 2537      3400
+ 2538              	.LASF24:
+ 2539 01a1 52657365 		.ascii	"Reserved5\000"
+ 2539      72766564 
+ 2539      3500
+ 2540              	.LASF26:
+ 2541 01ab 52657365 		.ascii	"Reserved6\000"
+ 2541      72766564 
+ 2541      3600
+ 2542              	.LASF28:
+ 2543 01b5 52657365 		.ascii	"Reserved7\000"
+ 2543      72766564 
+ 2543      3700
+ 2544              	.LASF35:
+ 2545 01bf 4E564D43 		.ascii	"NVMCTRL_SCFGB\000"
+ 2545      54524C5F 
+ 2545      53434647 
+ 2545      4200
+ 2546              	.LASF7:
+ 2547 01cd 6C6F6E67 		.ascii	"long long int\000"
+ 2547      206C6F6E 
+ 2547      6720696E 
+ 2547      7400
+ 2548              	.LASF8:
+ 2549 01db 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 2549      206C6F6E 
+ 2549      6720756E 
+ 2549      7369676E 
+ 2549      65642069 
+ 2550              	.LASF5:
+ 2551 01f2 6C6F6E67 		.ascii	"long int\000"
+ 2551      20696E74 
+ 2551      00
+ 2552              	.LASF71:
+ 2553 01fb 2F686F6D 		.ascii	"/home/sebastian/projects/ASM-60\000"
+ 2553      652F7365 
+ 2553      62617374 
+ 2553      69616E2F 
+ 2553      70726F6A 
+ 2554              	.LASF48:
+ 2555 021b 4E564D43 		.ascii	"NVMCTRL_RegionLock\000"
+ 2555      54524C5F 
+ 2555      52656769 
+ 2555      6F6E4C6F 
+ 2555      636B00
+ 2556              	.LASF65:
+ 2557 022e 6C656E67 		.ascii	"length\000"
+ 2557      746800
+ 2558              	.LASF14:
+ 2559 0235 4E564D43 		.ascii	"NVMCTRL_CTRLA\000"
+ 2559      54524C5F 
+ 2559      4354524C 
+ 2559      4100
+ 2560              	.LASF2:
+ 2561 0243 756E7369 		.ascii	"unsigned char\000"
+ 2561      676E6564 
+ 2561      20636861 
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 52
+
+
+ 2561      7200
+ 2562              	.LASF17:
+ 2563 0251 4E564D43 		.ascii	"NVMCTRL_CTRLC\000"
+ 2563      54524C5F 
+ 2563      4354524C 
+ 2563      4300
+ 2564              	.LASF23:
+ 2565 025f 4E564D43 		.ascii	"NVMCTRL_INTENSET\000"
+ 2565      54524C5F 
+ 2565      494E5445 
+ 2565      4E534554 
+ 2565      00
+ 2566              	.LASF1:
+ 2567 0270 7369676E 		.ascii	"signed char\000"
+ 2567      65642063 
+ 2567      68617200 
+ 2568              	.LASF52:
+ 2569 027c 61646472 		.ascii	"address\000"
+ 2569      65737300 
+ 2570              	.LASF38:
+ 2571 0284 4E564D43 		.ascii	"NVMCTRL_ERROR\000"
+ 2571      54524C5F 
+ 2571      4552524F 
+ 2571      5200
+ 2572              	.LASF13:
+ 2573 0292 75696E74 		.ascii	"uint32_t\000"
+ 2573      33325F74 
+ 2573      00
+ 2574              	.LASF0:
+ 2575 029b 756E7369 		.ascii	"unsigned int\000"
+ 2575      676E6564 
+ 2575      20696E74 
+ 2575      00
+ 2576              	.LASF12:
+ 2577 02a8 75696E74 		.ascii	"uint16_t\000"
+ 2577      31365F74 
+ 2577      00
+ 2578              	.LASF58:
+ 2579 02b1 4E564D43 		.ascii	"NVMCTRL_USER_ROW_PageWrite\000"
+ 2579      54524C5F 
+ 2579      55534552 
+ 2579      5F524F57 
+ 2579      5F506167 
+ 2580              	.LASF29:
+ 2581 02cc 4E564D43 		.ascii	"NVMCTRL_ADDR\000"
+ 2581      54524C5F 
+ 2581      41444452 
+ 2581      00
+ 2582              	.LASF60:
+ 2583 02d9 4E564D43 		.ascii	"NVMCTRL_PageBufferWrite\000"
+ 2583      54524C5F 
+ 2583      50616765 
+ 2583      42756666 
+ 2583      65725772 
+ 2584              	.LASF4:
+ 2585 02f1 73686F72 		.ascii	"short unsigned int\000"
+ 2585      7420756E 
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 53
+
+
+ 2585      7369676E 
+ 2585      65642069 
+ 2585      6E7400
+ 2586              	.LASF54:
+ 2587 0304 73746174 		.ascii	"status\000"
+ 2587      757300
+ 2588              	.LASF9:
+ 2589 030b 63686172 		.ascii	"char\000"
+ 2589      00
+ 2590              	.LASF49:
+ 2591 0310 5F426F6F 		.ascii	"_Bool\000"
+ 2591      6C00
+ 2592              	.LASF55:
+ 2593 0316 4E564D43 		.ascii	"NVMCTRL_BOCOR_ROW_PageWrite\000"
+ 2593      54524C5F 
+ 2593      424F434F 
+ 2593      525F524F 
+ 2593      575F5061 
+ 2594              	.LASF39:
+ 2595 0332 4E564D43 		.ascii	"NVMCTRL_MEMORY_REGION_APPLICATION\000"
+ 2595      54524C5F 
+ 2595      4D454D4F 
+ 2595      52595F52 
+ 2595      4547494F 
+ 2596              	.LASF68:
+ 2597 0354 4E564D43 		.ascii	"NVMCTRL_Initialize\000"
+ 2597      54524C5F 
+ 2597      496E6974 
+ 2597      69616C69 
+ 2597      7A6500
+ 2598              	.LASF31:
+ 2599 0367 4E564D43 		.ascii	"NVMCTRL_NSULCK\000"
+ 2599      54524C5F 
+ 2599      4E53554C 
+ 2599      434B00
+ 2600              	.LASF45:
+ 2601 0376 4E564D43 		.ascii	"NVMCTRL_SecureRegionLock\000"
+ 2601      54524C5F 
+ 2601      53656375 
+ 2601      72655265 
+ 2601      67696F6E 
+ 2602              	.LASF56:
+ 2603 038f 64617461 		.ascii	"data\000"
+ 2603      00
+ 2604              	.LASF27:
+ 2605 0394 4E564D43 		.ascii	"NVMCTRL_STATUS\000"
+ 2605      54524C5F 
+ 2605      53544154 
+ 2605      555300
+ 2606              	.LASF59:
+ 2607 03a3 4E564D43 		.ascii	"NVMCTRL_PageBufferCommit\000"
+ 2607      54524C5F 
+ 2607      50616765 
+ 2607      42756666 
+ 2607      6572436F 
+ 2608              	.LASF32:
+ 2609 03bc 4E564D43 		.ascii	"NVMCTRL_PARAM\000"
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 54
+
+
+ 2609      54524C5F 
+ 2609      50415241 
+ 2609      4D00
+ 2610              	.LASF6:
+ 2611 03ca 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2611      20756E73 
+ 2611      69676E65 
+ 2611      6420696E 
+ 2611      7400
+ 2612              	.LASF20:
+ 2613 03dc 52657365 		.ascii	"Reserved3\000"
+ 2613      72766564 
+ 2613      3300
+ 2614              	.LASF73:
+ 2615 03e6 4E564D43 		.ascii	"NVMCTRL_IsBusy\000"
+ 2615      54524C5F 
+ 2615      49734275 
+ 2615      737900
+ 2616              	.LASF44:
+ 2617 03f5 4E564D43 		.ascii	"NVMCTRL_SecureRegionUnlock\000"
+ 2617      54524C5F 
+ 2617      53656375 
+ 2617      72655265 
+ 2617      67696F6E 
+ 2618              	.LASF33:
+ 2619 0410 52657365 		.ascii	"Reserved8\000"
+ 2619      72766564 
+ 2619      3800
+ 2620              	.LASF47:
+ 2621 041a 4E564D43 		.ascii	"NVMCTRL_RegionUnlock\000"
+ 2621      54524C5F 
+ 2621      52656769 
+ 2621      6F6E556E 
+ 2621      6C6F636B 
+ 2622              	.LASF42:
+ 2623 042f 4E564D43 		.ascii	"NVMCTRL_SECURE_MEMORY_REGION_BOOTLOADER\000"
+ 2623      54524C5F 
+ 2623      53454355 
+ 2623      52455F4D 
+ 2623      454D4F52 
+ 2624              	.LASF70:
+ 2625 0457 64726976 		.ascii	"driver/plib_nvmctrl.c\000"
+ 2625      65722F70 
+ 2625      6C69625F 
+ 2625      6E766D63 
+ 2625      74726C2E 
+ 2626              	.LASF62:
+ 2627 046d 4E564D43 		.ascii	"NVMCTRL_RowErase\000"
+ 2627      54524C5F 
+ 2627      526F7745 
+ 2627      72617365 
+ 2627      00
+ 2628              	.LASF66:
+ 2629 047e 70416464 		.ascii	"pAddress\000"
+ 2629      72657373 
+ 2629      00
+ 2630              	.LASF19:
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 55
+
+
+ 2631 0487 4E564D43 		.ascii	"NVMCTRL_EVCTRL\000"
+ 2631      54524C5F 
+ 2631      45564354 
+ 2631      524C00
+ 2632              	.LASF51:
+ 2633 0496 4E564D43 		.ascii	"NVMCTRL_BOCOR_ROW_RowErase\000"
+ 2633      54524C5F 
+ 2633      424F434F 
+ 2633      525F524F 
+ 2633      575F526F 
+ 2634              	.LASF63:
+ 2635 04b1 4E564D43 		.ascii	"NVMCTRL_PageWrite\000"
+ 2635      54524C5F 
+ 2635      50616765 
+ 2635      57726974 
+ 2635      6500
+ 2636              	.LASF41:
+ 2637 04c3 4E564D43 		.ascii	"NVMCTRL_MEMORY_REGION\000"
+ 2637      54524C5F 
+ 2637      4D454D4F 
+ 2637      52595F52 
+ 2637      4547494F 
+ 2638              	.LASF43:
+ 2639 04d9 4E564D43 		.ascii	"NVMCTRL_SECURE_MEMORY_REGION\000"
+ 2639      54524C5F 
+ 2639      53454355 
+ 2639      52455F4D 
+ 2639      454D4F52 
+ 2640              	.LASF16:
+ 2641 04f6 4E564D43 		.ascii	"NVMCTRL_CTRLB\000"
+ 2641      54524C5F 
+ 2641      4354524C 
+ 2641      4200
+ 2642              	.LASF53:
+ 2643 0504 6E766D5F 		.ascii	"nvm_error\000"
+ 2643      6572726F 
+ 2643      7200
+ 2644              		.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
+ARM GAS  build/obj/driver/plib_nvmctrl.s 			page 56
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 plib_nvmctrl.c
+build/obj/driver/plib_nvmctrl.s:24     .text.NVMCTRL_Initialize:00000000 $t
+build/obj/driver/plib_nvmctrl.s:30     .text.NVMCTRL_Initialize:00000000 NVMCTRL_Initialize
+build/obj/driver/plib_nvmctrl.s:68     .text.NVMCTRL_CacheInvalidate:00000000 $t
+build/obj/driver/plib_nvmctrl.s:74     .text.NVMCTRL_CacheInvalidate:00000000 NVMCTRL_CacheInvalidate
+build/obj/driver/plib_nvmctrl.s:103    .text.NVMCTRL_CacheInvalidate:00000018 $d
+build/obj/driver/plib_nvmctrl.s:108    .text.NVMCTRL_Read:00000000 $t
+build/obj/driver/plib_nvmctrl.s:114    .text.NVMCTRL_Read:00000000 NVMCTRL_Read
+build/obj/driver/plib_nvmctrl.s:156    .text.NVMCTRL_PageWrite:00000000 $t
+build/obj/driver/plib_nvmctrl.s:162    .text.NVMCTRL_PageWrite:00000000 NVMCTRL_PageWrite
+build/obj/driver/plib_nvmctrl.s:281    .text.NVMCTRL_PageWrite:0000008c $d
+build/obj/driver/plib_nvmctrl.s:286    .text.NVMCTRL_RowErase:00000000 $t
+build/obj/driver/plib_nvmctrl.s:292    .text.NVMCTRL_RowErase:00000000 NVMCTRL_RowErase
+build/obj/driver/plib_nvmctrl.s:367    .text.NVMCTRL_RowErase:0000005c $d
+build/obj/driver/plib_nvmctrl.s:372    .text.NVMCTRL_PageBufferWrite:00000000 $t
+build/obj/driver/plib_nvmctrl.s:378    .text.NVMCTRL_PageBufferWrite:00000000 NVMCTRL_PageBufferWrite
+build/obj/driver/plib_nvmctrl.s:492    .text.NVMCTRL_PageBufferCommit:00000000 $t
+build/obj/driver/plib_nvmctrl.s:498    .text.NVMCTRL_PageBufferCommit:00000000 NVMCTRL_PageBufferCommit
+build/obj/driver/plib_nvmctrl.s:546    .text.NVMCTRL_PageBufferCommit:00000038 $d
+build/obj/driver/plib_nvmctrl.s:551    .text.NVMCTRL_USER_ROW_PageWrite:00000000 $t
+build/obj/driver/plib_nvmctrl.s:557    .text.NVMCTRL_USER_ROW_PageWrite:00000000 NVMCTRL_USER_ROW_PageWrite
+build/obj/driver/plib_nvmctrl.s:621    .text.NVMCTRL_USER_ROW_RowErase:00000000 $t
+build/obj/driver/plib_nvmctrl.s:627    .text.NVMCTRL_USER_ROW_RowErase:00000000 NVMCTRL_USER_ROW_RowErase
+build/obj/driver/plib_nvmctrl.s:688    .text.NVMCTRL_BOCOR_ROW_PageWrite:00000000 $t
+build/obj/driver/plib_nvmctrl.s:694    .text.NVMCTRL_BOCOR_ROW_PageWrite:00000000 NVMCTRL_BOCOR_ROW_PageWrite
+build/obj/driver/plib_nvmctrl.s:758    .text.NVMCTRL_BOCOR_ROW_RowErase:00000000 $t
+build/obj/driver/plib_nvmctrl.s:764    .text.NVMCTRL_BOCOR_ROW_RowErase:00000000 NVMCTRL_BOCOR_ROW_RowErase
+build/obj/driver/plib_nvmctrl.s:825    .text.NVMCTRL_ErrorGet:00000000 $t
+build/obj/driver/plib_nvmctrl.s:831    .text.NVMCTRL_ErrorGet:00000000 NVMCTRL_ErrorGet
+build/obj/driver/plib_nvmctrl.s:895    .text.NVMCTRL_IsBusy:00000000 $t
+build/obj/driver/plib_nvmctrl.s:901    .text.NVMCTRL_IsBusy:00000000 NVMCTRL_IsBusy
+build/obj/driver/plib_nvmctrl.s:939    .text.NVMCTRL_RegionLock:00000000 $t
+build/obj/driver/plib_nvmctrl.s:945    .text.NVMCTRL_RegionLock:00000000 NVMCTRL_RegionLock
+build/obj/driver/plib_nvmctrl.s:1004   .text.NVMCTRL_RegionLock:00000044 $d
+build/obj/driver/plib_nvmctrl.s:1009   .text.NVMCTRL_RegionUnlock:00000000 $t
+build/obj/driver/plib_nvmctrl.s:1015   .text.NVMCTRL_RegionUnlock:00000000 NVMCTRL_RegionUnlock
+build/obj/driver/plib_nvmctrl.s:1065   .text.NVMCTRL_RegionUnlock:0000003c $d
+build/obj/driver/plib_nvmctrl.s:1070   .text.NVMCTRL_SecureRegionLock:00000000 $t
+build/obj/driver/plib_nvmctrl.s:1076   .text.NVMCTRL_SecureRegionLock:00000000 NVMCTRL_SecureRegionLock
+build/obj/driver/plib_nvmctrl.s:1135   .text.NVMCTRL_SecureRegionLock:00000044 $d
+build/obj/driver/plib_nvmctrl.s:1140   .text.NVMCTRL_SecureRegionUnlock:00000000 $t
+build/obj/driver/plib_nvmctrl.s:1146   .text.NVMCTRL_SecureRegionUnlock:00000000 NVMCTRL_SecureRegionUnlock
+build/obj/driver/plib_nvmctrl.s:1196   .text.NVMCTRL_SecureRegionUnlock:0000003c $d
+
+UNDEFINED SYMBOLS
+memcpy

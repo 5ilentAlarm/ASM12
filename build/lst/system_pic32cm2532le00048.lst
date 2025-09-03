@@ -1,0 +1,529 @@
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 1
+
+
+   1              		.cpu cortex-m23
+   2              		.arch armv8-m.base
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1	@ Tag_ABI_FP_denormal
+   5              		.eabi_attribute 21, 1	@ Tag_ABI_FP_exceptions
+   6              		.eabi_attribute 23, 3	@ Tag_ABI_FP_number_model
+   7              		.eabi_attribute 24, 1	@ Tag_ABI_align8_needed
+   8              		.eabi_attribute 25, 1	@ Tag_ABI_align8_preserved
+   9              		.eabi_attribute 26, 1	@ Tag_ABI_enum_size
+  10              		.eabi_attribute 30, 6	@ Tag_ABI_optimization_goals
+  11              		.eabi_attribute 34, 0	@ Tag_CPU_unaligned_access
+  12              		.eabi_attribute 18, 4	@ Tag_ABI_PCS_wchar_t
+  13              		.file	"system_pic32cm2532le00048.c"
+  14              	@ GNU C99 (15:13.2.rel1-2) version 13.2.1 20231009 (arm-none-eabi)
+  15              	@	compiled by GNU C version 13.2.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl v
+  16              	
+  17              	@ GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+  18              	@ options passed: -mthumb -mcpu=cortex-m23 -mfloat-abi=soft -march=armv8-m.base -g -std=c99 -ffunct
+  19              		.text
+  20              	.Ltext0:
+  21              		.cfi_sections	.debug_frame
+  22              		.file 1 "system_pic32cm2532le00048.c"
+  23              		.global	SystemCoreClock
+  24              		.section	.data.SystemCoreClock,"aw"
+  25              		.align	2
+  26              		.type	SystemCoreClock, %object
+  27              		.size	SystemCoreClock, 4
+  28              	SystemCoreClock:
+  29 0000 40420F00 		.word	1000000
+  30              		.section	.text.SystemInit,"ax",%progbits
+  31              		.align	1
+  32              		.global	SystemInit
+  33              		.syntax unified
+  34              		.code	16
+  35              		.thumb_func
+  36              		.type	SystemInit, %function
+  37              	SystemInit:
+  38              	.LFB80:
+   1:system_pic32cm2532le00048.c **** /*
+   2:system_pic32cm2532le00048.c ****  * System configuration file for PIC32CM2532LE00048
+   3:system_pic32cm2532le00048.c ****  *
+   4:system_pic32cm2532le00048.c ****  * Copyright (c) 2024 Microchip Technology Inc.  and its subsidiaries.
+   5:system_pic32cm2532le00048.c ****  *
+   6:system_pic32cm2532le00048.c ****  * Licensed under the Apache License, Version 2.0 (the "License");
+   7:system_pic32cm2532le00048.c ****  * you may not use this file except in compliance with the License.
+   8:system_pic32cm2532le00048.c ****  * You may obtain a copy of the License at
+   9:system_pic32cm2532le00048.c ****  *
+  10:system_pic32cm2532le00048.c ****  *   https://www.apache.org/licenses/LICENSE-2.0
+  11:system_pic32cm2532le00048.c ****  *
+  12:system_pic32cm2532le00048.c ****  * Unless required by applicable law or agreed to in writing, software
+  13:system_pic32cm2532le00048.c ****  * distributed under the License is distributed on an "AS IS" BASIS,
+  14:system_pic32cm2532le00048.c ****  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  15:system_pic32cm2532le00048.c ****  * See the License for the specific language governing permissions and
+  16:system_pic32cm2532le00048.c ****  * limitations under the License.
+  17:system_pic32cm2532le00048.c ****  *
+  18:system_pic32cm2532le00048.c ****  */
+  19:system_pic32cm2532le00048.c **** 
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 2
+
+
+  20:system_pic32cm2532le00048.c **** #include "pic32cm2532le00048.h"
+  21:system_pic32cm2532le00048.c **** 
+  22:system_pic32cm2532le00048.c **** /** \cond 0 */
+  23:system_pic32cm2532le00048.c **** /* *INDENT-OFF* */
+  24:system_pic32cm2532le00048.c **** #ifdef __cplusplus
+  25:system_pic32cm2532le00048.c **** extern "C" {
+  26:system_pic32cm2532le00048.c **** #endif
+  27:system_pic32cm2532le00048.c **** /* *INDENT-ON* */
+  28:system_pic32cm2532le00048.c **** /** \endcond */
+  29:system_pic32cm2532le00048.c **** 
+  30:system_pic32cm2532le00048.c **** /**
+  31:system_pic32cm2532le00048.c ****  * Initial system clock frequency. The System RC Oscillator (RCSYS) provides
+  32:system_pic32cm2532le00048.c ****  *  the source for the main clock at chip startup.
+  33:system_pic32cm2532le00048.c ****  */
+  34:system_pic32cm2532le00048.c **** #define __SYSTEM_CLOCK    (1000000)
+  35:system_pic32cm2532le00048.c **** 
+  36:system_pic32cm2532le00048.c **** uint32_t SystemCoreClock = __SYSTEM_CLOCK;  /*!< System Clock Frequency (Core Clock)*/
+  37:system_pic32cm2532le00048.c **** 
+  38:system_pic32cm2532le00048.c **** /**
+  39:system_pic32cm2532le00048.c ****  * Initialize the system
+  40:system_pic32cm2532le00048.c ****  *
+  41:system_pic32cm2532le00048.c ****  * \brief  Setup the microcontroller system.
+  42:system_pic32cm2532le00048.c ****  *         Initialize the System and update the SystemCoreClock variable.
+  43:system_pic32cm2532le00048.c ****  */
+  44:system_pic32cm2532le00048.c **** void SystemInit(void)
+  45:system_pic32cm2532le00048.c **** {
+  39              		.loc 1 45 1
+  40              		.cfi_startproc
+  41              		@ args = 0, pretend = 0, frame = 0
+  42              		@ frame_needed = 1, uses_anonymous_args = 0
+  43 0000 80B5     		push	{r7, lr}	@
+  44              		.cfi_def_cfa_offset 8
+  45              		.cfi_offset 7, -8
+  46              		.cfi_offset 14, -4
+  47 0002 00AF     		add	r7, sp, #0	@,,
+  48              		.cfi_def_cfa_register 7
+  49              	@ system_pic32cm2532le00048.c:47:     SystemCoreClock = __SYSTEM_CLOCK;
+  46:system_pic32cm2532le00048.c ****     // Keep the default device state after reset
+  47:system_pic32cm2532le00048.c ****     SystemCoreClock = __SYSTEM_CLOCK;
+  50              		.loc 1 47 21
+  51 0004 40F20003 		movw	r3, #:lower16:SystemCoreClock	@ tmp114,
+  52 0008 C0F20003 		movt	r3, #:upper16:SystemCoreClock	@ tmp114,
+  53 000c 44F24022 		movw	r2, #16960	@ tmp115,
+  54 0010 C0F20F02 		movt	r2, 15	@ tmp115,
+  55 0014 1A60     		str	r2, [r3]	@ tmp115, SystemCoreClock
+  56              	@ system_pic32cm2532le00048.c:48:     return;
+  48:system_pic32cm2532le00048.c ****     return;
+  57              		.loc 1 48 5
+  58 0016 C046     		nop	
+  59              	@ system_pic32cm2532le00048.c:49: }
+  49:system_pic32cm2532le00048.c **** }
+  60              		.loc 1 49 1
+  61 0018 BD46     		mov	sp, r7	@,
+  62              		@ sp needed	@
+  63 001a 80BD     		pop	{r7, pc}
+  64              		.cfi_endproc
+  65              	.LFE80:
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 3
+
+
+  66              		.size	SystemInit, .-SystemInit
+  67              		.section	.text.SystemCoreClockUpdate,"ax",%progbits
+  68              		.align	1
+  69              		.global	SystemCoreClockUpdate
+  70              		.syntax unified
+  71              		.code	16
+  72              		.thumb_func
+  73              		.type	SystemCoreClockUpdate, %function
+  74              	SystemCoreClockUpdate:
+  75              	.LFB81:
+  50:system_pic32cm2532le00048.c **** 
+  51:system_pic32cm2532le00048.c **** /**
+  52:system_pic32cm2532le00048.c ****  * Update SystemCoreClock variable
+  53:system_pic32cm2532le00048.c ****  *
+  54:system_pic32cm2532le00048.c ****  * \brief  Updates the SystemCoreClock with current core Clock
+  55:system_pic32cm2532le00048.c ****  *         retrieved from cpu registers.
+  56:system_pic32cm2532le00048.c ****  */
+  57:system_pic32cm2532le00048.c **** void SystemCoreClockUpdate(void)
+  58:system_pic32cm2532le00048.c **** {
+  76              		.loc 1 58 1
+  77              		.cfi_startproc
+  78              		@ args = 0, pretend = 0, frame = 0
+  79              		@ frame_needed = 1, uses_anonymous_args = 0
+  80 0000 80B5     		push	{r7, lr}	@
+  81              		.cfi_def_cfa_offset 8
+  82              		.cfi_offset 7, -8
+  83              		.cfi_offset 14, -4
+  84 0002 00AF     		add	r7, sp, #0	@,,
+  85              		.cfi_def_cfa_register 7
+  86              	@ system_pic32cm2532le00048.c:60:     SystemCoreClock = __SYSTEM_CLOCK;
+  59:system_pic32cm2532le00048.c ****     // Not implemented
+  60:system_pic32cm2532le00048.c ****     SystemCoreClock = __SYSTEM_CLOCK;
+  87              		.loc 1 60 21
+  88 0004 40F20003 		movw	r3, #:lower16:SystemCoreClock	@ tmp114,
+  89 0008 C0F20003 		movt	r3, #:upper16:SystemCoreClock	@ tmp114,
+  90 000c 44F24022 		movw	r2, #16960	@ tmp115,
+  91 0010 C0F20F02 		movt	r2, 15	@ tmp115,
+  92 0014 1A60     		str	r2, [r3]	@ tmp115, SystemCoreClock
+  93              	@ system_pic32cm2532le00048.c:61:     return;
+  61:system_pic32cm2532le00048.c ****     return;
+  94              		.loc 1 61 5
+  95 0016 C046     		nop	
+  96              	@ system_pic32cm2532le00048.c:62: }
+  62:system_pic32cm2532le00048.c **** }
+  97              		.loc 1 62 1
+  98 0018 BD46     		mov	sp, r7	@,
+  99              		@ sp needed	@
+ 100 001a 80BD     		pop	{r7, pc}
+ 101              		.cfi_endproc
+ 102              	.LFE81:
+ 103              		.size	SystemCoreClockUpdate, .-SystemCoreClockUpdate
+ 104              		.text
+ 105              	.Letext0:
+ 106              		.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
+ 107              		.section	.debug_info,"",%progbits
+ 108              	.Ldebug_info0:
+ 109 0000 A7000000 		.4byte	0xa7
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 4
+
+
+ 110 0004 0500     		.2byte	0x5
+ 111 0006 01       		.byte	0x1
+ 112 0007 04       		.byte	0x4
+ 113 0008 00000000 		.4byte	.Ldebug_abbrev0
+ 114 000c 03       		.uleb128 0x3
+ 115 000d B5000000 		.4byte	.LASF11
+ 116 0011 0C       		.byte	0xc
+ 117 0012 64010000 		.4byte	.LASF12
+ 118 0016 6D000000 		.4byte	.LASF13
+ 119 001a 0C000000 		.4byte	.LLRL0
+ 120 001e 00000000 		.4byte	0
+ 121 0022 00000000 		.4byte	.Ldebug_line0
+ 122 0026 01       		.uleb128 0x1
+ 123 0027 01       		.byte	0x1
+ 124 0028 06       		.byte	0x6
+ 125 0029 4E010000 		.4byte	.LASF0
+ 126 002d 01       		.uleb128 0x1
+ 127 002e 02       		.byte	0x2
+ 128 002f 05       		.byte	0x5
+ 129 0030 5A010000 		.4byte	.LASF1
+ 130 0034 01       		.uleb128 0x1
+ 131 0035 04       		.byte	0x4
+ 132 0036 05       		.byte	0x5
+ 133 0037 96000000 		.4byte	.LASF2
+ 134 003b 01       		.uleb128 0x1
+ 135 003c 08       		.byte	0x8
+ 136 003d 05       		.byte	0x5
+ 137 003e 00000000 		.4byte	.LASF3
+ 138 0042 01       		.uleb128 0x1
+ 139 0043 01       		.byte	0x1
+ 140 0044 08       		.byte	0x8
+ 141 0045 5F000000 		.4byte	.LASF4
+ 142 0049 01       		.uleb128 0x1
+ 143 004a 02       		.byte	0x2
+ 144 004b 07       		.byte	0x7
+ 145 004c 3B010000 		.4byte	.LASF5
+ 146 0050 04       		.uleb128 0x4
+ 147 0051 8D000000 		.4byte	.LASF14
+ 148 0055 02       		.byte	0x2
+ 149 0056 34       		.byte	0x34
+ 150 0057 1B       		.byte	0x1b
+ 151 0058 5C000000 		.4byte	0x5c
+ 152 005c 01       		.uleb128 0x1
+ 153 005d 04       		.byte	0x4
+ 154 005e 07       		.byte	0x7
+ 155 005f 36000000 		.4byte	.LASF6
+ 156 0063 01       		.uleb128 0x1
+ 157 0064 08       		.byte	0x8
+ 158 0065 07       		.byte	0x7
+ 159 0066 48000000 		.4byte	.LASF7
+ 160 006a 05       		.uleb128 0x5
+ 161 006b 04       		.byte	0x4
+ 162 006c 05       		.byte	0x5
+ 163 006d 696E7400 		.ascii	"int\000"
+ 164 0071 01       		.uleb128 0x1
+ 165 0072 04       		.byte	0x4
+ 166 0073 07       		.byte	0x7
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 5
+
+
+ 167 0074 19000000 		.4byte	.LASF8
+ 168 0078 06       		.uleb128 0x6
+ 169 0079 26000000 		.4byte	.LASF15
+ 170 007d 01       		.byte	0x1
+ 171 007e 24       		.byte	0x24
+ 172 007f 0A       		.byte	0xa
+ 173 0080 50000000 		.4byte	0x50
+ 174 0084 05       		.uleb128 0x5
+ 175 0085 03       		.byte	0x3
+ 176 0086 00000000 		.4byte	SystemCoreClock
+ 177 008a 02       		.uleb128 0x2
+ 178 008b 9F000000 		.4byte	.LASF9
+ 179 008f 39       		.byte	0x39
+ 180 0090 00000000 		.4byte	.LFB81
+ 181 0094 1C000000 		.4byte	.LFE81-.LFB81
+ 182 0098 01       		.uleb128 0x1
+ 183 0099 9C       		.byte	0x9c
+ 184 009a 02       		.uleb128 0x2
+ 185 009b 0E000000 		.4byte	.LASF10
+ 186 009f 2C       		.byte	0x2c
+ 187 00a0 00000000 		.4byte	.LFB80
+ 188 00a4 1C000000 		.4byte	.LFE80-.LFB80
+ 189 00a8 01       		.uleb128 0x1
+ 190 00a9 9C       		.byte	0x9c
+ 191 00aa 00       		.byte	0
+ 192              		.section	.debug_abbrev,"",%progbits
+ 193              	.Ldebug_abbrev0:
+ 194 0000 01       		.uleb128 0x1
+ 195 0001 24       		.uleb128 0x24
+ 196 0002 00       		.byte	0
+ 197 0003 0B       		.uleb128 0xb
+ 198 0004 0B       		.uleb128 0xb
+ 199 0005 3E       		.uleb128 0x3e
+ 200 0006 0B       		.uleb128 0xb
+ 201 0007 03       		.uleb128 0x3
+ 202 0008 0E       		.uleb128 0xe
+ 203 0009 00       		.byte	0
+ 204 000a 00       		.byte	0
+ 205 000b 02       		.uleb128 0x2
+ 206 000c 2E       		.uleb128 0x2e
+ 207 000d 00       		.byte	0
+ 208 000e 3F       		.uleb128 0x3f
+ 209 000f 19       		.uleb128 0x19
+ 210 0010 03       		.uleb128 0x3
+ 211 0011 0E       		.uleb128 0xe
+ 212 0012 3A       		.uleb128 0x3a
+ 213 0013 21       		.uleb128 0x21
+ 214 0014 01       		.sleb128 1
+ 215 0015 3B       		.uleb128 0x3b
+ 216 0016 0B       		.uleb128 0xb
+ 217 0017 39       		.uleb128 0x39
+ 218 0018 21       		.uleb128 0x21
+ 219 0019 06       		.sleb128 6
+ 220 001a 27       		.uleb128 0x27
+ 221 001b 19       		.uleb128 0x19
+ 222 001c 11       		.uleb128 0x11
+ 223 001d 01       		.uleb128 0x1
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 6
+
+
+ 224 001e 12       		.uleb128 0x12
+ 225 001f 06       		.uleb128 0x6
+ 226 0020 40       		.uleb128 0x40
+ 227 0021 18       		.uleb128 0x18
+ 228 0022 7A       		.uleb128 0x7a
+ 229 0023 19       		.uleb128 0x19
+ 230 0024 00       		.byte	0
+ 231 0025 00       		.byte	0
+ 232 0026 03       		.uleb128 0x3
+ 233 0027 11       		.uleb128 0x11
+ 234 0028 01       		.byte	0x1
+ 235 0029 25       		.uleb128 0x25
+ 236 002a 0E       		.uleb128 0xe
+ 237 002b 13       		.uleb128 0x13
+ 238 002c 0B       		.uleb128 0xb
+ 239 002d 03       		.uleb128 0x3
+ 240 002e 0E       		.uleb128 0xe
+ 241 002f 1B       		.uleb128 0x1b
+ 242 0030 0E       		.uleb128 0xe
+ 243 0031 55       		.uleb128 0x55
+ 244 0032 17       		.uleb128 0x17
+ 245 0033 11       		.uleb128 0x11
+ 246 0034 01       		.uleb128 0x1
+ 247 0035 10       		.uleb128 0x10
+ 248 0036 17       		.uleb128 0x17
+ 249 0037 00       		.byte	0
+ 250 0038 00       		.byte	0
+ 251 0039 04       		.uleb128 0x4
+ 252 003a 16       		.uleb128 0x16
+ 253 003b 00       		.byte	0
+ 254 003c 03       		.uleb128 0x3
+ 255 003d 0E       		.uleb128 0xe
+ 256 003e 3A       		.uleb128 0x3a
+ 257 003f 0B       		.uleb128 0xb
+ 258 0040 3B       		.uleb128 0x3b
+ 259 0041 0B       		.uleb128 0xb
+ 260 0042 39       		.uleb128 0x39
+ 261 0043 0B       		.uleb128 0xb
+ 262 0044 49       		.uleb128 0x49
+ 263 0045 13       		.uleb128 0x13
+ 264 0046 00       		.byte	0
+ 265 0047 00       		.byte	0
+ 266 0048 05       		.uleb128 0x5
+ 267 0049 24       		.uleb128 0x24
+ 268 004a 00       		.byte	0
+ 269 004b 0B       		.uleb128 0xb
+ 270 004c 0B       		.uleb128 0xb
+ 271 004d 3E       		.uleb128 0x3e
+ 272 004e 0B       		.uleb128 0xb
+ 273 004f 03       		.uleb128 0x3
+ 274 0050 08       		.uleb128 0x8
+ 275 0051 00       		.byte	0
+ 276 0052 00       		.byte	0
+ 277 0053 06       		.uleb128 0x6
+ 278 0054 34       		.uleb128 0x34
+ 279 0055 00       		.byte	0
+ 280 0056 03       		.uleb128 0x3
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 7
+
+
+ 281 0057 0E       		.uleb128 0xe
+ 282 0058 3A       		.uleb128 0x3a
+ 283 0059 0B       		.uleb128 0xb
+ 284 005a 3B       		.uleb128 0x3b
+ 285 005b 0B       		.uleb128 0xb
+ 286 005c 39       		.uleb128 0x39
+ 287 005d 0B       		.uleb128 0xb
+ 288 005e 49       		.uleb128 0x49
+ 289 005f 13       		.uleb128 0x13
+ 290 0060 3F       		.uleb128 0x3f
+ 291 0061 19       		.uleb128 0x19
+ 292 0062 02       		.uleb128 0x2
+ 293 0063 18       		.uleb128 0x18
+ 294 0064 00       		.byte	0
+ 295 0065 00       		.byte	0
+ 296 0066 00       		.byte	0
+ 297              		.section	.debug_aranges,"",%progbits
+ 298 0000 24000000 		.4byte	0x24
+ 299 0004 0200     		.2byte	0x2
+ 300 0006 00000000 		.4byte	.Ldebug_info0
+ 301 000a 04       		.byte	0x4
+ 302 000b 00       		.byte	0
+ 303 000c 0000     		.2byte	0
+ 304 000e 0000     		.2byte	0
+ 305 0010 00000000 		.4byte	.LFB80
+ 306 0014 1C000000 		.4byte	.LFE80-.LFB80
+ 307 0018 00000000 		.4byte	.LFB81
+ 308 001c 1C000000 		.4byte	.LFE81-.LFB81
+ 309 0020 00000000 		.4byte	0
+ 310 0024 00000000 		.4byte	0
+ 311              		.section	.debug_rnglists,"",%progbits
+ 312              	.Ldebug_ranges0:
+ 313 0000 15000000 		.4byte	.Ldebug_ranges3-.Ldebug_ranges2
+ 314              	.Ldebug_ranges2:
+ 315 0004 0500     		.2byte	0x5
+ 316 0006 04       		.byte	0x4
+ 317 0007 00       		.byte	0
+ 318 0008 00000000 		.4byte	0
+ 319              	.LLRL0:
+ 320 000c 07       		.byte	0x7
+ 321 000d 00000000 		.4byte	.LFB80
+ 322 0011 1C       		.uleb128 .LFE80-.LFB80
+ 323 0012 07       		.byte	0x7
+ 324 0013 00000000 		.4byte	.LFB81
+ 325 0017 1C       		.uleb128 .LFE81-.LFB81
+ 326 0018 00       		.byte	0
+ 327              	.Ldebug_ranges3:
+ 328              		.section	.debug_line,"",%progbits
+ 329              	.Ldebug_line0:
+ 330 0000 A2000000 		.section	.debug_str,"MS",%progbits,1
+ 330      03006800 
+ 330      00000201 
+ 330      FB0E0D00 
+ 330      01010101 
+ 331              	.LASF3:
+ 332 0000 6C6F6E67 		.ascii	"long long int\000"
+ 332      206C6F6E 
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 8
+
+
+ 332      6720696E 
+ 332      7400
+ 333              	.LASF10:
+ 334 000e 53797374 		.ascii	"SystemInit\000"
+ 334      656D496E 
+ 334      697400
+ 335              	.LASF8:
+ 336 0019 756E7369 		.ascii	"unsigned int\000"
+ 336      676E6564 
+ 336      20696E74 
+ 336      00
+ 337              	.LASF15:
+ 338 0026 53797374 		.ascii	"SystemCoreClock\000"
+ 338      656D436F 
+ 338      7265436C 
+ 338      6F636B00 
+ 339              	.LASF6:
+ 340 0036 6C6F6E67 		.ascii	"long unsigned int\000"
+ 340      20756E73 
+ 340      69676E65 
+ 340      6420696E 
+ 340      7400
+ 341              	.LASF7:
+ 342 0048 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 342      206C6F6E 
+ 342      6720756E 
+ 342      7369676E 
+ 342      65642069 
+ 343              	.LASF4:
+ 344 005f 756E7369 		.ascii	"unsigned char\000"
+ 344      676E6564 
+ 344      20636861 
+ 344      7200
+ 345              	.LASF13:
+ 346 006d 2F686F6D 		.ascii	"/home/sebastian/projects/ASM-60\000"
+ 346      652F7365 
+ 346      62617374 
+ 346      69616E2F 
+ 346      70726F6A 
+ 347              	.LASF14:
+ 348 008d 75696E74 		.ascii	"uint32_t\000"
+ 348      33325F74 
+ 348      00
+ 349              	.LASF2:
+ 350 0096 6C6F6E67 		.ascii	"long int\000"
+ 350      20696E74 
+ 350      00
+ 351              	.LASF9:
+ 352 009f 53797374 		.ascii	"SystemCoreClockUpdate\000"
+ 352      656D436F 
+ 352      7265436C 
+ 352      6F636B55 
+ 352      70646174 
+ 353              	.LASF11:
+ 354 00b5 474E5520 		.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
+ 354      43393920 
+ 354      31332E32 
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 9
+
+
+ 354      2E312032 
+ 354      30323331 
+ 355 00e8 666C6F61 		.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
+ 355      742D6162 
+ 355      693D736F 
+ 355      6674202D 
+ 355      6D617263 
+ 356 011b 6E637469 		.ascii	"nction-sections -fdata-sections\000"
+ 356      6F6E2D73 
+ 356      65637469 
+ 356      6F6E7320 
+ 356      2D666461 
+ 357              	.LASF5:
+ 358 013b 73686F72 		.ascii	"short unsigned int\000"
+ 358      7420756E 
+ 358      7369676E 
+ 358      65642069 
+ 358      6E7400
+ 359              	.LASF0:
+ 360 014e 7369676E 		.ascii	"signed char\000"
+ 360      65642063 
+ 360      68617200 
+ 361              	.LASF1:
+ 362 015a 73686F72 		.ascii	"short int\000"
+ 362      7420696E 
+ 362      7400
+ 363              	.LASF12:
+ 364 0164 73797374 		.ascii	"system_pic32cm2532le00048.c\000"
+ 364      656D5F70 
+ 364      69633332 
+ 364      636D3235 
+ 364      33326C65 
+ 365              		.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
+ARM GAS  build/obj/system_pic32cm2532le00048.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 system_pic32cm2532le00048.c
+build/obj/system_pic32cm2532le00048.s:28     .data.SystemCoreClock:00000000 SystemCoreClock
+build/obj/system_pic32cm2532le00048.s:25     .data.SystemCoreClock:00000000 $d
+build/obj/system_pic32cm2532le00048.s:31     .text.SystemInit:00000000 $t
+build/obj/system_pic32cm2532le00048.s:37     .text.SystemInit:00000000 SystemInit
+build/obj/system_pic32cm2532le00048.s:68     .text.SystemCoreClockUpdate:00000000 $t
+build/obj/system_pic32cm2532le00048.s:74     .text.SystemCoreClockUpdate:00000000 SystemCoreClockUpdate
+
+NO UNDEFINED SYMBOLS

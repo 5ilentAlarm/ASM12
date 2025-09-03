@@ -1,0 +1,123 @@
+# Sebastian Mesrobian
+# Makefile for the PIC32CM23
+
+# Project Definitions
+PROJECT_NAME = TEST
+PART = PIC32CM2532LE
+PROJECT_TOOLS = GCC
+PART_ARCH = ARM_CM23_NTZ
+
+# Source Directories
+BUILD_DIR = build
+DRIVER_DIR = driver 
+CMSIS_DIR = CMSIS
+
+# Artifacts
+OBJ_DIR = $(BUILD_DIR)/obj
+LST_DIR = $(BUILD_DIR)/lst
+OUT_DIR = $(BUILD_DIR)/Img
+
+# Linker script and entry point
+LDSCRIPT = pic32cm2532le00048_flash.ld
+ENTRY = Reset_Handler
+
+# Includes 
+INCLUDES = -I .						\
+-I $(CMSIS_DIR)/						\
+-I $(DRIVER_DIR)/						\
+
+
+ASM_INCS = -I .						\
+
+SRCS = startup_pic32cm2532le00048.c		\
+system_pic32cm2532le00048.c				\
+main.c  								\
+driver/plib_port.c						\
+driver/plib_pm.c						\
+driver/plib_systick.c					\
+driver/plib_clock.c						\
+driver/plib_nvic.c						\
+driver/plib_nvmctrl.c					\
+driver/plib_evsys.c						\
+
+
+# ASM sources
+ASM_SOURCES =  \
+
+# Object directories
+OBJ_SUBDIRS = $(sort $(dir $(SRCS)))
+OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
+
+# Targets 
+
+all: builddirs $(OUT_DIR)/$(PROJECT_NAME).elf
+
+builddirs:
+	@-(/bin/mkdir -p $(BUILD_DIR))
+	@-(/bin/mkdir -p $(OBJ_DIR))
+	@-$(foreach var,$(OBJ_SUBDIRS),/bin/mkdir -p $(OBJ_DIR)/$(var);)
+	@-(/bin/mkdir -p $(LST_DIR))
+	@-(/bin/mkdir -p $(OUT_DIR))
+
+# Artifact targets
+
+$(OUT_DIR)/$(PROJECT_NAME).elf : $(OBJS)
+
+# Toolchain
+CROSS := arm-none-eabi
+
+CC = $(CROSS)-gcc
+AS = $(CROSS)-as
+AR = $(CROSS)-ar
+LD = $(CROSS)-gcc
+NM = $(CROSS)-nm
+OBJCOPY = $(CROSS)-objcopy
+OBJDUMP = $(CROSS)-objdump
+
+# Compiler flags
+CPU = -mcpu=cortex-m23
+FPU = -mfloat-abi=soft
+
+C_FLAGS = -mthumb		\
+$(CPU)					\
+$(FPU)					\
+-ffunction-sections		\
+-fdata-sections			\
+-MD						\
+-Wall					\
+-pedantic				\
+-Dgcc -g				\
+-std=c99				\
+--specs=nano.specs		\
+
+LDFLAGS = -Wl,--gc-sections	\
+$(CPU)					\
+$(FPU)					\
+-Wl,-Map=$(BUILD_DIR)/$(PROJECT_NAME).map	\
+-Wl,--cref										\
+-Wl,--print-memory-usage
+
+# Binary libraries for linking
+LIBGCC := $(shell $(CC) $(C_FLAGS) -print-libgcc-file-name)
+LIBC := $(shell $(CC) $(C_FLAGS) -print-file-name=libc_nano.a)
+LIBM := $(shell $(CC) $(C_FLAGS) -print-file-name=libm.a)
+LIBS = $(LIBM) $(LIBC) $(LIBGCC)
+
+# Append include paths
+C_FLAGS += $(INCLUDES)
+
+# Assembly listings
+ASM_LST = -save-temps=obj -fverbose-asm -Wa,-ahls=$(LST_DIR)/$(*F).lst
+
+# Building rules
+$(OBJ_DIR)/%.o : %.c
+	$(CC) -c $(C_FLAGS) $(ASM_LST) -o $@ $<
+
+$(OUT_DIR)/%.elf : 
+	$(LD) -T $(LDSCRIPT) --entry $(ENTRY) $(LDFLAGS) -o $@ $^ $(LIBS)
+
+# Targets
+clean:
+	rm -rf build
+
+

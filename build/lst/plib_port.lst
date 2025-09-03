@@ -1,0 +1,2936 @@
+ARM GAS  build/obj/driver/plib_port.s 			page 1
+
+
+   1              		.cpu cortex-m23
+   2              		.arch armv8-m.base
+   3              		.fpu softvfp
+   4              		.eabi_attribute 20, 1	@ Tag_ABI_FP_denormal
+   5              		.eabi_attribute 21, 1	@ Tag_ABI_FP_exceptions
+   6              		.eabi_attribute 23, 3	@ Tag_ABI_FP_number_model
+   7              		.eabi_attribute 24, 1	@ Tag_ABI_align8_needed
+   8              		.eabi_attribute 25, 1	@ Tag_ABI_align8_preserved
+   9              		.eabi_attribute 26, 1	@ Tag_ABI_enum_size
+  10              		.eabi_attribute 30, 6	@ Tag_ABI_optimization_goals
+  11              		.eabi_attribute 34, 0	@ Tag_CPU_unaligned_access
+  12              		.eabi_attribute 18, 4	@ Tag_ABI_PCS_wchar_t
+  13              		.file	"plib_port.c"
+  14              	@ GNU C99 (15:13.2.rel1-2) version 13.2.1 20231009 (arm-none-eabi)
+  15              	@	compiled by GNU C version 13.2.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl v
+  16              	
+  17              	@ GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+  18              	@ options passed: -mthumb -mcpu=cortex-m23 -mfloat-abi=soft -march=armv8-m.base -g -std=c99 -ffunct
+  19              		.text
+  20              	.Ltext0:
+  21              		.cfi_sections	.debug_frame
+  22              		.file 1 "driver/plib_port.c"
+  23              		.section	.text.PORT_Initialize,"ax",%progbits
+  24              		.align	1
+  25              		.global	PORT_Initialize
+  26              		.syntax unified
+  27              		.code	16
+  28              		.thumb_func
+  29              		.type	PORT_Initialize, %function
+  30              	PORT_Initialize:
+  31              	.LFB88:
+   1:driver/plib_port.c **** /*******************************************************************************
+   2:driver/plib_port.c ****   PORT PLIB
+   3:driver/plib_port.c **** 
+   4:driver/plib_port.c ****   Company:
+   5:driver/plib_port.c ****     Microchip Technology Inc.
+   6:driver/plib_port.c **** 
+   7:driver/plib_port.c ****   File Name:
+   8:driver/plib_port.c ****     plib_port.c
+   9:driver/plib_port.c **** 
+  10:driver/plib_port.c ****   Summary:
+  11:driver/plib_port.c ****     Interface definition of PORT PLIB
+  12:driver/plib_port.c **** 
+  13:driver/plib_port.c ****   Description:
+  14:driver/plib_port.c ****     This file provides an interface to control and interact with PORT-I/O
+  15:driver/plib_port.c ****     Pin controller module.
+  16:driver/plib_port.c **** 
+  17:driver/plib_port.c **** *******************************************************************************/
+  18:driver/plib_port.c **** 
+  19:driver/plib_port.c **** /*******************************************************************************
+  20:driver/plib_port.c **** * Copyright (C) 2018 Microchip Technology Inc. and its subsidiaries.
+  21:driver/plib_port.c **** *
+  22:driver/plib_port.c **** * Subject to your compliance with these terms, you may use Microchip software
+  23:driver/plib_port.c **** * and any derivatives exclusively with Microchip products. It is your
+  24:driver/plib_port.c **** * responsibility to comply with third party license terms applicable to your
+  25:driver/plib_port.c **** * use of third party software (including open source software) that may
+  26:driver/plib_port.c **** * accompany Microchip software.
+ARM GAS  build/obj/driver/plib_port.s 			page 2
+
+
+  27:driver/plib_port.c **** *
+  28:driver/plib_port.c **** * THIS SOFTWARE IS SUPPLIED BY MICROCHIP "AS IS". NO WARRANTIES, WHETHER
+  29:driver/plib_port.c **** * EXPRESS, IMPLIED OR STATUTORY, APPLY TO THIS SOFTWARE, INCLUDING ANY IMPLIED
+  30:driver/plib_port.c **** * WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY, AND FITNESS FOR A
+  31:driver/plib_port.c **** * PARTICULAR PURPOSE.
+  32:driver/plib_port.c **** *
+  33:driver/plib_port.c **** * IN NO EVENT WILL MICROCHIP BE LIABLE FOR ANY INDIRECT, SPECIAL, PUNITIVE,
+  34:driver/plib_port.c **** * INCIDENTAL OR CONSEQUENTIAL LOSS, DAMAGE, COST OR EXPENSE OF ANY KIND
+  35:driver/plib_port.c **** * WHATSOEVER RELATED TO THE SOFTWARE, HOWEVER CAUSED, EVEN IF MICROCHIP HAS
+  36:driver/plib_port.c **** * BEEN ADVISED OF THE POSSIBILITY OR THE DAMAGES ARE FORESEEABLE. TO THE
+  37:driver/plib_port.c **** * FULLEST EXTENT ALLOWED BY LAW, MICROCHIP'S TOTAL LIABILITY ON ALL CLAIMS IN
+  38:driver/plib_port.c **** * ANY WAY RELATED TO THIS SOFTWARE WILL NOT EXCEED THE AMOUNT OF FEES, IF ANY,
+  39:driver/plib_port.c **** * THAT YOU HAVE PAID DIRECTLY TO MICROCHIP FOR THIS SOFTWARE.
+  40:driver/plib_port.c **** *******************************************************************************/
+  41:driver/plib_port.c **** 
+  42:driver/plib_port.c **** // *****************************************************************************
+  43:driver/plib_port.c **** // *****************************************************************************
+  44:driver/plib_port.c **** // Section: Included Files
+  45:driver/plib_port.c **** // *****************************************************************************
+  46:driver/plib_port.c **** // *****************************************************************************
+  47:driver/plib_port.c **** 
+  48:driver/plib_port.c **** #include "plib_port.h"
+  49:driver/plib_port.c **** 
+  50:driver/plib_port.c **** // *****************************************************************************
+  51:driver/plib_port.c **** // *****************************************************************************
+  52:driver/plib_port.c **** // Section: PORT Implementation
+  53:driver/plib_port.c **** // *****************************************************************************
+  54:driver/plib_port.c **** // *****************************************************************************
+  55:driver/plib_port.c **** // *****************************************************************************
+  56:driver/plib_port.c **** /* Function:
+  57:driver/plib_port.c **** 
+  58:driver/plib_port.c ****     void PORT_Initialize(void)
+  59:driver/plib_port.c **** 
+  60:driver/plib_port.c ****   Summary:
+  61:driver/plib_port.c ****     Initializes the PORT Library.
+  62:driver/plib_port.c **** 
+  63:driver/plib_port.c ****   Description:
+  64:driver/plib_port.c ****     This function initializes all ports and pins as configured in the
+  65:driver/plib_port.c ****     MHC Pin Manager.
+  66:driver/plib_port.c **** 
+  67:driver/plib_port.c ****   Remarks:
+  68:driver/plib_port.c ****     Refer plib_port.h file for more information.
+  69:driver/plib_port.c **** */
+  70:driver/plib_port.c **** 
+  71:driver/plib_port.c **** void PORT_Initialize(void)
+  72:driver/plib_port.c **** {
+  32              		.loc 1 72 1
+  33              		.cfi_startproc
+  34              		@ args = 0, pretend = 0, frame = 0
+  35              		@ frame_needed = 1, uses_anonymous_args = 0
+  36 0000 80B5     		push	{r7, lr}	@
+  37              		.cfi_def_cfa_offset 8
+  38              		.cfi_offset 7, -8
+  39              		.cfi_offset 14, -4
+  40 0002 00AF     		add	r7, sp, #0	@,,
+  41              		.cfi_def_cfa_register 7
+  42              	@ driver/plib_port.c:74:    PORT_REGS->GROUP[0].PORT_DIR = 0x3U;
+ARM GAS  build/obj/driver/plib_port.s 			page 3
+
+
+  73:driver/plib_port.c ****    /************************** GROUP 0 Initialization *************************/
+  74:driver/plib_port.c ****    PORT_REGS->GROUP[0].PORT_DIR = 0x3U;
+  43              		.loc 1 74 35
+  44 0004 43F20003 		movw	r3, #12288	@ _1,
+  45 0008 C4F20003 		movt	r3, 16384	@ _1,
+  46              	@ driver/plib_port.c:74:    PORT_REGS->GROUP[0].PORT_DIR = 0x3U;
+  47              		.loc 1 74 55
+  48 000c 0322     		movs	r2, #3	@ tmp118,
+  49 000e 1A60     		str	r2, [r3]	@ tmp118, _1->GROUP[0].PORT_DIR
+  50              	@ driver/plib_port.c:75:    PORT_REGS->GROUP[0].PORT_PINCFG[0] = 0x0U;
+  75:driver/plib_port.c ****    PORT_REGS->GROUP[0].PORT_PINCFG[0] = 0x0U;
+  51              		.loc 1 75 35
+  52 0010 43F20003 		movw	r3, #12288	@ _2,
+  53 0014 C4F20003 		movt	r3, 16384	@ _2,
+  54              	@ driver/plib_port.c:75:    PORT_REGS->GROUP[0].PORT_PINCFG[0] = 0x0U;
+  55              		.loc 1 75 61
+  56 0018 4022     		movs	r2, #64	@ tmp119,
+  57 001a 0021     		movs	r1, #0	@ tmp120,
+  58 001c 9954     		strb	r1, [r3, r2]	@ tmp121, _2->GROUP[0].PORT_PINCFG[0]
+  59              	@ driver/plib_port.c:76:    PORT_REGS->GROUP[0].PORT_PINCFG[1] = 0x0U;
+  76:driver/plib_port.c ****    PORT_REGS->GROUP[0].PORT_PINCFG[1] = 0x0U;
+  60              		.loc 1 76 35
+  61 001e 43F20003 		movw	r3, #12288	@ _3,
+  62 0022 C4F20003 		movt	r3, 16384	@ _3,
+  63              	@ driver/plib_port.c:76:    PORT_REGS->GROUP[0].PORT_PINCFG[1] = 0x0U;
+  64              		.loc 1 76 61
+  65 0026 4122     		movs	r2, #65	@ tmp122,
+  66 0028 0021     		movs	r1, #0	@ tmp123,
+  67 002a 9954     		strb	r1, [r3, r2]	@ tmp124, _3->GROUP[0].PORT_PINCFG[1]
+  68              	@ driver/plib_port.c:78:    PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+  77:driver/plib_port.c **** 
+  78:driver/plib_port.c ****    PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+  69              		.loc 1 78 35
+  70 002c 43F20003 		movw	r3, #12288	@ _4,
+  71 0030 C4F20003 		movt	r3, 16384	@ _4,
+  72              	@ driver/plib_port.c:78:    PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
+  73              		.loc 1 78 59
+  74 0034 3022     		movs	r2, #48	@ tmp125,
+  75 0036 0021     		movs	r1, #0	@ tmp126,
+  76 0038 9954     		strb	r1, [r3, r2]	@ tmp127, _4->GROUP[0].PORT_PMUX[0]
+  77              	@ driver/plib_port.c:84: }
+  79:driver/plib_port.c **** 
+  80:driver/plib_port.c ****    /************************** GROUP 1 Initialization *************************/
+  81:driver/plib_port.c **** 
+  82:driver/plib_port.c **** 
+  83:driver/plib_port.c **** 
+  84:driver/plib_port.c **** }
+  78              		.loc 1 84 1
+  79 003a C046     		nop	
+  80 003c BD46     		mov	sp, r7	@,
+  81              		@ sp needed	@
+  82 003e 80BD     		pop	{r7, pc}
+  83              		.cfi_endproc
+  84              	.LFE88:
+  85              		.size	PORT_Initialize, .-PORT_Initialize
+  86              		.section	.text.PORT_GroupRead,"ax",%progbits
+  87              		.align	1
+ARM GAS  build/obj/driver/plib_port.s 			page 4
+
+
+  88              		.global	PORT_GroupRead
+  89              		.syntax unified
+  90              		.code	16
+  91              		.thumb_func
+  92              		.type	PORT_GroupRead, %function
+  93              	PORT_GroupRead:
+  94              	.LFB89:
+  85:driver/plib_port.c **** // *****************************************************************************
+  86:driver/plib_port.c **** /* Function:
+  87:driver/plib_port.c ****     uint32_t PORT_GroupRead(PORT_GROUP group)
+  88:driver/plib_port.c **** 
+  89:driver/plib_port.c ****   Summary:
+  90:driver/plib_port.c ****     Read all the I/O pins in the specified port group.
+  91:driver/plib_port.c **** 
+  92:driver/plib_port.c ****   Description:
+  93:driver/plib_port.c ****     The function reads the hardware pin state of all pins in the specified group
+  94:driver/plib_port.c ****     and returns this as a 32 bit value. Each bit in the 32 bit value represent a
+  95:driver/plib_port.c ****     pin. For example, bit 0 in group 0 will represent pin PA0. Bit 1 will
+  96:driver/plib_port.c ****     represent PA1 and so on. The application should only consider the value of
+  97:driver/plib_port.c ****     the port group pins which are implemented on the device.
+  98:driver/plib_port.c **** 
+  99:driver/plib_port.c ****   Remarks:
+ 100:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 101:driver/plib_port.c **** */
+ 102:driver/plib_port.c **** 
+ 103:driver/plib_port.c **** uint32_t PORT_GroupRead(PORT_GROUP group)
+ 104:driver/plib_port.c **** {
+  95              		.loc 1 104 1
+  96              		.cfi_startproc
+  97              		@ args = 0, pretend = 0, frame = 8
+  98              		@ frame_needed = 1, uses_anonymous_args = 0
+  99 0000 80B5     		push	{r7, lr}	@
+ 100              		.cfi_def_cfa_offset 8
+ 101              		.cfi_offset 7, -8
+ 102              		.cfi_offset 14, -4
+ 103 0002 82B0     		sub	sp, sp, #8	@,,
+ 104              		.cfi_def_cfa_offset 16
+ 105 0004 00AF     		add	r7, sp, #0	@,,
+ 106              		.cfi_def_cfa_register 7
+ 107 0006 7860     		str	r0, [r7, #4]	@ group, group
+ 108              	@ driver/plib_port.c:105:     return (((port_group_registers_t*)group)->PORT_IN);
+ 105:driver/plib_port.c ****     return (((port_group_registers_t*)group)->PORT_IN);
+ 109              		.loc 1 105 14
+ 110 0008 7B68     		ldr	r3, [r7, #4]	@ group.0_1, group
+ 111              	@ driver/plib_port.c:105:     return (((port_group_registers_t*)group)->PORT_IN);
+ 112              		.loc 1 105 45
+ 113 000a 1B6A     		ldr	r3, [r3, #32]	@ _4, group.0_1->PORT_IN
+ 114              	@ driver/plib_port.c:106: }
+ 106:driver/plib_port.c **** }
+ 115              		.loc 1 106 1
+ 116 000c 1800     		movs	r0, r3	@, <retval>
+ 117 000e BD46     		mov	sp, r7	@,
+ 118 0010 02B0     		add	sp, sp, #8	@,,
+ 119              		@ sp needed	@
+ 120 0012 80BD     		pop	{r7, pc}
+ 121              		.cfi_endproc
+ 122              	.LFE89:
+ARM GAS  build/obj/driver/plib_port.s 			page 5
+
+
+ 123              		.size	PORT_GroupRead, .-PORT_GroupRead
+ 124              		.section	.text.PORT_GroupWrite,"ax",%progbits
+ 125              		.align	1
+ 126              		.global	PORT_GroupWrite
+ 127              		.syntax unified
+ 128              		.code	16
+ 129              		.thumb_func
+ 130              		.type	PORT_GroupWrite, %function
+ 131              	PORT_GroupWrite:
+ 132              	.LFB90:
+ 107:driver/plib_port.c **** 
+ 108:driver/plib_port.c **** // *****************************************************************************
+ 109:driver/plib_port.c **** /* Function:
+ 110:driver/plib_port.c ****     void PORT_GroupWrite(PORT_GROUP group, uint32_t mask, uint32_t value);
+ 111:driver/plib_port.c **** 
+ 112:driver/plib_port.c ****   Summary:
+ 113:driver/plib_port.c ****     Write value on the masked pins of the selected port group.
+ 114:driver/plib_port.c **** 
+ 115:driver/plib_port.c ****   Description:
+ 116:driver/plib_port.c ****     This function writes the value contained in the value parameter to the
+ 117:driver/plib_port.c ****     port group. Port group pins which are configured for output will be updated.
+ 118:driver/plib_port.c ****     The mask parameter provides additional control on the bits in the group to
+ 119:driver/plib_port.c ****     be affected. Setting a bit to 1 in the mask will cause the corresponding
+ 120:driver/plib_port.c ****     bit in the port group to be updated. Clearing a bit in the mask will cause
+ 121:driver/plib_port.c ****     that corresponding bit in the group to stay unaffected. For example,
+ 122:driver/plib_port.c ****     setting a mask value 0xFFFFFFFF will cause all bits in the port group
+ 123:driver/plib_port.c ****     to be updated. Setting a value 0x3 will only cause port group bit 0 and
+ 124:driver/plib_port.c ****     bit 1 to be updated.
+ 125:driver/plib_port.c **** 
+ 126:driver/plib_port.c ****     For port pins which are not configured for output and have the pull feature
+ 127:driver/plib_port.c ****     enabled, this function will affect pull value (pull up or pull down). A bit
+ 128:driver/plib_port.c ****     value of 1 will enable the pull up. A bit value of 0 will enable the pull
+ 129:driver/plib_port.c ****     down.
+ 130:driver/plib_port.c **** 
+ 131:driver/plib_port.c ****   Remarks:
+ 132:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 133:driver/plib_port.c **** */
+ 134:driver/plib_port.c **** 
+ 135:driver/plib_port.c **** void PORT_GroupWrite(PORT_GROUP group, uint32_t mask, uint32_t value)
+ 136:driver/plib_port.c **** {
+ 133              		.loc 1 136 1
+ 134              		.cfi_startproc
+ 135              		@ args = 0, pretend = 0, frame = 16
+ 136              		@ frame_needed = 1, uses_anonymous_args = 0
+ 137 0000 80B5     		push	{r7, lr}	@
+ 138              		.cfi_def_cfa_offset 8
+ 139              		.cfi_offset 7, -8
+ 140              		.cfi_offset 14, -4
+ 141 0002 84B0     		sub	sp, sp, #16	@,,
+ 142              		.cfi_def_cfa_offset 24
+ 143 0004 00AF     		add	r7, sp, #0	@,,
+ 144              		.cfi_def_cfa_register 7
+ 145 0006 F860     		str	r0, [r7, #12]	@ group, group
+ 146 0008 B960     		str	r1, [r7, #8]	@ mask, mask
+ 147 000a 7A60     		str	r2, [r7, #4]	@ value, value
+ 148              	@ driver/plib_port.c:138:     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_
+ 137:driver/plib_port.c ****     /* Write the desired value */
+ARM GAS  build/obj/driver/plib_port.s 			page 6
+
+
+ 138:driver/plib_port.c ****     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_t*)group)->PORT_OUT & (~ma
+ 149              		.loc 1 138 52
+ 150 000c FB68     		ldr	r3, [r7, #12]	@ group.1_1, group
+ 151              	@ driver/plib_port.c:138:     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_
+ 152              		.loc 1 138 83
+ 153 000e 1B69     		ldr	r3, [r3, #16]	@ _2, group.1_1->PORT_OUT
+ 154              	@ driver/plib_port.c:138:     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_
+ 155              		.loc 1 138 97
+ 156 0010 BA68     		ldr	r2, [r7, #8]	@ tmp121, mask
+ 157 0012 D243     		mvns	r2, r2	@ _3, tmp121
+ 158              	@ driver/plib_port.c:138:     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_
+ 159              		.loc 1 138 94
+ 160 0014 1A40     		ands	r2, r3	@ _3, _2
+ 161 0016 1100     		movs	r1, r2	@ _4, _3
+ 162              	@ driver/plib_port.c:138:     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_
+ 163              		.loc 1 138 113
+ 164 0018 BB68     		ldr	r3, [r7, #8]	@ tmp122, mask
+ 165 001a 7A68     		ldr	r2, [r7, #4]	@ tmp123, value
+ 166 001c 1A40     		ands	r2, r3	@ _5, tmp122
+ 167              	@ driver/plib_port.c:138:     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_
+ 168              		.loc 1 138 6
+ 169 001e FB68     		ldr	r3, [r7, #12]	@ group.2_6, group
+ 170              	@ driver/plib_port.c:138:     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_
+ 171              		.loc 1 138 105
+ 172 0020 0A43     		orrs	r2, r1	@ _7, _4
+ 173              	@ driver/plib_port.c:138:     ((port_group_registers_t*)group)->PORT_OUT = (((port_group_registers_
+ 174              		.loc 1 138 48
+ 175 0022 1A61     		str	r2, [r3, #16]	@ _7, group.2_6->PORT_OUT
+ 176              	@ driver/plib_port.c:139: }
+ 139:driver/plib_port.c **** }
+ 177              		.loc 1 139 1
+ 178 0024 C046     		nop	
+ 179 0026 BD46     		mov	sp, r7	@,
+ 180 0028 04B0     		add	sp, sp, #16	@,,
+ 181              		@ sp needed	@
+ 182 002a 80BD     		pop	{r7, pc}
+ 183              		.cfi_endproc
+ 184              	.LFE90:
+ 185              		.size	PORT_GroupWrite, .-PORT_GroupWrite
+ 186              		.section	.text.PORT_GroupLatchRead,"ax",%progbits
+ 187              		.align	1
+ 188              		.global	PORT_GroupLatchRead
+ 189              		.syntax unified
+ 190              		.code	16
+ 191              		.thumb_func
+ 192              		.type	PORT_GroupLatchRead, %function
+ 193              	PORT_GroupLatchRead:
+ 194              	.LFB91:
+ 140:driver/plib_port.c **** 
+ 141:driver/plib_port.c **** // *****************************************************************************
+ 142:driver/plib_port.c **** /* Function:
+ 143:driver/plib_port.c ****     uint32_t PORT_GroupLatchRead(PORT_GROUP group)
+ 144:driver/plib_port.c **** 
+ 145:driver/plib_port.c ****   Summary:
+ 146:driver/plib_port.c ****     Read the data driven on all the I/O pins of the selected port group.
+ 147:driver/plib_port.c **** 
+ 148:driver/plib_port.c ****   Description:
+ARM GAS  build/obj/driver/plib_port.s 			page 7
+
+
+ 149:driver/plib_port.c ****     The function will return a 32-bit value representing the logic levels being
+ 150:driver/plib_port.c ****     driven on the output pins within the group. The function will not sample the
+ 151:driver/plib_port.c ****     actual hardware state of the output pin. Each bit in the 32-bit return value
+ 152:driver/plib_port.c ****     will represent one of the 32 port pins within the group. The application
+ 153:driver/plib_port.c ****     should only consider the value of the pins which are available on the
+ 154:driver/plib_port.c ****     device.
+ 155:driver/plib_port.c **** 
+ 156:driver/plib_port.c ****   Remarks:
+ 157:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 158:driver/plib_port.c **** */
+ 159:driver/plib_port.c **** 
+ 160:driver/plib_port.c **** uint32_t PORT_GroupLatchRead(PORT_GROUP group)
+ 161:driver/plib_port.c **** {
+ 195              		.loc 1 161 1
+ 196              		.cfi_startproc
+ 197              		@ args = 0, pretend = 0, frame = 8
+ 198              		@ frame_needed = 1, uses_anonymous_args = 0
+ 199 0000 80B5     		push	{r7, lr}	@
+ 200              		.cfi_def_cfa_offset 8
+ 201              		.cfi_offset 7, -8
+ 202              		.cfi_offset 14, -4
+ 203 0002 82B0     		sub	sp, sp, #8	@,,
+ 204              		.cfi_def_cfa_offset 16
+ 205 0004 00AF     		add	r7, sp, #0	@,,
+ 206              		.cfi_def_cfa_register 7
+ 207 0006 7860     		str	r0, [r7, #4]	@ group, group
+ 208              	@ driver/plib_port.c:162:     return (((port_group_registers_t*)group)->PORT_OUT);
+ 162:driver/plib_port.c ****     return (((port_group_registers_t*)group)->PORT_OUT);
+ 209              		.loc 1 162 14
+ 210 0008 7B68     		ldr	r3, [r7, #4]	@ group.3_1, group
+ 211              	@ driver/plib_port.c:162:     return (((port_group_registers_t*)group)->PORT_OUT);
+ 212              		.loc 1 162 45
+ 213 000a 1B69     		ldr	r3, [r3, #16]	@ _4, group.3_1->PORT_OUT
+ 214              	@ driver/plib_port.c:163: }
+ 163:driver/plib_port.c **** }
+ 215              		.loc 1 163 1
+ 216 000c 1800     		movs	r0, r3	@, <retval>
+ 217 000e BD46     		mov	sp, r7	@,
+ 218 0010 02B0     		add	sp, sp, #8	@,,
+ 219              		@ sp needed	@
+ 220 0012 80BD     		pop	{r7, pc}
+ 221              		.cfi_endproc
+ 222              	.LFE91:
+ 223              		.size	PORT_GroupLatchRead, .-PORT_GroupLatchRead
+ 224              		.section	.text.PORT_GroupSet,"ax",%progbits
+ 225              		.align	1
+ 226              		.global	PORT_GroupSet
+ 227              		.syntax unified
+ 228              		.code	16
+ 229              		.thumb_func
+ 230              		.type	PORT_GroupSet, %function
+ 231              	PORT_GroupSet:
+ 232              	.LFB92:
+ 164:driver/plib_port.c **** 
+ 165:driver/plib_port.c **** // *****************************************************************************
+ 166:driver/plib_port.c **** /* Function:
+ 167:driver/plib_port.c ****     void PORT_GroupSet(PORT_GROUP group, uint32_t mask)
+ARM GAS  build/obj/driver/plib_port.s 			page 8
+
+
+ 168:driver/plib_port.c **** 
+ 169:driver/plib_port.c ****   Summary:
+ 170:driver/plib_port.c ****     Set the selected IO pins of a group.
+ 171:driver/plib_port.c **** 
+ 172:driver/plib_port.c ****   Description:
+ 173:driver/plib_port.c ****     This function sets (drives a logic high) on the selected output pins of a
+ 174:driver/plib_port.c ****     group. The mask parameter control the pins to be updated. A mask bit
+ 175:driver/plib_port.c ****     position with a value 1 will cause that corresponding port pin to be set. A
+ 176:driver/plib_port.c ****     mask bit position with a value 0 will cause the corresponding port pin to
+ 177:driver/plib_port.c ****     stay un-affected.
+ 178:driver/plib_port.c **** 
+ 179:driver/plib_port.c ****   Remarks:
+ 180:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 181:driver/plib_port.c **** */
+ 182:driver/plib_port.c **** 
+ 183:driver/plib_port.c **** void PORT_GroupSet(PORT_GROUP group, uint32_t mask)
+ 184:driver/plib_port.c **** {
+ 233              		.loc 1 184 1
+ 234              		.cfi_startproc
+ 235              		@ args = 0, pretend = 0, frame = 8
+ 236              		@ frame_needed = 1, uses_anonymous_args = 0
+ 237 0000 80B5     		push	{r7, lr}	@
+ 238              		.cfi_def_cfa_offset 8
+ 239              		.cfi_offset 7, -8
+ 240              		.cfi_offset 14, -4
+ 241 0002 82B0     		sub	sp, sp, #8	@,,
+ 242              		.cfi_def_cfa_offset 16
+ 243 0004 00AF     		add	r7, sp, #0	@,,
+ 244              		.cfi_def_cfa_register 7
+ 245 0006 7860     		str	r0, [r7, #4]	@ group, group
+ 246 0008 3960     		str	r1, [r7]	@ mask, mask
+ 247              	@ driver/plib_port.c:185:     ((port_group_registers_t*)group)->PORT_OUTSET = mask;
+ 185:driver/plib_port.c ****     ((port_group_registers_t*)group)->PORT_OUTSET = mask;
+ 248              		.loc 1 185 6
+ 249 000a 7B68     		ldr	r3, [r7, #4]	@ group.4_1, group
+ 250              	@ driver/plib_port.c:185:     ((port_group_registers_t*)group)->PORT_OUTSET = mask;
+ 251              		.loc 1 185 51
+ 252 000c 3A68     		ldr	r2, [r7]	@ tmp115, mask
+ 253 000e 9A61     		str	r2, [r3, #24]	@ tmp115, group.4_1->PORT_OUTSET
+ 254              	@ driver/plib_port.c:186: }
+ 186:driver/plib_port.c **** }
+ 255              		.loc 1 186 1
+ 256 0010 C046     		nop	
+ 257 0012 BD46     		mov	sp, r7	@,
+ 258 0014 02B0     		add	sp, sp, #8	@,,
+ 259              		@ sp needed	@
+ 260 0016 80BD     		pop	{r7, pc}
+ 261              		.cfi_endproc
+ 262              	.LFE92:
+ 263              		.size	PORT_GroupSet, .-PORT_GroupSet
+ 264              		.section	.text.PORT_GroupClear,"ax",%progbits
+ 265              		.align	1
+ 266              		.global	PORT_GroupClear
+ 267              		.syntax unified
+ 268              		.code	16
+ 269              		.thumb_func
+ 270              		.type	PORT_GroupClear, %function
+ARM GAS  build/obj/driver/plib_port.s 			page 9
+
+
+ 271              	PORT_GroupClear:
+ 272              	.LFB93:
+ 187:driver/plib_port.c **** 
+ 188:driver/plib_port.c **** // *****************************************************************************
+ 189:driver/plib_port.c **** /* Function:
+ 190:driver/plib_port.c ****     void PORT_GroupClear(PORT_GROUP group, uint32_t mask)
+ 191:driver/plib_port.c **** 
+ 192:driver/plib_port.c ****   Summary:
+ 193:driver/plib_port.c ****     Clears the selected IO pins of a group.
+ 194:driver/plib_port.c **** 
+ 195:driver/plib_port.c ****   Description:
+ 196:driver/plib_port.c ****     This function clears (drives a logic 0) on the selected output pins of a
+ 197:driver/plib_port.c ****     group. The mask parameter control the pins to be updated. A mask bit
+ 198:driver/plib_port.c ****     position with a value 1 will cause that corresponding port pin to be clear.
+ 199:driver/plib_port.c ****     A mask bit position with a value 0 will cause the corresponding port pin to
+ 200:driver/plib_port.c ****     stay un-affected.
+ 201:driver/plib_port.c **** 
+ 202:driver/plib_port.c ****   Remarks:
+ 203:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 204:driver/plib_port.c **** */
+ 205:driver/plib_port.c **** 
+ 206:driver/plib_port.c **** void PORT_GroupClear(PORT_GROUP group, uint32_t mask)
+ 207:driver/plib_port.c **** {
+ 273              		.loc 1 207 1
+ 274              		.cfi_startproc
+ 275              		@ args = 0, pretend = 0, frame = 8
+ 276              		@ frame_needed = 1, uses_anonymous_args = 0
+ 277 0000 80B5     		push	{r7, lr}	@
+ 278              		.cfi_def_cfa_offset 8
+ 279              		.cfi_offset 7, -8
+ 280              		.cfi_offset 14, -4
+ 281 0002 82B0     		sub	sp, sp, #8	@,,
+ 282              		.cfi_def_cfa_offset 16
+ 283 0004 00AF     		add	r7, sp, #0	@,,
+ 284              		.cfi_def_cfa_register 7
+ 285 0006 7860     		str	r0, [r7, #4]	@ group, group
+ 286 0008 3960     		str	r1, [r7]	@ mask, mask
+ 287              	@ driver/plib_port.c:208:     ((port_group_registers_t*)group)->PORT_OUTCLR = mask;
+ 208:driver/plib_port.c ****     ((port_group_registers_t*)group)->PORT_OUTCLR = mask;
+ 288              		.loc 1 208 6
+ 289 000a 7B68     		ldr	r3, [r7, #4]	@ group.5_1, group
+ 290              	@ driver/plib_port.c:208:     ((port_group_registers_t*)group)->PORT_OUTCLR = mask;
+ 291              		.loc 1 208 51
+ 292 000c 3A68     		ldr	r2, [r7]	@ tmp115, mask
+ 293 000e 5A61     		str	r2, [r3, #20]	@ tmp115, group.5_1->PORT_OUTCLR
+ 294              	@ driver/plib_port.c:209: }
+ 209:driver/plib_port.c **** }
+ 295              		.loc 1 209 1
+ 296 0010 C046     		nop	
+ 297 0012 BD46     		mov	sp, r7	@,
+ 298 0014 02B0     		add	sp, sp, #8	@,,
+ 299              		@ sp needed	@
+ 300 0016 80BD     		pop	{r7, pc}
+ 301              		.cfi_endproc
+ 302              	.LFE93:
+ 303              		.size	PORT_GroupClear, .-PORT_GroupClear
+ 304              		.section	.text.PORT_GroupToggle,"ax",%progbits
+ARM GAS  build/obj/driver/plib_port.s 			page 10
+
+
+ 305              		.align	1
+ 306              		.global	PORT_GroupToggle
+ 307              		.syntax unified
+ 308              		.code	16
+ 309              		.thumb_func
+ 310              		.type	PORT_GroupToggle, %function
+ 311              	PORT_GroupToggle:
+ 312              	.LFB94:
+ 210:driver/plib_port.c **** 
+ 211:driver/plib_port.c **** // *****************************************************************************
+ 212:driver/plib_port.c **** /* Function:
+ 213:driver/plib_port.c ****     void PORT_GroupToggle(PORT_GROUP group, uint32_t mask)
+ 214:driver/plib_port.c **** 
+ 215:driver/plib_port.c ****   Summary:
+ 216:driver/plib_port.c ****     Toggles the selected IO pins of a group.
+ 217:driver/plib_port.c **** 
+ 218:driver/plib_port.c ****   Description:
+ 219:driver/plib_port.c ****     This function toggles the selected output pins of a group. The mask
+ 220:driver/plib_port.c ****     parameter control the pins to be updated. A mask bit position with a value 1
+ 221:driver/plib_port.c ****     will cause that corresponding port pin to be toggled.  A mask bit position
+ 222:driver/plib_port.c ****     with a value 0 will cause the corresponding port pin to stay un-affected.
+ 223:driver/plib_port.c **** 
+ 224:driver/plib_port.c ****   Remarks:
+ 225:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 226:driver/plib_port.c **** */
+ 227:driver/plib_port.c **** 
+ 228:driver/plib_port.c **** void PORT_GroupToggle(PORT_GROUP group, uint32_t mask)
+ 229:driver/plib_port.c **** {
+ 313              		.loc 1 229 1
+ 314              		.cfi_startproc
+ 315              		@ args = 0, pretend = 0, frame = 8
+ 316              		@ frame_needed = 1, uses_anonymous_args = 0
+ 317 0000 80B5     		push	{r7, lr}	@
+ 318              		.cfi_def_cfa_offset 8
+ 319              		.cfi_offset 7, -8
+ 320              		.cfi_offset 14, -4
+ 321 0002 82B0     		sub	sp, sp, #8	@,,
+ 322              		.cfi_def_cfa_offset 16
+ 323 0004 00AF     		add	r7, sp, #0	@,,
+ 324              		.cfi_def_cfa_register 7
+ 325 0006 7860     		str	r0, [r7, #4]	@ group, group
+ 326 0008 3960     		str	r1, [r7]	@ mask, mask
+ 327              	@ driver/plib_port.c:230:     ((port_group_registers_t*)group)->PORT_OUTTGL = mask;
+ 230:driver/plib_port.c ****     ((port_group_registers_t*)group)->PORT_OUTTGL = mask;
+ 328              		.loc 1 230 6
+ 329 000a 7B68     		ldr	r3, [r7, #4]	@ group.6_1, group
+ 330              	@ driver/plib_port.c:230:     ((port_group_registers_t*)group)->PORT_OUTTGL = mask;
+ 331              		.loc 1 230 51
+ 332 000c 3A68     		ldr	r2, [r7]	@ tmp115, mask
+ 333 000e DA61     		str	r2, [r3, #28]	@ tmp115, group.6_1->PORT_OUTTGL
+ 334              	@ driver/plib_port.c:231: }
+ 231:driver/plib_port.c **** }
+ 335              		.loc 1 231 1
+ 336 0010 C046     		nop	
+ 337 0012 BD46     		mov	sp, r7	@,
+ 338 0014 02B0     		add	sp, sp, #8	@,,
+ 339              		@ sp needed	@
+ARM GAS  build/obj/driver/plib_port.s 			page 11
+
+
+ 340 0016 80BD     		pop	{r7, pc}
+ 341              		.cfi_endproc
+ 342              	.LFE94:
+ 343              		.size	PORT_GroupToggle, .-PORT_GroupToggle
+ 344              		.section	.text.PORT_GroupInputEnable,"ax",%progbits
+ 345              		.align	1
+ 346              		.global	PORT_GroupInputEnable
+ 347              		.syntax unified
+ 348              		.code	16
+ 349              		.thumb_func
+ 350              		.type	PORT_GroupInputEnable, %function
+ 351              	PORT_GroupInputEnable:
+ 352              	.LFB95:
+ 232:driver/plib_port.c **** 
+ 233:driver/plib_port.c **** // *****************************************************************************
+ 234:driver/plib_port.c **** /* Function:
+ 235:driver/plib_port.c ****     void PORT_GroupInputEnable(PORT_GROUP group, uint32_t mask)
+ 236:driver/plib_port.c **** 
+ 237:driver/plib_port.c ****   Summary:
+ 238:driver/plib_port.c ****     Configures the selected IO pins of a group as input.
+ 239:driver/plib_port.c **** 
+ 240:driver/plib_port.c ****   Description:
+ 241:driver/plib_port.c ****     This function configures the selected IO pins of a group as input. The pins
+ 242:driver/plib_port.c ****     to be configured as input are selected by setting the corresponding bits in
+ 243:driver/plib_port.c ****     the mask parameter to 1.
+ 244:driver/plib_port.c **** 
+ 245:driver/plib_port.c ****   Remarks:
+ 246:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 247:driver/plib_port.c **** */
+ 248:driver/plib_port.c **** 
+ 249:driver/plib_port.c **** void PORT_GroupInputEnable(PORT_GROUP group, uint32_t mask)
+ 250:driver/plib_port.c **** {
+ 353              		.loc 1 250 1
+ 354              		.cfi_startproc
+ 355              		@ args = 0, pretend = 0, frame = 16
+ 356              		@ frame_needed = 1, uses_anonymous_args = 0
+ 357 0000 80B5     		push	{r7, lr}	@
+ 358              		.cfi_def_cfa_offset 8
+ 359              		.cfi_offset 7, -8
+ 360              		.cfi_offset 14, -4
+ 361 0002 84B0     		sub	sp, sp, #16	@,,
+ 362              		.cfi_def_cfa_offset 24
+ 363 0004 00AF     		add	r7, sp, #0	@,,
+ 364              		.cfi_def_cfa_register 7
+ 365 0006 7860     		str	r0, [r7, #4]	@ group, group
+ 366 0008 3960     		str	r1, [r7]	@ mask, mask
+ 367              	@ driver/plib_port.c:251:     ((port_group_registers_t*)group)->PORT_DIRCLR = mask;
+ 251:driver/plib_port.c ****     ((port_group_registers_t*)group)->PORT_DIRCLR = mask;
+ 368              		.loc 1 251 6
+ 369 000a 7B68     		ldr	r3, [r7, #4]	@ group.7_1, group
+ 370              	@ driver/plib_port.c:251:     ((port_group_registers_t*)group)->PORT_DIRCLR = mask;
+ 371              		.loc 1 251 51
+ 372 000c 3A68     		ldr	r2, [r7]	@ tmp121, mask
+ 373 000e 5A60     		str	r2, [r3, #4]	@ tmp121, group.7_1->PORT_DIRCLR
+ 374              	.LBB2:
+ 375              	@ driver/plib_port.c:253:     for(uint32_t i = 0U; i < 32U; i++)
+ 252:driver/plib_port.c ****     
+ARM GAS  build/obj/driver/plib_port.s 			page 12
+
+
+ 253:driver/plib_port.c ****     for(uint32_t i = 0U; i < 32U; i++)
+ 376              		.loc 1 253 18
+ 377 0010 0023     		movs	r3, #0	@ tmp122,
+ 378 0012 FB60     		str	r3, [r7, #12]	@ tmp122, i
+ 379              	@ driver/plib_port.c:253:     for(uint32_t i = 0U; i < 32U; i++)
+ 380              		.loc 1 253 5
+ 381 0014 1AE0     		b	.L11		@
+ 382              	.L13:
+ 383              	@ driver/plib_port.c:255:         if((mask & ((uint32_t)1U << i)) != 0U)
+ 254:driver/plib_port.c ****     {
+ 255:driver/plib_port.c ****         if((mask & ((uint32_t)1U << i)) != 0U)
+ 384              		.loc 1 255 41
+ 385 0016 3A68     		ldr	r2, [r7]	@ tmp123, mask
+ 386 0018 FB68     		ldr	r3, [r7, #12]	@ tmp124, i
+ 387 001a DA40     		lsrs	r2, r2, r3	@ tmp123, tmp123, tmp124
+ 388 001c 1300     		movs	r3, r2	@ _2, tmp123
+ 389 001e 0122     		movs	r2, #1	@ tmp125,
+ 390 0020 1340     		ands	r3, r2	@ _3, tmp125
+ 391              	@ driver/plib_port.c:255:         if((mask & ((uint32_t)1U << i)) != 0U)
+ 392              		.loc 1 255 11
+ 393 0022 83B1     		cbz	r3, .L12	@ _3,
+ 394              	@ driver/plib_port.c:257:             ((port_group_registers_t*)group)->PORT_PINCFG[i] |= PORT_PINC
+ 256:driver/plib_port.c ****         {
+ 257:driver/plib_port.c ****             ((port_group_registers_t*)group)->PORT_PINCFG[i] |= PORT_PINCFG_INEN_Msk;
+ 395              		.loc 1 257 45
+ 396 0024 7A68     		ldr	r2, [r7, #4]	@ group.8_4, group
+ 397              	@ driver/plib_port.c:257:             ((port_group_registers_t*)group)->PORT_PINCFG[i] |= PORT_PINC
+ 398              		.loc 1 257 58
+ 399 0026 4021     		movs	r1, #64	@ tmp126,
+ 400 0028 FB68     		ldr	r3, [r7, #12]	@ tmp128, i
+ 401 002a D318     		adds	r3, r2, r3	@ tmp127, group.8_4, tmp128
+ 402 002c 5B18     		adds	r3, r3, r1	@ tmp129, tmp127, tmp126
+ 403 002e 1B78     		ldrb	r3, [r3]	@ tmp130, *group.8_4
+ 404 0030 DBB2     		uxtb	r3, r3	@ _5, tmp130
+ 405              	@ driver/plib_port.c:257:             ((port_group_registers_t*)group)->PORT_PINCFG[i] |= PORT_PINC
+ 406              		.loc 1 257 45
+ 407 0032 7A68     		ldr	r2, [r7, #4]	@ group.9_6, group
+ 408              	@ driver/plib_port.c:257:             ((port_group_registers_t*)group)->PORT_PINCFG[i] |= PORT_PINC
+ 409              		.loc 1 257 62
+ 410 0034 0221     		movs	r1, #2	@ tmp132,
+ 411 0036 0B43     		orrs	r3, r1	@ tmp131, tmp132
+ 412 0038 D8B2     		uxtb	r0, r3	@ _7, tmp131
+ 413 003a 4021     		movs	r1, #64	@ tmp133,
+ 414 003c FB68     		ldr	r3, [r7, #12]	@ tmp135, i
+ 415 003e D318     		adds	r3, r2, r3	@ tmp134, group.9_6, tmp135
+ 416 0040 5B18     		adds	r3, r3, r1	@ tmp136, tmp134, tmp133
+ 417 0042 021C     		adds	r2, r0, #0	@ tmp137, _7
+ 418 0044 1A70     		strb	r2, [r3]	@ tmp137, group.9_6->PORT_PINCFG[i_8]
+ 419              	.L12:
+ 420              	@ driver/plib_port.c:253:     for(uint32_t i = 0U; i < 32U; i++)
+ 253:driver/plib_port.c ****     {
+ 421              		.loc 1 253 36 discriminator 2
+ 422 0046 FB68     		ldr	r3, [r7, #12]	@ tmp139, i
+ 423 0048 0133     		adds	r3, r3, #1	@ tmp138,
+ 424 004a FB60     		str	r3, [r7, #12]	@ tmp138, i
+ 425              	.L11:
+ 426              	@ driver/plib_port.c:253:     for(uint32_t i = 0U; i < 32U; i++)
+ARM GAS  build/obj/driver/plib_port.s 			page 13
+
+
+ 253:driver/plib_port.c ****     {
+ 427              		.loc 1 253 28 discriminator 1
+ 428 004c FB68     		ldr	r3, [r7, #12]	@ tmp140, i
+ 429 004e 1F2B     		cmp	r3, #31	@ tmp140,
+ 430 0050 E1D9     		bls	.L13		@,
+ 431              	.LBE2:
+ 432              	@ driver/plib_port.c:260: }
+ 258:driver/plib_port.c ****         }
+ 259:driver/plib_port.c ****     }
+ 260:driver/plib_port.c **** }
+ 433              		.loc 1 260 1
+ 434 0052 C046     		nop	
+ 435 0054 C046     		nop	
+ 436 0056 BD46     		mov	sp, r7	@,
+ 437 0058 04B0     		add	sp, sp, #16	@,,
+ 438              		@ sp needed	@
+ 439 005a 80BD     		pop	{r7, pc}
+ 440              		.cfi_endproc
+ 441              	.LFE95:
+ 442              		.size	PORT_GroupInputEnable, .-PORT_GroupInputEnable
+ 443              		.section	.text.PORT_GroupOutputEnable,"ax",%progbits
+ 444              		.align	1
+ 445              		.global	PORT_GroupOutputEnable
+ 446              		.syntax unified
+ 447              		.code	16
+ 448              		.thumb_func
+ 449              		.type	PORT_GroupOutputEnable, %function
+ 450              	PORT_GroupOutputEnable:
+ 451              	.LFB96:
+ 261:driver/plib_port.c **** 
+ 262:driver/plib_port.c **** // *****************************************************************************
+ 263:driver/plib_port.c **** /* Function:
+ 264:driver/plib_port.c ****     void PORT_GroupOutputEnable(PORT_GROUP group, uint32_t mask)
+ 265:driver/plib_port.c **** 
+ 266:driver/plib_port.c ****   Summary:
+ 267:driver/plib_port.c ****     Configures the selected IO pins of a group as output.
+ 268:driver/plib_port.c **** 
+ 269:driver/plib_port.c ****   Description:
+ 270:driver/plib_port.c ****     This function configures the selected IO pins of a group as output. The pins
+ 271:driver/plib_port.c ****     to be configured as output are selected by setting the corresponding bits in
+ 272:driver/plib_port.c ****     the mask parameter to 1.
+ 273:driver/plib_port.c **** 
+ 274:driver/plib_port.c ****   Remarks:
+ 275:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 276:driver/plib_port.c **** */
+ 277:driver/plib_port.c **** 
+ 278:driver/plib_port.c **** void PORT_GroupOutputEnable(PORT_GROUP group, uint32_t mask)
+ 279:driver/plib_port.c **** {
+ 452              		.loc 1 279 1
+ 453              		.cfi_startproc
+ 454              		@ args = 0, pretend = 0, frame = 8
+ 455              		@ frame_needed = 1, uses_anonymous_args = 0
+ 456 0000 80B5     		push	{r7, lr}	@
+ 457              		.cfi_def_cfa_offset 8
+ 458              		.cfi_offset 7, -8
+ 459              		.cfi_offset 14, -4
+ 460 0002 82B0     		sub	sp, sp, #8	@,,
+ARM GAS  build/obj/driver/plib_port.s 			page 14
+
+
+ 461              		.cfi_def_cfa_offset 16
+ 462 0004 00AF     		add	r7, sp, #0	@,,
+ 463              		.cfi_def_cfa_register 7
+ 464 0006 7860     		str	r0, [r7, #4]	@ group, group
+ 465 0008 3960     		str	r1, [r7]	@ mask, mask
+ 466              	@ driver/plib_port.c:280:    ((port_group_registers_t*)group)->PORT_DIRSET = mask;
+ 280:driver/plib_port.c ****    ((port_group_registers_t*)group)->PORT_DIRSET = mask;
+ 467              		.loc 1 280 5
+ 468 000a 7B68     		ldr	r3, [r7, #4]	@ group.10_1, group
+ 469              	@ driver/plib_port.c:280:    ((port_group_registers_t*)group)->PORT_DIRSET = mask;
+ 470              		.loc 1 280 50
+ 471 000c 3A68     		ldr	r2, [r7]	@ tmp115, mask
+ 472 000e 9A60     		str	r2, [r3, #8]	@ tmp115, group.10_1->PORT_DIRSET
+ 473              	@ driver/plib_port.c:281: }
+ 281:driver/plib_port.c **** }
+ 474              		.loc 1 281 1
+ 475 0010 C046     		nop	
+ 476 0012 BD46     		mov	sp, r7	@,
+ 477 0014 02B0     		add	sp, sp, #8	@,,
+ 478              		@ sp needed	@
+ 479 0016 80BD     		pop	{r7, pc}
+ 480              		.cfi_endproc
+ 481              	.LFE96:
+ 482              		.size	PORT_GroupOutputEnable, .-PORT_GroupOutputEnable
+ 483              		.section	.text.PORT_PinPeripheralFunctionConfig,"ax",%progbits
+ 484              		.align	1
+ 485              		.global	PORT_PinPeripheralFunctionConfig
+ 486              		.syntax unified
+ 487              		.code	16
+ 488              		.thumb_func
+ 489              		.type	PORT_PinPeripheralFunctionConfig, %function
+ 490              	PORT_PinPeripheralFunctionConfig:
+ 491              	.LFB97:
+ 282:driver/plib_port.c **** 
+ 283:driver/plib_port.c **** // *****************************************************************************
+ 284:driver/plib_port.c **** /* Function:
+ 285:driver/plib_port.c ****     void PORT_PinPeripheralFunctionConfig(PORT_PIN pin, PERIPHERAL_FUNCTION function)
+ 286:driver/plib_port.c **** 
+ 287:driver/plib_port.c ****   Summary:
+ 288:driver/plib_port.c ****     Configures the peripheral function on the selected port pin
+ 289:driver/plib_port.c **** 
+ 290:driver/plib_port.c ****   Description:
+ 291:driver/plib_port.c ****     This function configures the selected peripheral function on the given port pin.
+ 292:driver/plib_port.c **** 
+ 293:driver/plib_port.c ****   Remarks:
+ 294:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 295:driver/plib_port.c **** */
+ 296:driver/plib_port.c **** void PORT_PinPeripheralFunctionConfig(PORT_PIN pin, PERIPHERAL_FUNCTION function)
+ 297:driver/plib_port.c **** {
+ 492              		.loc 1 297 1
+ 493              		.cfi_startproc
+ 494              		@ args = 0, pretend = 0, frame = 24
+ 495              		@ frame_needed = 1, uses_anonymous_args = 0
+ 496 0000 80B5     		push	{r7, lr}	@
+ 497              		.cfi_def_cfa_offset 8
+ 498              		.cfi_offset 7, -8
+ 499              		.cfi_offset 14, -4
+ARM GAS  build/obj/driver/plib_port.s 			page 15
+
+
+ 500 0002 86B0     		sub	sp, sp, #24	@,,
+ 501              		.cfi_def_cfa_offset 32
+ 502 0004 00AF     		add	r7, sp, #0	@,,
+ 503              		.cfi_def_cfa_register 7
+ 504 0006 0200     		movs	r2, r0	@ tmp132, pin
+ 505 0008 BB1D     		adds	r3, r7, #6	@ tmp133,,
+ 506 000a 1A80     		strh	r2, [r3]	@ tmp134, pin
+ 507 000c 7B1D     		adds	r3, r7, #5	@ tmp136,,
+ 508 000e 0A1C     		adds	r2, r1, #0	@ tmp137, tmp135
+ 509 0010 1A70     		strb	r2, [r3]	@ tmp137, function
+ 510              	@ driver/plib_port.c:298:     uint32_t periph_func = (uint32_t) function;
+ 298:driver/plib_port.c ****     uint32_t periph_func = (uint32_t) function;
+ 511              		.loc 1 298 14
+ 512 0012 7B1D     		adds	r3, r7, #5	@ tmp138,,
+ 513 0014 1B78     		ldrb	r3, [r3]	@ tmp139, function
+ 514 0016 3B61     		str	r3, [r7, #16]	@ tmp139, periph_func
+ 515              	@ driver/plib_port.c:299:     PORT_GROUP group = GET_PORT_GROUP(pin);
+ 299:driver/plib_port.c ****     PORT_GROUP group = GET_PORT_GROUP(pin);
+ 516              		.loc 1 299 91
+ 517 0018 BB1D     		adds	r3, r7, #6	@ tmp140,,
+ 518 001a 1B88     		ldrh	r3, [r3]	@ tmp141, pin
+ 519 001c 5B09     		lsrs	r3, r3, #5	@ tmp142, tmp141,
+ 520 001e 9BB2     		uxth	r3, r3	@ _1, tmp142
+ 521              	@ driver/plib_port.c:299:     PORT_GROUP group = GET_PORT_GROUP(pin);
+ 522              		.loc 1 299 25
+ 523 0020 40F2600C 		movw	ip, #96	@ tmp182,
+ 524 0024 C0F2800C 		movt	ip, 128	@ tmp182,
+ 525 0028 6344     		add	r3, r3, ip	@ _3, tmp182
+ 526              	@ driver/plib_port.c:299:     PORT_GROUP group = GET_PORT_GROUP(pin);
+ 527              		.loc 1 299 16
+ 528 002a DB01     		lsls	r3, r3, #7	@ tmp143, _3,
+ 529 002c FB60     		str	r3, [r7, #12]	@ tmp143, group
+ 530              	@ driver/plib_port.c:300:     uint32_t pin_num = ((uint32_t)pin) & 0x1FU;
+ 300:driver/plib_port.c ****     uint32_t pin_num = ((uint32_t)pin) & 0x1FU;
+ 531              		.loc 1 300 40
+ 532 002e BB1D     		adds	r3, r7, #6	@ tmp144,,
+ 533 0030 1B88     		ldrh	r3, [r3]	@ _4, pin
+ 534              	@ driver/plib_port.c:300:     uint32_t pin_num = ((uint32_t)pin) & 0x1FU;
+ 535              		.loc 1 300 14
+ 536 0032 1F22     		movs	r2, #31	@ tmp146,
+ 537 0034 1340     		ands	r3, r2	@ tmp145, tmp146
+ 538 0036 BB60     		str	r3, [r7, #8]	@ tmp145, pin_num
+ 539              	@ driver/plib_port.c:301:     uint32_t pinmux_val = (uint32_t)((port_group_registers_t*)group)->POR
+ 301:driver/plib_port.c ****     uint32_t pinmux_val = (uint32_t)((port_group_registers_t*)group)->PORT_PMUX[(pin_num >> 1)];
+ 540              		.loc 1 301 38
+ 541 0038 FA68     		ldr	r2, [r7, #12]	@ group.11_5, group
+ 542              	@ driver/plib_port.c:301:     uint32_t pinmux_val = (uint32_t)((port_group_registers_t*)group)->POR
+ 543              		.loc 1 301 90
+ 544 003a BB68     		ldr	r3, [r7, #8]	@ tmp147, pin_num
+ 545 003c 5B08     		lsrs	r3, r3, #1	@ _6, tmp147,
+ 546              	@ driver/plib_port.c:301:     uint32_t pinmux_val = (uint32_t)((port_group_registers_t*)group)->POR
+ 547              		.loc 1 301 80
+ 548 003e 3021     		movs	r1, #48	@ tmp148,
+ 549 0040 D318     		adds	r3, r2, r3	@ tmp149, group.11_5, _6
+ 550 0042 5B18     		adds	r3, r3, r1	@ tmp150, tmp149, tmp148
+ 551 0044 1B78     		ldrb	r3, [r3]	@ tmp151, *group.11_5
+ 552 0046 DBB2     		uxtb	r3, r3	@ _7, tmp151
+ARM GAS  build/obj/driver/plib_port.s 			page 16
+
+
+ 553              	@ driver/plib_port.c:301:     uint32_t pinmux_val = (uint32_t)((port_group_registers_t*)group)->POR
+ 554              		.loc 1 301 14
+ 555 0048 7B61     		str	r3, [r7, #20]	@ _7, pinmux_val
+ 556              	@ driver/plib_port.c:304:     if (0U != (pin_num & 0x01U))
+ 302:driver/plib_port.c **** 
+ 303:driver/plib_port.c ****     /* For odd pins */
+ 304:driver/plib_port.c ****     if (0U != (pin_num & 0x01U))
+ 557              		.loc 1 304 24
+ 558 004a BB68     		ldr	r3, [r7, #8]	@ tmp152, pin_num
+ 559 004c 0122     		movs	r2, #1	@ tmp153,
+ 560 004e 1340     		ands	r3, r2	@ _8, tmp153
+ 561              	@ driver/plib_port.c:304:     if (0U != (pin_num & 0x01U))
+ 562              		.loc 1 304 8
+ 563 0050 43B1     		cbz	r3, .L16	@ _8,
+ 564              	@ driver/plib_port.c:306:         pinmux_val = (pinmux_val & ~0xF0U) | (periph_func << 4);
+ 305:driver/plib_port.c ****     {
+ 306:driver/plib_port.c ****         pinmux_val = (pinmux_val & ~0xF0U) | (periph_func << 4);
+ 565              		.loc 1 306 34
+ 566 0052 7B69     		ldr	r3, [r7, #20]	@ tmp154, pinmux_val
+ 567 0054 F022     		movs	r2, #240	@ tmp155,
+ 568 0056 9343     		bics	r3, r2	@ tmp154, tmp155
+ 569 0058 1A00     		movs	r2, r3	@ _9, tmp154
+ 570              	@ driver/plib_port.c:306:         pinmux_val = (pinmux_val & ~0xF0U) | (periph_func << 4);
+ 571              		.loc 1 306 59
+ 572 005a 3B69     		ldr	r3, [r7, #16]	@ tmp156, periph_func
+ 573 005c 1B01     		lsls	r3, r3, #4	@ _10, tmp156,
+ 574              	@ driver/plib_port.c:306:         pinmux_val = (pinmux_val & ~0xF0U) | (periph_func << 4);
+ 575              		.loc 1 306 20
+ 576 005e 1343     		orrs	r3, r2	@ tmp157, _9
+ 577 0060 7B61     		str	r3, [r7, #20]	@ tmp157, pinmux_val
+ 578 0062 05E0     		b	.L17		@
+ 579              	.L16:
+ 580              	@ driver/plib_port.c:310:         pinmux_val = (pinmux_val & ~0x0FU) | periph_func;
+ 307:driver/plib_port.c ****     }
+ 308:driver/plib_port.c ****     else
+ 309:driver/plib_port.c ****     {
+ 310:driver/plib_port.c ****         pinmux_val = (pinmux_val & ~0x0FU) | periph_func;
+ 581              		.loc 1 310 34
+ 582 0064 7B69     		ldr	r3, [r7, #20]	@ tmp158, pinmux_val
+ 583 0066 0F22     		movs	r2, #15	@ tmp159,
+ 584 0068 9343     		bics	r3, r2	@ _11, tmp159
+ 585              	@ driver/plib_port.c:310:         pinmux_val = (pinmux_val & ~0x0FU) | periph_func;
+ 586              		.loc 1 310 20
+ 587 006a 3A69     		ldr	r2, [r7, #16]	@ tmp161, periph_func
+ 588 006c 1343     		orrs	r3, r2	@ tmp160, tmp161
+ 589 006e 7B61     		str	r3, [r7, #20]	@ tmp160, pinmux_val
+ 590              	.L17:
+ 591              	@ driver/plib_port.c:312:     ((port_group_registers_t*)group)->PORT_PMUX[(pin_num >> 1)] = (uint8_
+ 311:driver/plib_port.c ****     }
+ 312:driver/plib_port.c ****     ((port_group_registers_t*)group)->PORT_PMUX[(pin_num >> 1)] = (uint8_t)pinmux_val;
+ 592              		.loc 1 312 6
+ 593 0070 FA68     		ldr	r2, [r7, #12]	@ group.12_12, group
+ 594              	@ driver/plib_port.c:312:     ((port_group_registers_t*)group)->PORT_PMUX[(pin_num >> 1)] = (uint8_
+ 595              		.loc 1 312 58
+ 596 0072 BB68     		ldr	r3, [r7, #8]	@ tmp162, pin_num
+ 597 0074 5B08     		lsrs	r3, r3, #1	@ _13, tmp162,
+ 598              	@ driver/plib_port.c:312:     ((port_group_registers_t*)group)->PORT_PMUX[(pin_num >> 1)] = (uint8_
+ARM GAS  build/obj/driver/plib_port.s 			page 17
+
+
+ 599              		.loc 1 312 67
+ 600 0076 7969     		ldr	r1, [r7, #20]	@ tmp164, pinmux_val
+ 601 0078 C8B2     		uxtb	r0, r1	@ _14, tmp163
+ 602              	@ driver/plib_port.c:312:     ((port_group_registers_t*)group)->PORT_PMUX[(pin_num >> 1)] = (uint8_
+ 603              		.loc 1 312 65
+ 604 007a 3021     		movs	r1, #48	@ tmp165,
+ 605 007c D318     		adds	r3, r2, r3	@ tmp166, group.12_12, _13
+ 606 007e 5B18     		adds	r3, r3, r1	@ tmp167, tmp166, tmp165
+ 607 0080 021C     		adds	r2, r0, #0	@ tmp168, _14
+ 608 0082 1A70     		strb	r2, [r3]	@ tmp168, group.12_12->PORT_PMUX[_13]
+ 609              	@ driver/plib_port.c:315:     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] |= (uint8_t)PO
+ 313:driver/plib_port.c **** 
+ 314:driver/plib_port.c ****     /* Enable peripheral control of the pin */
+ 315:driver/plib_port.c ****     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] |= (uint8_t)PORT_PINCFG_PMUXEN_Msk;
+ 610              		.loc 1 315 37
+ 611 0084 FA68     		ldr	r2, [r7, #12]	@ group.13_15, group
+ 612              	@ driver/plib_port.c:315:     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] |= (uint8_t)PO
+ 613              		.loc 1 315 50
+ 614 0086 4021     		movs	r1, #64	@ tmp169,
+ 615 0088 BB68     		ldr	r3, [r7, #8]	@ tmp171, pin_num
+ 616 008a D318     		adds	r3, r2, r3	@ tmp170, group.13_15, tmp171
+ 617 008c 5B18     		adds	r3, r3, r1	@ tmp172, tmp170, tmp169
+ 618 008e 1B78     		ldrb	r3, [r3]	@ tmp173, *group.13_15
+ 619 0090 DBB2     		uxtb	r3, r3	@ _16, tmp173
+ 620              	@ driver/plib_port.c:315:     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] |= (uint8_t)PO
+ 621              		.loc 1 315 37
+ 622 0092 FA68     		ldr	r2, [r7, #12]	@ group.14_17, group
+ 623              	@ driver/plib_port.c:315:     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] |= (uint8_t)PO
+ 624              		.loc 1 315 60
+ 625 0094 0121     		movs	r1, #1	@ tmp175,
+ 626 0096 0B43     		orrs	r3, r1	@ tmp174, tmp175
+ 627 0098 D8B2     		uxtb	r0, r3	@ _18, tmp174
+ 628 009a 4021     		movs	r1, #64	@ tmp176,
+ 629 009c BB68     		ldr	r3, [r7, #8]	@ tmp178, pin_num
+ 630 009e D318     		adds	r3, r2, r3	@ tmp177, group.14_17, tmp178
+ 631 00a0 5B18     		adds	r3, r3, r1	@ tmp179, tmp177, tmp176
+ 632 00a2 021C     		adds	r2, r0, #0	@ tmp180, _18
+ 633 00a4 1A70     		strb	r2, [r3]	@ tmp180, group.14_17->PORT_PINCFG[pin_num_24]
+ 634              	@ driver/plib_port.c:316: }
+ 316:driver/plib_port.c **** }
+ 635              		.loc 1 316 1
+ 636 00a6 C046     		nop	
+ 637 00a8 BD46     		mov	sp, r7	@,
+ 638 00aa 06B0     		add	sp, sp, #24	@,,
+ 639              		@ sp needed	@
+ 640 00ac 80BD     		pop	{r7, pc}
+ 641              		.cfi_endproc
+ 642              	.LFE97:
+ 643              		.size	PORT_PinPeripheralFunctionConfig, .-PORT_PinPeripheralFunctionConfig
+ 644              		.section	.text.PORT_PinGPIOConfig,"ax",%progbits
+ 645              		.align	1
+ 646              		.global	PORT_PinGPIOConfig
+ 647              		.syntax unified
+ 648              		.code	16
+ 649              		.thumb_func
+ 650              		.type	PORT_PinGPIOConfig, %function
+ 651              	PORT_PinGPIOConfig:
+ARM GAS  build/obj/driver/plib_port.s 			page 18
+
+
+ 652              	.LFB98:
+ 317:driver/plib_port.c **** 
+ 318:driver/plib_port.c **** // *****************************************************************************
+ 319:driver/plib_port.c **** /* Function:
+ 320:driver/plib_port.c ****     void PORT_PinGPIOConfig(PORT_PIN pin)
+ 321:driver/plib_port.c **** 
+ 322:driver/plib_port.c ****   Summary:
+ 323:driver/plib_port.c ****     Configures the selected pin as GPIO
+ 324:driver/plib_port.c **** 
+ 325:driver/plib_port.c ****   Description:
+ 326:driver/plib_port.c ****     This function configures the given pin as GPIO.
+ 327:driver/plib_port.c **** 
+ 328:driver/plib_port.c ****   Remarks:
+ 329:driver/plib_port.c ****     Refer plib_port.h file for more information.
+ 330:driver/plib_port.c **** */
+ 331:driver/plib_port.c **** void PORT_PinGPIOConfig(PORT_PIN pin)
+ 332:driver/plib_port.c **** {
+ 653              		.loc 1 332 1
+ 654              		.cfi_startproc
+ 655              		@ args = 0, pretend = 0, frame = 16
+ 656              		@ frame_needed = 1, uses_anonymous_args = 0
+ 657 0000 80B5     		push	{r7, lr}	@
+ 658              		.cfi_def_cfa_offset 8
+ 659              		.cfi_offset 7, -8
+ 660              		.cfi_offset 14, -4
+ 661 0002 84B0     		sub	sp, sp, #16	@,,
+ 662              		.cfi_def_cfa_offset 24
+ 663 0004 00AF     		add	r7, sp, #0	@,,
+ 664              		.cfi_def_cfa_register 7
+ 665 0006 0200     		movs	r2, r0	@ tmp122, pin
+ 666 0008 BB1D     		adds	r3, r7, #6	@ tmp123,,
+ 667 000a 1A80     		strh	r2, [r3]	@ tmp124, pin
+ 668              	@ driver/plib_port.c:333:     PORT_GROUP group = GET_PORT_GROUP(pin);
+ 333:driver/plib_port.c ****     PORT_GROUP group = GET_PORT_GROUP(pin);
+ 669              		.loc 1 333 91
+ 670 000c BB1D     		adds	r3, r7, #6	@ tmp125,,
+ 671 000e 1B88     		ldrh	r3, [r3]	@ tmp126, pin
+ 672 0010 5B09     		lsrs	r3, r3, #5	@ tmp127, tmp126,
+ 673 0012 9BB2     		uxth	r3, r3	@ _1, tmp127
+ 674              	@ driver/plib_port.c:333:     PORT_GROUP group = GET_PORT_GROUP(pin);
+ 675              		.loc 1 333 25
+ 676 0014 40F2600C 		movw	ip, #96	@ tmp145,
+ 677 0018 C0F2800C 		movt	ip, 128	@ tmp145,
+ 678 001c 6344     		add	r3, r3, ip	@ _3, tmp145
+ 679              	@ driver/plib_port.c:333:     PORT_GROUP group = GET_PORT_GROUP(pin);
+ 680              		.loc 1 333 16
+ 681 001e DB01     		lsls	r3, r3, #7	@ tmp128, _3,
+ 682 0020 FB60     		str	r3, [r7, #12]	@ tmp128, group
+ 683              	@ driver/plib_port.c:334:     uint32_t pin_num = ((uint32_t)pin) & 0x1FU;
+ 334:driver/plib_port.c ****     uint32_t pin_num = ((uint32_t)pin) & 0x1FU;
+ 684              		.loc 1 334 40
+ 685 0022 BB1D     		adds	r3, r7, #6	@ tmp129,,
+ 686 0024 1B88     		ldrh	r3, [r3]	@ _4, pin
+ 687              	@ driver/plib_port.c:334:     uint32_t pin_num = ((uint32_t)pin) & 0x1FU;
+ 688              		.loc 1 334 14
+ 689 0026 1F22     		movs	r2, #31	@ tmp131,
+ 690 0028 1340     		ands	r3, r2	@ tmp130, tmp131
+ARM GAS  build/obj/driver/plib_port.s 			page 19
+
+
+ 691 002a BB60     		str	r3, [r7, #8]	@ tmp130, pin_num
+ 692              	@ driver/plib_port.c:337:     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] &= ((uint8_t)(
+ 335:driver/plib_port.c **** 
+ 336:driver/plib_port.c ****     /* Disable peripheral control of the pin */
+ 337:driver/plib_port.c ****     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] &= ((uint8_t)(~PORT_PINCFG_PMUXEN_Msk));
+ 693              		.loc 1 337 37
+ 694 002c FA68     		ldr	r2, [r7, #12]	@ group.15_5, group
+ 695              	@ driver/plib_port.c:337:     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] &= ((uint8_t)(
+ 696              		.loc 1 337 50
+ 697 002e 4021     		movs	r1, #64	@ tmp132,
+ 698 0030 BB68     		ldr	r3, [r7, #8]	@ tmp134, pin_num
+ 699 0032 D318     		adds	r3, r2, r3	@ tmp133, group.15_5, tmp134
+ 700 0034 5B18     		adds	r3, r3, r1	@ tmp135, tmp133, tmp132
+ 701 0036 1B78     		ldrb	r3, [r3]	@ tmp136, *group.15_5
+ 702 0038 DBB2     		uxtb	r3, r3	@ _6, tmp136
+ 703              	@ driver/plib_port.c:337:     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] &= ((uint8_t)(
+ 704              		.loc 1 337 37
+ 705 003a FA68     		ldr	r2, [r7, #12]	@ group.16_7, group
+ 706              	@ driver/plib_port.c:337:     ((port_group_registers_t*)group)->PORT_PINCFG[pin_num] &= ((uint8_t)(
+ 707              		.loc 1 337 60
+ 708 003c 0121     		movs	r1, #1	@ tmp138,
+ 709 003e 8B43     		bics	r3, r1	@ tmp137, tmp138
+ 710 0040 D8B2     		uxtb	r0, r3	@ _8, tmp137
+ 711 0042 4021     		movs	r1, #64	@ tmp139,
+ 712 0044 BB68     		ldr	r3, [r7, #8]	@ tmp141, pin_num
+ 713 0046 D318     		adds	r3, r2, r3	@ tmp140, group.16_7, tmp141
+ 714 0048 5B18     		adds	r3, r3, r1	@ tmp142, tmp140, tmp139
+ 715 004a 021C     		adds	r2, r0, #0	@ tmp143, _8
+ 716 004c 1A70     		strb	r2, [r3]	@ tmp143, group.16_7->PORT_PINCFG[pin_num_11]
+ 717              	@ driver/plib_port.c:338: }
+ 338:driver/plib_port.c **** }...
+ 718              		.loc 1 338 1
+ 719 004e C046     		nop	
+ 720 0050 BD46     		mov	sp, r7	@,
+ 721 0052 04B0     		add	sp, sp, #16	@,,
+ 722              		@ sp needed	@
+ 723 0054 80BD     		pop	{r7, pc}
+ 724              		.cfi_endproc
+ 725              	.LFE98:
+ 726              		.size	PORT_PinGPIOConfig, .-PORT_PinGPIOConfig
+ 727              		.text
+ 728              	.Letext0:
+ 729              		.file 2 "/usr/lib/gcc/arm-none-eabi/13.2.1/include/stdint.h"
+ 730              		.file 3 "driver/component/port.h"
+ 731              		.file 4 "driver/plib_port.h"
+ 732              		.section	.debug_info,"",%progbits
+ 733              	.Ldebug_info0:
+ 734 0000 9B050000 		.4byte	0x59b
+ 735 0004 0500     		.2byte	0x5
+ 736 0006 01       		.byte	0x1
+ 737 0007 04       		.byte	0x4
+ 738 0008 00000000 		.4byte	.Ldebug_abbrev0
+ 739 000c 12       		.uleb128 0x12
+ 740 000d 38030000 		.4byte	.LASF95
+ 741 0011 0C       		.byte	0xc
+ 742 0012 12040000 		.4byte	.LASF96
+ 743 0016 99010000 		.4byte	.LASF97
+ARM GAS  build/obj/driver/plib_port.s 			page 20
+
+
+ 744 001a 0C000000 		.4byte	.LLRL0
+ 745 001e 00000000 		.4byte	0
+ 746 0022 00000000 		.4byte	.Ldebug_line0
+ 747 0026 04       		.uleb128 0x4
+ 748 0027 01       		.byte	0x1
+ 749 0028 06       		.byte	0x6
+ 750 0029 A4020000 		.4byte	.LASF0
+ 751 002d 04       		.uleb128 0x4
+ 752 002e 02       		.byte	0x2
+ 753 002f 05       		.byte	0x5
+ 754 0030 EA000000 		.4byte	.LASF1
+ 755 0034 04       		.uleb128 0x4
+ 756 0035 04       		.byte	0x4
+ 757 0036 05       		.byte	0x5
+ 758 0037 80010000 		.4byte	.LASF2
+ 759 003b 04       		.uleb128 0x4
+ 760 003c 08       		.byte	0x8
+ 761 003d 05       		.byte	0x5
+ 762 003e 51010000 		.4byte	.LASF3
+ 763 0042 08       		.uleb128 0x8
+ 764 0043 04010000 		.4byte	.LASF6
+ 765 0047 02       		.byte	0x2
+ 766 0048 2E       		.byte	0x2e
+ 767 0049 17       		.byte	0x17
+ 768 004a 58000000 		.4byte	0x58
+ 769 004e 06       		.uleb128 0x6
+ 770 004f 42000000 		.4byte	0x42
+ 771 0053 0B       		.uleb128 0xb
+ 772 0054 4E000000 		.4byte	0x4e
+ 773 0058 04       		.uleb128 0x4
+ 774 0059 01       		.byte	0x1
+ 775 005a 08       		.byte	0x8
+ 776 005b 6C020000 		.4byte	.LASF4
+ 777 005f 04       		.uleb128 0x4
+ 778 0060 02       		.byte	0x2
+ 779 0061 07       		.byte	0x7
+ 780 0062 D4030000 		.4byte	.LASF5
+ 781 0066 08       		.uleb128 0x8
+ 782 0067 4D040000 		.4byte	.LASF7
+ 783 006b 02       		.byte	0x2
+ 784 006c 34       		.byte	0x34
+ 785 006d 1B       		.byte	0x1b
+ 786 006e 7C000000 		.4byte	0x7c
+ 787 0072 06       		.uleb128 0x6
+ 788 0073 66000000 		.4byte	0x66
+ 789 0077 0B       		.uleb128 0xb
+ 790 0078 72000000 		.4byte	0x72
+ 791 007c 04       		.uleb128 0x4
+ 792 007d 04       		.byte	0x4
+ 793 007e 07       		.byte	0x7
+ 794 007f 5E040000 		.4byte	.LASF8
+ 795 0083 04       		.uleb128 0x4
+ 796 0084 08       		.byte	0x8
+ 797 0085 07       		.byte	0x7
+ 798 0086 AD000000 		.4byte	.LASF9
+ 799 008a 13       		.uleb128 0x13
+ 800 008b 04       		.byte	0x4
+ARM GAS  build/obj/driver/plib_port.s 			page 21
+
+
+ 801 008c 05       		.byte	0x5
+ 802 008d 696E7400 		.ascii	"int\000"
+ 803 0091 04       		.uleb128 0x4
+ 804 0092 04       		.byte	0x4
+ 805 0093 07       		.byte	0x7
+ 806 0094 8D050000 		.4byte	.LASF10
+ 807 0098 14       		.uleb128 0x14
+ 808 0099 80       		.byte	0x80
+ 809 009a 03       		.byte	0x3
+ 810 009b 5101     		.2byte	0x151
+ 811 009d 09       		.byte	0x9
+ 812 009e 66010000 		.4byte	0x166
+ 813 00a2 02       		.uleb128 0x2
+ 814 00a3 7A020000 		.4byte	.LASF11
+ 815 00a7 5301     		.2byte	0x153
+ 816 00a9 15       		.byte	0x15
+ 817 00aa 72000000 		.4byte	0x72
+ 818 00ae 00       		.byte	0
+ 819 00af 02       		.uleb128 0x2
+ 820 00b0 0C010000 		.4byte	.LASF12
+ 821 00b4 5401     		.2byte	0x154
+ 822 00b6 15       		.byte	0x15
+ 823 00b7 72000000 		.4byte	0x72
+ 824 00bb 04       		.byte	0x4
+ 825 00bc 02       		.uleb128 0x2
+ 826 00bd D8020000 		.4byte	.LASF13
+ 827 00c1 5501     		.2byte	0x155
+ 828 00c3 15       		.byte	0x15
+ 829 00c4 72000000 		.4byte	0x72
+ 830 00c8 08       		.byte	0x8
+ 831 00c9 02       		.uleb128 0x2
+ 832 00ca 81050000 		.4byte	.LASF14
+ 833 00ce 5601     		.2byte	0x156
+ 834 00d0 15       		.byte	0x15
+ 835 00d1 72000000 		.4byte	0x72
+ 836 00d5 0C       		.byte	0xc
+ 837 00d6 02       		.uleb128 0x2
+ 838 00d7 14020000 		.4byte	.LASF15
+ 839 00db 5701     		.2byte	0x157
+ 840 00dd 15       		.byte	0x15
+ 841 00de 72000000 		.4byte	0x72
+ 842 00e2 10       		.byte	0x10
+ 843 00e3 02       		.uleb128 0x2
+ 844 00e4 C7010000 		.4byte	.LASF16
+ 845 00e8 5801     		.2byte	0x158
+ 846 00ea 15       		.byte	0x15
+ 847 00eb 72000000 		.4byte	0x72
+ 848 00ef 14       		.byte	0x14
+ 849 00f0 02       		.uleb128 0x2
+ 850 00f1 25040000 		.4byte	.LASF17
+ 851 00f5 5901     		.2byte	0x159
+ 852 00f7 15       		.byte	0x15
+ 853 00f8 72000000 		.4byte	0x72
+ 854 00fc 18       		.byte	0x18
+ 855 00fd 02       		.uleb128 0x2
+ 856 00fe A1000000 		.4byte	.LASF18
+ 857 0102 5A01     		.2byte	0x15a
+ARM GAS  build/obj/driver/plib_port.s 			page 22
+
+
+ 858 0104 15       		.byte	0x15
+ 859 0105 72000000 		.4byte	0x72
+ 860 0109 1C       		.byte	0x1c
+ 861 010a 02       		.uleb128 0x2
+ 862 010b 3B040000 		.4byte	.LASF19
+ 863 010f 5B01     		.2byte	0x15b
+ 864 0111 1B       		.byte	0x1b
+ 865 0112 77000000 		.4byte	0x77
+ 866 0116 20       		.byte	0x20
+ 867 0117 02       		.uleb128 0x2
+ 868 0118 31040000 		.4byte	.LASF20
+ 869 011c 5C01     		.2byte	0x15c
+ 870 011e 15       		.byte	0x15
+ 871 011f 72000000 		.4byte	0x72
+ 872 0123 24       		.byte	0x24
+ 873 0124 02       		.uleb128 0x2
+ 874 0125 39020000 		.4byte	.LASF21
+ 875 0129 5D01     		.2byte	0x15d
+ 876 012b 15       		.byte	0x15
+ 877 012c 72000000 		.4byte	0x72
+ 878 0130 28       		.byte	0x28
+ 879 0131 02       		.uleb128 0x2
+ 880 0132 CC020000 		.4byte	.LASF22
+ 881 0136 5E01     		.2byte	0x15e
+ 882 0138 15       		.byte	0x15
+ 883 0139 72000000 		.4byte	0x72
+ 884 013d 2C       		.byte	0x2c
+ 885 013e 02       		.uleb128 0x2
+ 886 013f 43040000 		.4byte	.LASF23
+ 887 0143 5F01     		.2byte	0x15f
+ 888 0145 14       		.byte	0x14
+ 889 0146 76010000 		.4byte	0x176
+ 890 014a 30       		.byte	0x30
+ 891 014b 02       		.uleb128 0x2
+ 892 014c 18010000 		.4byte	.LASF24
+ 893 0150 6001     		.2byte	0x160
+ 894 0152 14       		.byte	0x14
+ 895 0153 8B010000 		.4byte	0x18b
+ 896 0157 40       		.byte	0x40
+ 897 0158 02       		.uleb128 0x2
+ 898 0159 FA000000 		.4byte	.LASF25
+ 899 015d 6101     		.2byte	0x161
+ 900 015f 1A       		.byte	0x1a
+ 901 0160 A5010000 		.4byte	0x1a5
+ 902 0164 60       		.byte	0x60
+ 903 0165 00       		.byte	0
+ 904 0166 09       		.uleb128 0x9
+ 905 0167 4E000000 		.4byte	0x4e
+ 906 016b 76010000 		.4byte	0x176
+ 907 016f 0A       		.uleb128 0xa
+ 908 0170 91000000 		.4byte	0x91
+ 909 0174 0F       		.byte	0xf
+ 910 0175 00       		.byte	0
+ 911 0176 06       		.uleb128 0x6
+ 912 0177 66010000 		.4byte	0x166
+ 913 017b 09       		.uleb128 0x9
+ 914 017c 4E000000 		.4byte	0x4e
+ARM GAS  build/obj/driver/plib_port.s 			page 23
+
+
+ 915 0180 8B010000 		.4byte	0x18b
+ 916 0184 0A       		.uleb128 0xa
+ 917 0185 91000000 		.4byte	0x91
+ 918 0189 1F       		.byte	0x1f
+ 919 018a 00       		.byte	0
+ 920 018b 06       		.uleb128 0x6
+ 921 018c 7B010000 		.4byte	0x17b
+ 922 0190 09       		.uleb128 0x9
+ 923 0191 53000000 		.4byte	0x53
+ 924 0195 A0010000 		.4byte	0x1a0
+ 925 0199 0A       		.uleb128 0xa
+ 926 019a 91000000 		.4byte	0x91
+ 927 019e 1F       		.byte	0x1f
+ 928 019f 00       		.byte	0
+ 929 01a0 0B       		.uleb128 0xb
+ 930 01a1 90010000 		.4byte	0x190
+ 931 01a5 06       		.uleb128 0x6
+ 932 01a6 A0010000 		.4byte	0x1a0
+ 933 01aa 0C       		.uleb128 0xc
+ 934 01ab 6A050000 		.4byte	.LASF26
+ 935 01af 03       		.byte	0x3
+ 936 01b0 6201     		.2byte	0x162
+ 937 01b2 98000000 		.4byte	0x98
+ 938 01b6 15       		.uleb128 0x15
+ 939 01b7 8001     		.2byte	0x180
+ 940 01b9 03       		.byte	0x3
+ 941 01ba 6701     		.2byte	0x167
+ 942 01bc 09       		.byte	0x9
+ 943 01bd CF010000 		.4byte	0x1cf
+ 944 01c1 02       		.uleb128 0x2
+ 945 01c2 0E020000 		.4byte	.LASF27
+ 946 01c6 6901     		.2byte	0x169
+ 947 01c8 20       		.byte	0x20
+ 948 01c9 CF010000 		.4byte	0x1cf
+ 949 01cd 00       		.byte	0
+ 950 01ce 00       		.byte	0
+ 951 01cf 09       		.uleb128 0x9
+ 952 01d0 AA010000 		.4byte	0x1aa
+ 953 01d4 DF010000 		.4byte	0x1df
+ 954 01d8 0A       		.uleb128 0xa
+ 955 01d9 91000000 		.4byte	0x91
+ 956 01dd 02       		.byte	0x2
+ 957 01de 00       		.byte	0
+ 958 01df 0C       		.uleb128 0xc
+ 959 01e0 93020000 		.4byte	.LASF28
+ 960 01e4 03       		.byte	0x3
+ 961 01e5 6A01     		.2byte	0x16a
+ 962 01e7 B6010000 		.4byte	0x1b6
+ 963 01eb 04       		.uleb128 0x4
+ 964 01ec 01       		.byte	0x1
+ 965 01ed 08       		.byte	0x8
+ 966 01ee E7030000 		.4byte	.LASF29
+ 967 01f2 08       		.uleb128 0x8
+ 968 01f3 46010000 		.4byte	.LASF30
+ 969 01f7 04       		.byte	0x4
+ 970 01f8 76       		.byte	0x76
+ 971 01f9 12       		.byte	0x12
+ARM GAS  build/obj/driver/plib_port.s 			page 24
+
+
+ 972 01fa 66000000 		.4byte	0x66
+ 973 01fe 0F       		.uleb128 0xf
+ 974 01ff 01       		.byte	0x1
+ 975 0200 58000000 		.4byte	0x58
+ 976 0204 7A       		.byte	0x7a
+ 977 0205 46020000 		.4byte	0x246
+ 978 0209 01       		.uleb128 0x1
+ 979 020a B6050000 		.4byte	.LASF31
+ 980 020e 00       		.byte	0
+ 981 020f 01       		.uleb128 0x1
+ 982 0210 CC050000 		.4byte	.LASF32
+ 983 0214 01       		.byte	0x1
+ 984 0215 01       		.uleb128 0x1
+ 985 0216 E2050000 		.4byte	.LASF33
+ 986 021a 02       		.byte	0x2
+ 987 021b 01       		.uleb128 0x1
+ 988 021c F8050000 		.4byte	.LASF34
+ 989 0220 03       		.byte	0x3
+ 990 0221 01       		.uleb128 0x1
+ 991 0222 D4000000 		.4byte	.LASF35
+ 992 0226 04       		.byte	0x4
+ 993 0227 01       		.uleb128 0x1
+ 994 0228 FC040000 		.4byte	.LASF36
+ 995 022c 06       		.byte	0x6
+ 996 022d 01       		.uleb128 0x1
+ 997 022e 12050000 		.4byte	.LASF37
+ 998 0232 07       		.byte	0x7
+ 999 0233 01       		.uleb128 0x1
+ 1000 0234 28050000 		.4byte	.LASF38
+ 1001 0238 08       		.byte	0x8
+ 1002 0239 01       		.uleb128 0x1
+ 1003 023a 3E050000 		.4byte	.LASF39
+ 1004 023e 09       		.byte	0x9
+ 1005 023f 01       		.uleb128 0x1
+ 1006 0240 54050000 		.4byte	.LASF40
+ 1007 0244 0A       		.byte	0xa
+ 1008 0245 00       		.byte	0
+ 1009 0246 08       		.uleb128 0x8
+ 1010 0247 1E000000 		.4byte	.LASF41
+ 1011 024b 04       		.byte	0x4
+ 1012 024c 86       		.byte	0x86
+ 1013 024d 02       		.byte	0x2
+ 1014 024e FE010000 		.4byte	0x1fe
+ 1015 0252 0F       		.uleb128 0xf
+ 1016 0253 02       		.byte	0x2
+ 1017 0254 5F000000 		.4byte	0x5f
+ 1018 0258 9C       		.byte	0x9c
+ 1019 0259 31030000 		.4byte	0x331
+ 1020 025d 01       		.uleb128 0x1
+ 1021 025e B0020000 		.4byte	.LASF42
+ 1022 0262 00       		.byte	0
+ 1023 0263 01       		.uleb128 0x1
+ 1024 0264 BE020000 		.4byte	.LASF43
+ 1025 0268 01       		.byte	0x1
+ 1026 0269 01       		.uleb128 0x1
+ 1027 026a B9010000 		.4byte	.LASF44
+ 1028 026e 02       		.byte	0x2
+ARM GAS  build/obj/driver/plib_port.s 			page 25
+
+
+ 1029 026f 01       		.uleb128 0x1
+ 1030 0270 D3010000 		.4byte	.LASF45
+ 1031 0274 03       		.byte	0x3
+ 1032 0275 01       		.uleb128 0x1
+ 1033 0276 E4020000 		.4byte	.LASF46
+ 1034 027a 04       		.byte	0x4
+ 1035 027b 01       		.uleb128 0x1
+ 1036 027c F2020000 		.4byte	.LASF47
+ 1037 0280 05       		.byte	0x5
+ 1038 0281 01       		.uleb128 0x1
+ 1039 0282 00030000 		.4byte	.LASF48
+ 1040 0286 06       		.byte	0x6
+ 1041 0287 01       		.uleb128 0x1
+ 1042 0288 0E030000 		.4byte	.LASF49
+ 1043 028c 07       		.byte	0x7
+ 1044 028d 01       		.uleb128 0x1
+ 1045 028e 1C030000 		.4byte	.LASF50
+ 1046 0292 08       		.byte	0x8
+ 1047 0293 01       		.uleb128 0x1
+ 1048 0294 2A030000 		.4byte	.LASF51
+ 1049 0298 09       		.byte	0x9
+ 1050 0299 01       		.uleb128 0x1
+ 1051 029a 70040000 		.4byte	.LASF52
+ 1052 029e 0A       		.byte	0xa
+ 1053 029f 01       		.uleb128 0x1
+ 1054 02a0 7E040000 		.4byte	.LASF53
+ 1055 02a4 0B       		.byte	0xb
+ 1056 02a5 01       		.uleb128 0x1
+ 1057 02a6 8C040000 		.4byte	.LASF54
+ 1058 02aa 0C       		.byte	0xc
+ 1059 02ab 01       		.uleb128 0x1
+ 1060 02ac 9A040000 		.4byte	.LASF55
+ 1061 02b0 0D       		.byte	0xd
+ 1062 02b1 01       		.uleb128 0x1
+ 1063 02b2 A8040000 		.4byte	.LASF56
+ 1064 02b6 0E       		.byte	0xe
+ 1065 02b7 01       		.uleb128 0x1
+ 1066 02b8 B6040000 		.4byte	.LASF57
+ 1067 02bc 0F       		.byte	0xf
+ 1068 02bd 01       		.uleb128 0x1
+ 1069 02be C4040000 		.4byte	.LASF58
+ 1070 02c2 10       		.byte	0x10
+ 1071 02c3 01       		.uleb128 0x1
+ 1072 02c4 D2040000 		.4byte	.LASF59
+ 1073 02c8 11       		.byte	0x11
+ 1074 02c9 01       		.uleb128 0x1
+ 1075 02ca E0040000 		.4byte	.LASF60
+ 1076 02ce 12       		.byte	0x12
+ 1077 02cf 01       		.uleb128 0x1
+ 1078 02d0 EE040000 		.4byte	.LASF61
+ 1079 02d4 13       		.byte	0x13
+ 1080 02d5 01       		.uleb128 0x1
+ 1081 02d6 32000000 		.4byte	.LASF62
+ 1082 02da 14       		.byte	0x14
+ 1083 02db 01       		.uleb128 0x1
+ 1084 02dc 40000000 		.4byte	.LASF63
+ 1085 02e0 15       		.byte	0x15
+ARM GAS  build/obj/driver/plib_port.s 			page 26
+
+
+ 1086 02e1 01       		.uleb128 0x1
+ 1087 02e2 4E000000 		.4byte	.LASF64
+ 1088 02e6 16       		.byte	0x16
+ 1089 02e7 01       		.uleb128 0x1
+ 1090 02e8 5C000000 		.4byte	.LASF65
+ 1091 02ec 17       		.byte	0x17
+ 1092 02ed 01       		.uleb128 0x1
+ 1093 02ee 6A000000 		.4byte	.LASF66
+ 1094 02f2 18       		.byte	0x18
+ 1095 02f3 01       		.uleb128 0x1
+ 1096 02f4 78000000 		.4byte	.LASF67
+ 1097 02f8 19       		.byte	0x19
+ 1098 02f9 01       		.uleb128 0x1
+ 1099 02fa 13060000 		.4byte	.LASF68
+ 1100 02fe 1E       		.byte	0x1e
+ 1101 02ff 01       		.uleb128 0x1
+ 1102 0300 04040000 		.4byte	.LASF69
+ 1103 0304 1F       		.byte	0x1f
+ 1104 0305 01       		.uleb128 0x1
+ 1105 0306 F2010000 		.4byte	.LASF70
+ 1106 030a 22       		.byte	0x22
+ 1107 030b 01       		.uleb128 0x1
+ 1108 030c 00020000 		.4byte	.LASF71
+ 1109 0310 23       		.byte	0x23
+ 1110 0311 01       		.uleb128 0x1
+ 1111 0312 1D020000 		.4byte	.LASF72
+ 1112 0316 28       		.byte	0x28
+ 1113 0317 01       		.uleb128 0x1
+ 1114 0318 2B020000 		.4byte	.LASF73
+ 1115 031c 29       		.byte	0x29
+ 1116 031d 01       		.uleb128 0x1
+ 1117 031e 9A050000 		.4byte	.LASF74
+ 1118 0322 36       		.byte	0x36
+ 1119 0323 01       		.uleb128 0x1
+ 1120 0324 A8050000 		.4byte	.LASF75
+ 1121 0328 37       		.byte	0x37
+ 1122 0329 16       		.uleb128 0x16
+ 1123 032a 5E020000 		.4byte	.LASF76
+ 1124 032e FFFF     		.2byte	0xffff
+ 1125 0330 00       		.byte	0
+ 1126 0331 0C       		.uleb128 0xc
+ 1127 0332 86000000 		.4byte	.LASF77
+ 1128 0336 04       		.byte	0x4
+ 1129 0337 0801     		.2byte	0x108
+ 1130 0339 52020000 		.4byte	0x252
+ 1131 033d 0D       		.uleb128 0xd
+ 1132 033e 0B000000 		.4byte	.LASF80
+ 1133 0342 4B01     		.2byte	0x14b
+ 1134 0344 00000000 		.4byte	.LFB98
+ 1135 0348 56000000 		.4byte	.LFE98-.LFB98
+ 1136 034c 01       		.uleb128 0x1
+ 1137 034d 9C       		.byte	0x9c
+ 1138 034e 80030000 		.4byte	0x380
+ 1139 0352 10       		.uleb128 0x10
+ 1140 0353 70696E00 		.ascii	"pin\000"
+ 1141 0357 4B01     		.2byte	0x14b
+ 1142 0359 22       		.byte	0x22
+ARM GAS  build/obj/driver/plib_port.s 			page 27
+
+
+ 1143 035a 31030000 		.4byte	0x331
+ 1144 035e 02       		.uleb128 0x2
+ 1145 035f 91       		.byte	0x91
+ 1146 0360 6E       		.sleb128 -18
+ 1147 0361 05       		.uleb128 0x5
+ 1148 0362 9B000000 		.4byte	.LASF78
+ 1149 0366 4D01     		.2byte	0x14d
+ 1150 0368 10       		.byte	0x10
+ 1151 0369 F2010000 		.4byte	0x1f2
+ 1152 036d 02       		.uleb128 0x2
+ 1153 036e 91       		.byte	0x91
+ 1154 036f 74       		.sleb128 -12
+ 1155 0370 05       		.uleb128 0x5
+ 1156 0371 56040000 		.4byte	.LASF79
+ 1157 0375 4E01     		.2byte	0x14e
+ 1158 0377 0E       		.byte	0xe
+ 1159 0378 66000000 		.4byte	0x66
+ 1160 037c 02       		.uleb128 0x2
+ 1161 037d 91       		.byte	0x91
+ 1162 037e 70       		.sleb128 -16
+ 1163 037f 00       		.byte	0
+ 1164 0380 0D       		.uleb128 0xd
+ 1165 0381 5F010000 		.4byte	.LASF81
+ 1166 0385 2801     		.2byte	0x128
+ 1167 0387 00000000 		.4byte	.LFB97
+ 1168 038b AE000000 		.4byte	.LFE97-.LFB97
+ 1169 038f 01       		.uleb128 0x1
+ 1170 0390 9C       		.byte	0x9c
+ 1171 0391 F0030000 		.4byte	0x3f0
+ 1172 0395 10       		.uleb128 0x10
+ 1173 0396 70696E00 		.ascii	"pin\000"
+ 1174 039a 2801     		.2byte	0x128
+ 1175 039c 30       		.byte	0x30
+ 1176 039d 31030000 		.4byte	0x331
+ 1177 03a1 02       		.uleb128 0x2
+ 1178 03a2 91       		.byte	0x91
+ 1179 03a3 66       		.sleb128 -26
+ 1180 03a4 0E       		.uleb128 0xe
+ 1181 03a5 EC030000 		.4byte	.LASF82
+ 1182 03a9 2801     		.2byte	0x128
+ 1183 03ab 49       		.byte	0x49
+ 1184 03ac 46020000 		.4byte	0x246
+ 1185 03b0 02       		.uleb128 0x2
+ 1186 03b1 91       		.byte	0x91
+ 1187 03b2 65       		.sleb128 -27
+ 1188 03b3 05       		.uleb128 0x5
+ 1189 03b4 8F000000 		.4byte	.LASF83
+ 1190 03b8 2A01     		.2byte	0x12a
+ 1191 03ba 0E       		.byte	0xe
+ 1192 03bb 66000000 		.4byte	0x66
+ 1193 03bf 02       		.uleb128 0x2
+ 1194 03c0 91       		.byte	0x91
+ 1195 03c1 70       		.sleb128 -16
+ 1196 03c2 05       		.uleb128 0x5
+ 1197 03c3 9B000000 		.4byte	.LASF78
+ 1198 03c7 2B01     		.2byte	0x12b
+ 1199 03c9 10       		.byte	0x10
+ARM GAS  build/obj/driver/plib_port.s 			page 28
+
+
+ 1200 03ca F2010000 		.4byte	0x1f2
+ 1201 03ce 02       		.uleb128 0x2
+ 1202 03cf 91       		.byte	0x91
+ 1203 03d0 6C       		.sleb128 -20
+ 1204 03d1 05       		.uleb128 0x5
+ 1205 03d2 56040000 		.4byte	.LASF79
+ 1206 03d6 2C01     		.2byte	0x12c
+ 1207 03d8 0E       		.byte	0xe
+ 1208 03d9 66000000 		.4byte	0x66
+ 1209 03dd 02       		.uleb128 0x2
+ 1210 03de 91       		.byte	0x91
+ 1211 03df 68       		.sleb128 -24
+ 1212 03e0 05       		.uleb128 0x5
+ 1213 03e1 00000000 		.4byte	.LASF84
+ 1214 03e5 2D01     		.2byte	0x12d
+ 1215 03e7 0E       		.byte	0xe
+ 1216 03e8 66000000 		.4byte	0x66
+ 1217 03ec 02       		.uleb128 0x2
+ 1218 03ed 91       		.byte	0x91
+ 1219 03ee 74       		.sleb128 -12
+ 1220 03ef 00       		.byte	0
+ 1221 03f0 0D       		.uleb128 0xd
+ 1222 03f1 47020000 		.4byte	.LASF85
+ 1223 03f5 1601     		.2byte	0x116
+ 1224 03f7 00000000 		.4byte	.LFB96
+ 1225 03fb 18000000 		.4byte	.LFE96-.LFB96
+ 1226 03ff 01       		.uleb128 0x1
+ 1227 0400 9C       		.byte	0x9c
+ 1228 0401 24040000 		.4byte	0x424
+ 1229 0405 0E       		.uleb128 0xe
+ 1230 0406 9B000000 		.4byte	.LASF78
+ 1231 040a 1601     		.2byte	0x116
+ 1232 040c 28       		.byte	0x28
+ 1233 040d F2010000 		.4byte	0x1f2
+ 1234 0411 02       		.uleb128 0x2
+ 1235 0412 91       		.byte	0x91
+ 1236 0413 74       		.sleb128 -12
+ 1237 0414 0E       		.uleb128 0xe
+ 1238 0415 0E060000 		.4byte	.LASF86
+ 1239 0419 1601     		.2byte	0x116
+ 1240 041b 38       		.byte	0x38
+ 1241 041c 66000000 		.4byte	0x66
+ 1242 0420 02       		.uleb128 0x2
+ 1243 0421 91       		.byte	0x91
+ 1244 0422 70       		.sleb128 -16
+ 1245 0423 00       		.byte	0
+ 1246 0424 07       		.uleb128 0x7
+ 1247 0425 BE030000 		.4byte	.LASF87
+ 1248 0429 F9       		.byte	0xf9
+ 1249 042a 00000000 		.4byte	.LFB95
+ 1250 042e 5C000000 		.4byte	.LFE95-.LFB95
+ 1251 0432 01       		.uleb128 0x1
+ 1252 0433 9C       		.byte	0x9c
+ 1253 0434 6C040000 		.4byte	0x46c
+ 1254 0438 03       		.uleb128 0x3
+ 1255 0439 9B000000 		.4byte	.LASF78
+ 1256 043d F9       		.byte	0xf9
+ARM GAS  build/obj/driver/plib_port.s 			page 29
+
+
+ 1257 043e 27       		.byte	0x27
+ 1258 043f F2010000 		.4byte	0x1f2
+ 1259 0443 02       		.uleb128 0x2
+ 1260 0444 91       		.byte	0x91
+ 1261 0445 6C       		.sleb128 -20
+ 1262 0446 03       		.uleb128 0x3
+ 1263 0447 0E060000 		.4byte	.LASF86
+ 1264 044b F9       		.byte	0xf9
+ 1265 044c 37       		.byte	0x37
+ 1266 044d 66000000 		.4byte	0x66
+ 1267 0451 02       		.uleb128 0x2
+ 1268 0452 91       		.byte	0x91
+ 1269 0453 68       		.sleb128 -24
+ 1270 0454 17       		.uleb128 0x17
+ 1271 0455 10000000 		.4byte	.LBB2
+ 1272 0459 42000000 		.4byte	.LBE2-.LBB2
+ 1273 045d 18       		.uleb128 0x18
+ 1274 045e 6900     		.ascii	"i\000"
+ 1275 0460 01       		.byte	0x1
+ 1276 0461 FD       		.byte	0xfd
+ 1277 0462 12       		.byte	0x12
+ 1278 0463 66000000 		.4byte	0x66
+ 1279 0467 02       		.uleb128 0x2
+ 1280 0468 91       		.byte	0x91
+ 1281 0469 74       		.sleb128 -12
+ 1282 046a 00       		.byte	0
+ 1283 046b 00       		.byte	0
+ 1284 046c 07       		.uleb128 0x7
+ 1285 046d E1010000 		.4byte	.LASF88
+ 1286 0471 E4       		.byte	0xe4
+ 1287 0472 00000000 		.4byte	.LFB94
+ 1288 0476 18000000 		.4byte	.LFE94-.LFB94
+ 1289 047a 01       		.uleb128 0x1
+ 1290 047b 9C       		.byte	0x9c
+ 1291 047c 9D040000 		.4byte	0x49d
+ 1292 0480 03       		.uleb128 0x3
+ 1293 0481 9B000000 		.4byte	.LASF78
+ 1294 0485 E4       		.byte	0xe4
+ 1295 0486 22       		.byte	0x22
+ 1296 0487 F2010000 		.4byte	0x1f2
+ 1297 048b 02       		.uleb128 0x2
+ 1298 048c 91       		.byte	0x91
+ 1299 048d 74       		.sleb128 -12
+ 1300 048e 03       		.uleb128 0x3
+ 1301 048f 0E060000 		.4byte	.LASF86
+ 1302 0493 E4       		.byte	0xe4
+ 1303 0494 32       		.byte	0x32
+ 1304 0495 66000000 		.4byte	0x66
+ 1305 0499 02       		.uleb128 0x2
+ 1306 049a 91       		.byte	0x91
+ 1307 049b 70       		.sleb128 -16
+ 1308 049c 00       		.byte	0
+ 1309 049d 07       		.uleb128 0x7
+ 1310 049e 89010000 		.4byte	.LASF89
+ 1311 04a2 CE       		.byte	0xce
+ 1312 04a3 00000000 		.4byte	.LFB93
+ 1313 04a7 18000000 		.4byte	.LFE93-.LFB93
+ARM GAS  build/obj/driver/plib_port.s 			page 30
+
+
+ 1314 04ab 01       		.uleb128 0x1
+ 1315 04ac 9C       		.byte	0x9c
+ 1316 04ad CE040000 		.4byte	0x4ce
+ 1317 04b1 03       		.uleb128 0x3
+ 1318 04b2 9B000000 		.4byte	.LASF78
+ 1319 04b6 CE       		.byte	0xce
+ 1320 04b7 21       		.byte	0x21
+ 1321 04b8 F2010000 		.4byte	0x1f2
+ 1322 04bc 02       		.uleb128 0x2
+ 1323 04bd 91       		.byte	0x91
+ 1324 04be 74       		.sleb128 -12
+ 1325 04bf 03       		.uleb128 0x3
+ 1326 04c0 0E060000 		.4byte	.LASF86
+ 1327 04c4 CE       		.byte	0xce
+ 1328 04c5 31       		.byte	0x31
+ 1329 04c6 66000000 		.4byte	0x66
+ 1330 04ca 02       		.uleb128 0x2
+ 1331 04cb 91       		.byte	0x91
+ 1332 04cc 70       		.sleb128 -16
+ 1333 04cd 00       		.byte	0
+ 1334 04ce 07       		.uleb128 0x7
+ 1335 04cf 38010000 		.4byte	.LASF90
+ 1336 04d3 B7       		.byte	0xb7
+ 1337 04d4 00000000 		.4byte	.LFB92
+ 1338 04d8 18000000 		.4byte	.LFE92-.LFB92
+ 1339 04dc 01       		.uleb128 0x1
+ 1340 04dd 9C       		.byte	0x9c
+ 1341 04de FF040000 		.4byte	0x4ff
+ 1342 04e2 03       		.uleb128 0x3
+ 1343 04e3 9B000000 		.4byte	.LASF78
+ 1344 04e7 B7       		.byte	0xb7
+ 1345 04e8 1F       		.byte	0x1f
+ 1346 04e9 F2010000 		.4byte	0x1f2
+ 1347 04ed 02       		.uleb128 0x2
+ 1348 04ee 91       		.byte	0x91
+ 1349 04ef 74       		.sleb128 -12
+ 1350 04f0 03       		.uleb128 0x3
+ 1351 04f1 0E060000 		.4byte	.LASF86
+ 1352 04f5 B7       		.byte	0xb7
+ 1353 04f6 2F       		.byte	0x2f
+ 1354 04f7 66000000 		.4byte	0x66
+ 1355 04fb 02       		.uleb128 0x2
+ 1356 04fc 91       		.byte	0x91
+ 1357 04fd 70       		.sleb128 -16
+ 1358 04fe 00       		.byte	0
+ 1359 04ff 11       		.uleb128 0x11
+ 1360 0500 24010000 		.4byte	.LASF93
+ 1361 0504 A0       		.byte	0xa0
+ 1362 0505 66000000 		.4byte	0x66
+ 1363 0509 00000000 		.4byte	.LFB91
+ 1364 050d 14000000 		.4byte	.LFE91-.LFB91
+ 1365 0511 01       		.uleb128 0x1
+ 1366 0512 9C       		.byte	0x9c
+ 1367 0513 26050000 		.4byte	0x526
+ 1368 0517 03       		.uleb128 0x3
+ 1369 0518 9B000000 		.4byte	.LASF78
+ 1370 051c A0       		.byte	0xa0
+ARM GAS  build/obj/driver/plib_port.s 			page 31
+
+
+ 1371 051d 29       		.byte	0x29
+ 1372 051e F2010000 		.4byte	0x1f2
+ 1373 0522 02       		.uleb128 0x2
+ 1374 0523 91       		.byte	0x91
+ 1375 0524 74       		.sleb128 -12
+ 1376 0525 00       		.byte	0
+ 1377 0526 07       		.uleb128 0x7
+ 1378 0527 83020000 		.4byte	.LASF91
+ 1379 052b 87       		.byte	0x87
+ 1380 052c 00000000 		.4byte	.LFB90
+ 1381 0530 2C000000 		.4byte	.LFE90-.LFB90
+ 1382 0534 01       		.uleb128 0x1
+ 1383 0535 9C       		.byte	0x9c
+ 1384 0536 65050000 		.4byte	0x565
+ 1385 053a 03       		.uleb128 0x3
+ 1386 053b 9B000000 		.4byte	.LASF78
+ 1387 053f 87       		.byte	0x87
+ 1388 0540 21       		.byte	0x21
+ 1389 0541 F2010000 		.4byte	0x1f2
+ 1390 0545 02       		.uleb128 0x2
+ 1391 0546 91       		.byte	0x91
+ 1392 0547 74       		.sleb128 -12
+ 1393 0548 03       		.uleb128 0x3
+ 1394 0549 0E060000 		.4byte	.LASF86
+ 1395 054d 87       		.byte	0x87
+ 1396 054e 31       		.byte	0x31
+ 1397 054f 66000000 		.4byte	0x66
+ 1398 0553 02       		.uleb128 0x2
+ 1399 0554 91       		.byte	0x91
+ 1400 0555 70       		.sleb128 -16
+ 1401 0556 03       		.uleb128 0x3
+ 1402 0557 F4000000 		.4byte	.LASF92
+ 1403 055b 87       		.byte	0x87
+ 1404 055c 40       		.byte	0x40
+ 1405 055d 66000000 		.4byte	0x66
+ 1406 0561 02       		.uleb128 0x2
+ 1407 0562 91       		.byte	0x91
+ 1408 0563 6C       		.sleb128 -20
+ 1409 0564 00       		.byte	0
+ 1410 0565 11       		.uleb128 0x11
+ 1411 0566 F5030000 		.4byte	.LASF94
+ 1412 056a 67       		.byte	0x67
+ 1413 056b 66000000 		.4byte	0x66
+ 1414 056f 00000000 		.4byte	.LFB89
+ 1415 0573 14000000 		.4byte	.LFE89-.LFB89
+ 1416 0577 01       		.uleb128 0x1
+ 1417 0578 9C       		.byte	0x9c
+ 1418 0579 8C050000 		.4byte	0x58c
+ 1419 057d 03       		.uleb128 0x3
+ 1420 057e 9B000000 		.4byte	.LASF78
+ 1421 0582 67       		.byte	0x67
+ 1422 0583 24       		.byte	0x24
+ 1423 0584 F2010000 		.4byte	0x1f2
+ 1424 0588 02       		.uleb128 0x2
+ 1425 0589 91       		.byte	0x91
+ 1426 058a 74       		.sleb128 -12
+ 1427 058b 00       		.byte	0
+ARM GAS  build/obj/driver/plib_port.s 			page 32
+
+
+ 1428 058c 19       		.uleb128 0x19
+ 1429 058d C4000000 		.4byte	.LASF98
+ 1430 0591 01       		.byte	0x1
+ 1431 0592 47       		.byte	0x47
+ 1432 0593 06       		.byte	0x6
+ 1433 0594 00000000 		.4byte	.LFB88
+ 1434 0598 40000000 		.4byte	.LFE88-.LFB88
+ 1435 059c 01       		.uleb128 0x1
+ 1436 059d 9C       		.byte	0x9c
+ 1437 059e 00       		.byte	0
+ 1438              		.section	.debug_abbrev,"",%progbits
+ 1439              	.Ldebug_abbrev0:
+ 1440 0000 01       		.uleb128 0x1
+ 1441 0001 28       		.uleb128 0x28
+ 1442 0002 00       		.byte	0
+ 1443 0003 03       		.uleb128 0x3
+ 1444 0004 0E       		.uleb128 0xe
+ 1445 0005 1C       		.uleb128 0x1c
+ 1446 0006 0B       		.uleb128 0xb
+ 1447 0007 00       		.byte	0
+ 1448 0008 00       		.byte	0
+ 1449 0009 02       		.uleb128 0x2
+ 1450 000a 0D       		.uleb128 0xd
+ 1451 000b 00       		.byte	0
+ 1452 000c 03       		.uleb128 0x3
+ 1453 000d 0E       		.uleb128 0xe
+ 1454 000e 3A       		.uleb128 0x3a
+ 1455 000f 21       		.uleb128 0x21
+ 1456 0010 03       		.sleb128 3
+ 1457 0011 3B       		.uleb128 0x3b
+ 1458 0012 05       		.uleb128 0x5
+ 1459 0013 39       		.uleb128 0x39
+ 1460 0014 0B       		.uleb128 0xb
+ 1461 0015 49       		.uleb128 0x49
+ 1462 0016 13       		.uleb128 0x13
+ 1463 0017 38       		.uleb128 0x38
+ 1464 0018 0B       		.uleb128 0xb
+ 1465 0019 00       		.byte	0
+ 1466 001a 00       		.byte	0
+ 1467 001b 03       		.uleb128 0x3
+ 1468 001c 05       		.uleb128 0x5
+ 1469 001d 00       		.byte	0
+ 1470 001e 03       		.uleb128 0x3
+ 1471 001f 0E       		.uleb128 0xe
+ 1472 0020 3A       		.uleb128 0x3a
+ 1473 0021 21       		.uleb128 0x21
+ 1474 0022 01       		.sleb128 1
+ 1475 0023 3B       		.uleb128 0x3b
+ 1476 0024 0B       		.uleb128 0xb
+ 1477 0025 39       		.uleb128 0x39
+ 1478 0026 0B       		.uleb128 0xb
+ 1479 0027 49       		.uleb128 0x49
+ 1480 0028 13       		.uleb128 0x13
+ 1481 0029 02       		.uleb128 0x2
+ 1482 002a 18       		.uleb128 0x18
+ 1483 002b 00       		.byte	0
+ 1484 002c 00       		.byte	0
+ARM GAS  build/obj/driver/plib_port.s 			page 33
+
+
+ 1485 002d 04       		.uleb128 0x4
+ 1486 002e 24       		.uleb128 0x24
+ 1487 002f 00       		.byte	0
+ 1488 0030 0B       		.uleb128 0xb
+ 1489 0031 0B       		.uleb128 0xb
+ 1490 0032 3E       		.uleb128 0x3e
+ 1491 0033 0B       		.uleb128 0xb
+ 1492 0034 03       		.uleb128 0x3
+ 1493 0035 0E       		.uleb128 0xe
+ 1494 0036 00       		.byte	0
+ 1495 0037 00       		.byte	0
+ 1496 0038 05       		.uleb128 0x5
+ 1497 0039 34       		.uleb128 0x34
+ 1498 003a 00       		.byte	0
+ 1499 003b 03       		.uleb128 0x3
+ 1500 003c 0E       		.uleb128 0xe
+ 1501 003d 3A       		.uleb128 0x3a
+ 1502 003e 21       		.uleb128 0x21
+ 1503 003f 01       		.sleb128 1
+ 1504 0040 3B       		.uleb128 0x3b
+ 1505 0041 05       		.uleb128 0x5
+ 1506 0042 39       		.uleb128 0x39
+ 1507 0043 0B       		.uleb128 0xb
+ 1508 0044 49       		.uleb128 0x49
+ 1509 0045 13       		.uleb128 0x13
+ 1510 0046 02       		.uleb128 0x2
+ 1511 0047 18       		.uleb128 0x18
+ 1512 0048 00       		.byte	0
+ 1513 0049 00       		.byte	0
+ 1514 004a 06       		.uleb128 0x6
+ 1515 004b 35       		.uleb128 0x35
+ 1516 004c 00       		.byte	0
+ 1517 004d 49       		.uleb128 0x49
+ 1518 004e 13       		.uleb128 0x13
+ 1519 004f 00       		.byte	0
+ 1520 0050 00       		.byte	0
+ 1521 0051 07       		.uleb128 0x7
+ 1522 0052 2E       		.uleb128 0x2e
+ 1523 0053 01       		.byte	0x1
+ 1524 0054 3F       		.uleb128 0x3f
+ 1525 0055 19       		.uleb128 0x19
+ 1526 0056 03       		.uleb128 0x3
+ 1527 0057 0E       		.uleb128 0xe
+ 1528 0058 3A       		.uleb128 0x3a
+ 1529 0059 21       		.uleb128 0x21
+ 1530 005a 01       		.sleb128 1
+ 1531 005b 3B       		.uleb128 0x3b
+ 1532 005c 0B       		.uleb128 0xb
+ 1533 005d 39       		.uleb128 0x39
+ 1534 005e 21       		.uleb128 0x21
+ 1535 005f 06       		.sleb128 6
+ 1536 0060 27       		.uleb128 0x27
+ 1537 0061 19       		.uleb128 0x19
+ 1538 0062 11       		.uleb128 0x11
+ 1539 0063 01       		.uleb128 0x1
+ 1540 0064 12       		.uleb128 0x12
+ 1541 0065 06       		.uleb128 0x6
+ARM GAS  build/obj/driver/plib_port.s 			page 34
+
+
+ 1542 0066 40       		.uleb128 0x40
+ 1543 0067 18       		.uleb128 0x18
+ 1544 0068 7A       		.uleb128 0x7a
+ 1545 0069 19       		.uleb128 0x19
+ 1546 006a 01       		.uleb128 0x1
+ 1547 006b 13       		.uleb128 0x13
+ 1548 006c 00       		.byte	0
+ 1549 006d 00       		.byte	0
+ 1550 006e 08       		.uleb128 0x8
+ 1551 006f 16       		.uleb128 0x16
+ 1552 0070 00       		.byte	0
+ 1553 0071 03       		.uleb128 0x3
+ 1554 0072 0E       		.uleb128 0xe
+ 1555 0073 3A       		.uleb128 0x3a
+ 1556 0074 0B       		.uleb128 0xb
+ 1557 0075 3B       		.uleb128 0x3b
+ 1558 0076 0B       		.uleb128 0xb
+ 1559 0077 39       		.uleb128 0x39
+ 1560 0078 0B       		.uleb128 0xb
+ 1561 0079 49       		.uleb128 0x49
+ 1562 007a 13       		.uleb128 0x13
+ 1563 007b 00       		.byte	0
+ 1564 007c 00       		.byte	0
+ 1565 007d 09       		.uleb128 0x9
+ 1566 007e 01       		.uleb128 0x1
+ 1567 007f 01       		.byte	0x1
+ 1568 0080 49       		.uleb128 0x49
+ 1569 0081 13       		.uleb128 0x13
+ 1570 0082 01       		.uleb128 0x1
+ 1571 0083 13       		.uleb128 0x13
+ 1572 0084 00       		.byte	0
+ 1573 0085 00       		.byte	0
+ 1574 0086 0A       		.uleb128 0xa
+ 1575 0087 21       		.uleb128 0x21
+ 1576 0088 00       		.byte	0
+ 1577 0089 49       		.uleb128 0x49
+ 1578 008a 13       		.uleb128 0x13
+ 1579 008b 2F       		.uleb128 0x2f
+ 1580 008c 0B       		.uleb128 0xb
+ 1581 008d 00       		.byte	0
+ 1582 008e 00       		.byte	0
+ 1583 008f 0B       		.uleb128 0xb
+ 1584 0090 26       		.uleb128 0x26
+ 1585 0091 00       		.byte	0
+ 1586 0092 49       		.uleb128 0x49
+ 1587 0093 13       		.uleb128 0x13
+ 1588 0094 00       		.byte	0
+ 1589 0095 00       		.byte	0
+ 1590 0096 0C       		.uleb128 0xc
+ 1591 0097 16       		.uleb128 0x16
+ 1592 0098 00       		.byte	0
+ 1593 0099 03       		.uleb128 0x3
+ 1594 009a 0E       		.uleb128 0xe
+ 1595 009b 3A       		.uleb128 0x3a
+ 1596 009c 0B       		.uleb128 0xb
+ 1597 009d 3B       		.uleb128 0x3b
+ 1598 009e 05       		.uleb128 0x5
+ARM GAS  build/obj/driver/plib_port.s 			page 35
+
+
+ 1599 009f 39       		.uleb128 0x39
+ 1600 00a0 21       		.uleb128 0x21
+ 1601 00a1 03       		.sleb128 3
+ 1602 00a2 49       		.uleb128 0x49
+ 1603 00a3 13       		.uleb128 0x13
+ 1604 00a4 00       		.byte	0
+ 1605 00a5 00       		.byte	0
+ 1606 00a6 0D       		.uleb128 0xd
+ 1607 00a7 2E       		.uleb128 0x2e
+ 1608 00a8 01       		.byte	0x1
+ 1609 00a9 3F       		.uleb128 0x3f
+ 1610 00aa 19       		.uleb128 0x19
+ 1611 00ab 03       		.uleb128 0x3
+ 1612 00ac 0E       		.uleb128 0xe
+ 1613 00ad 3A       		.uleb128 0x3a
+ 1614 00ae 21       		.uleb128 0x21
+ 1615 00af 01       		.sleb128 1
+ 1616 00b0 3B       		.uleb128 0x3b
+ 1617 00b1 05       		.uleb128 0x5
+ 1618 00b2 39       		.uleb128 0x39
+ 1619 00b3 21       		.uleb128 0x21
+ 1620 00b4 06       		.sleb128 6
+ 1621 00b5 27       		.uleb128 0x27
+ 1622 00b6 19       		.uleb128 0x19
+ 1623 00b7 11       		.uleb128 0x11
+ 1624 00b8 01       		.uleb128 0x1
+ 1625 00b9 12       		.uleb128 0x12
+ 1626 00ba 06       		.uleb128 0x6
+ 1627 00bb 40       		.uleb128 0x40
+ 1628 00bc 18       		.uleb128 0x18
+ 1629 00bd 7A       		.uleb128 0x7a
+ 1630 00be 19       		.uleb128 0x19
+ 1631 00bf 01       		.uleb128 0x1
+ 1632 00c0 13       		.uleb128 0x13
+ 1633 00c1 00       		.byte	0
+ 1634 00c2 00       		.byte	0
+ 1635 00c3 0E       		.uleb128 0xe
+ 1636 00c4 05       		.uleb128 0x5
+ 1637 00c5 00       		.byte	0
+ 1638 00c6 03       		.uleb128 0x3
+ 1639 00c7 0E       		.uleb128 0xe
+ 1640 00c8 3A       		.uleb128 0x3a
+ 1641 00c9 21       		.uleb128 0x21
+ 1642 00ca 01       		.sleb128 1
+ 1643 00cb 3B       		.uleb128 0x3b
+ 1644 00cc 05       		.uleb128 0x5
+ 1645 00cd 39       		.uleb128 0x39
+ 1646 00ce 0B       		.uleb128 0xb
+ 1647 00cf 49       		.uleb128 0x49
+ 1648 00d0 13       		.uleb128 0x13
+ 1649 00d1 02       		.uleb128 0x2
+ 1650 00d2 18       		.uleb128 0x18
+ 1651 00d3 00       		.byte	0
+ 1652 00d4 00       		.byte	0
+ 1653 00d5 0F       		.uleb128 0xf
+ 1654 00d6 04       		.uleb128 0x4
+ 1655 00d7 01       		.byte	0x1
+ARM GAS  build/obj/driver/plib_port.s 			page 36
+
+
+ 1656 00d8 3E       		.uleb128 0x3e
+ 1657 00d9 21       		.uleb128 0x21
+ 1658 00da 07       		.sleb128 7
+ 1659 00db 0B       		.uleb128 0xb
+ 1660 00dc 0B       		.uleb128 0xb
+ 1661 00dd 49       		.uleb128 0x49
+ 1662 00de 13       		.uleb128 0x13
+ 1663 00df 3A       		.uleb128 0x3a
+ 1664 00e0 21       		.uleb128 0x21
+ 1665 00e1 04       		.sleb128 4
+ 1666 00e2 3B       		.uleb128 0x3b
+ 1667 00e3 0B       		.uleb128 0xb
+ 1668 00e4 39       		.uleb128 0x39
+ 1669 00e5 21       		.uleb128 0x21
+ 1670 00e6 01       		.sleb128 1
+ 1671 00e7 01       		.uleb128 0x1
+ 1672 00e8 13       		.uleb128 0x13
+ 1673 00e9 00       		.byte	0
+ 1674 00ea 00       		.byte	0
+ 1675 00eb 10       		.uleb128 0x10
+ 1676 00ec 05       		.uleb128 0x5
+ 1677 00ed 00       		.byte	0
+ 1678 00ee 03       		.uleb128 0x3
+ 1679 00ef 08       		.uleb128 0x8
+ 1680 00f0 3A       		.uleb128 0x3a
+ 1681 00f1 21       		.uleb128 0x21
+ 1682 00f2 01       		.sleb128 1
+ 1683 00f3 3B       		.uleb128 0x3b
+ 1684 00f4 05       		.uleb128 0x5
+ 1685 00f5 39       		.uleb128 0x39
+ 1686 00f6 0B       		.uleb128 0xb
+ 1687 00f7 49       		.uleb128 0x49
+ 1688 00f8 13       		.uleb128 0x13
+ 1689 00f9 02       		.uleb128 0x2
+ 1690 00fa 18       		.uleb128 0x18
+ 1691 00fb 00       		.byte	0
+ 1692 00fc 00       		.byte	0
+ 1693 00fd 11       		.uleb128 0x11
+ 1694 00fe 2E       		.uleb128 0x2e
+ 1695 00ff 01       		.byte	0x1
+ 1696 0100 3F       		.uleb128 0x3f
+ 1697 0101 19       		.uleb128 0x19
+ 1698 0102 03       		.uleb128 0x3
+ 1699 0103 0E       		.uleb128 0xe
+ 1700 0104 3A       		.uleb128 0x3a
+ 1701 0105 21       		.uleb128 0x21
+ 1702 0106 01       		.sleb128 1
+ 1703 0107 3B       		.uleb128 0x3b
+ 1704 0108 0B       		.uleb128 0xb
+ 1705 0109 39       		.uleb128 0x39
+ 1706 010a 21       		.uleb128 0x21
+ 1707 010b 0A       		.sleb128 10
+ 1708 010c 27       		.uleb128 0x27
+ 1709 010d 19       		.uleb128 0x19
+ 1710 010e 49       		.uleb128 0x49
+ 1711 010f 13       		.uleb128 0x13
+ 1712 0110 11       		.uleb128 0x11
+ARM GAS  build/obj/driver/plib_port.s 			page 37
+
+
+ 1713 0111 01       		.uleb128 0x1
+ 1714 0112 12       		.uleb128 0x12
+ 1715 0113 06       		.uleb128 0x6
+ 1716 0114 40       		.uleb128 0x40
+ 1717 0115 18       		.uleb128 0x18
+ 1718 0116 7A       		.uleb128 0x7a
+ 1719 0117 19       		.uleb128 0x19
+ 1720 0118 01       		.uleb128 0x1
+ 1721 0119 13       		.uleb128 0x13
+ 1722 011a 00       		.byte	0
+ 1723 011b 00       		.byte	0
+ 1724 011c 12       		.uleb128 0x12
+ 1725 011d 11       		.uleb128 0x11
+ 1726 011e 01       		.byte	0x1
+ 1727 011f 25       		.uleb128 0x25
+ 1728 0120 0E       		.uleb128 0xe
+ 1729 0121 13       		.uleb128 0x13
+ 1730 0122 0B       		.uleb128 0xb
+ 1731 0123 03       		.uleb128 0x3
+ 1732 0124 0E       		.uleb128 0xe
+ 1733 0125 1B       		.uleb128 0x1b
+ 1734 0126 0E       		.uleb128 0xe
+ 1735 0127 55       		.uleb128 0x55
+ 1736 0128 17       		.uleb128 0x17
+ 1737 0129 11       		.uleb128 0x11
+ 1738 012a 01       		.uleb128 0x1
+ 1739 012b 10       		.uleb128 0x10
+ 1740 012c 17       		.uleb128 0x17
+ 1741 012d 00       		.byte	0
+ 1742 012e 00       		.byte	0
+ 1743 012f 13       		.uleb128 0x13
+ 1744 0130 24       		.uleb128 0x24
+ 1745 0131 00       		.byte	0
+ 1746 0132 0B       		.uleb128 0xb
+ 1747 0133 0B       		.uleb128 0xb
+ 1748 0134 3E       		.uleb128 0x3e
+ 1749 0135 0B       		.uleb128 0xb
+ 1750 0136 03       		.uleb128 0x3
+ 1751 0137 08       		.uleb128 0x8
+ 1752 0138 00       		.byte	0
+ 1753 0139 00       		.byte	0
+ 1754 013a 14       		.uleb128 0x14
+ 1755 013b 13       		.uleb128 0x13
+ 1756 013c 01       		.byte	0x1
+ 1757 013d 0B       		.uleb128 0xb
+ 1758 013e 0B       		.uleb128 0xb
+ 1759 013f 3A       		.uleb128 0x3a
+ 1760 0140 0B       		.uleb128 0xb
+ 1761 0141 3B       		.uleb128 0x3b
+ 1762 0142 05       		.uleb128 0x5
+ 1763 0143 39       		.uleb128 0x39
+ 1764 0144 0B       		.uleb128 0xb
+ 1765 0145 01       		.uleb128 0x1
+ 1766 0146 13       		.uleb128 0x13
+ 1767 0147 00       		.byte	0
+ 1768 0148 00       		.byte	0
+ 1769 0149 15       		.uleb128 0x15
+ARM GAS  build/obj/driver/plib_port.s 			page 38
+
+
+ 1770 014a 13       		.uleb128 0x13
+ 1771 014b 01       		.byte	0x1
+ 1772 014c 0B       		.uleb128 0xb
+ 1773 014d 05       		.uleb128 0x5
+ 1774 014e 3A       		.uleb128 0x3a
+ 1775 014f 0B       		.uleb128 0xb
+ 1776 0150 3B       		.uleb128 0x3b
+ 1777 0151 05       		.uleb128 0x5
+ 1778 0152 39       		.uleb128 0x39
+ 1779 0153 0B       		.uleb128 0xb
+ 1780 0154 01       		.uleb128 0x1
+ 1781 0155 13       		.uleb128 0x13
+ 1782 0156 00       		.byte	0
+ 1783 0157 00       		.byte	0
+ 1784 0158 16       		.uleb128 0x16
+ 1785 0159 28       		.uleb128 0x28
+ 1786 015a 00       		.byte	0
+ 1787 015b 03       		.uleb128 0x3
+ 1788 015c 0E       		.uleb128 0xe
+ 1789 015d 1C       		.uleb128 0x1c
+ 1790 015e 05       		.uleb128 0x5
+ 1791 015f 00       		.byte	0
+ 1792 0160 00       		.byte	0
+ 1793 0161 17       		.uleb128 0x17
+ 1794 0162 0B       		.uleb128 0xb
+ 1795 0163 01       		.byte	0x1
+ 1796 0164 11       		.uleb128 0x11
+ 1797 0165 01       		.uleb128 0x1
+ 1798 0166 12       		.uleb128 0x12
+ 1799 0167 06       		.uleb128 0x6
+ 1800 0168 00       		.byte	0
+ 1801 0169 00       		.byte	0
+ 1802 016a 18       		.uleb128 0x18
+ 1803 016b 34       		.uleb128 0x34
+ 1804 016c 00       		.byte	0
+ 1805 016d 03       		.uleb128 0x3
+ 1806 016e 08       		.uleb128 0x8
+ 1807 016f 3A       		.uleb128 0x3a
+ 1808 0170 0B       		.uleb128 0xb
+ 1809 0171 3B       		.uleb128 0x3b
+ 1810 0172 0B       		.uleb128 0xb
+ 1811 0173 39       		.uleb128 0x39
+ 1812 0174 0B       		.uleb128 0xb
+ 1813 0175 49       		.uleb128 0x49
+ 1814 0176 13       		.uleb128 0x13
+ 1815 0177 02       		.uleb128 0x2
+ 1816 0178 18       		.uleb128 0x18
+ 1817 0179 00       		.byte	0
+ 1818 017a 00       		.byte	0
+ 1819 017b 19       		.uleb128 0x19
+ 1820 017c 2E       		.uleb128 0x2e
+ 1821 017d 00       		.byte	0
+ 1822 017e 3F       		.uleb128 0x3f
+ 1823 017f 19       		.uleb128 0x19
+ 1824 0180 03       		.uleb128 0x3
+ 1825 0181 0E       		.uleb128 0xe
+ 1826 0182 3A       		.uleb128 0x3a
+ARM GAS  build/obj/driver/plib_port.s 			page 39
+
+
+ 1827 0183 0B       		.uleb128 0xb
+ 1828 0184 3B       		.uleb128 0x3b
+ 1829 0185 0B       		.uleb128 0xb
+ 1830 0186 39       		.uleb128 0x39
+ 1831 0187 0B       		.uleb128 0xb
+ 1832 0188 27       		.uleb128 0x27
+ 1833 0189 19       		.uleb128 0x19
+ 1834 018a 11       		.uleb128 0x11
+ 1835 018b 01       		.uleb128 0x1
+ 1836 018c 12       		.uleb128 0x12
+ 1837 018d 06       		.uleb128 0x6
+ 1838 018e 40       		.uleb128 0x40
+ 1839 018f 18       		.uleb128 0x18
+ 1840 0190 7A       		.uleb128 0x7a
+ 1841 0191 19       		.uleb128 0x19
+ 1842 0192 00       		.byte	0
+ 1843 0193 00       		.byte	0
+ 1844 0194 00       		.byte	0
+ 1845              		.section	.debug_aranges,"",%progbits
+ 1846 0000 6C000000 		.4byte	0x6c
+ 1847 0004 0200     		.2byte	0x2
+ 1848 0006 00000000 		.4byte	.Ldebug_info0
+ 1849 000a 04       		.byte	0x4
+ 1850 000b 00       		.byte	0
+ 1851 000c 0000     		.2byte	0
+ 1852 000e 0000     		.2byte	0
+ 1853 0010 00000000 		.4byte	.LFB88
+ 1854 0014 40000000 		.4byte	.LFE88-.LFB88
+ 1855 0018 00000000 		.4byte	.LFB89
+ 1856 001c 14000000 		.4byte	.LFE89-.LFB89
+ 1857 0020 00000000 		.4byte	.LFB90
+ 1858 0024 2C000000 		.4byte	.LFE90-.LFB90
+ 1859 0028 00000000 		.4byte	.LFB91
+ 1860 002c 14000000 		.4byte	.LFE91-.LFB91
+ 1861 0030 00000000 		.4byte	.LFB92
+ 1862 0034 18000000 		.4byte	.LFE92-.LFB92
+ 1863 0038 00000000 		.4byte	.LFB93
+ 1864 003c 18000000 		.4byte	.LFE93-.LFB93
+ 1865 0040 00000000 		.4byte	.LFB94
+ 1866 0044 18000000 		.4byte	.LFE94-.LFB94
+ 1867 0048 00000000 		.4byte	.LFB95
+ 1868 004c 5C000000 		.4byte	.LFE95-.LFB95
+ 1869 0050 00000000 		.4byte	.LFB96
+ 1870 0054 18000000 		.4byte	.LFE96-.LFB96
+ 1871 0058 00000000 		.4byte	.LFB97
+ 1872 005c AE000000 		.4byte	.LFE97-.LFB97
+ 1873 0060 00000000 		.4byte	.LFB98
+ 1874 0064 56000000 		.4byte	.LFE98-.LFB98
+ 1875 0068 00000000 		.4byte	0
+ 1876 006c 00000000 		.4byte	0
+ 1877              		.section	.debug_rnglists,"",%progbits
+ 1878              	.Ldebug_ranges0:
+ 1879 0000 4C000000 		.4byte	.Ldebug_ranges3-.Ldebug_ranges2
+ 1880              	.Ldebug_ranges2:
+ 1881 0004 0500     		.2byte	0x5
+ 1882 0006 04       		.byte	0x4
+ 1883 0007 00       		.byte	0
+ARM GAS  build/obj/driver/plib_port.s 			page 40
+
+
+ 1884 0008 00000000 		.4byte	0
+ 1885              	.LLRL0:
+ 1886 000c 07       		.byte	0x7
+ 1887 000d 00000000 		.4byte	.LFB88
+ 1888 0011 40       		.uleb128 .LFE88-.LFB88
+ 1889 0012 07       		.byte	0x7
+ 1890 0013 00000000 		.4byte	.LFB89
+ 1891 0017 14       		.uleb128 .LFE89-.LFB89
+ 1892 0018 07       		.byte	0x7
+ 1893 0019 00000000 		.4byte	.LFB90
+ 1894 001d 2C       		.uleb128 .LFE90-.LFB90
+ 1895 001e 07       		.byte	0x7
+ 1896 001f 00000000 		.4byte	.LFB91
+ 1897 0023 14       		.uleb128 .LFE91-.LFB91
+ 1898 0024 07       		.byte	0x7
+ 1899 0025 00000000 		.4byte	.LFB92
+ 1900 0029 18       		.uleb128 .LFE92-.LFB92
+ 1901 002a 07       		.byte	0x7
+ 1902 002b 00000000 		.4byte	.LFB93
+ 1903 002f 18       		.uleb128 .LFE93-.LFB93
+ 1904 0030 07       		.byte	0x7
+ 1905 0031 00000000 		.4byte	.LFB94
+ 1906 0035 18       		.uleb128 .LFE94-.LFB94
+ 1907 0036 07       		.byte	0x7
+ 1908 0037 00000000 		.4byte	.LFB95
+ 1909 003b 5C       		.uleb128 .LFE95-.LFB95
+ 1910 003c 07       		.byte	0x7
+ 1911 003d 00000000 		.4byte	.LFB96
+ 1912 0041 18       		.uleb128 .LFE96-.LFB96
+ 1913 0042 07       		.byte	0x7
+ 1914 0043 00000000 		.4byte	.LFB97
+ 1915 0047 AE01     		.uleb128 .LFE97-.LFB97
+ 1916 0049 07       		.byte	0x7
+ 1917 004a 00000000 		.4byte	.LFB98
+ 1918 004e 56       		.uleb128 .LFE98-.LFB98
+ 1919 004f 00       		.byte	0
+ 1920              	.Ldebug_ranges3:
+ 1921              		.section	.debug_line,"",%progbits
+ 1922              	.Ldebug_line0:
+ 1923 0000 5C020000 		.section	.debug_str,"MS",%progbits,1
+ 1923      03008900 
+ 1923      00000201 
+ 1923      FB0E0D00 
+ 1923      01010101 
+ 1924              	.LASF84:
+ 1925 0000 70696E6D 		.ascii	"pinmux_val\000"
+ 1925      75785F76 
+ 1925      616C00
+ 1926              	.LASF80:
+ 1927 000b 504F5254 		.ascii	"PORT_PinGPIOConfig\000"
+ 1927      5F50696E 
+ 1927      4750494F 
+ 1927      436F6E66 
+ 1927      696700
+ 1928              	.LASF41:
+ 1929 001e 50455249 		.ascii	"PERIPHERAL_FUNCTION\000"
+ 1929      50484552 
+ARM GAS  build/obj/driver/plib_port.s 			page 41
+
+
+ 1929      414C5F46 
+ 1929      554E4354 
+ 1929      494F4E00 
+ 1930              	.LASF62:
+ 1931 0032 504F5254 		.ascii	"PORT_PIN_PA20\000"
+ 1931      5F50494E 
+ 1931      5F504132 
+ 1931      3000
+ 1932              	.LASF63:
+ 1933 0040 504F5254 		.ascii	"PORT_PIN_PA21\000"
+ 1933      5F50494E 
+ 1933      5F504132 
+ 1933      3100
+ 1934              	.LASF64:
+ 1935 004e 504F5254 		.ascii	"PORT_PIN_PA22\000"
+ 1935      5F50494E 
+ 1935      5F504132 
+ 1935      3200
+ 1936              	.LASF65:
+ 1937 005c 504F5254 		.ascii	"PORT_PIN_PA23\000"
+ 1937      5F50494E 
+ 1937      5F504132 
+ 1937      3300
+ 1938              	.LASF66:
+ 1939 006a 504F5254 		.ascii	"PORT_PIN_PA24\000"
+ 1939      5F50494E 
+ 1939      5F504132 
+ 1939      3400
+ 1940              	.LASF67:
+ 1941 0078 504F5254 		.ascii	"PORT_PIN_PA25\000"
+ 1941      5F50494E 
+ 1941      5F504132 
+ 1941      3500
+ 1942              	.LASF77:
+ 1943 0086 504F5254 		.ascii	"PORT_PIN\000"
+ 1943      5F50494E 
+ 1943      00
+ 1944              	.LASF83:
+ 1945 008f 70657269 		.ascii	"periph_func\000"
+ 1945      70685F66 
+ 1945      756E6300 
+ 1946              	.LASF78:
+ 1947 009b 67726F75 		.ascii	"group\000"
+ 1947      7000
+ 1948              	.LASF18:
+ 1949 00a1 504F5254 		.ascii	"PORT_OUTTGL\000"
+ 1949      5F4F5554 
+ 1949      54474C00 
+ 1950              	.LASF9:
+ 1951 00ad 6C6F6E67 		.ascii	"long long unsigned int\000"
+ 1951      206C6F6E 
+ 1951      6720756E 
+ 1951      7369676E 
+ 1951      65642069 
+ 1952              	.LASF98:
+ 1953 00c4 504F5254 		.ascii	"PORT_Initialize\000"
+ 1953      5F496E69 
+ARM GAS  build/obj/driver/plib_port.s 			page 42
+
+
+ 1953      7469616C 
+ 1953      697A6500 
+ 1954              	.LASF35:
+ 1955 00d4 50455249 		.ascii	"PERIPHERAL_FUNCTION_E\000"
+ 1955      50484552 
+ 1955      414C5F46 
+ 1955      554E4354 
+ 1955      494F4E5F 
+ 1956              	.LASF1:
+ 1957 00ea 73686F72 		.ascii	"short int\000"
+ 1957      7420696E 
+ 1957      7400
+ 1958              	.LASF92:
+ 1959 00f4 76616C75 		.ascii	"value\000"
+ 1959      6500
+ 1960              	.LASF25:
+ 1961 00fa 52657365 		.ascii	"Reserved1\000"
+ 1961      72766564 
+ 1961      3100
+ 1962              	.LASF6:
+ 1963 0104 75696E74 		.ascii	"uint8_t\000"
+ 1963      385F7400 
+ 1964              	.LASF12:
+ 1965 010c 504F5254 		.ascii	"PORT_DIRCLR\000"
+ 1965      5F444952 
+ 1965      434C5200 
+ 1966              	.LASF24:
+ 1967 0118 504F5254 		.ascii	"PORT_PINCFG\000"
+ 1967      5F50494E 
+ 1967      43464700 
+ 1968              	.LASF93:
+ 1969 0124 504F5254 		.ascii	"PORT_GroupLatchRead\000"
+ 1969      5F47726F 
+ 1969      75704C61 
+ 1969      74636852 
+ 1969      65616400 
+ 1970              	.LASF90:
+ 1971 0138 504F5254 		.ascii	"PORT_GroupSet\000"
+ 1971      5F47726F 
+ 1971      75705365 
+ 1971      7400
+ 1972              	.LASF30:
+ 1973 0146 504F5254 		.ascii	"PORT_GROUP\000"
+ 1973      5F47524F 
+ 1973      555000
+ 1974              	.LASF3:
+ 1975 0151 6C6F6E67 		.ascii	"long long int\000"
+ 1975      206C6F6E 
+ 1975      6720696E 
+ 1975      7400
+ 1976              	.LASF81:
+ 1977 015f 504F5254 		.ascii	"PORT_PinPeripheralFunctionConfig\000"
+ 1977      5F50696E 
+ 1977      50657269 
+ 1977      70686572 
+ 1977      616C4675 
+ 1978              	.LASF2:
+ARM GAS  build/obj/driver/plib_port.s 			page 43
+
+
+ 1979 0180 6C6F6E67 		.ascii	"long int\000"
+ 1979      20696E74 
+ 1979      00
+ 1980              	.LASF89:
+ 1981 0189 504F5254 		.ascii	"PORT_GroupClear\000"
+ 1981      5F47726F 
+ 1981      7570436C 
+ 1981      65617200 
+ 1982              	.LASF97:
+ 1983 0199 2F686F6D 		.ascii	"/home/sebastian/projects/ASM-60\000"
+ 1983      652F7365 
+ 1983      62617374 
+ 1983      69616E2F 
+ 1983      70726F6A 
+ 1984              	.LASF44:
+ 1985 01b9 504F5254 		.ascii	"PORT_PIN_PA02\000"
+ 1985      5F50494E 
+ 1985      5F504130 
+ 1985      3200
+ 1986              	.LASF16:
+ 1987 01c7 504F5254 		.ascii	"PORT_OUTCLR\000"
+ 1987      5F4F5554 
+ 1987      434C5200 
+ 1988              	.LASF45:
+ 1989 01d3 504F5254 		.ascii	"PORT_PIN_PA03\000"
+ 1989      5F50494E 
+ 1989      5F504130 
+ 1989      3300
+ 1990              	.LASF88:
+ 1991 01e1 504F5254 		.ascii	"PORT_GroupToggle\000"
+ 1991      5F47726F 
+ 1991      7570546F 
+ 1991      67676C65 
+ 1991      00
+ 1992              	.LASF70:
+ 1993 01f2 504F5254 		.ascii	"PORT_PIN_PB02\000"
+ 1993      5F50494E 
+ 1993      5F504230 
+ 1993      3200
+ 1994              	.LASF71:
+ 1995 0200 504F5254 		.ascii	"PORT_PIN_PB03\000"
+ 1995      5F50494E 
+ 1995      5F504230 
+ 1995      3300
+ 1996              	.LASF27:
+ 1997 020e 47524F55 		.ascii	"GROUP\000"
+ 1997      5000
+ 1998              	.LASF15:
+ 1999 0214 504F5254 		.ascii	"PORT_OUT\000"
+ 1999      5F4F5554 
+ 1999      00
+ 2000              	.LASF72:
+ 2001 021d 504F5254 		.ascii	"PORT_PIN_PB08\000"
+ 2001      5F50494E 
+ 2001      5F504230 
+ 2001      3800
+ 2002              	.LASF73:
+ARM GAS  build/obj/driver/plib_port.s 			page 44
+
+
+ 2003 022b 504F5254 		.ascii	"PORT_PIN_PB09\000"
+ 2003      5F50494E 
+ 2003      5F504230 
+ 2003      3900
+ 2004              	.LASF21:
+ 2005 0239 504F5254 		.ascii	"PORT_WRCONFIG\000"
+ 2005      5F575243 
+ 2005      4F4E4649 
+ 2005      4700
+ 2006              	.LASF85:
+ 2007 0247 504F5254 		.ascii	"PORT_GroupOutputEnable\000"
+ 2007      5F47726F 
+ 2007      75704F75 
+ 2007      74707574 
+ 2007      456E6162 
+ 2008              	.LASF76:
+ 2009 025e 504F5254 		.ascii	"PORT_PIN_NONE\000"
+ 2009      5F50494E 
+ 2009      5F4E4F4E 
+ 2009      4500
+ 2010              	.LASF4:
+ 2011 026c 756E7369 		.ascii	"unsigned char\000"
+ 2011      676E6564 
+ 2011      20636861 
+ 2011      7200
+ 2012              	.LASF11:
+ 2013 027a 504F5254 		.ascii	"PORT_DIR\000"
+ 2013      5F444952 
+ 2013      00
+ 2014              	.LASF91:
+ 2015 0283 504F5254 		.ascii	"PORT_GroupWrite\000"
+ 2015      5F47726F 
+ 2015      75705772 
+ 2015      69746500 
+ 2016              	.LASF28:
+ 2017 0293 706F7274 		.ascii	"port_registers_t\000"
+ 2017      5F726567 
+ 2017      69737465 
+ 2017      72735F74 
+ 2017      00
+ 2018              	.LASF0:
+ 2019 02a4 7369676E 		.ascii	"signed char\000"
+ 2019      65642063 
+ 2019      68617200 
+ 2020              	.LASF42:
+ 2021 02b0 504F5254 		.ascii	"PORT_PIN_PA00\000"
+ 2021      5F50494E 
+ 2021      5F504130 
+ 2021      3000
+ 2022              	.LASF43:
+ 2023 02be 504F5254 		.ascii	"PORT_PIN_PA01\000"
+ 2023      5F50494E 
+ 2023      5F504130 
+ 2023      3100
+ 2024              	.LASF22:
+ 2025 02cc 504F5254 		.ascii	"PORT_EVCTRL\000"
+ 2025      5F455643 
+ARM GAS  build/obj/driver/plib_port.s 			page 45
+
+
+ 2025      54524C00 
+ 2026              	.LASF13:
+ 2027 02d8 504F5254 		.ascii	"PORT_DIRSET\000"
+ 2027      5F444952 
+ 2027      53455400 
+ 2028              	.LASF46:
+ 2029 02e4 504F5254 		.ascii	"PORT_PIN_PA04\000"
+ 2029      5F50494E 
+ 2029      5F504130 
+ 2029      3400
+ 2030              	.LASF47:
+ 2031 02f2 504F5254 		.ascii	"PORT_PIN_PA05\000"
+ 2031      5F50494E 
+ 2031      5F504130 
+ 2031      3500
+ 2032              	.LASF48:
+ 2033 0300 504F5254 		.ascii	"PORT_PIN_PA06\000"
+ 2033      5F50494E 
+ 2033      5F504130 
+ 2033      3600
+ 2034              	.LASF49:
+ 2035 030e 504F5254 		.ascii	"PORT_PIN_PA07\000"
+ 2035      5F50494E 
+ 2035      5F504130 
+ 2035      3700
+ 2036              	.LASF50:
+ 2037 031c 504F5254 		.ascii	"PORT_PIN_PA08\000"
+ 2037      5F50494E 
+ 2037      5F504130 
+ 2037      3800
+ 2038              	.LASF51:
+ 2039 032a 504F5254 		.ascii	"PORT_PIN_PA09\000"
+ 2039      5F50494E 
+ 2039      5F504130 
+ 2039      3900
+ 2040              	.LASF95:
+ 2041 0338 474E5520 		.ascii	"GNU C99 13.2.1 20231009 -mthumb -mcpu=cortex-m23 -m"
+ 2041      43393920 
+ 2041      31332E32 
+ 2041      2E312032 
+ 2041      30323331 
+ 2042 036b 666C6F61 		.ascii	"float-abi=soft -march=armv8-m.base -g -std=c99 -ffu"
+ 2042      742D6162 
+ 2042      693D736F 
+ 2042      6674202D 
+ 2042      6D617263 
+ 2043 039e 6E637469 		.ascii	"nction-sections -fdata-sections\000"
+ 2043      6F6E2D73 
+ 2043      65637469 
+ 2043      6F6E7320 
+ 2043      2D666461 
+ 2044              	.LASF87:
+ 2045 03be 504F5254 		.ascii	"PORT_GroupInputEnable\000"
+ 2045      5F47726F 
+ 2045      7570496E 
+ 2045      70757445 
+ 2045      6E61626C 
+ARM GAS  build/obj/driver/plib_port.s 			page 46
+
+
+ 2046              	.LASF5:
+ 2047 03d4 73686F72 		.ascii	"short unsigned int\000"
+ 2047      7420756E 
+ 2047      7369676E 
+ 2047      65642069 
+ 2047      6E7400
+ 2048              	.LASF29:
+ 2049 03e7 63686172 		.ascii	"char\000"
+ 2049      00
+ 2050              	.LASF82:
+ 2051 03ec 66756E63 		.ascii	"function\000"
+ 2051      74696F6E 
+ 2051      00
+ 2052              	.LASF94:
+ 2053 03f5 504F5254 		.ascii	"PORT_GroupRead\000"
+ 2053      5F47726F 
+ 2053      75705265 
+ 2053      616400
+ 2054              	.LASF69:
+ 2055 0404 504F5254 		.ascii	"PORT_PIN_PA31\000"
+ 2055      5F50494E 
+ 2055      5F504133 
+ 2055      3100
+ 2056              	.LASF96:
+ 2057 0412 64726976 		.ascii	"driver/plib_port.c\000"
+ 2057      65722F70 
+ 2057      6C69625F 
+ 2057      706F7274 
+ 2057      2E6300
+ 2058              	.LASF17:
+ 2059 0425 504F5254 		.ascii	"PORT_OUTSET\000"
+ 2059      5F4F5554 
+ 2059      53455400 
+ 2060              	.LASF20:
+ 2061 0431 504F5254 		.ascii	"PORT_CTRL\000"
+ 2061      5F435452 
+ 2061      4C00
+ 2062              	.LASF19:
+ 2063 043b 504F5254 		.ascii	"PORT_IN\000"
+ 2063      5F494E00 
+ 2064              	.LASF23:
+ 2065 0443 504F5254 		.ascii	"PORT_PMUX\000"
+ 2065      5F504D55 
+ 2065      5800
+ 2066              	.LASF7:
+ 2067 044d 75696E74 		.ascii	"uint32_t\000"
+ 2067      33325F74 
+ 2067      00
+ 2068              	.LASF79:
+ 2069 0456 70696E5F 		.ascii	"pin_num\000"
+ 2069      6E756D00 
+ 2070              	.LASF8:
+ 2071 045e 6C6F6E67 		.ascii	"long unsigned int\000"
+ 2071      20756E73 
+ 2071      69676E65 
+ 2071      6420696E 
+ 2071      7400
+ARM GAS  build/obj/driver/plib_port.s 			page 47
+
+
+ 2072              	.LASF52:
+ 2073 0470 504F5254 		.ascii	"PORT_PIN_PA10\000"
+ 2073      5F50494E 
+ 2073      5F504131 
+ 2073      3000
+ 2074              	.LASF53:
+ 2075 047e 504F5254 		.ascii	"PORT_PIN_PA11\000"
+ 2075      5F50494E 
+ 2075      5F504131 
+ 2075      3100
+ 2076              	.LASF54:
+ 2077 048c 504F5254 		.ascii	"PORT_PIN_PA12\000"
+ 2077      5F50494E 
+ 2077      5F504131 
+ 2077      3200
+ 2078              	.LASF55:
+ 2079 049a 504F5254 		.ascii	"PORT_PIN_PA13\000"
+ 2079      5F50494E 
+ 2079      5F504131 
+ 2079      3300
+ 2080              	.LASF56:
+ 2081 04a8 504F5254 		.ascii	"PORT_PIN_PA14\000"
+ 2081      5F50494E 
+ 2081      5F504131 
+ 2081      3400
+ 2082              	.LASF57:
+ 2083 04b6 504F5254 		.ascii	"PORT_PIN_PA15\000"
+ 2083      5F50494E 
+ 2083      5F504131 
+ 2083      3500
+ 2084              	.LASF58:
+ 2085 04c4 504F5254 		.ascii	"PORT_PIN_PA16\000"
+ 2085      5F50494E 
+ 2085      5F504131 
+ 2085      3600
+ 2086              	.LASF59:
+ 2087 04d2 504F5254 		.ascii	"PORT_PIN_PA17\000"
+ 2087      5F50494E 
+ 2087      5F504131 
+ 2087      3700
+ 2088              	.LASF60:
+ 2089 04e0 504F5254 		.ascii	"PORT_PIN_PA18\000"
+ 2089      5F50494E 
+ 2089      5F504131 
+ 2089      3800
+ 2090              	.LASF61:
+ 2091 04ee 504F5254 		.ascii	"PORT_PIN_PA19\000"
+ 2091      5F50494E 
+ 2091      5F504131 
+ 2091      3900
+ 2092              	.LASF36:
+ 2093 04fc 50455249 		.ascii	"PERIPHERAL_FUNCTION_G\000"
+ 2093      50484552 
+ 2093      414C5F46 
+ 2093      554E4354 
+ 2093      494F4E5F 
+ 2094              	.LASF37:
+ARM GAS  build/obj/driver/plib_port.s 			page 48
+
+
+ 2095 0512 50455249 		.ascii	"PERIPHERAL_FUNCTION_H\000"
+ 2095      50484552 
+ 2095      414C5F46 
+ 2095      554E4354 
+ 2095      494F4E5F 
+ 2096              	.LASF38:
+ 2097 0528 50455249 		.ascii	"PERIPHERAL_FUNCTION_I\000"
+ 2097      50484552 
+ 2097      414C5F46 
+ 2097      554E4354 
+ 2097      494F4E5F 
+ 2098              	.LASF39:
+ 2099 053e 50455249 		.ascii	"PERIPHERAL_FUNCTION_J\000"
+ 2099      50484552 
+ 2099      414C5F46 
+ 2099      554E4354 
+ 2099      494F4E5F 
+ 2100              	.LASF40:
+ 2101 0554 50455249 		.ascii	"PERIPHERAL_FUNCTION_K\000"
+ 2101      50484552 
+ 2101      414C5F46 
+ 2101      554E4354 
+ 2101      494F4E5F 
+ 2102              	.LASF26:
+ 2103 056a 706F7274 		.ascii	"port_group_registers_t\000"
+ 2103      5F67726F 
+ 2103      75705F72 
+ 2103      65676973 
+ 2103      74657273 
+ 2104              	.LASF14:
+ 2105 0581 504F5254 		.ascii	"PORT_DIRTGL\000"
+ 2105      5F444952 
+ 2105      54474C00 
+ 2106              	.LASF10:
+ 2107 058d 756E7369 		.ascii	"unsigned int\000"
+ 2107      676E6564 
+ 2107      20696E74 
+ 2107      00
+ 2108              	.LASF74:
+ 2109 059a 504F5254 		.ascii	"PORT_PIN_PB22\000"
+ 2109      5F50494E 
+ 2109      5F504232 
+ 2109      3200
+ 2110              	.LASF75:
+ 2111 05a8 504F5254 		.ascii	"PORT_PIN_PB23\000"
+ 2111      5F50494E 
+ 2111      5F504232 
+ 2111      3300
+ 2112              	.LASF31:
+ 2113 05b6 50455249 		.ascii	"PERIPHERAL_FUNCTION_A\000"
+ 2113      50484552 
+ 2113      414C5F46 
+ 2113      554E4354 
+ 2113      494F4E5F 
+ 2114              	.LASF32:
+ 2115 05cc 50455249 		.ascii	"PERIPHERAL_FUNCTION_B\000"
+ 2115      50484552 
+ARM GAS  build/obj/driver/plib_port.s 			page 49
+
+
+ 2115      414C5F46 
+ 2115      554E4354 
+ 2115      494F4E5F 
+ 2116              	.LASF33:
+ 2117 05e2 50455249 		.ascii	"PERIPHERAL_FUNCTION_C\000"
+ 2117      50484552 
+ 2117      414C5F46 
+ 2117      554E4354 
+ 2117      494F4E5F 
+ 2118              	.LASF34:
+ 2119 05f8 50455249 		.ascii	"PERIPHERAL_FUNCTION_D\000"
+ 2119      50484552 
+ 2119      414C5F46 
+ 2119      554E4354 
+ 2119      494F4E5F 
+ 2120              	.LASF86:
+ 2121 060e 6D61736B 		.ascii	"mask\000"
+ 2121      00
+ 2122              	.LASF68:
+ 2123 0613 504F5254 		.ascii	"PORT_PIN_PA30\000"
+ 2123      5F50494E 
+ 2123      5F504133 
+ 2123      3000
+ 2124              		.ident	"GCC: (15:13.2.rel1-2) 13.2.1 20231009"
+ARM GAS  build/obj/driver/plib_port.s 			page 50
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 plib_port.c
+build/obj/driver/plib_port.s:24     .text.PORT_Initialize:00000000 $t
+build/obj/driver/plib_port.s:30     .text.PORT_Initialize:00000000 PORT_Initialize
+build/obj/driver/plib_port.s:87     .text.PORT_GroupRead:00000000 $t
+build/obj/driver/plib_port.s:93     .text.PORT_GroupRead:00000000 PORT_GroupRead
+build/obj/driver/plib_port.s:125    .text.PORT_GroupWrite:00000000 $t
+build/obj/driver/plib_port.s:131    .text.PORT_GroupWrite:00000000 PORT_GroupWrite
+build/obj/driver/plib_port.s:187    .text.PORT_GroupLatchRead:00000000 $t
+build/obj/driver/plib_port.s:193    .text.PORT_GroupLatchRead:00000000 PORT_GroupLatchRead
+build/obj/driver/plib_port.s:225    .text.PORT_GroupSet:00000000 $t
+build/obj/driver/plib_port.s:231    .text.PORT_GroupSet:00000000 PORT_GroupSet
+build/obj/driver/plib_port.s:265    .text.PORT_GroupClear:00000000 $t
+build/obj/driver/plib_port.s:271    .text.PORT_GroupClear:00000000 PORT_GroupClear
+build/obj/driver/plib_port.s:305    .text.PORT_GroupToggle:00000000 $t
+build/obj/driver/plib_port.s:311    .text.PORT_GroupToggle:00000000 PORT_GroupToggle
+build/obj/driver/plib_port.s:345    .text.PORT_GroupInputEnable:00000000 $t
+build/obj/driver/plib_port.s:351    .text.PORT_GroupInputEnable:00000000 PORT_GroupInputEnable
+build/obj/driver/plib_port.s:444    .text.PORT_GroupOutputEnable:00000000 $t
+build/obj/driver/plib_port.s:450    .text.PORT_GroupOutputEnable:00000000 PORT_GroupOutputEnable
+build/obj/driver/plib_port.s:484    .text.PORT_PinPeripheralFunctionConfig:00000000 $t
+build/obj/driver/plib_port.s:490    .text.PORT_PinPeripheralFunctionConfig:00000000 PORT_PinPeripheralFunctionConfig
+build/obj/driver/plib_port.s:645    .text.PORT_PinGPIOConfig:00000000 $t
+build/obj/driver/plib_port.s:651    .text.PORT_PinGPIOConfig:00000000 PORT_PinGPIOConfig
+
+NO UNDEFINED SYMBOLS
