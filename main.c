@@ -53,6 +53,11 @@ static void initialize_led(void)
     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+
+    PORT_REGS->GROUP[0].PORT_DIR |= (1 << 16);
+    PORT_REGS->GROUP[0].PORT_OUT |= (1 << 16);
+    PORT_REGS->GROUP[0].PORT_PMUX[16] = 0x0U;
+
 }
 
 int main(void)
@@ -62,17 +67,15 @@ int main(void)
     /* Start Systick timer */
     SYSTICK_TimerInitialize();
     SYSTICK_TimerStart();
-    // /* Need to set APB register */
-    // /* Apparently all synchronous clocks are enabled Datasheet section 9.2 */
 
     /* Write to high */
     initialize_led();
 
     while(1)
     {
-        PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+        PORT_REGS->GROUP[0].PORT_OUT |= 0x00;
         SYSTICK_DelayMs(1000);
-        PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+        PORT_REGS->GROUP[0].PORT_OUT |= 0x03;
         SYSTICK_DelayMs(1000);
     }
     return 0;

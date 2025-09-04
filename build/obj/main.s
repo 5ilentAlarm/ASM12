@@ -244,92 +244,135 @@ initialize_led:
 	.loc 1 48 39
 	movw	r3, #4096	@ _1,
 	movt	r3, 16384	@ _1,
-	ldrb	r3, [r3, #24]	@ tmp131,
-	uxtb	r2, r3	@ _2, tmp131
+	ldrb	r3, [r3, #24]	@ tmp140,
+	uxtb	r2, r3	@ _2, tmp140
 	movw	r3, #4096	@ _3,
 	movt	r3, 16384	@ _3,
 @ main.c:48:     OSCCTRL_REGS->OSCCTRL_OSC16MCTRL |= (3 << 2);
 	.loc 1 48 60
-	movs	r1, #12	@ tmp133,
-	orrs	r2, r1	@ tmp132, tmp133
-	uxtb	r2, r2	@ _4, tmp132
-	strb	r2, [r3, #24]	@ tmp134, _3->OSCCTRL_OSC16MCTRL
+	movs	r1, #12	@ tmp142,
+	orrs	r2, r1	@ tmp141, tmp142
+	uxtb	r2, r2	@ _4, tmp141
+	strb	r2, [r3, #24]	@ tmp143, _3->OSCCTRL_OSC16MCTRL
 @ main.c:50:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
 	.loc 1 50 36
 	movw	r3, #12288	@ _5,
 	movt	r3, 16384	@ _5,
 @ main.c:50:     PORT_REGS->GROUP[0].PORT_DIR = 0x3U; /* Set PA0 and PA1 to output */
 	.loc 1 50 56
-	movs	r2, #3	@ tmp135,
-	str	r2, [r3]	@ tmp135, _5->GROUP[0].PORT_DIR
+	movs	r2, #3	@ tmp144,
+	str	r2, [r3]	@ tmp144, _5->GROUP[0].PORT_DIR
 @ main.c:51:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
 	.loc 1 51 36
 	movw	r3, #12288	@ _6,
 	movt	r3, 16384	@ _6,
 @ main.c:51:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
 	.loc 1 51 58
-	movs	r2, #64	@ tmp136,
-	ldrb	r3, [r3, r2]	@ tmp138,
-	uxtb	r2, r3	@ _7, tmp138
+	movs	r2, #64	@ tmp145,
+	ldrb	r3, [r3, r2]	@ tmp147,
+	uxtb	r2, r3	@ _7, tmp147
 @ main.c:51:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
 	.loc 1 51 36
 	movw	r3, #12288	@ _8,
 	movt	r3, 16384	@ _8,
 @ main.c:51:     PORT_REGS->GROUP[0].PORT_PINCFG[0] |= (1 << 6); /* Set drive strength */
 	.loc 1 51 62
-	movs	r1, #64	@ tmp140,
-	orrs	r2, r1	@ tmp139, tmp140
-	uxtb	r1, r2	@ _9, tmp139
-	movs	r2, #64	@ tmp141,
-	strb	r1, [r3, r2]	@ tmp142, _8->GROUP[0].PORT_PINCFG[0]
+	movs	r1, #64	@ tmp149,
+	orrs	r2, r1	@ tmp148, tmp149
+	uxtb	r1, r2	@ _9, tmp148
+	movs	r2, #64	@ tmp150,
+	strb	r1, [r3, r2]	@ tmp151, _8->GROUP[0].PORT_PINCFG[0]
 @ main.c:52:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
 	.loc 1 52 36
 	movw	r3, #12288	@ _10,
 	movt	r3, 16384	@ _10,
 @ main.c:52:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
 	.loc 1 52 58
-	movs	r2, #65	@ tmp143,
-	ldrb	r3, [r3, r2]	@ tmp145,
-	uxtb	r2, r3	@ _11, tmp145
+	movs	r2, #65	@ tmp152,
+	ldrb	r3, [r3, r2]	@ tmp154,
+	uxtb	r2, r3	@ _11, tmp154
 @ main.c:52:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
 	.loc 1 52 36
 	movw	r3, #12288	@ _12,
 	movt	r3, 16384	@ _12,
 @ main.c:52:     PORT_REGS->GROUP[0].PORT_PINCFG[1] |= (1 << 6); /* Set drive strength */
 	.loc 1 52 62
-	movs	r1, #64	@ tmp147,
-	orrs	r2, r1	@ tmp146, tmp147
-	uxtb	r1, r2	@ _13, tmp146
-	movs	r2, #65	@ tmp148,
-	strb	r1, [r3, r2]	@ tmp149, _12->GROUP[0].PORT_PINCFG[1]
+	movs	r1, #64	@ tmp156,
+	orrs	r2, r1	@ tmp155, tmp156
+	uxtb	r1, r2	@ _13, tmp155
+	movs	r2, #65	@ tmp157,
+	strb	r1, [r3, r2]	@ tmp158, _12->GROUP[0].PORT_PINCFG[1]
 @ main.c:53:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
 	.loc 1 53 36
 	movw	r3, #12288	@ _14,
 	movt	r3, 16384	@ _14,
 @ main.c:53:     PORT_REGS->GROUP[0].PORT_PMUX[0] = 0x0U;
 	.loc 1 53 60
-	movs	r2, #48	@ tmp150,
-	movs	r1, #0	@ tmp151,
-	strb	r1, [r3, r2]	@ tmp152, _14->GROUP[0].PORT_PMUX[0]
+	movs	r2, #48	@ tmp159,
+	movs	r1, #0	@ tmp160,
+	strb	r1, [r3, r2]	@ tmp161, _14->GROUP[0].PORT_PMUX[0]
 @ main.c:54:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
 	.loc 1 54 36
 	movw	r3, #12288	@ _15,
 	movt	r3, 16384	@ _15,
 @ main.c:54:     PORT_REGS->GROUP[0].PORT_PMUX[1] = 0x0U;
 	.loc 1 54 60
-	movs	r2, #49	@ tmp153,
-	movs	r1, #0	@ tmp154,
-	strb	r1, [r3, r2]	@ tmp155, _15->GROUP[0].PORT_PMUX[1]
+	movs	r2, #49	@ tmp162,
+	movs	r1, #0	@ tmp163,
+	strb	r1, [r3, r2]	@ tmp164, _15->GROUP[0].PORT_PMUX[1]
 @ main.c:55:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
 	.loc 1 55 36
 	movw	r3, #12288	@ _16,
 	movt	r3, 16384	@ _16,
 @ main.c:55:     PORT_REGS->GROUP[0].PORT_OUT = 0x03;
 	.loc 1 55 56
-	movs	r2, #3	@ tmp156,
-	str	r2, [r3, #16]	@ tmp156, _16->GROUP[0].PORT_OUT
-@ main.c:56: }
-	.loc 1 56 1
+	movs	r2, #3	@ tmp165,
+	str	r2, [r3, #16]	@ tmp165, _16->GROUP[0].PORT_OUT
+@ main.c:57:     PORT_REGS->GROUP[0].PORT_DIR |= (1 << 16);
+	.loc 1 57 36
+	movw	r3, #12288	@ _17,
+	movt	r3, 16384	@ _17,
+@ main.c:57:     PORT_REGS->GROUP[0].PORT_DIR |= (1 << 16);
+	.loc 1 57 46
+	ldr	r2, [r3]	@ _18, _17->GROUP[0].PORT_DIR
+@ main.c:57:     PORT_REGS->GROUP[0].PORT_DIR |= (1 << 16);
+	.loc 1 57 36
+	movw	r3, #12288	@ _19,
+	movt	r3, 16384	@ _19,
+@ main.c:57:     PORT_REGS->GROUP[0].PORT_DIR |= (1 << 16);
+	.loc 1 57 56
+	movs	r1, #128	@ tmp171,
+	lsls	r1, r1, #9	@ tmp166, tmp171,
+	orrs	r2, r1	@ _20, tmp166
+	str	r2, [r3]	@ _20, _19->GROUP[0].PORT_DIR
+@ main.c:58:     PORT_REGS->GROUP[0].PORT_OUT |= (1 << 16);
+	.loc 1 58 36
+	movw	r3, #12288	@ _21,
+	movt	r3, 16384	@ _21,
+@ main.c:58:     PORT_REGS->GROUP[0].PORT_OUT |= (1 << 16);
+	.loc 1 58 46
+	ldr	r2, [r3, #16]	@ _22, _21->GROUP[0].PORT_OUT
+@ main.c:58:     PORT_REGS->GROUP[0].PORT_OUT |= (1 << 16);
+	.loc 1 58 36
+	movw	r3, #12288	@ _23,
+	movt	r3, 16384	@ _23,
+@ main.c:58:     PORT_REGS->GROUP[0].PORT_OUT |= (1 << 16);
+	.loc 1 58 56
+	movs	r1, #128	@ tmp172,
+	lsls	r1, r1, #9	@ tmp167, tmp172,
+	orrs	r2, r1	@ _24, tmp167
+	str	r2, [r3, #16]	@ _24, _23->GROUP[0].PORT_OUT
+@ main.c:59:     PORT_REGS->GROUP[0].PORT_PMUX[16] = 0x0U;
+	.loc 1 59 36
+	movw	r3, #12288	@ _25,
+	movt	r3, 16384	@ _25,
+@ main.c:59:     PORT_REGS->GROUP[0].PORT_PMUX[16] = 0x0U;
+	.loc 1 59 61
+	movs	r2, #64	@ tmp168,
+	movs	r1, #0	@ tmp169,
+	strb	r1, [r3, r2]	@ tmp170, _25->GROUP[0].PORT_PMUX[16]
+@ main.c:61: }
+	.loc 1 61 1
 	nop	
 	mov	sp, r7	@,
 	@ sp needed	@
@@ -346,7 +389,7 @@ initialize_led:
 	.type	main, %function
 main:
 .LFB90:
-	.loc 1 59 1
+	.loc 1 64 1
 	.cfi_startproc
 	@ args = 0, pretend = 0, frame = 0
 	@ frame_needed = 1, uses_anonymous_args = 0
@@ -356,53 +399,37 @@ main:
 	.cfi_offset 14, -4
 	add	r7, sp, #0	@,,
 	.cfi_def_cfa_register 7
-@ main.c:60:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
-	.loc 1 60 39
+@ main.c:65:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+	.loc 1 65 39
 	movw	r3, #16384	@ _1,
 	movt	r3, 16640	@ _1,
-@ main.c:60:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
-	.loc 1 60 55
-	movs	r2, #6	@ tmp118,
-	str	r2, [r3, #4]	@ tmp118, _1->NVMCTRL_CTRLB
-@ main.c:61:     init_48M_clock();
-	.loc 1 61 5
+@ main.c:65:     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
+	.loc 1 65 55
+	movs	r2, #6	@ tmp116,
+	str	r2, [r3, #4]	@ tmp116, _1->NVMCTRL_CTRLB
+@ main.c:66:     init_48M_clock();
+	.loc 1 66 5
 	bl	init_48M_clock		@
-@ main.c:63:     SYSTICK_TimerInitialize();
-	.loc 1 63 5
+@ main.c:68:     SYSTICK_TimerInitialize();
+	.loc 1 68 5
 	bl	SYSTICK_TimerInitialize		@
-@ main.c:64:     SYSTICK_TimerStart();
-	.loc 1 64 5
-	bl	SYSTICK_TimerStart		@
-@ main.c:69:     initialize_led();
+@ main.c:69:     SYSTICK_TimerStart();
 	.loc 1 69 5
+	bl	SYSTICK_TimerStart		@
+@ main.c:74:     initialize_led();
+	.loc 1 74 5
 	bl	initialize_led		@
 .L9:
-@ main.c:73:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-	.loc 1 73 40
-	movw	r3, #12288	@ _2,
-	movt	r3, 16384	@ _2,
-@ main.c:73:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-	.loc 1 73 60
-	movs	r2, #0	@ tmp119,
-	str	r2, [r3, #16]	@ tmp119, _2->GROUP[0].PORT_OUT
-@ main.c:74:         SYSTICK_DelayMs(1000);
-	.loc 1 74 9
+@ main.c:79:         SYSTICK_DelayMs(1000);
+	.loc 1 79 9
 	movw	r0, #1000	@,
 	bl	SYSTICK_DelayMs		@
-@ main.c:75:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 75 40
-	movw	r3, #12288	@ _3,
-	movt	r3, 16384	@ _3,
-@ main.c:75:         PORT_REGS->GROUP[0].PORT_OUT = 0x03;
-	.loc 1 75 60
-	movs	r2, #3	@ tmp120,
-	str	r2, [r3, #16]	@ tmp120, _3->GROUP[0].PORT_OUT
-@ main.c:76:         SYSTICK_DelayMs(1000);
-	.loc 1 76 9 discriminator 1
+@ main.c:81:         SYSTICK_DelayMs(1000);
+	.loc 1 81 9 discriminator 1
 	movw	r0, #1000	@,
 	bl	SYSTICK_DelayMs		@
-@ main.c:73:         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
-	.loc 1 73 60
+@ main.c:79:         SYSTICK_DelayMs(1000);
+	.loc 1 79 9
 	nop	
 	b	.L9		@
 	.cfi_endproc
@@ -1422,7 +1449,7 @@ main:
 	.uleb128 0x15
 	.4byte	.LASF106
 	.byte	0x1
-	.byte	0x3a
+	.byte	0x3f
 	.byte	0x5
 	.4byte	0xa0
 	.4byte	.LFB90

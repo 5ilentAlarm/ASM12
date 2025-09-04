@@ -3524,6 +3524,11 @@ static void initialize_led(void)
     ((port_registers_t*)0x40003000)->GROUP[0].PORT_PMUX[0] = 0x0U;
     ((port_registers_t*)0x40003000)->GROUP[0].PORT_PMUX[1] = 0x0U;
     ((port_registers_t*)0x40003000)->GROUP[0].PORT_OUT = 0x03;
+
+    ((port_registers_t*)0x40003000)->GROUP[0].PORT_DIR |= (1 << 16);
+    ((port_registers_t*)0x40003000)->GROUP[0].PORT_OUT |= (1 << 16);
+    ((port_registers_t*)0x40003000)->GROUP[0].PORT_PMUX[16] = 0x0U;
+
 }
 
 int main(void)
@@ -3541,9 +3546,9 @@ int main(void)
 
     while(1)
     {
-        ((port_registers_t*)0x40003000)->GROUP[0].PORT_OUT = 0x00;
+
         SYSTICK_DelayMs(1000);
-        ((port_registers_t*)0x40003000)->GROUP[0].PORT_OUT = 0x03;
+
         SYSTICK_DelayMs(1000);
     }
     return 0;
