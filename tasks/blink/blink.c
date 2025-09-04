@@ -1,0 +1,26 @@
+#include "blink.h"
+#include "FreeRTOS.h"
+#include "FreeRTOS/portable/portmacrocommon.h"
+#include "portmacro.h"
+#include "plib_port.h"
+#include "plib_pm.h"
+
+void blink_Tasks(  void *pvParameters  )
+{   
+    while(1)
+    {
+        blink_task();
+    }
+}
+
+void blink_task(void)
+{
+
+    while(1)
+    {
+        PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+        vTaskDelay(1000 / portTICK_PERIOD_MS);
+        PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+        vTaskDelay(1000 / portTICK_PERIOD_MS);
+    }
+}

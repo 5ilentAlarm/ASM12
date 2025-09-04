@@ -1,9 +1,13 @@
 #include "pic32cm2532le00048.h"
 #include "plib_port.h"
 #include "plib_pm.h"
-#include "plib_systick.h"
+// #include "plib_systick.h"
 #include "plib_clock.h"
 #include "FreeRTOS.h"
+#include "task.h"
+#include "blink.h"
+
+TaskHandle_t xblink_task;
 
 static void init_48M_clock(void)
 {
@@ -63,21 +67,26 @@ static void initialize_led(void)
 
 int main(void)
 {
+    __DMB();
+    __enable_irq();
     NVMCTRL_REGS->NVMCTRL_CTRLB = (3 << 1);
     init_48M_clock();
-    /* Start Systick timer */
-    SYSTICK_TimerInitialize();
-    SYSTICK_TimerStart();
-
+    NVIC_EnableIRQ(SysTick_IRQn);
+    NVIC_SetPriority(SysTick_IRQn, 3);
     /* Write to high */
     initialize_led();
 
+    BaseType_t ret = (blink_task, "blink_task", 128, NULL, 1u, NULL);
+    if(ret == pdPASS)
+    {
+        while(1){}
+    }
+    vTaskStartScheduler();
     while(1)
     {
-        PORT_REGS->GROUP[0].PORT_OUT |= 0x00;
-        SYSTICK_DelayMs(1000);
-        PORT_REGS->GROUP[0].PORT_OUT |= 0x03;
-        SYSTICK_DelayMs(1000);
+        // /* Should never reach here */
+        PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+        PORT_REGS->GROUP[0].PORT_OUT = 0x00;
     }
     return 0;
 }

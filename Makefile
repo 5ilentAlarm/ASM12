@@ -24,11 +24,12 @@ ENTRY = Reset_Handler
 
 # Includes 
 INCLUDES = -I .							\
--I $(CMSIS_DIR)/						\
--I $(DRIVER_DIR)/						\
--I $(FREERTOS_DIR)/include				\
--I $(FREERTOS_DIR)/portable				\
--I $(FREERTOS_DIR)
+-I$(CMSIS_DIR)/						\
+-I$(DRIVER_DIR)/						\
+-I$(FREERTOS_DIR)/include				\
+-I$(FREERTOS_DIR)/portable				\
+-I$(FREERTOS_DIR)						\
+-Itasks/blink
 
 
 ASM_INCS = -I .						\
@@ -38,7 +39,6 @@ system_pic32cm2532le00048.c								\
 main.c  												\
 driver/plib_port.c										\
 driver/plib_pm.c										\
-driver/plib_systick.c									\
 driver/plib_clock.c										\
 driver/plib_nvic.c										\
 driver/plib_nvmctrl.c									\
@@ -49,12 +49,13 @@ $(FREERTOS_DIR)/src/heap_1.c							\
 $(FREERTOS_DIR)/src/list.c								\
 $(FREERTOS_DIR)/src/queue.c								\
 $(FREERTOS_DIR)/src/stream_buffer.c						\
-$(FREERTOS_DIR)/src/tasks.c								\
+$(FREERTOS_DIR)/src/task.c								\
 $(FREERTOS_DIR)/src/timers.c							\
 $(FREERTOS_DIR)/portable/mpu_wrappers_v2_asm.c			\
 $(FREERTOS_DIR)/portable/port.c							\
 $(FREERTOS_DIR)/portable/portasm.c						\
 $(FREERTOS_DIR)/src/freertos_hooks.c					\
+tasks/blink/blink.c											\
 
 # ASM sources
 ASM_SOURCES =  \
