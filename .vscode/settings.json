@@ -1,9 +1,0 @@
-{
-    "files.associations": {
-        "interrupts.h": "c",
-        "definitions.h": "c",
-        "device.h": "c",
-        "plib_clock.h": "c",
-        "plib_systick.h": "c"
-    }
-}
