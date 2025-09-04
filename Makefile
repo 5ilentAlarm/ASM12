@@ -11,6 +11,7 @@ PART_ARCH = ARM_CM23_NTZ
 BUILD_DIR = build
 DRIVER_DIR = driver 
 CMSIS_DIR = CMSIS
+FREERTOS_DIR = FreeRTOS
 
 # Artifacts
 OBJ_DIR = $(BUILD_DIR)/obj
@@ -22,24 +23,38 @@ LDSCRIPT = pic32cm2532le00048_flash.ld
 ENTRY = Reset_Handler
 
 # Includes 
-INCLUDES = -I .						\
+INCLUDES = -I .							\
 -I $(CMSIS_DIR)/						\
 -I $(DRIVER_DIR)/						\
+-I $(FREERTOS_DIR)/include				\
+-I $(FREERTOS_DIR)/portable				\
+-I $(FREERTOS_DIR)
 
 
 ASM_INCS = -I .						\
 
-SRCS = startup_pic32cm2532le00048.c		\
-system_pic32cm2532le00048.c				\
-main.c  								\
-driver/plib_port.c						\
-driver/plib_pm.c						\
-driver/plib_systick.c					\
-driver/plib_clock.c						\
-driver/plib_nvic.c						\
-driver/plib_nvmctrl.c					\
-driver/plib_evsys.c						\
-
+SRCS = startup_pic32cm2532le00048.c						\
+system_pic32cm2532le00048.c								\
+main.c  												\
+driver/plib_port.c										\
+driver/plib_pm.c										\
+driver/plib_systick.c									\
+driver/plib_clock.c										\
+driver/plib_nvic.c										\
+driver/plib_nvmctrl.c									\
+driver/plib_evsys.c										\
+$(FREERTOS_DIR)/src/croutine.c							\
+$(FREERTOS_DIR)/src/event_groups.c						\
+$(FREERTOS_DIR)/src/heap_1.c							\
+$(FREERTOS_DIR)/src/list.c								\
+$(FREERTOS_DIR)/src/queue.c								\
+$(FREERTOS_DIR)/src/stream_buffer.c						\
+$(FREERTOS_DIR)/src/tasks.c								\
+$(FREERTOS_DIR)/src/timers.c							\
+$(FREERTOS_DIR)/portable/mpu_wrappers_v2_asm.c			\
+$(FREERTOS_DIR)/portable/port.c							\
+$(FREERTOS_DIR)/portable/portasm.c						\
+$(FREERTOS_DIR)/src/freertos_hooks.c					\
 
 # ASM sources
 ASM_SOURCES =  \

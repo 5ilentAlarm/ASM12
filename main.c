@@ -3,6 +3,7 @@
 #include "plib_pm.h"
 #include "plib_systick.h"
 #include "plib_clock.h"
+#include "FreeRTOS.h"
 
 static void init_48M_clock(void)
 {
