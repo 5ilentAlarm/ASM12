@@ -5,17 +5,9 @@
 #include "plib_port.h"
 #include "plib_pm.h"
 
-TaskHandle_t xblink_task;
+TaskHandle_t xblink_task = NULL;
 
-void blink_Tasks(  void *pvParameters  )
-{   
-    while(1)
-    {
-        blink_task();
-    }
-}
-
-void blink_task(void)
+static void blink_task(void *pvParameters)
 {
 
     while(1)
@@ -25,4 +17,9 @@ void blink_task(void)
         PORT_REGS->GROUP[0].PORT_OUT = 0x00;
         vTaskDelay(1000 / portTICK_PERIOD_MS);
     }
+}
+
+void blink_init(void)
+{
+    xTaskCreate(blink_task, "blink_task", 128, NULL, 1u, &xblink_task);   
 }

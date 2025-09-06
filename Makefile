@@ -9,9 +9,10 @@ PART_ARCH = ARM_CM23_NTZ
 
 # Source Directories
 BUILD_DIR = build
-DRIVER_DIR = driver 
+DRIVER_DIR = driver
 CMSIS_DIR = CMSIS
 FREERTOS_DIR = FreeRTOS
+TASKS_DIR = tasks
 
 # Artifacts
 OBJ_DIR = $(BUILD_DIR)/obj
@@ -24,12 +25,18 @@ ENTRY = Reset_Handler
 
 # Includes 
 INCLUDES = -I .							\
--I$(CMSIS_DIR)/						\
--I$(DRIVER_DIR)/						\
--I$(FREERTOS_DIR)/include				\
--I$(FREERTOS_DIR)/portable				\
--I$(FREERTOS_DIR)						\
--Itasks/blink
+-I $(CMSIS_DIR)							\
+-I $(DRIVER_DIR)						\
+-I $(DRIVER_DIR)/component				\
+-I $(DRIVER_DIR)/instance				\
+-I $(DRIVER_DIR)/pio					\
+-I $(DRIVER_DIR)/plib					\
+-I $(FREERTOS_DIR)/include				\
+-I $(FREERTOS_DIR)/portable				\
+-I $(FREERTOS_DIR)						\
+-I $(TASKS_DIR)							\
+-I $(TASKS_DIR)/blink							\
+-I $(TASKS_DIR)/bsp
 
 
 ASM_INCS = -I .						\
@@ -37,12 +44,12 @@ ASM_INCS = -I .						\
 SRCS = startup_pic32cm2532le00048.c						\
 system_pic32cm2532le00048.c								\
 main.c  												\
-driver/plib_port.c										\
-driver/plib_pm.c										\
-driver/plib_clock.c										\
-driver/plib_nvic.c										\
-driver/plib_nvmctrl.c									\
-driver/plib_evsys.c										\
+$(DRIVER_DIR)/plib/plib_port.c										\
+$(DRIVER_DIR)/plib/plib_pm.c										\
+$(DRIVER_DIR)/plib/plib_clock.c										\
+$(DRIVER_DIR)/plib/plib_nvic.c										\
+$(DRIVER_DIR)/plib/plib_nvmctrl.c									\
+$(DRIVER_DIR)/plib/plib_evsys.c										\
 $(FREERTOS_DIR)/src/croutine.c							\
 $(FREERTOS_DIR)/src/event_groups.c						\
 $(FREERTOS_DIR)/src/heap_1.c							\
@@ -56,6 +63,7 @@ $(FREERTOS_DIR)/portable/port.c							\
 $(FREERTOS_DIR)/portable/portasm.c						\
 $(FREERTOS_DIR)/src/freertos_hooks.c					\
 tasks/blink/blink.c											\
+$(TASKS_DIR)/bsp/bsp.c
 
 # ASM sources
 ASM_SOURCES =  \

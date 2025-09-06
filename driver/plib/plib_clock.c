@@ -105,7 +105,7 @@ void CLOCK_Initialize (void)
     OSCCTRL_Initialize();
 
     /* Function to Initialize the 32KHz Oscillators */
-    // OSC32KCTRL_Initialize();
+    OSC32KCTRL_Initialize();
 
     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
     DFLL48M_Initialize();
