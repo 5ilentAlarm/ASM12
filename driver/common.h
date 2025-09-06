@@ -1,0 +1,15 @@
+#ifndef COMMON_H_
+#define COMMON_H_
+
+/* Common includes */
+#include "pic32cm2532le00048.h"
+#include "FreeRTOS.h"
+#include "task.h"
+
+/* Common defines */
+#define TRUE 	1
+#define FALSE 	0
+#define OUTPUT 	1
+#define INPUT	0
+
+#endif

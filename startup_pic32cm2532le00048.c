@@ -18,6 +18,7 @@
  */
 
 #include "pic32cm2532le00048.h"
+#include "FreeRTOS/portable/portasm.h"
 
 /* Initialize segments */
 extern uint32_t _sfixed;
@@ -142,7 +143,7 @@ const DeviceVectors exception_table = {
         .pvReservedC8                  = (void*) (0UL), /* Reserved */
         .pvReservedC7                  = (void*) (0UL), /* Reserved */
         .pvReservedC6                  = (void*) (0UL), /* Reserved */
-        .pfnSVCall_Handler             = (void*) SVCall_Handler,
+        .pfnSVCall_Handler             = (void*) SVC_Handler,
         .pvReservedC4                  = (void*) (0UL), /* Reserved */
         .pvReservedC3                  = (void*) (0UL), /* Reserved */
         .pfnPendSV_Handler             = (void*) PendSV_Handler,
