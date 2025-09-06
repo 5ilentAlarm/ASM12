@@ -5,6 +5,8 @@
 #include "plib_port.h"
 #include "plib_pm.h"
 
+TaskHandle_t xblink_task;
+
 void blink_Tasks(  void *pvParameters  )
 {   
     while(1)

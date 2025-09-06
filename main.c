@@ -7,8 +7,6 @@
 #include "task.h"
 #include "blink.h"
 
-TaskHandle_t xblink_task;
-
 static void init_48M_clock(void)
 {
     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
@@ -76,11 +74,7 @@ int main(void)
     /* Write to high */
     initialize_led();
 
-    BaseType_t ret = (blink_task, "blink_task", 128, NULL, 1u, NULL);
-    if(ret == pdPASS)
-    {
-        while(1){}
-    }
+    BaseType_t ret = xTaskCreate(blink_task, "blink_task", 128, NULL, 1u, xblink_task);
     vTaskStartScheduler();
     while(1)
     {
