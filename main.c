@@ -12,7 +12,9 @@ int main(void)
     Initialize_Bsp();
 
     blink_init();
+
     vTaskStartScheduler();
+    
     while(1)
     {
         /* Should never reach here */
