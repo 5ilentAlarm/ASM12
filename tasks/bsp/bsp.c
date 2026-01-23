@@ -11,6 +11,16 @@
 */
 static void Initialize_Clock(void)
 {
+    /* Attach the internal 32k Oscillator to a GCLK instance */
+    GCLK_REGS->GCLK_GENCTRL[1] = 
+        GCLK_GENCTRL_SRC(3) |       
+        GCLK_GENCTRL_DIV(1) |       
+        GCLK_GENCTRL_GENEN_Msk;
+    while ((GCLK_REGS->GCLK_SYNCBUSY & GCLK_SYNCBUSY_GENCTRL1_Msk));
+
+    GCLK_REGS->GCLK_PCHCTRL[3] = GCLK_PCHCTRL_GEN(1) | GCLK_PCHCTRL_CHEN_Msk;
+
+    /* Set up the 48Mhz Oscillator */
     SUPC_REGS->SUPC_VREGPLL = SUPC_VREGPLL_ENABLE_Msk;
     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 
@@ -23,8 +33,7 @@ static void Initialize_Clock(void)
     OSCCTRL_REGS->OSCCTRL_DFLLVAL = OSCCTRL_DFLLVAL_COARSE((uint32_t)calibCoarse) | OSCCTRL_DFLLVAL_FINE((uint32_t)512U);
     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 
-    OSCCTRL_REGS->OSCCTRL_DFLLCTRL = 
-        OSCCTRL_DFLLCTRL_ENABLE_Msk;
+    OSCCTRL_REGS->OSCCTRL_DFLLCTRL = OSCCTRL_DFLLCTRL_ENABLE_Msk | OSCCTRL_DFLLCTRL_MODE_Msk;
 
     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 
