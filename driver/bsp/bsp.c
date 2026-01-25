@@ -39,6 +39,8 @@ static void Initialize_Clock(void)
 
     while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLRDY_Msk) == 0);
 
+    while ((OSCCTRL_REGS->OSCCTRL_STATUS & OSCCTRL_STATUS_DFLLLCKC_Msk) == 0); 
+
     GCLK_REGS->GCLK_GENCTRL[0] = 
         GCLK_GENCTRL_SRC(7) |       
         GCLK_GENCTRL_DIV(1) |       

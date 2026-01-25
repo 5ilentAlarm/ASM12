@@ -1,7 +1,6 @@
 #include "common.h"
-#include "bsp.h"
-#include "plib_pm.h"
 #include "blink.h"
+#include "com.h"
 
 /** 
     @brief Main entry
@@ -10,6 +9,10 @@
 int main(void)
 {
     Initialize_Bsp();
+
+    SERCOM0_Init();
+
+    LOG("Initializing tasks");
 
     blink_init();
 
