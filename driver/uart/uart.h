@@ -7,7 +7,7 @@
 
 void SERCOM0_Init(void);
 void Uart_Write(char * data, uint16_t data_length);
-
+void Uart_PutChar(char character);
 
 
 #endif

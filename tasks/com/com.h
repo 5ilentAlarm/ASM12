@@ -2,7 +2,14 @@
 #define COM_H_
 
 
-void msg_init(void);
+void com_init(void);
+
+/* State transitions */
+typedef enum 
+{
+    HELP_MESSAGE,
+    COM_IDLE,
+} ComState_t;
 
 
 #endif

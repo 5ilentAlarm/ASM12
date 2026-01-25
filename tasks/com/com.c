@@ -4,17 +4,37 @@
 
 TaskHandle_t xmsg_task = NULL;
 
+ComState_t state = HELP_MESSAGE;
+
+static void Idle_State(void)
+{
+    if(true)
+    {
+        state = COM_IDLE;
+    }
+}
+
 static void msg_task(void *pvParameters)
 {
     while(1)
     {
-        uint8_t msg[4] = {0xDE, 0xAD, 0xBE, 0xEF};
-        Uart_Write(msg, 4);
+        switch (state)
+        {
+            case HELP_MESSAGE:
+                LOG("===== ASM60M Debug =====");
+                state = COM_IDLE;
+                break;
+            case COM_IDLE:
+                Idle_State();
+                break;
+            default:
+                break;
+        }
         vTaskDelay(1000 / portTICK_PERIOD_MS);
     }
 }
 
-void msg_init(void)
+void com_init(void)
 {
-    xTaskCreate(msg_task, "msg_task", 128, NULL, 2u, &xmsg_task);   
+    xTaskCreate(msg_task, "msg_task", 256, NULL, 2u, &xmsg_task);   
 }

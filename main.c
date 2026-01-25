@@ -12,9 +12,9 @@ int main(void)
 
     SERCOM0_Init();
 
-    LOG("Initializing tasks");
-
     blink_init();
+
+    com_init();
 
     vTaskStartScheduler();
     

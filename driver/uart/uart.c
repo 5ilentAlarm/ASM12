@@ -68,12 +68,15 @@ void SERCOM0_Init(void)
 */
 void Uart_Write(char * data, uint16_t data_length)
 {
-    /* Ensure that the data register Empty Flag is set */
-    while((SERCOM0_REGS->USART_INT.SERCOM_INTFLAG & SERCOM_USART_INT_INTFLAG_DRE_Msk) == 0){}
     for(uint16_t i = 0; i < data_length; i++)
     {
         /* Write byte to the data register */
         SERCOM0_REGS->USART_INT.SERCOM_DATA = data[i];
         while((SERCOM0_REGS->USART_INT.SERCOM_INTFLAG & SERCOM_USART_INT_INTFLAG_DRE_Msk) == 0){}
     }
+}
+
+void Uart_PutChar(char character)
+{
+    SERCOM0_REGS->USART_INT.SERCOM_DATA = character;
 }
