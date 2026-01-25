@@ -16,8 +16,6 @@ int main(void)
 
     blink_init();
 
-    msg_init();
-
     vTaskStartScheduler();
     
     while(1)
