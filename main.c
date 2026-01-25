@@ -1,8 +1,6 @@
 #include "common.h"
-#include "bsp.h"
-#include "plib_pm.h"
 #include "blink.h"
-#include "uart.h"
+#include "com.h"
 
 /** 
     @brief Main entry
@@ -15,6 +13,8 @@ int main(void)
     SERCOM0_Init();
 
     blink_init();
+
+    msg_init();
 
     vTaskStartScheduler();
     

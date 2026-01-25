@@ -11,8 +11,13 @@
 */
 void SERCOM0_Init(void)
 {
+    /* Configure PA23 and PA22 */
+    PORT_REGS->GROUP[0].PORT_PINCFG[22] |= PORT_PINCFG_PMUXEN_Msk;
+    PORT_REGS->GROUP[0].PORT_PINCFG[23] |= PORT_PINCFG_PMUXEN_Msk;
+    PORT_REGS->GROUP[0].PORT_PMUX[11] = (0x2 << 0) | (0x2 << 4);
+
     /* CLK_SERCOM0_APBC is the peripheral clock */
-    MCLK_REGS->MCLK_APBCMASK = MCLK_APBCMASK_SERCOM0_Msk;
+    MCLK_REGS->MCLK_APBCMASK |= MCLK_APBCMASK_SERCOM0_Msk;
     /* SERCOM0 is dependent on GCLK_SERCOM0_CORE */
     GCLK_REGS->GCLK_PCHCTRL[17] = GCLK_PCHCTRL_GEN(0) | GCLK_PCHCTRL_CHEN_Msk;
 
@@ -28,11 +33,10 @@ void SERCOM0_Init(void)
 
     /* Set Pad[1](PA23) to RX */
     SERCOM0_REGS->USART_INT.SERCOM_CTRLA |= (1 << 20);
-    SERCOM0_REGS->USART_INT.SERCOM_CTRLA &= ~(1 << 21);
 
     /* Set Pad[0] to TX */
-    SERCOM0_REGS->USART_INT.SERCOM_CTRLA &= ~(1 << 20);
-    SERCOM0_REGS->USART_INT.SERCOM_CTRLA &= ~(1 << 21);
+    SERCOM0_REGS->USART_INT.SERCOM_CTRLA &= ~(1 << 16);
+    SERCOM0_REGS->USART_INT.SERCOM_CTRLA &= ~(1 << 17);
 
     /* Configure the character size 8N1 */
     SERCOM0_REGS->USART_INT.SERCOM_CTRLB &= ~(1 << 0);
@@ -49,6 +53,27 @@ void SERCOM0_Init(void)
 
     /* Enable Rx (17) and Tx (16) */
     SERCOM0_REGS->USART_INT.SERCOM_CTRLB |= (1 << 17);
-    SERCOM0_REGS->USART_INT.SERCOM_CTRLB |= (1 << 16);
+    while(SERCOM0_REGS->USART_INT.SERCOM_SYNCBUSY & 0x4){}
 
+    SERCOM0_REGS->USART_INT.SERCOM_CTRLB |= (1 << 16);
+    while(SERCOM0_REGS->USART_INT.SERCOM_SYNCBUSY & 0x4){}
+
+    /* Enable the peripheral */
+    SERCOM0_REGS->USART_INT.SERCOM_CTRLA |= (1 << 1);
+    while(SERCOM0_REGS->USART_INT.SERCOM_SYNCBUSY & 0x1){}
+}
+
+/** 
+    @brief Blocking UART Write 
+*/
+void Uart_Write(uint8_t * data, uint16_t data_length)
+{
+    /* Ensure that the data register Empty Flag is set */
+    while((SERCOM0_REGS->USART_INT.SERCOM_INTFLAG & SERCOM_USART_INT_INTFLAG_DRE_Msk) == 0){}
+    for(uint16_t i = 0; i < data_length; i++)
+    {
+        /* Write byte to the data register */
+        SERCOM0_REGS->USART_INT.SERCOM_DATA = data[i];
+        while((SERCOM0_REGS->USART_INT.SERCOM_INTFLAG & SERCOM_USART_INT_INTFLAG_DRE_Msk) == 0){}
+    }
 }

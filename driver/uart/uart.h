@@ -6,6 +6,7 @@
 #define UART_H_
 
 void SERCOM0_Init(void);
+void Uart_Write(uint8_t * data, uint16_t data_length);
 
 
 
