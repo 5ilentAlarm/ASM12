@@ -35,8 +35,9 @@ INCLUDES = -I .							\
 -I $(FREERTOS_DIR)/portable				\
 -I $(FREERTOS_DIR)						\
 -I $(TASKS_DIR)							\
--I $(TASKS_DIR)/blink							\
--I $(TASKS_DIR)/bsp
+-I $(TASKS_DIR)/blink					\
+-I $(TASKS_DIR)/uart					\
+-I $(TASKS_DIR)/bsp	
 
 
 ASM_INCS = -I .						\
@@ -62,7 +63,8 @@ $(FREERTOS_DIR)/portable/mpu_wrappers_v2_asm.c			\
 $(FREERTOS_DIR)/portable/port.c							\
 $(FREERTOS_DIR)/portable/portasm.c						\
 $(FREERTOS_DIR)/src/freertos_hooks.c					\
-tasks/blink/blink.c											\
+tasks/blink/blink.c										\
+$(TASKS_DIR)/uart/uart.c								\
 $(TASKS_DIR)/bsp/bsp.c
 
 # ASM sources
