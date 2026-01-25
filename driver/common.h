@@ -8,6 +8,7 @@
 #include "uart.h"
 #include "bsp.h"
 #include "plib_pm.h"
+#include "logging.h"
 
 /* Common defines */
 #define TRUE 	1

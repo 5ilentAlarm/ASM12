@@ -10,7 +10,7 @@ static void msg_task(void *pvParameters)
     {
         uint8_t msg[4] = {0xDE, 0xAD, 0xBE, 0xEF};
         Uart_Write(msg, 4);
-        vTaskDelay(1 / portTICK_PERIOD_MS);
+        vTaskDelay(1000 / portTICK_PERIOD_MS);
     }
 }
 

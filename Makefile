@@ -38,20 +38,21 @@ INCLUDES = -I .							\
 -I $(TASKS_DIR)/blink					\
 -I $(DRIVER_DIR)/uart					\
 -I $(TASKS_DIR)/com						\
+-I $(DRIVER_DIR)/logging				\
 -I $(DRIVER_DIR)/bsp	
 
 
-ASM_INCS = -I .						\
+ASM_INCS = -I .							\
 
 SRCS = startup_pic32cm2532le00048.c						\
 system_pic32cm2532le00048.c								\
 main.c  												\
-$(DRIVER_DIR)/plib/plib_port.c										\
-$(DRIVER_DIR)/plib/plib_pm.c										\
-$(DRIVER_DIR)/plib/plib_clock.c										\
-$(DRIVER_DIR)/plib/plib_nvic.c										\
-$(DRIVER_DIR)/plib/plib_nvmctrl.c									\
-$(DRIVER_DIR)/plib/plib_evsys.c										\
+$(DRIVER_DIR)/plib/plib_port.c							\
+$(DRIVER_DIR)/plib/plib_pm.c							\
+$(DRIVER_DIR)/plib/plib_clock.c							\
+$(DRIVER_DIR)/plib/plib_nvic.c							\
+$(DRIVER_DIR)/plib/plib_nvmctrl.c						\
+$(DRIVER_DIR)/plib/plib_evsys.c							\
 $(FREERTOS_DIR)/src/croutine.c							\
 $(FREERTOS_DIR)/src/event_groups.c						\
 $(FREERTOS_DIR)/src/heap_1.c							\
@@ -64,7 +65,8 @@ $(FREERTOS_DIR)/portable/mpu_wrappers_v2_asm.c			\
 $(FREERTOS_DIR)/portable/port.c							\
 $(FREERTOS_DIR)/portable/portasm.c						\
 $(FREERTOS_DIR)/src/freertos_hooks.c					\
-tasks/blink/blink.c										\
+$(FREERTOS_DIR)/portable/newlib_wrapper.c				\
+$(TASKS_DIR)/blink/blink.c								\
 $(DRIVER_DIR)/uart/uart.c								\
 $(TASKS_DIR)/com/com.c									\
 $(DRIVER_DIR)/bsp/bsp.c
@@ -118,12 +120,13 @@ $(FPU)					\
 -std=c99				\
 --specs=nano.specs		\
 
-LDFLAGS = -Wl,--gc-sections	\
-$(CPU)					\
-$(FPU)					\
--Wl,-Map=$(BUILD_DIR)/$(PROJECT_NAME).map	\
+LDFLAGS = -Wl,--gc-sections						\
+$(CPU)											\
+$(FPU)											\
+-Wl,-Map=$(BUILD_DIR)/$(PROJECT_NAME).map		\
 -Wl,--cref										\
--Wl,--print-memory-usage
+-Wl,--print-memory-usage						\
+--specs=nano.specs								\
 
 # Binary libraries for linking
 LIBGCC := $(shell $(CC) $(C_FLAGS) -print-libgcc-file-name)

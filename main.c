@@ -12,6 +12,8 @@ int main(void)
 
     SERCOM0_Init();
 
+    LOG("Initializing tasks");
+
     blink_init();
 
     msg_init();

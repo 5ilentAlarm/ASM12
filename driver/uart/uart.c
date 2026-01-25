@@ -49,7 +49,7 @@ void SERCOM0_Init(void)
     /** @note Partity and stop bits are set to zero by default */
 
     /* Set the baud rate */
-    SERCOM0_REGS->USART_INT.SERCOM_BAUD = 63019u; /* Calculated from Datasheet equation */
+    SERCOM0_REGS->USART_INT.SERCOM_BAUD = 63021u; /* Calculated from Datasheet equation */
 
     /* Enable Rx (17) and Tx (16) */
     SERCOM0_REGS->USART_INT.SERCOM_CTRLB |= (1 << 17);
@@ -66,7 +66,7 @@ void SERCOM0_Init(void)
 /** 
     @brief Blocking UART Write 
 */
-void Uart_Write(uint8_t * data, uint16_t data_length)
+void Uart_Write(char * data, uint16_t data_length)
 {
     /* Ensure that the data register Empty Flag is set */
     while((SERCOM0_REGS->USART_INT.SERCOM_INTFLAG & SERCOM_USART_INT_INTFLAG_DRE_Msk) == 0){}
