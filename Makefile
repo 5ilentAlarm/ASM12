@@ -81,6 +81,7 @@ $(TASKS_DIR)/com/com.c									\
 $(DRIVER_DIR)/bsp/bsp.c									\
 $(TINYUSB_DIR)/tusb.c									\
 $(TINYUSB_DIR)/bsp/pic32cm2532le_dcd.c					\
+$(TINYUSB_DIR)/bsp/board.c								\
 $(TINYUSB_DIR)/common/tusb_fifo.c						\
 $(TINYUSB_DIR)/device/usbd_control.c					\
 $(TINYUSB_DIR)/device/usbd.c							\
