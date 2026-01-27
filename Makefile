@@ -39,6 +39,7 @@ INCLUDES = -I .							\
 -I $(DRIVER_DIR)/uart					\
 -I $(TASKS_DIR)/com						\
 -I $(DRIVER_DIR)/logging				\
+-I $(DRIVER_DIR)/usb				\
 -I $(DRIVER_DIR)/bsp	
 
 
@@ -68,6 +69,7 @@ $(FREERTOS_DIR)/src/freertos_hooks.c					\
 $(FREERTOS_DIR)/portable/newlib_wrapper.c				\
 $(TASKS_DIR)/blink/blink.c								\
 $(DRIVER_DIR)/uart/uart.c								\
+$(DRIVER_DIR)/usb/usb_device.c							\
 $(TASKS_DIR)/com/com.c									\
 $(DRIVER_DIR)/bsp/bsp.c
 
