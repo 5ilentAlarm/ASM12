@@ -47,6 +47,7 @@ INCLUDES = -I .							\
 -I $(TINYUSB_DIR)/common				\
 -I $(TINYUSB_DIR)/device				\
 -I $(TINYUSB_DIR)/hid					\
+-I $(TINYUSB_DIR)/descriptor			\
 -I $(TINYUSB_DIR)/osal					
 
 ASM_INCS = -I .							\
@@ -83,6 +84,7 @@ $(TINYUSB_DIR)/bsp/pic32cm2532le_dcd.c					\
 $(TINYUSB_DIR)/common/tusb_fifo.c						\
 $(TINYUSB_DIR)/device/usbd_control.c					\
 $(TINYUSB_DIR)/device/usbd.c							\
+$(TINYUSB_DIR)/descriptor/usb_descriptor.c				\
 $(TINYUSB_DIR)/hid/hid_device.c					
 
 # ASM sources
