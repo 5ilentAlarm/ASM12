@@ -23,15 +23,30 @@
 #define CFG_TUSB_OS OPT_OS_FREERTOS
 #endif /* CFG_TUSB_OS */
 
+#ifndef CFG_TUSB_DEBUG
+#define CFG_TUSB_DEBUG  0
+#endif /* CFG_TUSB_DEBUG */
 
+#define CFG_TUD_ENABLED 1 /* Enable the device stack */
 
+#define CFG_TUD_MAX_SPEED BOARD_TUD_MAX_SPEED
 
+/* USB DMA Alignment */
+#ifndef CFG_TUSB_MEM_SECTION
+#define CFG_TUSB_MEM_SECTION 
+#endif /* CFG_TUSB_MEM_SECTION */
 
+#ifndef CFG_TUSB_MEM_ALIGN
+#define CFG_TUSB_MEM_ALIGN  __attribute__((aligned(4)))
+#endif /* CFG_TUSB_MEM_ALIGN */
 
+/* Device configuration */
+#define CFG_TUD_HID         1
+#define CFG_TUD_CDC         0
+#define CFG_TUD_MSC         0
+#define CFG_TUD_MIDI        0
+#define CFG_TUD_VENDOR      0
 
+#define CFG_TUD_HID_EP_BUFSIZE    16
 
-
-
-
-
-#endif
+#endif /* TUSB_CONFIG_H_ */
