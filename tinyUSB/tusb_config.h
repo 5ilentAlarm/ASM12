@@ -16,7 +16,7 @@
 #endif /* BOARD_TUD_RHPORT */
 
 #ifndef CFG_TUSB_MCU
-#define OPT_MCU_PIC32CM2532
+#define CFG_TUSB_MCU OPT_MCU_PIC32CM
 #endif /* CFG_TUSB_MCU */
 
 #ifndef CFG_TUSB_OS 
