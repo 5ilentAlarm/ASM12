@@ -173,19 +173,19 @@ uint32_t tusb_time_millis_api(void) {
 #include "FreeRTOS.h"
 #include "task.h"
 
-void vApplicationMallocFailedHook(void); // missing prototype
-void vApplicationMallocFailedHook(void) {
-  taskDISABLE_INTERRUPTS();
-  TU_ASSERT(false, );
-}
+// void vApplicationMallocFailedHook(void); // missing prototype
+// void vApplicationMallocFailedHook(void) {
+//   taskDISABLE_INTERRUPTS();
+//   TU_ASSERT(false, );
+// }
 
-void vApplicationStackOverflowHook(xTaskHandle pxTask, char *pcTaskName) {
-  (void) pxTask;
-  (void) pcTaskName;
+// void vApplicationStackOverflowHook(xTaskHandle pxTask, char *pcTaskName) {
+//   (void) pxTask;
+//   (void) pcTaskName;
 
-  taskDISABLE_INTERRUPTS();
-  TU_ASSERT(false, );
-}
+//   taskDISABLE_INTERRUPTS();
+//   TU_ASSERT(false, );
+// }
 
 /* configSUPPORT_STATIC_ALLOCATION is set to 1, so the application must provide an
  * implementation of vApplicationGetIdleTaskMemory() to provide the memory that is

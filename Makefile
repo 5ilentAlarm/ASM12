@@ -85,7 +85,7 @@ $(TINYUSB_DIR)/bsp/board.c								\
 $(TINYUSB_DIR)/common/tusb_fifo.c						\
 $(TINYUSB_DIR)/device/usbd_control.c					\
 $(TINYUSB_DIR)/device/usbd.c							\
-$(TINYUSB_DIR)/descriptor/usb_descriptor.c				\
+$(TINYUSB_DIR)/descriptor/usb_descriptors.c				\
 $(TINYUSB_DIR)/hid/hid_device.c					
 
 # ASM sources
