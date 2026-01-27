@@ -181,6 +181,11 @@
   #define TUD_ENDPOINT_ONE_DIRECTION_ONLY
   #define TUP_DCD_EDPT_CLOSE_API
 
+#elif TU_CHECK_MCU(OPT_MCU_PIC32CM2532)
+  #define TUP_DCD_ENDPOINT_MAX 8
+  #define TUD_ENDPOINT_ONE_DIRECTION_ONLY
+  #define TUP_DCD_EDPT_CLOSE_API
+
 //--------------------------------------------------------------------+
 // ST
 //--------------------------------------------------------------------+
