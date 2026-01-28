@@ -26,14 +26,20 @@
 
 #include "tusb_option.h"
 
-#if CFG_TUD_ENABLED && CFG_TUSB_MCU == OPT_MCU_NONE
+#if CFG_TUD_ENABLED && CFG_TUSB_MCU == OPT_MCU_PIC32CM
 
 #include "device/dcd.h"
+#include "common.h"
+#include "usb.h"
 
 //--------------------------------------------------------------------+
 // MACRO TYPEDEF CONSTANT ENUM DECLARATION
 //--------------------------------------------------------------------+
+CFG_TUSB_MEM_ALIGN static usb_descriptor_device_registers_t endpoint_descriptor_table[8];
 
+/* Endpoint buffers */
+CFG_TUSB_MEM_ALIGN static uint8_t ep0_out_buf[64];
+CFG_TUSB_MEM_ALIGN static uint8_t ep0_in_buf[64];
 
 /*------------------------------------------------------------------*/
 /* Device API
@@ -42,6 +48,54 @@
 // Initialize controller to device mode
 bool dcd_init(uint8_t rhport, const tusb_rhport_init_t* rh_init) {
   (void) rhport; (void) rh_init;
+
+  /* Set up the pins PA25(D_P) and PA24(D_N) */
+  PORT_REGS->GROUP[0].PORT_PINCFG[24] |= PORT_PINCFG_PMUXEN_Msk;
+  PORT_REGS->GROUP[0].PORT_PINCFG[25] |= PORT_PINCFG_PMUXEN_Msk;
+  PORT_REGS->GROUP[0].PORT_PMUX[12] = (0x6 << 0) | (0x6 << 4);
+  
+  /* Setup the clock, using internal 48Mhz DFLLULP */
+  GCLK_REGS->GCLK_PCHCTRL[7] = GCLK_PCHCTRL_GEN(0x0)  | GCLK_PCHCTRL_CHEN_Msk;
+  while ((GCLK_REGS->GCLK_PCHCTRL[7] & GCLK_PCHCTRL_CHEN_Msk) != GCLK_PCHCTRL_CHEN_Msk){}
+
+  /* Initiate a software reset */
+  USB_REGS->DEVICE.USB_CTRLA = USB_CTRLA_SWRST_Msk;
+  while((USB_REGS->DEVICE.USB_CTRLA & USB_SYNCBUSY_SWRST_Msk) == 1){}
+
+  /* Configure calibration value */
+  volatile uint32_t usb_calib = (*(uint32_t*)0x00806020U);
+  uint8_t usb_transn_padcal = ((usb_calib >> 12) & 0x1F);
+  uint8_t usb_transp_padcal = ((usb_calib >> 17) & 0x1F);
+  uint8_t usb_trim_padcal = ((usb_calib >> 22) & 0x07);
+  USB_REGS->DEVICE.USB_PADCAL = USB_PADCAL_TRANSN(usb_transn_padcal) | USB_PADCAL_TRANSP(usb_transp_padcal) | USB_PADCAL_TRIM(usb_trim_padcal);
+
+  /* Set to device mode */
+  USB_REGS->DEVICE.USB_CTRLA &= ~(USB_CTRLA_MODE_Msk);
+
+  /* Set the speed */
+  USB_REGS->DEVICE.USB_CTRLB &= ~USB_DEVICE_CTRLB_SPDCONF_Msk;
+  USB_REGS->DEVICE.USB_CTRLB |= USB_DEVICE_CTRLB_SPDCONF(0x0);
+
+  /* Attach descriptors */
+  memset(endpoint_descriptor_table, 0u, sizeof(endpoint_descriptor_table));
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_ADDR = (uint32_t)ep0_out_buf;
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE = (0x3 << 28);
+  
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[1].USB_ADDR = (uint32_t)ep0_in_buf;
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[1].USB_PCKSIZE = (0x3 << 28) |(1 << 31);
+
+  USB_REGS->DEVICE.USB_DESCADD = (uint32_t)&endpoint_descriptor_table[0];
+
+  /* Enable Interrupts */
+  USB_REGS->DEVICE.USB_INTENSET |= USB_DEVICE_INTENSET_EORST_Msk; /* TODO: Don't forget to add more interrupt handling */
+
+  /* Enable the peripheral */
+  USB_REGS->DEVICE.USB_CTRLA |= USB_CTRLA_ENABLE_Msk;
+  while((USB_REGS->DEVICE.USB_SYNCBUSY & USB_SYNCBUSY_ENABLE_Msk)){}
+
+  /* Enable Pullups */
+  USB_REGS->DEVICE.USB_CTRLB &= ~(USB_DEVICE_CTRLB_DETACH_Msk);
+
   return true;
 }
 
