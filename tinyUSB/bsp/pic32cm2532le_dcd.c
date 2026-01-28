@@ -37,6 +37,9 @@
 //--------------------------------------------------------------------+
 CFG_TUSB_MEM_ALIGN static usb_descriptor_device_registers_t endpoint_descriptor_table[8];
 
+/* Set up packet */
+CFG_TUSB_MEM_ALIGN static uint8_t setup_packet[8];
+
 /* Endpoint buffers */
 CFG_TUSB_MEM_ALIGN static uint8_t ep0_out_buf[64];
 CFG_TUSB_MEM_ALIGN static uint8_t ep0_in_buf[64];
@@ -44,6 +47,14 @@ CFG_TUSB_MEM_ALIGN static uint8_t ep0_in_buf[64];
 /*------------------------------------------------------------------*/
 /* Device API
  *------------------------------------------------------------------*/
+
+static void prepare_setup(void) {
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_ADDR = (uint32_t)setup_packet;
+  
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE = (endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE & ~0x3FFF) | (0x3 << 28);
+  
+  USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUSCLR_BK0RDY_Msk;
+}
 
 // Initialize controller to device mode
 bool dcd_init(uint8_t rhport, const tusb_rhport_init_t* rh_init) {
@@ -102,17 +113,24 @@ bool dcd_init(uint8_t rhport, const tusb_rhport_init_t* rh_init) {
 // Enable device interrupt
 void dcd_int_enable (uint8_t rhport) {
   (void) rhport;
+  NVIC_EnableIRQ(USB_IRQn);
 }
 
 // Disable device interrupt
 void dcd_int_disable (uint8_t rhport) {
   (void) rhport;
+  NVIC_DisableIRQ(USB_IRQn);
 }
 
 // Receive Set Address request, mcu port must also include status IN response
 void dcd_set_address (uint8_t rhport, uint8_t dev_addr) {
   (void) rhport;
   (void) dev_addr;
+
+  dcd_edpt_xfer(rhport, 0x80, NULL, 0, 0); /* TODO: is_isr? */
+
+  USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_SUSPEND_Msk;
+  USB_REGS->DEVICE.USB_INTENSET = USB_DEVICE_INTENSET_SUSPEND_Msk;
 }
 
 // Wake up host
@@ -139,11 +157,60 @@ void dcd_sof_enable(uint8_t rhport, bool en) {
 // Endpoint API
 //--------------------------------------------------------------------+
 
+void dcd_edpt0_status_complete(uint8_t rhport, tusb_control_request_t const * request) {
+    (void) rhport;
+
+    if (request->bRequest == TUSB_REQ_SET_ADDRESS) {
+        USB_REGS->DEVICE.USB_DADD = USB_DEVICE_DADD_ADDEN_Msk | USB_DEVICE_DADD_DADD(request->wValue);
+    }
+}
+
 // Configure endpoint's registers according to descriptor
 bool dcd_edpt_open (uint8_t rhport, tusb_desc_endpoint_t const * ep_desc) {
   (void) rhport;
   (void) ep_desc;
-  return false;
+
+  uint8_t endpoint = tu_edpt_number(ep_desc->bEndpointAddress);
+  uint8_t dir      = tu_edpt_dir(ep_desc->bEndpointAddress);
+
+  usb_device_desc_bank_registers_t* bank = &endpoint_descriptor_table[endpoint].DEVICE_DESC_BANK[dir];
+
+  uint16_t packet_size = tu_edpt_packet_size(ep_desc);
+  uint32_t size = 0;
+  while(size < 7)
+  {
+    if((1 << (size + 3)) >= size)
+    {
+      break;
+    }
+    size++;
+  }
+
+  if (size == 7 && packet_size > 1023) 
+  {
+    return false;
+  }
+
+  bank->USB_PCKSIZE = (bank->USB_PCKSIZE &(~0x7<<28)) | (size << 28);
+
+  if(dir == TUSB_DIR_OUT)
+  {
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPCFG |= USB_DEVICE_EPCFG_EPTYPE0(ep_desc->bmAttributes.xfer + 1);
+
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUS_STALLRQ0_Msk | USB_DEVICE_EPSTATUS_DTGLOUT_Msk;
+
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPINTENSET = USB_DEVICE_EPINTENSET_TRCPT0_Msk;
+  }
+  else
+  {
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPCFG |= USB_DEVICE_EPCFG_EPTYPE0(ep_desc->bmAttributes.xfer + 1);
+
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUS_STALLRQ1_Msk | USB_DEVICE_EPSTATUS_DTGLOUT_Msk;
+
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPINTENSET = USB_DEVICE_EPINTENSET_TRCPT1_Msk;
+  }
+
+  return true;
 }
 
 // Allocate packet buffer used by ISO endpoints
@@ -170,10 +237,40 @@ void dcd_edpt_close_all (uint8_t rhport) {
 bool dcd_edpt_xfer(uint8_t rhport, uint8_t ep_addr, uint8_t * buffer, uint16_t total_bytes, bool is_isr) {
   (void) is_isr;
   (void) rhport;
-  (void) ep_addr;
-  (void) buffer;
-  (void) total_bytes;
-  return false;
+
+  uint8_t endpoint_num = tu_edpt_number(ep_addr);
+  uint8_t dir          = tu_edpt_dir(ep_addr);
+
+  usb_device_desc_bank_registers_t * bank = &endpoint_descriptor_table[endpoint_num].DEVICE_DESC_BANK[dir];
+
+  bank->USB_ADDR = (uint32_t)buffer;
+
+  if((endpoint_num == 0) && (buffer == NULL) && (total_bytes == 0) && (dir != tu_edpt_dir(setup_packet[0])))
+  {
+    prepare_setup();
+  }
+
+  if(dir == TUSB_DIR_OUT)
+  {
+    bank->USB_PCKSIZE = (bank->USB_PCKSIZE & ~0x0FFFC000) | ((uint32_t)total_bytes << 14);
+    bank->USB_PCKSIZE &= ~0x3FFF;  
+
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint_num].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUSCLR_BK0RDY_Msk;
+        
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint_num].USB_EPINTFLAG = USB_DEVICE_EPINTFLAG_TRFAIL0_Msk;
+
+  }
+  else
+  {
+    bank->USB_PCKSIZE = (bank->USB_PCKSIZE & ~0x0FFFC000);
+    bank->USB_PCKSIZE = (bank->USB_PCKSIZE & ~0x3FFF) | ((uint32_t)total_bytes & 0x3FFF); 
+
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint_num].USB_EPSTATUSSET = USB_DEVICE_EPSTATUSSET_BK1RDY_Msk;
+        
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint_num].USB_EPINTFLAG = USB_DEVICE_EPINTFLAG_TRFAIL1_Msk;
+  }
+
+  return true;
 }
 
 // Submit a transfer where is managed by FIFO, When complete dcd_event_xfer_complete() is invoked to notify the stack - optional, however, must be listed in usbd.c
