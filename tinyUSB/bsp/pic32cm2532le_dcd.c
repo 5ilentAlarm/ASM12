@@ -48,12 +48,23 @@ CFG_TUSB_MEM_ALIGN static uint8_t ep0_in_buf[64];
 /* Device API
  *------------------------------------------------------------------*/
 
-static void prepare_setup(void) {
+ static void prepare_setup(void) {
   endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_ADDR = (uint32_t)setup_packet;
   
   endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE = (endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE & ~0x3FFF) | (0x3 << 28);
   
   USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUSCLR_BK0RDY_Msk;
+}
+
+static void bus_reset(void)
+{
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[TUSB_DIR_OUT].USB_PCKSIZE = USB_DEVICE_PCKSIZE_SIZE(0x3);
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[TUSB_DIR_IN].USB_PCKSIZE = USB_DEVICE_PCKSIZE_SIZE(0x3);
+
+  USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPCFG = USB_DEVICE_EPCFG_EPTYPE0(0x1) | USB_DEVICE_EPCFG_EPTYPE1(0x1);
+  USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPINTENSET = USB_DEVICE_EPINTENSET_TRCPT0_Msk | USB_DEVICE_EPINTENSET_TRCPT1_Msk | USB_DEVICE_EPINTENSET_RXSTP_Msk;
+
+  prepare_setup();
 }
 
 // Initialize controller to device mode
@@ -136,21 +147,31 @@ void dcd_set_address (uint8_t rhport, uint8_t dev_addr) {
 // Wake up host
 void dcd_remote_wakeup (uint8_t rhport) {
   (void) rhport;
+  USB_REGS->DEVICE.USB_CTRLB = USB_DEVICE_CTRLB_UPRSM_Msk;
 }
 
 // Connect by enabling internal pull-up resistor on D+/D-
 void dcd_connect(uint8_t rhport) {
   (void) rhport;
+  USB_REGS->DEVICE.USB_CTRLB &= ~(USB_DEVICE_CTRLB_DETACH_Msk);
 }
 
 // Disconnect by disabling internal pull-up resistor on D+/D-
 void dcd_disconnect(uint8_t rhport) {
   (void) rhport;
+  USB_REGS->DEVICE.USB_CTRLB |= USB_DEVICE_CTRLB_DETACH_Msk;
 }
 
 void dcd_sof_enable(uint8_t rhport, bool en) {
   (void) rhport;
-  (void) en;
+  if(en)
+  {
+    USB_REGS->DEVICE.USB_INTENSET = USB_DEVICE_INTENSET_SOF_Msk;
+  }
+  else
+  {
+    USB_REGS->DEVICE.USB_INTENCLR = USB_DEVICE_INTENCLR_SOF_Msk;
+  }
 }
 
 //--------------------------------------------------------------------+
@@ -179,7 +200,7 @@ bool dcd_edpt_open (uint8_t rhport, tusb_desc_endpoint_t const * ep_desc) {
   uint32_t size = 0;
   while(size < 7)
   {
-    if((1 << (size + 3)) >= size)
+    if((1 << (size + 3)) >= packet_size)
     {
       break;
     }
@@ -203,9 +224,9 @@ bool dcd_edpt_open (uint8_t rhport, tusb_desc_endpoint_t const * ep_desc) {
   }
   else
   {
-    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPCFG |= USB_DEVICE_EPCFG_EPTYPE0(ep_desc->bmAttributes.xfer + 1);
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPCFG |= USB_DEVICE_EPCFG_EPTYPE1(ep_desc->bmAttributes.xfer + 1);
 
-    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUS_STALLRQ1_Msk | USB_DEVICE_EPSTATUS_DTGLOUT_Msk;
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUS_STALLRQ1_Msk | USB_DEVICE_EPSTATUS_DTGLIN_Msk;
 
     USB_REGS->DEVICE.DEVICE_ENDPOINT[endpoint].USB_EPINTENSET = USB_DEVICE_EPINTENSET_TRCPT1_Msk;
   }
@@ -286,13 +307,115 @@ bool dcd_edpt_xfer_fifo(uint8_t rhport, uint8_t ep_addr, tu_fifo_t * ff, uint16_
 // Stall endpoint
 void dcd_edpt_stall (uint8_t rhport, uint8_t ep_addr) {
   (void) rhport;
-  (void) ep_addr;
+
+  uint8_t epnum = tu_edpt_number(ep_addr);
+
+  if(tu_edpt_dir(ep_addr) == TUSB_DIR_IN)
+  {
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[epnum].USB_EPSTATUSSET = USB_DEVICE_EPSTATUSSET_STALLRQ1_Msk;
+  }
+  else
+  {
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[epnum].USB_EPSTATUSSET = USB_DEVICE_EPSTATUSSET_STALLRQ0_Msk;
+  }
 }
 
 // clear stall, data toggle is also reset to DATA0
 void dcd_edpt_clear_stall (uint8_t rhport, uint8_t ep_addr) {
   (void) rhport;
-  (void) ep_addr;
+  uint8_t epnum = tu_edpt_number(ep_addr);
+
+  if(tu_edpt_dir(ep_addr) == TUSB_DIR_IN)
+  {
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[epnum].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUSCLR_STALLRQ1_Msk | USB_DEVICE_EPSTATUSCLR_DTGLIN_Msk;
+  }
+  else
+  {
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[epnum].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUSCLR_STALLRQ0_Msk | USB_DEVICE_EPSTATUSCLR_DTGLOUT_Msk;
+  }
 }
 
-#endif
+static void maybe_transfer_complete(void)
+{
+  uint32_t endpoints = USB_REGS->DEVICE.USB_EPINTSMRY;
+
+  for(uint8_t epnum = 0; epnum < USB_EPT_NUM; epnum++)
+  {
+    if((endpoints & (1 << epnum)) == 0)
+    {
+      continue;
+    }
+
+    uint32_t endpoint_int_flag = USB_REGS->DEVICE.DEVICE_ENDPOINT[epnum].USB_EPINTFLAG;
+
+    if(endpoint_int_flag & USB_DEVICE_EPINTFLAG_TRCPT1_Msk)
+    {
+      uint16_t total_transfer_size = endpoint_descriptor_table[epnum].DEVICE_DESC_BANK[TUSB_DIR_IN].USB_PCKSIZE & USB_DEVICE_PCKSIZE_BYTE_COUNT_Msk;
+      dcd_event_xfer_complete(0, epnum | TUSB_DIR_IN_MASK, total_transfer_size, XFER_RESULT_SUCCESS, true);
+      USB_REGS->DEVICE.DEVICE_ENDPOINT[epnum].USB_EPINTFLAG = USB_DEVICE_EPINTFLAG_TRCPT1_Msk;
+    }
+
+    if(endpoint_int_flag & USB_DEVICE_EPINTFLAG_TRCPT0_Msk)
+    {
+      uint16_t total_transfer_size = endpoint_descriptor_table[epnum].DEVICE_DESC_BANK[TUSB_DIR_OUT].USB_PCKSIZE & USB_DEVICE_PCKSIZE_BYTE_COUNT_Msk;
+      dcd_event_xfer_complete(0, epnum, total_transfer_size, XFER_RESULT_SUCCESS, true);
+      USB_REGS->DEVICE.DEVICE_ENDPOINT[epnum].USB_EPINTFLAG = USB_DEVICE_EPINTFLAG_TRCPT0_Msk;
+    }
+  }
+}
+
+void dcd_int_handler(uint8_t rhport)
+{
+  (void)rhport;
+
+  uint32_t interrupt_status = USB_REGS->DEVICE.USB_INTFLAG & USB_REGS->DEVICE.USB_INTENSET;
+
+  if(interrupt_status & USB_DEVICE_INTFLAG_SOF_Msk)
+  {
+    USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_SOF_Msk;
+    uint32_t frame = USB_REGS->DEVICE.USB_FNUM & USB_DEVICE_FNUM_FNUM_Msk;
+    dcd_event_sof(0, frame, true);
+  }
+
+  /* Handle the SUSPEND interrupt */
+  if(interrupt_status & USB_DEVICE_INTFLAG_SUSPEND_Msk)
+  {
+    USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_SUSPEND_Msk;
+
+    /* Wakeup */
+    USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_WAKEUP_Msk;
+    USB_REGS->DEVICE.USB_INTENSET = USB_DEVICE_INTENSET_WAKEUP_Msk;
+
+    dcd_event_bus_signal(0, DCD_EVENT_SUSPEND, true);
+  }
+
+  if(interrupt_status & USB_DEVICE_INTFLAG_WAKEUP_Msk)
+  {
+    USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_WAKEUP_Msk;
+
+    USB_REGS->DEVICE.USB_INTENCLR = USB_DEVICE_INTENCLR_WAKEUP_Msk;
+    dcd_event_bus_signal(0, DCD_EVENT_RESUME, true);
+  }
+
+  if(interrupt_status & USB_DEVICE_INTFLAG_EORST_Msk)
+  {
+    USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_EORST_Msk;
+
+    USB_REGS->DEVICE.USB_INTENCLR = USB_DEVICE_INTENCLR_EORST_Msk | USB_DEVICE_INTENCLR_SUSPEND_Msk;
+
+    bus_reset();
+    dcd_event_bus_reset(rhport, TUSB_SPEED_FULL, true);
+  }
+
+  if(USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPINTFLAG & USB_DEVICE_EPINTFLAG_RXSTP_Msk)
+  {
+    dcd_event_setup_received(0, setup_packet, true);
+
+    USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPINTFLAG = USB_DEVICE_EPINTFLAG_RXSTP_Msk | USB_DEVICE_EPINTFLAG_TRCPT0_Msk;
+  }
+
+  /* Handler the complete transfer */
+  maybe_transfer_complete();
+}
+
+#endif /* CFG_TUD_ENABLED && CFG_TUSB_MCU */
