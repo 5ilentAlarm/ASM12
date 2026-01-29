@@ -48,7 +48,8 @@ INCLUDES = -I .							\
 -I $(TINYUSB_DIR)/device				\
 -I $(TINYUSB_DIR)/hid					\
 -I $(TINYUSB_DIR)/descriptor			\
--I $(TINYUSB_DIR)/osal					
+-I $(TINYUSB_DIR)/osal					\
+-I $(TASKS_DIR)/usb						
 
 ASM_INCS = -I .							\
 
@@ -86,7 +87,8 @@ $(TINYUSB_DIR)/common/tusb_fifo.c						\
 $(TINYUSB_DIR)/device/usbd_control.c					\
 $(TINYUSB_DIR)/device/usbd.c							\
 $(TINYUSB_DIR)/descriptor/usb_descriptors.c				\
-$(TINYUSB_DIR)/hid/hid_device.c					
+$(TINYUSB_DIR)/hid/hid_device.c							\
+$(TASKS_DIR)/usb/usb_task.c										
 
 # ASM sources
 ASM_SOURCES =  \

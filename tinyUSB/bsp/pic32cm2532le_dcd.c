@@ -31,6 +31,8 @@
 #include "device/dcd.h"
 #include "common.h"
 #include "usb.h"
+#include "hid.h"
+#include "usb_descriptors.h"
 
 //--------------------------------------------------------------------+
 // MACRO TYPEDEF CONSTANT ENUM DECLARATION
@@ -43,6 +45,12 @@ CFG_TUSB_MEM_ALIGN static uint8_t setup_packet[8];
 /* Endpoint buffers */
 CFG_TUSB_MEM_ALIGN static uint8_t ep0_out_buf[64];
 CFG_TUSB_MEM_ALIGN static uint8_t ep0_in_buf[64];
+
+/* USB Interrupt handler */
+void USB_Handler(void)
+{
+  dcd_int_handler(0);
+}
 
 /*------------------------------------------------------------------*/
 /* Device API
@@ -109,7 +117,7 @@ bool dcd_init(uint8_t rhport, const tusb_rhport_init_t* rh_init) {
   USB_REGS->DEVICE.USB_DESCADD = (uint32_t)&endpoint_descriptor_table[0];
 
   /* Enable Interrupts */
-  USB_REGS->DEVICE.USB_INTENSET |= USB_DEVICE_INTENSET_EORST_Msk; /* TODO: Don't forget to add more interrupt handling */
+  USB_REGS->DEVICE.USB_INTENSET |= USB_DEVICE_INTENSET_EORST_Msk | USB_DEVICE_INTENSET_SOF_Msk | USB_DEVICE_INTENSET_SUSPEND_Msk | USB_DEVICE_INTENSET_WAKEUP_Msk; /* TODO: Don't forget to add more interrupt handling */
 
   /* Enable the peripheral */
   USB_REGS->DEVICE.USB_CTRLA |= USB_CTRLA_ENABLE_Msk;
@@ -118,12 +126,15 @@ bool dcd_init(uint8_t rhport, const tusb_rhport_init_t* rh_init) {
   /* Enable Pullups */
   USB_REGS->DEVICE.USB_CTRLB &= ~(USB_DEVICE_CTRLB_DETACH_Msk);
 
+  dcd_int_enable(0);
+
   return true;
 }
 
 // Enable device interrupt
 void dcd_int_enable (uint8_t rhport) {
   (void) rhport;
+  NVIC_SetPriority(USB_IRQn, configMAX_SYSCALL_INTERRUPT_PRIORITY + 1);
   NVIC_EnableIRQ(USB_IRQn);
 }
 
@@ -416,6 +427,32 @@ void dcd_int_handler(uint8_t rhport)
 
   /* Handler the complete transfer */
   maybe_transfer_complete();
+}
+
+uint16_t tud_hid_get_report_cb(uint8_t instance, uint8_t report_id, hid_report_type_t report_type, uint8_t* buffer, uint16_t reqlen)
+{
+  // TODO not Implemented
+  (void) instance;
+  (void) report_id;
+  (void) report_type;
+  (void) buffer;
+  (void) reqlen;
+
+  return 0;
+}
+
+void tud_hid_set_report_cb(uint8_t instance, uint8_t report_id, hid_report_type_t report_type, uint8_t const* buffer, uint16_t bufsize)
+{
+  (void) instance;
+
+  if (report_type == HID_REPORT_TYPE_OUTPUT)
+  {
+    // Set keyboard LED e.g Capslock, Numlock etc...
+    if (report_id == REPORT_ID_KEYBOARD)
+    {
+
+    }
+  }
 }
 
 #endif /* CFG_TUD_ENABLED && CFG_TUSB_MCU */

@@ -11,6 +11,9 @@
 #define BOARD_TUD_RHPORT 0  /* Root Hub Port, only one USB controller on this MCU, so set this to zero */
 #endif /* BOARD_TUD_RHPORT */
 
+#define CFG_TUD_EP_MAX            8
+#define CFG_TUSB_RHPORT0_MODE     OPT_MODE_DEVICE
+
 #ifndef BOARD_TUD_MAX_SPEED
 #define BOARD_TUD_MAX_SPEED OPT_MODE_DEFAULT_SPEED /* CM2532 Supports FS */
 #endif /* BOARD_TUD_RHPORT */
@@ -22,6 +25,8 @@
 #ifndef CFG_TUSB_OS 
 #define CFG_TUSB_OS OPT_OS_FREERTOS
 #endif /* CFG_TUSB_OS */
+
+#define CFG_TUD_ENDPOINT0_SIZE  64
 
 #ifndef CFG_TUSB_DEBUG
 #define CFG_TUSB_DEBUG  0
@@ -47,6 +52,6 @@
 #define CFG_TUD_MIDI        0
 #define CFG_TUD_VENDOR      0
 
-#define CFG_TUD_HID_EP_BUFSIZE    16
+#define CFG_TUD_HID_EP_BUFSIZE    64
 
 #endif /* TUSB_CONFIG_H_ */

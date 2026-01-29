@@ -1,6 +1,7 @@
 #include "common.h"
 #include "blink.h"
 #include "com.h"
+#include "usb_task.h"
 
 /** 
     @brief Main entry
@@ -12,9 +13,11 @@ int main(void)
 
     SERCOM0_Init();
 
-    blink_init();
+    usb_task_init();
 
-    com_init();
+    // blink_init();
+
+    // com_init();
 
     vTaskStartScheduler();
     
