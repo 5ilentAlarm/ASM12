@@ -21,5 +21,5 @@ static void blink_task(void *pvParameters)
 
 void blink_init(void)
 {
-    xTaskCreate(blink_task, "blink_task", 256, NULL, 1u, &xblink_task);   
+    xTaskCreate(blink_task, "blink_task", 64, NULL, 1u, &xblink_task);   
 }

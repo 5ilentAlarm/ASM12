@@ -50,7 +50,7 @@ void Dummy_Handler(void);
 
 /* Cortex-M23 core handlers */
 void NonMaskableInt_Handler ( void ) __attribute__ ((weak, alias("Dummy_Handler")));
-void HardFault_Handler    ( void ) __attribute__ ((weak, alias("Dummy_Handler")));
+// void HardFault_Handler    ( void ) __attribute__ ((weak, alias("Dummy_Handler")));
 void SVCall_Handler       ( void ) __attribute__ ((weak, alias("Dummy_Handler")));
 void PendSV_Handler       ( void ) __attribute__ ((weak, alias("Dummy_Handler")));
 void SysTick_Handler      ( void ) __attribute__ ((weak, alias("Dummy_Handler")));
@@ -278,8 +278,34 @@ void Reset_Handler(void)
 /**
  * \brief Default interrupt handler for unused IRQs.
  */
+volatile int faulting_isr = -1;
+
 void Dummy_Handler(void)
 {
-        while (1) {
-        }
+    // IPSR register contains the exception number
+    uint32_t ipsr;
+    __asm volatile ("mrs %0, ipsr" : "=r"(ipsr));
+    faulting_isr = ipsr;
+    
+    while (1) {
+        __asm("bkpt #0");  // Break here and check faulting_isr
+    }
+}
+
+volatile uint32_t fault_pc;
+volatile uint32_t fault_lr;
+volatile uint32_t fault_psr;
+volatile uint32_t fault_r0;
+
+void HardFault_Handler(void)
+{
+    register uint32_t *sp __asm("sp");
+    
+    fault_r0  = sp[0];
+    fault_pc  = sp[6];   // Stacked PC
+    fault_lr  = sp[5];   // Stacked LR  
+    fault_psr = sp[7];   // Stacked xPSR
+    
+    __asm("bkpt #0");
+    while(1);
 }

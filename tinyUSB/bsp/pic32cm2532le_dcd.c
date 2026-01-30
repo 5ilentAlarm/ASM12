@@ -46,6 +46,12 @@ CFG_TUSB_MEM_ALIGN static uint8_t setup_packet[8];
 CFG_TUSB_MEM_ALIGN static uint8_t ep0_out_buf[64];
 CFG_TUSB_MEM_ALIGN static uint8_t ep0_in_buf[64];
 
+/* Global test */
+volatile uint32_t dbg_isr_count = 0;
+volatile uint32_t dbg_reset_count = 0;
+volatile uint32_t dbg_setup_count = 0;
+volatile uint32_t dbg_xfer_in_count = 0;
+
 /* USB Interrupt handler */
 void USB_Handler(void)
 {
@@ -59,15 +65,18 @@ void USB_Handler(void)
  static void prepare_setup(void) {
   endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_ADDR = (uint32_t)setup_packet;
   
-  endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE = (endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE & ~0x3FFF) | (0x3 << 28);
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE = USB_DEVICE_PCKSIZE_MULTI_PACKET_SIZE(sizeof(tusb_control_request_t));
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[0].USB_PCKSIZE = USB_DEVICE_PCKSIZE_BYTE_COUNT(0);
   
-  USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUSCLR_BK0RDY_Msk;
+  // USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPSTATUSCLR = USB_DEVICE_EPSTATUSCLR_BK0RDY_Msk;
 }
 
 static void bus_reset(void)
 {
+  USB_REGS->DEVICE.USB_DADD = 0;
+  USB_REGS->DEVICE.USB_DESCADD = (uint32_t)&endpoint_descriptor_table[0];
   endpoint_descriptor_table[0].DEVICE_DESC_BANK[TUSB_DIR_OUT].USB_PCKSIZE = USB_DEVICE_PCKSIZE_SIZE(0x3);
-  endpoint_descriptor_table[0].DEVICE_DESC_BANK[TUSB_DIR_IN].USB_PCKSIZE = USB_DEVICE_PCKSIZE_SIZE(0x3);
+  endpoint_descriptor_table[0].DEVICE_DESC_BANK[TUSB_DIR_IN].USB_PCKSIZE = USB_DEVICE_PCKSIZE_SIZE(0x3) | (1 << 31);
 
   USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPCFG = USB_DEVICE_EPCFG_EPTYPE0(0x1) | USB_DEVICE_EPCFG_EPTYPE1(0x1);
   USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPINTENSET = USB_DEVICE_EPINTENSET_TRCPT0_Msk | USB_DEVICE_EPINTENSET_TRCPT1_Msk | USB_DEVICE_EPINTENSET_RXSTP_Msk;
@@ -117,7 +126,7 @@ bool dcd_init(uint8_t rhport, const tusb_rhport_init_t* rh_init) {
   USB_REGS->DEVICE.USB_DESCADD = (uint32_t)&endpoint_descriptor_table[0];
 
   /* Enable Interrupts */
-  USB_REGS->DEVICE.USB_INTENSET |= USB_DEVICE_INTENSET_EORST_Msk | USB_DEVICE_INTENSET_SOF_Msk | USB_DEVICE_INTENSET_SUSPEND_Msk | USB_DEVICE_INTENSET_WAKEUP_Msk; /* TODO: Don't forget to add more interrupt handling */
+  USB_REGS->DEVICE.USB_INTENSET |= USB_DEVICE_INTENSET_EORST_Msk | USB_DEVICE_INTENSET_SOF_Msk | USB_DEVICE_INTENSET_SUSPEND_Msk | USB_DEVICE_INTENSET_WAKEUP_Msk | USB_DEVICE_EPINTENSET_RXSTP_Msk; /* TODO: Don't forget to add more interrupt handling */
 
   /* Enable the peripheral */
   USB_REGS->DEVICE.USB_CTRLA |= USB_CTRLA_ENABLE_Msk;
@@ -134,14 +143,14 @@ bool dcd_init(uint8_t rhport, const tusb_rhport_init_t* rh_init) {
 // Enable device interrupt
 void dcd_int_enable (uint8_t rhport) {
   (void) rhport;
-  NVIC_SetPriority(USB_IRQn, configMAX_SYSCALL_INTERRUPT_PRIORITY + 1);
-  NVIC_EnableIRQ(USB_IRQn);
+  // NVIC_SetPriority(USB_IRQn, 4);
+  // NVIC_EnableIRQ(USB_IRQn);
 }
 
 // Disable device interrupt
 void dcd_int_disable (uint8_t rhport) {
   (void) rhport;
-  NVIC_DisableIRQ(USB_IRQn);
+  // NVIC_DisableIRQ(USB_IRQn);
 }
 
 // Receive Set Address request, mcu port must also include status IN response
@@ -294,6 +303,7 @@ bool dcd_edpt_xfer(uint8_t rhport, uint8_t ep_addr, uint8_t * buffer, uint16_t t
   }
   else
   {
+    dbg_xfer_in_count++;
     bank->USB_PCKSIZE = (bank->USB_PCKSIZE & ~0x0FFFC000);
     bank->USB_PCKSIZE = (bank->USB_PCKSIZE & ~0x3FFF) | ((uint32_t)total_bytes & 0x3FFF); 
 
@@ -380,6 +390,7 @@ void dcd_int_handler(uint8_t rhport)
   (void)rhport;
 
   uint32_t interrupt_status = USB_REGS->DEVICE.USB_INTFLAG & USB_REGS->DEVICE.USB_INTENSET;
+  dbg_isr_count++;
 
   if(interrupt_status & USB_DEVICE_INTFLAG_SOF_Msk)
   {
@@ -410,6 +421,7 @@ void dcd_int_handler(uint8_t rhport)
 
   if(interrupt_status & USB_DEVICE_INTFLAG_EORST_Msk)
   {
+    dbg_reset_count++;
     USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_EORST_Msk;
 
     USB_REGS->DEVICE.USB_INTENCLR = USB_DEVICE_INTENCLR_EORST_Msk | USB_DEVICE_INTENCLR_SUSPEND_Msk;
@@ -420,6 +432,7 @@ void dcd_int_handler(uint8_t rhport)
 
   if(USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPINTFLAG & USB_DEVICE_EPINTFLAG_RXSTP_Msk)
   {
+    dbg_setup_count++;
     dcd_event_setup_received(0, setup_packet, true);
 
     USB_REGS->DEVICE.DEVICE_ENDPOINT[0].USB_EPINTFLAG = USB_DEVICE_EPINTFLAG_RXSTP_Msk | USB_DEVICE_EPINTFLAG_TRCPT0_Msk;

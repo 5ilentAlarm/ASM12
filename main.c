@@ -15,9 +15,9 @@ int main(void)
 
     usb_task_init();
 
-    // blink_init();
+    blink_init();
 
-    // com_init();
+    com_init();
 
     vTaskStartScheduler();
     

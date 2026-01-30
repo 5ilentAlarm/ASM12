@@ -178,21 +178,21 @@ void __env_unlock(void)  { (void)xTaskResumeAll();  }
 // Implement FreeRTOS's memory API using newlib-provided malloc family.
 // ================================================================================================
 
-// void *pvPortMalloc( size_t xSize ) PRIVILEGED_FUNCTION {
-//     void *p = malloc(xSize);
-//     return p;
-// }
-// void vPortFree( void *pv ) PRIVILEGED_FUNCTION {
-//     free(pv);
-// }
+void *pvPortMalloc( size_t xSize ) PRIVILEGED_FUNCTION {
+    void *p = malloc(xSize);
+    return p;
+}
+void vPortFree( void *pv ) PRIVILEGED_FUNCTION {
+    free(pv);
+}
 
-// size_t xPortGetFreeHeapSize( void ) PRIVILEGED_FUNCTION {
-//     struct mallinfo mi = mallinfo(); // available space now managed by newlib
-//     return mi.fordblks + heapBytesRemaining; // plus space not yet handed to newlib by sbrk
-// }
+size_t xPortGetFreeHeapSize( void ) PRIVILEGED_FUNCTION {
+    struct mallinfo mi = mallinfo(); // available space now managed by newlib
+    return mi.fordblks + heapBytesRemaining; // plus space not yet handed to newlib by sbrk
+}
 
 // // GetMinimumEverFree is not available in newlib's malloc implementation.
 // // So, no implementation is provided: size_t xPortGetMinimumEverFreeHeapSize( void ) PRIVILEGED_FUNCTION;
 
 // //! No implementation needed, but stub provided in case application already calls vPortInitialiseBlocks
-// void vPortInitialiseBlocks( void ) PRIVILEGED_FUNCTION {}
+void vPortInitialiseBlocks( void ) PRIVILEGED_FUNCTION {}

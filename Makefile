@@ -64,7 +64,6 @@ $(DRIVER_DIR)/plib/plib_nvmctrl.c						\
 $(DRIVER_DIR)/plib/plib_evsys.c							\
 $(FREERTOS_DIR)/src/croutine.c							\
 $(FREERTOS_DIR)/src/event_groups.c						\
-$(FREERTOS_DIR)/src/heap_1.c							\
 $(FREERTOS_DIR)/src/list.c								\
 $(FREERTOS_DIR)/src/queue.c								\
 $(FREERTOS_DIR)/src/stream_buffer.c						\
