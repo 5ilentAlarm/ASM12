@@ -8,11 +8,12 @@ PROJECT_TOOLS = GCC
 PART_ARCH = ARM_CM23_NTZ
 
 # Source Directories
-BUILD_DIR = build
-DRIVER_DIR = driver
-CMSIS_DIR = CMSIS
-FREERTOS_DIR = FreeRTOS
-TASKS_DIR = tasks
+BUILD_DIR 		= build
+DRIVER_DIR 		= driver
+CMSIS_DIR 		= CMSIS
+FREERTOS_DIR 	= FreeRTOS
+TASKS_DIR 		= tasks
+TINYUSB_DIR 	= tinyUSB
 
 # Artifacts
 OBJ_DIR = $(BUILD_DIR)/obj
@@ -39,9 +40,16 @@ INCLUDES = -I .							\
 -I $(DRIVER_DIR)/uart					\
 -I $(TASKS_DIR)/com						\
 -I $(DRIVER_DIR)/logging				\
--I $(DRIVER_DIR)/usb				\
--I $(DRIVER_DIR)/bsp	
-
+-I $(DRIVER_DIR)/usb					\
+-I $(DRIVER_DIR)/bsp					\
+-I $(TINYUSB_DIR)						\
+-I $(TINYUSB_DIR)/bsp					\
+-I $(TINYUSB_DIR)/common				\
+-I $(TINYUSB_DIR)/device				\
+-I $(TINYUSB_DIR)/hid					\
+-I $(TINYUSB_DIR)/descriptor			\
+-I $(TINYUSB_DIR)/osal					\
+-I $(TASKS_DIR)/usb						
 
 ASM_INCS = -I .							\
 
@@ -56,7 +64,6 @@ $(DRIVER_DIR)/plib/plib_nvmctrl.c						\
 $(DRIVER_DIR)/plib/plib_evsys.c							\
 $(FREERTOS_DIR)/src/croutine.c							\
 $(FREERTOS_DIR)/src/event_groups.c						\
-$(FREERTOS_DIR)/src/heap_1.c							\
 $(FREERTOS_DIR)/src/list.c								\
 $(FREERTOS_DIR)/src/queue.c								\
 $(FREERTOS_DIR)/src/stream_buffer.c						\
@@ -71,7 +78,16 @@ $(TASKS_DIR)/blink/blink.c								\
 $(DRIVER_DIR)/uart/uart.c								\
 $(DRIVER_DIR)/usb/usb_device.c							\
 $(TASKS_DIR)/com/com.c									\
-$(DRIVER_DIR)/bsp/bsp.c
+$(DRIVER_DIR)/bsp/bsp.c									\
+$(TINYUSB_DIR)/tusb.c									\
+$(TINYUSB_DIR)/bsp/pic32cm2532le_dcd.c					\
+$(TINYUSB_DIR)/bsp/board.c								\
+$(TINYUSB_DIR)/common/tusb_fifo.c						\
+$(TINYUSB_DIR)/device/usbd_control.c					\
+$(TINYUSB_DIR)/device/usbd.c							\
+$(TINYUSB_DIR)/descriptor/usb_descriptors.c				\
+$(TINYUSB_DIR)/hid/hid_device.c							\
+$(TASKS_DIR)/usb/usb_task.c										
 
 # ASM sources
 ASM_SOURCES =  \
@@ -117,7 +133,6 @@ $(FPU)					\
 -fdata-sections			\
 -MD						\
 -Wall					\
--pedantic				\
 -Dgcc -g				\
 -std=c99				\
 --specs=nano.specs		\

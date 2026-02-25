@@ -77,7 +77,7 @@
   #include "device/usbd.h"
 
   #if CFG_TUD_HID
-    #include "class/hid/hid_device.h"
+    #include "hid_device.h"
   #endif
 
   #if CFG_TUD_CDC

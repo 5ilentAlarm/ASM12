@@ -106,10 +106,6 @@ uint8_t Initialize_Bsp(void)
     /* Initialize the clock */
     Initialize_Clock();
 
-    /* Initialize Systick */
-    NVIC_EnableIRQ(SysTick_IRQn);
-    NVIC_SetPriority(SysTick_IRQn, 3);
-
     /* Initialize the power manager */
     Initialize_Power_Manager();
 

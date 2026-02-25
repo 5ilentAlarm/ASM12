@@ -36,5 +36,5 @@ static void msg_task(void *pvParameters)
 
 void com_init(void)
 {
-    xTaskCreate(msg_task, "msg_task", 256, NULL, 2u, &xmsg_task);   
+    xTaskCreate(msg_task, "msg_task", 1024, NULL, 2u, &xmsg_task);   
 }

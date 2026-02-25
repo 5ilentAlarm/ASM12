@@ -182,7 +182,7 @@
 #define OPT_MCU_PIC32MK          1903 ///< MicroChip PIC32MK family
 #define OPT_MCU_PIC24            1910 ///< MicroChip PIC24 family
 #define OPT_MCU_DSPIC33          1911 ///< MicroChip DSPIC33 family
-
+#define OPT_MCU_PIC32CM          1912 ///< MicroChip PIC32CM family
 // BridgeTek
 #define OPT_MCU_FT90X            2000 ///< BridgeTek FT90x
 #define OPT_MCU_FT93X            2001 ///< BridgeTek FT93x
