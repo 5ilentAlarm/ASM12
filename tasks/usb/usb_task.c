@@ -5,11 +5,14 @@
 
 TaskHandle_t xusb_task = NULL;
 
+volatile uint32_t dbg_tusb_counter = 0;
+
 static void usb_task(void *pvParameters)
 {
     tusb_init();
     while(1)
     {
+        dbg_tusb_counter++;
         tud_task();
         taskYIELD();
     }
@@ -17,5 +20,5 @@ static void usb_task(void *pvParameters)
 
 void usb_task_init(void)
 {
-    xTaskCreate(usb_task, "usb_task", 256, NULL, 1u, &xusb_task);   
+    xTaskCreate(usb_task, "usb_task", 256, NULL, configMAX_PRIORITIES - 1, &xusb_task);   
 }

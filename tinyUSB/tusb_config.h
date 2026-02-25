@@ -42,7 +42,7 @@
 #endif /* CFG_TUSB_MEM_SECTION */
 
 #ifndef CFG_TUSB_MEM_ALIGN
-#define CFG_TUSB_MEM_ALIGN  __attribute__((aligned(4)))
+#define CFG_TUSB_MEM_ALIGN  __attribute__((aligned(32)))
 #endif /* CFG_TUSB_MEM_ALIGN */
 
 /* Device configuration */

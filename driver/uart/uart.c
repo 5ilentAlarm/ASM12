@@ -69,6 +69,21 @@ void SERCOM0_Init(void)
     SERCOM0_REGS->USART_INT.SERCOM_INTFLAG = 0xFF;
 }
 
+uint8_t u16_to_str(uint16_t val, char *buf) 
+{
+    char tmp[5];
+    int i = 0;
+    if (val == 0) { buf[0] = '0'; buf[1] = '\0'; return 0; }
+    while (val) {
+        tmp[i++] = '0' + (val % 10);
+        val /= 10;
+    }
+    int len = i, j = 0;
+    while (i--) buf[j++] = tmp[i];
+    buf[j] = '\0';
+    return len;
+}
+
 /** 
     @brief Blocking UART Write 
 */
