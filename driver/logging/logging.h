@@ -2,10 +2,10 @@
 #define LOGGING_H_
 
 #include "common.h"
-#include "stdio.h"
+#include "printf.h"
 
 #define LOG(fmt, ...) do {                                                  \
-    char buf[128];                                                    \
+    char buf[1024];                                                    \
     uint32_t length = snprintf(buf, sizeof(buf), "%s:%d " fmt "\r\n",       \
                         __FILE__, __LINE__, ##__VA_ARGS__);                 \
     Uart_Write(buf, length);                                                \
