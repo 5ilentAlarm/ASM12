@@ -38,6 +38,7 @@ INCLUDES = -I .							\
 -I $(TASKS_DIR)							\
 -I $(TASKS_DIR)/blink					\
 -I $(DRIVER_DIR)/uart					\
+-I $(DRIVER_DIR)/printf					\
 -I $(TASKS_DIR)/com						\
 -I $(DRIVER_DIR)/logging				\
 -I $(DRIVER_DIR)/usb					\
@@ -79,6 +80,7 @@ $(DRIVER_DIR)/uart/uart.c								\
 $(DRIVER_DIR)/usb/usb_device.c							\
 $(TASKS_DIR)/com/com.c									\
 $(DRIVER_DIR)/bsp/bsp.c									\
+$(DRIVER_DIR)/printf/printf.c							\
 $(TINYUSB_DIR)/tusb.c									\
 $(TINYUSB_DIR)/bsp/pic32cm2532le_dcd.c					\
 $(TINYUSB_DIR)/bsp/board.c								\
