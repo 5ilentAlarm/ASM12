@@ -21,7 +21,7 @@ static void msg_task(void *pvParameters)
         switch (state)
         {
             case HELP_MESSAGE:
-                LOG("===== ASM60M Debug =====");
+                LOG("===== ASM12 Debug =====");
                 state = COM_IDLE;
                 break;
             case COM_IDLE:
