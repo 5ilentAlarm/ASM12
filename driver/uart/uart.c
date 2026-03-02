@@ -5,6 +5,10 @@
     Debug is connected to SERCOM0.
 */
 #include "bsp.h"
+#include "semphr.h"
+
+/* Mutex to protect the UART blocking write */
+static SemaphoreHandle_t uart_mutex;
 
 /** 
     @brief initialize SERCOM0 
@@ -70,6 +74,9 @@ void SERCOM0_Init(void)
     
     /* Clear any pending interrupt flags */
     SERCOM0_REGS->USART_INT.SERCOM_INTFLAG = 0xFF;
+
+    /* Create a semaphore */
+    uart_mutex = xSemaphoreCreateMutex();
 }
 
 #ifdef DEBUG
@@ -78,6 +85,7 @@ void SERCOM0_Init(void)
 */
 void Uart_Write(char * data, uint16_t data_length)
 {
+    xSemaphoreTake(uart_mutex, portMAX_DELAY);
     for(uint16_t i = 0; i < data_length; i++)
     {
         while((SERCOM0_REGS->USART_INT.SERCOM_INTFLAG & SERCOM_USART_INT_INTFLAG_DRE_Msk) == 0){}
@@ -89,6 +97,7 @@ void Uart_Write(char * data, uint16_t data_length)
         Adding this ~0.25ms NOP delay seems to remove the occurence of this. 
     */
     Nop_Delay(6000);
+    xSemaphoreGive(uart_mutex);
 }
 
 void Uart_PutChar(char character)
