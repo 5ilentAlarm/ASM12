@@ -136,6 +136,7 @@ $(FPU)					\
 -MD						\
 -Wall					\
 -Dgcc -g				\
+-DDEBUG					\
 -std=c99				\
 --specs=nano.specs		\
 

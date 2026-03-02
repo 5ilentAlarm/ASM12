@@ -114,3 +114,12 @@ uint8_t Initialize_Bsp(void)
 
     return ret;
 }
+
+/* Loops for "nop" amount of cycles. */
+void Nop_Delay(uint32_t nop)
+{
+    for(uint32_t i = 0; i < nop; i++)
+    {
+        __NOP();
+    }
+}

@@ -6,18 +6,20 @@
 /** 
     @brief Main entry
 */
-
 int main(void)
 {
     Initialize_Bsp();
 
     SERCOM0_Init();
-
+    Nop_Delay(24000); /* Allow power up to complete */
+    
     usb_task_init();
 
     blink_init();
 
+#ifdef DEBUG
     com_init();
+#endif /* DEBUG */
 
     vTaskStartScheduler();
     
