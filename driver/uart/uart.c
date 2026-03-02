@@ -72,6 +72,7 @@ void SERCOM0_Init(void)
     SERCOM0_REGS->USART_INT.SERCOM_INTFLAG = 0xFF;
 }
 
+#ifdef DEBUG
 /** 
     @brief Blocking UART Write 
 */
@@ -94,3 +95,4 @@ void Uart_PutChar(char character)
 {
     SERCOM0_REGS->USART_INT.SERCOM_DATA = character;
 }
+#endif /* DEBUG */
