@@ -8,6 +8,7 @@
 #define LED_2_PIN   1
 
 uint8_t Initialize_Bsp(void);
+void Nop_Delay(uint32_t nop);
 
 
 #endif
