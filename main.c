@@ -2,6 +2,7 @@
 #include "blink.h"
 #include "com.h"
 #include "usb_task.h"
+#include "io.h"
 
 /** 
     @brief Main entry
@@ -12,6 +13,7 @@ int main(void)
 
     SERCOM0_Init();
     Nop_Delay(24000); /* Allow power up to complete */
+    GPIO_Init();
     
     usb_task_init();
 
