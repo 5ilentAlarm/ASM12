@@ -4,6 +4,9 @@
 */
 #include <stdint.h>
 
+#ifndef IO_H_
+#define IO_H_
+
 #define COLS 4u
 #define ROWS 3u
 
@@ -45,3 +48,5 @@ enum {
 void GPIO_Init(void);
 uint8_t GPIO_Read(uint32_t pin);
 void Matrix_Scan(void);
+
+#endif /* IO_H_ */
