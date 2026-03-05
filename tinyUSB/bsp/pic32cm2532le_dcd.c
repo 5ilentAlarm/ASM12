@@ -140,7 +140,7 @@ bool dcd_init(uint8_t rhport, const tusb_rhport_init_t* rh_init) {
 // Enable device interrupt
 void dcd_int_enable (uint8_t rhport) {
   (void) rhport;
-  NVIC_SetPriority(USB_IRQn, 4);
+  NVIC_SetPriority(USB_IRQn, 0);
   NVIC_EnableIRQ(USB_IRQn);
 }
 

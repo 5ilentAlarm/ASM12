@@ -43,6 +43,7 @@ INCLUDES = -I .							\
 -I $(DRIVER_DIR)/logging				\
 -I $(DRIVER_DIR)/usb					\
 -I $(DRIVER_DIR)/bsp					\
+-I $(DRIVER_DIR)/timer					\
 -I $(TINYUSB_DIR)						\
 -I $(TINYUSB_DIR)/bsp					\
 -I $(TINYUSB_DIR)/common				\
@@ -80,6 +81,7 @@ $(TASKS_DIR)/blink/blink.c								\
 $(DRIVER_DIR)/uart/uart.c								\
 $(DRIVER_DIR)/usb/usb_device.c							\
 $(DRIVER_DIR)/io/io.c									\
+$(DRIVER_DIR)/timer/timer.c								\
 $(TASKS_DIR)/com/com.c									\
 $(DRIVER_DIR)/bsp/bsp.c									\
 $(DRIVER_DIR)/printf/printf.c							\
