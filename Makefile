@@ -50,6 +50,7 @@ INCLUDES = -I .							\
 -I $(TINYUSB_DIR)/hid					\
 -I $(TINYUSB_DIR)/descriptor			\
 -I $(TINYUSB_DIR)/osal					\
+-I $(DRIVER_DIR)/io						\
 -I $(TASKS_DIR)/usb						
 
 ASM_INCS = -I .							\
@@ -78,6 +79,7 @@ $(FREERTOS_DIR)/portable/newlib_wrapper.c				\
 $(TASKS_DIR)/blink/blink.c								\
 $(DRIVER_DIR)/uart/uart.c								\
 $(DRIVER_DIR)/usb/usb_device.c							\
+$(DRIVER_DIR)/io/io.c									\
 $(TASKS_DIR)/com/com.c									\
 $(DRIVER_DIR)/bsp/bsp.c									\
 $(DRIVER_DIR)/printf/printf.c							\
