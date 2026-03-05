@@ -22,7 +22,7 @@ int main(void)
     blink_init();
 
 #ifdef DEBUG
-    // com_init();
+    com_init();
 #endif /* DEBUG */
 
     vTaskStartScheduler();
