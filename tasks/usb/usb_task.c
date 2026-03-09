@@ -17,5 +17,5 @@ static void usb_task(void *pvParameters)
 
 void usb_task_init(void)
 {
-    xTaskCreate(usb_task, "usb_task", 256, NULL, 0, &xusb_task);   
+    xTaskCreate(usb_task, "usb_task", 256, NULL, configMAX_PRIORITIES-1, &xusb_task);   
 }

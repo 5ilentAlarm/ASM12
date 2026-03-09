@@ -27,6 +27,7 @@ typedef struct
     uint8_t col;
     uint8_t value;
     uint8_t prev_value;
+    uint8_t kc;
 } key_t;
 
 enum {
