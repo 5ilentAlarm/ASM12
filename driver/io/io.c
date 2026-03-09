@@ -40,7 +40,7 @@ void Matrix_Scan(void)
         matrix[key].value = GPIO_Read(matrix[key].row);
         if(matrix[key].value != matrix[key].prev_value)
         {
-            // LOG("Key %d CHANGED\r\n", key);
+            LOG("Key %d CHANGED\r\n", key);
             matrix[key].prev_value = matrix[key].value;
         }
         SetColumnLow(column_port, matrix[key].col);

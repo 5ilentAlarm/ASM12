@@ -3,6 +3,7 @@
 #include "com.h"
 #include "usb_task.h"
 #include "io.h"
+#include "timer.h"
 
 /** 
     @brief Main entry
@@ -14,6 +15,7 @@ int main(void)
     SERCOM0_Init();
     Nop_Delay(24000); /* Allow power up to complete */
     GPIO_Init();
+    Timer1_Init(); /* 1ms timer preventing USB from enumerating */
     
     usb_task_init();
 
