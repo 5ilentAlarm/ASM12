@@ -1,11 +1,11 @@
 /* Sebastian Mesrobian */
 #include "timer.h"
 #include "common.h"
+#include "io.h"
 
-volatile uint32_t tci_count = 0;
 void TC1_Handler(void)
 {
-    tci_count++;
+    Matrix_Scan();
     TC1_REGS->COUNT16.TC_INTFLAG = TC_INTFLAG_OVF_Msk;
 }
 
