@@ -4,6 +4,8 @@
 
 #include "io.h"
 #include "common.h"
+#include "hid.h"
+#include "hid_device.h"
 
 /* !!!! COL3 IS ON A DIFFERENT PORT !!!! */
 /* 
@@ -13,10 +15,16 @@
 */
 key_t matrix[12] = 
 {
-    {ROW0_PIN, COL0_PIN, 0, 0}, {ROW0_PIN, COL1_PIN, 0, 0}, {ROW0_PIN, COL2_PIN, 0, 0}, {ROW0_PIN, COL3_PIN, 0, 0},
-    {ROW1_PIN, COL0_PIN, 0, 0}, {ROW1_PIN, COL1_PIN, 0, 0}, {ROW1_PIN, COL2_PIN, 0, 0}, {ROW1_PIN, COL3_PIN, 0, 0},
-    {ROW2_PIN, COL0_PIN, 0, 0}, {ROW2_PIN, COL1_PIN, 0, 0}, {ROW2_PIN, COL2_PIN, 0, 0}, {ROW2_PIN, COL3_PIN, 0, 0},
+    {ROW0_PIN, COL0_PIN, 0, 0, HID_KEY_A}, {ROW0_PIN, COL1_PIN, 0, 0, HID_KEY_B}, {ROW0_PIN, COL2_PIN, 0, 0, HID_KEY_C}, {ROW0_PIN, COL3_PIN, 0, 0, HID_KEY_D},
+    {ROW1_PIN, COL0_PIN, 0, 0, HID_KEY_E}, {ROW1_PIN, COL1_PIN, 0, 0, HID_KEY_F}, {ROW1_PIN, COL2_PIN, 0, 0, HID_KEY_G}, {ROW1_PIN, COL3_PIN, 0, 0, HID_KEY_H},
+    {ROW2_PIN, COL0_PIN, 0, 0, HID_KEY_I}, {ROW2_PIN, COL1_PIN, 0, 0, HID_KEY_J}, {ROW2_PIN, COL2_PIN, 0, 0, HID_KEY_K}, {ROW2_PIN, COL3_PIN, 0, 0, HID_KEY_L},
 };
+
+uint8_t keycode_history[12] = {0};
+
+/* Create an HID array of the 12-keys */
+uint8_t keycode[6] = {0};
+uint8_t key_count = 0;
 
 static void SetColumnHigh(uint8_t column_port, uint8_t column_pin)
 {
@@ -40,10 +48,25 @@ void Matrix_Scan(void)
         matrix[key].value = GPIO_Read(matrix[key].row);
         if(matrix[key].value != matrix[key].prev_value)
         {
-            LOG("Key %d CHANGED\r\n", key);
+            // LOG("Key %d CHANGED\r\n", key);
             matrix[key].prev_value = matrix[key].value;
+            if(matrix[key].value)
+            {
+                keycode_history[key] = key_count;
+                keycode[key_count++] = matrix[key].kc;   
+            }
+            else
+            {
+                /* Set any key previously registerd in the keycode array back to zero */
+                keycode[keycode_history[key]] = 0u;
+                key_count--;
+            }
         }
         SetColumnLow(column_port, matrix[key].col);
+    }
+    if(tud_hid_n_ready(0))
+    {
+        tud_hid_n_keyboard_report(0, 0, 0, keycode);
     }
 }
 
