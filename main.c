@@ -16,6 +16,7 @@ int main(void)
     Nop_Delay(24000); /* Allow power up to complete */
     GPIO_Init();
     Timer1_Init();
+    Timer2_Init();
     
 //     usb_task_init();
 
