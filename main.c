@@ -15,17 +15,17 @@ int main(void)
     SERCOM0_Init();
     Nop_Delay(24000); /* Allow power up to complete */
     GPIO_Init();
-    Timer1_Init(); /* 1ms timer preventing USB from enumerating */
+    Timer1_Init();
     
-    usb_task_init();
+//     usb_task_init();
 
-    blink_init();
+//     blink_init();
 
-#ifdef DEBUG
-    com_init();
-#endif /* DEBUG */
+// #ifdef DEBUG
+//     com_init();
+// #endif /* DEBUG */
 
-    vTaskStartScheduler();
+//     vTaskStartScheduler();
     
     while(1)
     {
