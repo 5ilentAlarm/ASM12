@@ -4,10 +4,10 @@
 */
 #include "led.h"
 #include "common.h"
+#include "dma.h"
 
 /* LED Data Arrays */
 static uint8_t Led_Data[MAX_LED][RBG_BYTES];
-static uint8_t Pwm_Data[(24 * MAX_LED) + RESET_PULSE_LENGTH];
 
 void WS2812_Transmit(void)
 {
@@ -24,11 +24,11 @@ void WS2812_Transmit(void)
 		{
 			if (color & (1<<i))
 			{
-				Pwm_Data[index] = 80;  /* 2/3 of 90MHz, Logic high for bit in 'color' */
+				Pwm_Data[index] = 39;  /* 2/3 of 90MHz, Logic high for bit in 'color' */
 			}
 			else 
             {
-                Pwm_Data[index] = 40;  /* 1/3 of 90MHz, logic low for bit in 'color' */
+                Pwm_Data[index] = 20;  /* 1/3 of 90MHz, logic low for bit in 'color' */
             }
 			index++;
 		}
@@ -42,9 +42,9 @@ void WS2812_Transmit(void)
 	}
 
     /* Begin a DMA transmission and wait for timer callback once PWM is finished */
-	HAL_TIM_PWM_Start_DMA(&htim3, TIM_CHANNEL_1, (uint32_t *)Pwm_Data, index);
-	while (!Data_Sent_Flag){};
-	Data_Sent_Flag = 0;
+    DMA_Start();
+	while (!Data_Sent){};
+	Data_Sent = 0;
 }
 
 void LED_Set_Color(uint8_t Led_Index, Led_Color_T Color)
@@ -67,6 +67,12 @@ void LED_Set_Color(uint8_t Led_Index, Led_Color_T Color)
             G = 150u;
             B = 0u;
             break;
+        case(LED_COLOR_BLUE):
+            R = 0u;
+            G = 0u;
+            B = 150u;
+            break;
+        case(LED_COLOR_OFF):
         default:
             R = 0;
             G = 0;

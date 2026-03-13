@@ -4,6 +4,8 @@
 #include "usb_task.h"
 #include "io.h"
 #include "timer.h"
+#include "dma.h"
+#include "led.h"
 
 /** 
     @brief Main entry
@@ -16,7 +18,19 @@ int main(void)
     Nop_Delay(24000); /* Allow power up to complete */
     GPIO_Init();
     Timer1_Init();
+    DMA_Init();
     Timer2_Init();
+
+    LED_Set_Color(0, LED_COLOR_RED);
+    WS2812_Transmit();
+    LED_Set_Color(1, LED_COLOR_BLUE);
+    WS2812_Transmit();
+    LED_Set_Color(2, LED_COLOR_BLUE);
+    WS2812_Transmit();
+    LED_Set_Color(3, LED_COLOR_RED);
+    WS2812_Transmit();
+    // WS2812_Transmit();
+
     
 //     usb_task_init();
 
@@ -30,7 +44,7 @@ int main(void)
     
     while(1)
     {
-        /* Should never reach here */
+        // WS2812_Transmit();
     }
     return 0;
 }

@@ -11,4 +11,5 @@ void Timer1_Init(void);
 void Timer2_Init(void);
 
 extern void TC1_Handler(void);
+
 #endif

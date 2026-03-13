@@ -20,7 +20,8 @@
 
 #define SIZEOF_ARR(arr) (sizeof(arr) / sizeof((arr)[0]))
 
-
 #define WELCOME_STR "ASM12 Debug Interface\r\n"
+
+#define MAX_LED 4
 
 #endif
