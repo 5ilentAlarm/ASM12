@@ -4,9 +4,6 @@
 
 #include <stdint.h>
 
-#define LD2_Pin 
-#define LD2_GPIO_Port 
-
 #define RBG_BYTES 3u
 #define RESET_PULSE_LENGTH 50u
 

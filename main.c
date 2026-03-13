@@ -20,31 +20,20 @@ int main(void)
     Timer1_Init();
     DMA_Init();
     Timer2_Init();
-
-    LED_Set_Color(0, LED_COLOR_RED);
-    WS2812_Transmit();
-    LED_Set_Color(1, LED_COLOR_BLUE);
-    WS2812_Transmit();
-    LED_Set_Color(2, LED_COLOR_BLUE);
-    WS2812_Transmit();
-    LED_Set_Color(3, LED_COLOR_RED);
-    WS2812_Transmit();
-    // WS2812_Transmit();
-
     
-//     usb_task_init();
+    usb_task_init();
 
-//     blink_init();
+    blink_init();
 
-// #ifdef DEBUG
-//     com_init();
-// #endif /* DEBUG */
+#ifdef DEBUG
+    com_init();
+#endif /* DEBUG */
 
-//     vTaskStartScheduler();
+    vTaskStartScheduler();
     
     while(1)
     {
-        // WS2812_Transmit();
+
     }
     return 0;
 }

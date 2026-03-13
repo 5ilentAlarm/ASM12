@@ -10,16 +10,6 @@ void TC1_Handler(void)
     TC1_REGS->COUNT16.TC_INTFLAG = TC_INTFLAG_OVF_Msk;
 }
 
-void TCC2_Handler(void)
-{
-    /* Clear the ovf flag */
-    // TCC2_REGS->TCC_INTFLAG |= TCC_INTFLAG_OVF_Msk;
-    // /* Stop the DMA Transfer */
-    // DMA_Stop();
-    // /* Set the data sent flag */
-    // Data_Sent = 1u;
-}
-
 void Timer1_Init(void)
 {
     GCLK_REGS->GCLK_GENCTRL[5] = 
@@ -92,12 +82,6 @@ void Timer2_Init(void)
     */
     TCC2_REGS->TCC_PER = 59;
     while ((TCC2_REGS->TCC_SYNCBUSY & TCC_SYNCBUSY_PER_Msk));
-    // TCC2_REGS->TCC_CC[0] = 30u; /* 50% duty cycle? */
-    // while ((TCC2_REGS->TCC_SYNCBUSY & TCC_SYNCBUSY_CC0_Msk));
-
-    /* Enable the Overflow Interrupt */
-    // TCC2_REGS->TCC_INTENSET |= TCC_INTENSET_OVF_Msk;
-    // NVIC_EnableIRQ(TCC2_IRQn);
 
     /* Enable the timer */
     TCC2_REGS->TCC_CTRLA |= (TCC_CTRLA_ENABLE_Msk);

@@ -24,11 +24,11 @@ void WS2812_Transmit(void)
 		{
 			if (color & (1<<i))
 			{
-				Pwm_Data[index] = 39;  /* 2/3 of 90MHz, Logic high for bit in 'color' */
+				Pwm_Data[index] = 39;  /* 2/3 of TOP(PRE), Logic high for bit in 'color' */
 			}
 			else 
             {
-                Pwm_Data[index] = 20;  /* 1/3 of 90MHz, logic low for bit in 'color' */
+                Pwm_Data[index] = 20;  /* 1/3 of TOP(PRE), logic low for bit in 'color' */
             }
 			index++;
 		}
