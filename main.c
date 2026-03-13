@@ -5,6 +5,7 @@
 #include "io.h"
 #include "timer.h"
 #include "dma.h"
+#include "led_task.h"
 #include "led.h"
 
 /** 
@@ -20,6 +21,8 @@ int main(void)
     Timer1_Init();
     DMA_Init();
     Timer2_Init();
+    
+    led_task_Init();
     
     usb_task_init();
 

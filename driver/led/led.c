@@ -20,9 +20,9 @@ void WS2812_Transmit(void)
 		color = ((Led_Data[i][0]<<16) | (Led_Data[i][1]<<8) | (Led_Data[i][2]));
 
         /* PWM logic based on timer configuration  */
-		for (int i = 23; i >= 0; i--)
+		for (int j = 23; j >= 0; j--)
 		{
-			if (color & (1<<i))
+			if (color & (1<<j))
 			{
 				Pwm_Data[index] = 39;  /* 2/3 of TOP(PRE), Logic high for bit in 'color' */
 			}
@@ -33,6 +33,13 @@ void WS2812_Transmit(void)
 			index++;
 		}
 	}
+
+    /* Fix an issue where the reset pulse doesn't affect the last byte */
+    for (int i = 0; i < 5; i++)
+    {
+        Pwm_Data[index] = 20;
+        index++;
+    }
 
     /* Set the upper 50 half-words to 0, 50us low reset pulse as specified in the datasheet */
 	for (int i = 0; i < RESET_PULSE_LENGTH; i++)
@@ -47,32 +54,54 @@ void WS2812_Transmit(void)
 	Data_Sent = 0;
 }
 
-void LED_Set_Color(uint8_t Led_Index, Led_Color_T Color)
+void LED_SetRGB(uint8_t index, uint8_t red, uint8_t blue, uint8_t green)
+{
+    Led_Data[index][0] = green;
+    Led_Data[index][1] = red;
+    Led_Data[index][2] = blue;
+}
+
+void LED_SetColor(uint8_t Led_Index, Led_Color_T Color, uint8_t brightness)
 {
     uint8_t R, G, B;
     switch(Color)
     {
-        case(LED_COLOR_GREEN):
+        case(GREEN):
             R = 0u;
-            G = 150;
+            G = ((MAX_INTENSITY * brightness) / 100u);
             B = 0u;
             break;
-        case(LED_COLOR_RED):
-            R = 150;
+        case(RED):
+            R = ((MAX_INTENSITY * brightness) / 100u);
             G = 0u;
             B = 0u;
             break;
-        case(LED_COLOR_YELLOW):
-            R = 150u;
-            G = 150u;
+        case(YELLOW):
+            R = ((MAX_INTENSITY * brightness) / 100u);
+            G = ((MAX_INTENSITY * brightness) / 100u);
             B = 0u;
             break;
-        case(LED_COLOR_BLUE):
+        case(BLUE):
             R = 0u;
             G = 0u;
-            B = 150u;
+            B = ((MAX_INTENSITY * brightness) / 100u);
             break;
-        case(LED_COLOR_OFF):
+        case(PURPLE):
+            R = ((MAX_INTENSITY * brightness) / 100u);
+            G = 0u;
+            B = ((MAX_INTENSITY * brightness) / 100u);
+            break;
+        case(CYAN):
+            R = 0u;
+            G = ((MAX_INTENSITY * brightness) / 100u);
+            B = ((MAX_INTENSITY * brightness) / 100u);
+            break;
+        case(WHITE):
+            R = ((MAX_INTENSITY * brightness) / 100u);
+            G = ((MAX_INTENSITY * brightness) / 100u);
+            B = ((MAX_INTENSITY * brightness) / 100u);
+            break;
+        case(OFF):
         default:
             R = 0;
             G = 0;

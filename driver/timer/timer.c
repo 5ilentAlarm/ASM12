@@ -41,8 +41,8 @@ void Timer1_Init(void)
     TC1_REGS->COUNT16.TC_CTRLA |= (TC_CTRLA_ENABLE_Msk);
     while ((TC1_REGS->COUNT16.TC_SYNCBUSY & TC_SYNCBUSY_ENABLE_Msk));
 
-    // NVIC_SetPriority(TC1_IRQn, 2);
-    // NVIC_EnableIRQ(TC1_IRQn);
+    NVIC_SetPriority(TC1_IRQn, 2);
+    NVIC_EnableIRQ(TC1_IRQn);
 }
 
 /* Initialize TCC2 for the PWM output */
