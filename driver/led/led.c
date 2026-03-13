@@ -34,7 +34,7 @@ void WS2812_Transmit(void)
 		}
 	}
 
-    /* Fix an issue where the reset pulse doesn't affect the last byte */
+    /* Fix an issue where the reset pulse affect the last byte */
     for (int i = 0; i < 5; i++)
     {
         Pwm_Data[index] = 20;
@@ -68,38 +68,38 @@ void LED_SetColor(uint8_t Led_Index, Led_Color_T Color, uint8_t brightness)
     {
         case(GREEN):
             R = 0u;
-            G = ((MAX_INTENSITY * brightness) / 100u);
+            G = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
             B = 0u;
             break;
         case(RED):
-            R = ((MAX_INTENSITY * brightness) / 100u);
+            R = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
             G = 0u;
             B = 0u;
             break;
         case(YELLOW):
-            R = ((MAX_INTENSITY * brightness) / 100u);
-            G = ((MAX_INTENSITY * brightness) / 100u);
+            R = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
+            G = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
             B = 0u;
             break;
         case(BLUE):
             R = 0u;
             G = 0u;
-            B = ((MAX_INTENSITY * brightness) / 100u);
+            B = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
             break;
         case(PURPLE):
-            R = ((MAX_INTENSITY * brightness) / 100u);
+            R = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
             G = 0u;
-            B = ((MAX_INTENSITY * brightness) / 100u);
+            B = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
             break;
         case(CYAN):
             R = 0u;
-            G = ((MAX_INTENSITY * brightness) / 100u);
-            B = ((MAX_INTENSITY * brightness) / 100u);
+            G = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
+            B = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
             break;
         case(WHITE):
-            R = ((MAX_INTENSITY * brightness) / 100u);
-            G = ((MAX_INTENSITY * brightness) / 100u);
-            B = ((MAX_INTENSITY * brightness) / 100u);
+            R = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
+            G = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
+            B = (uint8_t)(((uint32_t)MAX_INTENSITY * (uint32_t)brightness) / (uint32_t)100u);
             break;
         case(OFF):
         default:

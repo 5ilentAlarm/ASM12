@@ -7,6 +7,7 @@ uint8_t Pwm_Data[(24 * MAX_LED) + 5u + 50u];
 void DMAC_0_Handler()
 {
     /* Clear the interrupt flag */
+    DMAC_REGS->DMAC_CHID = 0u;
     DMAC_REGS->DMAC_CHINTFLAG |= DMAC_CHINTFLAG_TCMPL_Msk;
     Data_Sent = 1u;
     DMA_Stop();
@@ -76,6 +77,10 @@ void DMA_Stop(void)
 /* Begin a DMA transmission */
 void DMA_Start(void)
 {
+    /* Restart the counter, to prevent stale counter data from affecting our transfer */
+    TCC2_REGS->TCC_COUNT = 0;
+    while (TCC2_REGS->TCC_SYNCBUSY & TCC_SYNCBUSY_COUNT_Msk);
+
     DMAC_REGS->DMAC_CHID = 0u;
     descriptor_section[0].srcaddr = (uint32_t)Pwm_Data + sizeof(Pwm_Data);
     descriptor_section[0].btcnt = sizeof(Pwm_Data);
