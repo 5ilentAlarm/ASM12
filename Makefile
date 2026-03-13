@@ -52,7 +52,10 @@ INCLUDES = -I .							\
 -I $(TINYUSB_DIR)/descriptor			\
 -I $(TINYUSB_DIR)/osal					\
 -I $(DRIVER_DIR)/io						\
--I $(TASKS_DIR)/usb						
+-I $(DRIVER_DIR)/led					\
+-I $(DRIVER_DIR)/dma					\
+-I $(TASKS_DIR)/usb						\
+-I $(TASKS_DIR)/led						
 
 ASM_INCS = -I .							\
 
@@ -82,6 +85,8 @@ $(DRIVER_DIR)/uart/uart.c								\
 $(DRIVER_DIR)/usb/usb_device.c							\
 $(DRIVER_DIR)/io/io.c									\
 $(DRIVER_DIR)/timer/timer.c								\
+$(DRIVER_DIR)/led/led.c									\
+$(DRIVER_DIR)/dma/dma.c									\
 $(TASKS_DIR)/com/com.c									\
 $(DRIVER_DIR)/bsp/bsp.c									\
 $(DRIVER_DIR)/printf/printf.c							\
@@ -93,6 +98,7 @@ $(TINYUSB_DIR)/device/usbd_control.c					\
 $(TINYUSB_DIR)/device/usbd.c							\
 $(TINYUSB_DIR)/descriptor/usb_descriptors.c				\
 $(TINYUSB_DIR)/hid/hid_device.c							\
+$(TASKS_DIR)/led/led_task.c								\
 $(TASKS_DIR)/usb/usb_task.c										
 
 # ASM sources

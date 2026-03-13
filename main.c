@@ -4,6 +4,9 @@
 #include "usb_task.h"
 #include "io.h"
 #include "timer.h"
+#include "dma.h"
+#include "led_task.h"
+#include "led.h"
 
 /** 
     @brief Main entry
@@ -15,7 +18,11 @@ int main(void)
     SERCOM0_Init();
     Nop_Delay(24000); /* Allow power up to complete */
     GPIO_Init();
-    Timer1_Init(); /* 1ms timer preventing USB from enumerating */
+    Timer1_Init();
+    DMA_Init();
+    Timer2_Init();
+    
+    led_task_Init();
     
     usb_task_init();
 
@@ -29,7 +36,7 @@ int main(void)
     
     while(1)
     {
-        /* Should never reach here */
+
     }
     return 0;
 }
