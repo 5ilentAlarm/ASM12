@@ -55,6 +55,7 @@ INCLUDES = -I .							\
 -I $(DRIVER_DIR)/led					\
 -I $(DRIVER_DIR)/dma					\
 -I $(TASKS_DIR)/usb						\
+-I $(DRIVER_DIR)/i2c					\
 -I $(TASKS_DIR)/led						
 
 ASM_INCS = -I .							\
@@ -99,6 +100,7 @@ $(TINYUSB_DIR)/device/usbd.c							\
 $(TINYUSB_DIR)/descriptor/usb_descriptors.c				\
 $(TINYUSB_DIR)/hid/hid_device.c							\
 $(TASKS_DIR)/led/led_task.c								\
+$(DRIVER_DIR)/i2c/i2c.c									\
 $(TASKS_DIR)/usb/usb_task.c										
 
 # ASM sources

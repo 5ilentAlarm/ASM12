@@ -7,6 +7,7 @@
 #include "dma.h"
 #include "led_task.h"
 #include "led.h"
+#include "i2c.h"
 
 /** 
     @brief Main entry
@@ -21,18 +22,20 @@ int main(void)
     Timer1_Init();
     DMA_Init();
     Timer2_Init();
+    I2C_Init();
+    I2C_Test();
     
-    led_task_Init();
+//     led_task_Init();
     
-    usb_task_init();
+//     usb_task_init();
 
-    blink_init();
+//     blink_init();
 
-#ifdef DEBUG
-    com_init();
-#endif /* DEBUG */
+// #ifdef DEBUG
+//     com_init();
+// #endif /* DEBUG */
 
-    vTaskStartScheduler();
+//     vTaskStartScheduler();
     
     while(1)
     {
