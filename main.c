@@ -22,7 +22,7 @@ int main(void)
     Timer1_Init();
     DMA_Init();
     Timer2_Init();
-    // Captouch_Init();
+    Captouch_Init();
     
     led_task_Init();
     

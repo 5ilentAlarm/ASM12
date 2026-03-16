@@ -41,8 +41,8 @@ static void Debounce_Helper(void)
 void TC1_Handler(void)
 {
     Matrix_Scan();
-    // Debounce_Helper();
-    // scan_counter++;
+    Debounce_Helper();
+    scan_counter++;
     TC1_REGS->COUNT16.TC_INTFLAG = TC_INTFLAG_OVF_Msk;
 }
 
