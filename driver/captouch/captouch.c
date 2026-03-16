@@ -1,8 +1,23 @@
 #include "captouch.h"
 #include "common.h"
+#include "timer.h"
+
+uint8_t tapped = 0u;
 
 void EIC_EXTINT_3_Handler()
 {
+
+    if(tapped == 0u)
+    {
+        tapped = 1u;
+        EIC_REGS->EIC_CTRLA &= ~(EIC_CTRLA_ENABLE_Msk);
+        while(EIC_REGS->EIC_SYNCBUSY & 0x2){}
+        EIC_REGS->EIC_CONFIG0 &= ~(EIC_CONFIG0_SENSE3_RISE);
+        EIC_REGS->EIC_CONFIG0 |= EIC_CONFIG0_SENSE3_FALL;
+        EIC_REGS->EIC_CTRLA |= (EIC_CTRLA_ENABLE_Msk);
+        while(EIC_REGS->EIC_SYNCBUSY & 0x2){}
+    }
+
     EIC_REGS->EIC_INTFLAG |= EIC_INTFLAG_EXTINT3_Msk;
 }
 
@@ -26,7 +41,7 @@ void Captouch_Init(void)
     while(EIC_REGS->EIC_SYNCBUSY & 0x1){}
 
     /* Write the configuration n register, EXTINt[3] */
-    EIC_REGS->EIC_CONFIG0 |= EIC_CONFIG0_SENSE3_BOTH; /* Maybe set rising, then set falling in the interrupt? */
+    EIC_REGS->EIC_CONFIG0 |= EIC_CONFIG0_SENSE3_RISE | EIC_CONFIG0_FILTEN3_Msk; /* Maybe set rising, then set falling in the interrupt? */
 
     /* Enable the interrupt */
     EIC_REGS->EIC_INTENSET |= EIC_INTENSET_EXTINT3_Msk;
@@ -35,6 +50,16 @@ void Captouch_Init(void)
     /* Enable the EIC */
     EIC_REGS->EIC_CTRLA &= ~(EIC_CTRLA_SWRST_Msk);
     while(EIC_REGS->EIC_SYNCBUSY & 0x1){}
+    EIC_REGS->EIC_CTRLA |= (EIC_CTRLA_ENABLE_Msk);
+    while(EIC_REGS->EIC_SYNCBUSY & 0x2){}
+}
+
+void Reset_Captouch(void)
+{
+    EIC_REGS->EIC_CTRLA &= ~(EIC_CTRLA_ENABLE_Msk);
+    while(EIC_REGS->EIC_SYNCBUSY & 0x2){}
+    EIC_REGS->EIC_CONFIG0 |= (EIC_CONFIG0_SENSE3_RISE);
+    EIC_REGS->EIC_CONFIG0 &= ~EIC_CONFIG0_SENSE3_FALL;
     EIC_REGS->EIC_CTRLA |= (EIC_CTRLA_ENABLE_Msk);
     while(EIC_REGS->EIC_SYNCBUSY & 0x2){}
 }

@@ -3,10 +3,46 @@
 #include "common.h"
 #include "io.h"
 #include "dma.h"
+#include "captouch.h"
 
+uint64_t tapped_time = 0u;
+uint8_t tapped_init = 0u;
+uint64_t scan_counter = 0u;
+
+static void Debounce_Helper(void)
+{
+    if(tapped)
+    {
+        if(!tapped_init)
+        {
+            tapped_time = scan_counter;
+            tapped_init = 1u;
+        }
+
+        if(!(PORT_REGS->GROUP[CAPTOUCH_PORT].PORT_IN >> CAPTOUCH_PIN & 0x1u)) /* Check if the signal is low */
+        {
+            if(scan_counter - tapped_time >= 2u)
+            {
+                Reset_Captouch();
+                tapped_init = 0u;
+                tapped = 0u;
+                LOG("HIT");
+            }
+        }
+        else
+        {
+            /* Debounce noise, restart counter */
+            tapped_time = scan_counter;
+        }
+    }
+}
+
+/* Initiate a scan of the matrix & a debounce routing for the touch sensor */
 void TC1_Handler(void)
 {
     Matrix_Scan();
+    // Debounce_Helper();
+    // scan_counter++;
     TC1_REGS->COUNT16.TC_INTFLAG = TC_INTFLAG_OVF_Msk;
 }
 
