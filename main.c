@@ -7,6 +7,7 @@
 #include "dma.h"
 #include "led_task.h"
 #include "led.h"
+#include "captouch.h"
 
 /** 
     @brief Main entry
@@ -21,6 +22,7 @@ int main(void)
     Timer1_Init();
     DMA_Init();
     Timer2_Init();
+    Captouch_Init();
     
     led_task_Init();
     
@@ -36,7 +38,6 @@ int main(void)
     
     while(1)
     {
-
     }
     return 0;
 }
