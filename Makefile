@@ -54,6 +54,7 @@ INCLUDES = -I .							\
 -I $(DRIVER_DIR)/io						\
 -I $(DRIVER_DIR)/led					\
 -I $(DRIVER_DIR)/dma					\
+-I $(DRIVER_DIR)/captouch				\
 -I $(TASKS_DIR)/usb						\
 -I $(TASKS_DIR)/led						
 
@@ -98,6 +99,7 @@ $(TINYUSB_DIR)/device/usbd_control.c					\
 $(TINYUSB_DIR)/device/usbd.c							\
 $(TINYUSB_DIR)/descriptor/usb_descriptors.c				\
 $(TINYUSB_DIR)/hid/hid_device.c							\
+$(DRIVER_DIR)/captouch/captouch.c						\
 $(TASKS_DIR)/led/led_task.c								\
 $(TASKS_DIR)/usb/usb_task.c										
 

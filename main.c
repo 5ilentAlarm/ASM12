@@ -7,6 +7,7 @@
 #include "dma.h"
 #include "led_task.h"
 #include "led.h"
+#include "captouch.h"
 
 /** 
     @brief Main entry
@@ -21,22 +22,24 @@ int main(void)
     Timer1_Init();
     DMA_Init();
     Timer2_Init();
+    Captouch_Init();
     
-    led_task_Init();
+//     led_task_Init();
     
-    usb_task_init();
+//     usb_task_init();
 
-    blink_init();
+//     blink_init();
 
-#ifdef DEBUG
-    com_init();
-#endif /* DEBUG */
+// #ifdef DEBUG
+//     com_init();
+// #endif /* DEBUG */
 
-    vTaskStartScheduler();
+//     vTaskStartScheduler();
     
     while(1)
     {
-
+        uint32_t val = (PORT_REGS->GROUP[CAPTOUCH_PORT].PORT_IN);
+        uint32_t eic_val = (EIC_REGS->EIC_PINSTATE);
     }
     return 0;
 }
