@@ -86,4 +86,8 @@ void DMA_Start(void)
     descriptor_section[0].btcnt = sizeof(Pwm_Data);
     descriptor_section[0].btctrl |= DMAC_BTCTRL_VALID_Msk;
     DMAC_REGS->DMAC_CHCTRLA |= DMAC_CHCTRLA_ENABLE_Msk;
+    
+    /* Restart the counter, to prevent stale counter data from affecting our transfer */
+    TCC2_REGS->TCC_COUNT = 0;
+    while (TCC2_REGS->TCC_SYNCBUSY & TCC_SYNCBUSY_COUNT_Msk);
 }

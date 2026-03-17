@@ -410,7 +410,6 @@ void dcd_int_handler(uint8_t rhport)
     USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_SUSPEND_Msk;
 
     /* Wakeup */
-    USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_WAKEUP_Msk;
     USB_REGS->DEVICE.USB_INTENSET = USB_DEVICE_INTENSET_WAKEUP_Msk;
 
     dcd_event_bus_signal(0, DCD_EVENT_SUSPEND, true);
@@ -419,8 +418,11 @@ void dcd_int_handler(uint8_t rhport)
   if(interrupt_status & USB_DEVICE_INTFLAG_WAKEUP_Msk)
   {
     USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_WAKEUP_Msk;
-
     USB_REGS->DEVICE.USB_INTENCLR = USB_DEVICE_INTENCLR_WAKEUP_Msk;
+
+    /* Enable Suspend detection */
+    USB_REGS->DEVICE.USB_INTFLAG = USB_DEVICE_INTFLAG_SUSPEND_Msk;
+    USB_REGS->DEVICE.USB_INTENSET = USB_DEVICE_INTENSET_SUSPEND_Msk;
     dcd_event_bus_signal(0, DCD_EVENT_RESUME, true);
   }
 
