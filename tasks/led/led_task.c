@@ -17,25 +17,25 @@ static void led_task(void *pvParameters)
     WS2812_Transmit();
     while(1)
     {
-        /* Breathe the LED's */
-        for(int8_t brightness = 0; brightness < 25; brightness++)
-        {
-            LED_SetColor(LED_0, GREEN, brightness);
-            LED_SetColor(LED_1, PURPLE, brightness);
-            LED_SetColor(LED_2, RED, brightness);
-            LED_SetColor(LED_3, GREEN, brightness);
-            WS2812_Transmit();
-            vTaskDelay(75 / portTICK_PERIOD_MS);
-        }
-        for(int8_t brightness = 25; brightness >= 0; brightness--)
-        {
-            LED_SetColor(LED_0, GREEN, brightness);
-            LED_SetColor(LED_1, PURPLE, brightness);
-            LED_SetColor(LED_2, RED, brightness);
-            LED_SetColor(LED_3, GREEN, brightness);
-            WS2812_Transmit();
-            vTaskDelay(75 / portTICK_PERIOD_MS);
-        }
+        // /* Breathe the LED's */
+        // for(int8_t brightness = 0; brightness < 25; brightness++)
+        // {
+        //     LED_SetColor(LED_0, GREEN, brightness);
+        //     LED_SetColor(LED_1, PURPLE, brightness);
+        //     LED_SetColor(LED_2, RED, brightness);
+        //     LED_SetColor(LED_3, GREEN, brightness);
+        //     WS2812_Transmit();
+        //     vTaskDelay(75 / portTICK_PERIOD_MS);
+        // }
+        // for(int8_t brightness = 25; brightness >= 0; brightness--)
+        // {
+        //     LED_SetColor(LED_0, GREEN, brightness);
+        //     LED_SetColor(LED_1, PURPLE, brightness);
+        //     LED_SetColor(LED_2, RED, brightness);
+        //     LED_SetColor(LED_3, GREEN, brightness);
+        //     WS2812_Transmit();
+        //     vTaskDelay(75 / portTICK_PERIOD_MS);
+        // }
         taskYIELD();
     }
 }
