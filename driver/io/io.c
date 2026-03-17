@@ -6,6 +6,7 @@
 #include "common.h"
 #include "hid.h"
 #include "hid_device.h"
+#include "usbd.h"
 
 /* !!!! COL3 IS ON A DIFFERENT PORT !!!! */
 /* 
@@ -64,9 +65,17 @@ void Matrix_Scan(void)
         }
         SetColumnLow(column_port, matrix[key].col);
     }
-    if(tud_hid_n_ready(0))
+    if(!(tud_suspended()))
     {
-        tud_hid_n_keyboard_report(0, 0, 0, keycode);
+        if(tud_hid_n_ready(0))
+        {
+            tud_hid_n_keyboard_report(0, 0, 0, keycode);
+        }    
+    }
+    else
+    {
+        /* If we are suspended, send a wakeup signal */
+        tud_remote_wakeup();
     }
 }
 
