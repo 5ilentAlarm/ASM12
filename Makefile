@@ -58,6 +58,7 @@ INCLUDES = -I .							\
 -I $(TASKS_DIR)/usb						\
 -I $(DRIVER_DIR)/i2c					\
 -I $(DRIVER_DIR)/ssd1306				\
+-I $(TASKS_DIR)/oled					\
 -I $(TASKS_DIR)/led						
 
 ASM_INCS = -I .							\
@@ -106,6 +107,7 @@ $(TASKS_DIR)/led/led_task.c								\
 $(DRIVER_DIR)/i2c/i2c.c									\
 $(DRIVER_DIR)/ssd1306/ssd1306.c							\
 $(DRIVER_DIR)/ssd1306/ssd1306_fonts.c					\
+$(TASKS_DIR)/oled/oled.c								\
 $(TASKS_DIR)/usb/usb_task.c										
 
 # ASM sources

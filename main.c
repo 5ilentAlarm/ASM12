@@ -8,9 +8,8 @@
 #include "led_task.h"
 #include "led.h"
 #include "captouch.h"
-#include "ssd1306.h"
-#include "ssd1306_fonts.h"
 #include "i2c.h"
+#include "oled.h"
 
 /** 
     @brief Main entry
@@ -33,6 +32,8 @@ int main(void)
     usb_task_init();
 
     blink_init();
+
+    oled_task_init();
 
 #ifdef DEBUG
     com_init();
