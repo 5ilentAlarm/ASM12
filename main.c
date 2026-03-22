@@ -25,27 +25,18 @@ int main(void)
     DMA_Init();
     Timer2_Init();
     I2C_Init();
-    ssd1306_Init();
-    // ssd1306_Fill(Black);
-    // ssd1306_UpdateScreen();
-    ssd1306_WriteChar('a', Font_16x26, White);
-    ssd1306_UpdateScreen();
-    // Nop_Delay(24000);
-    // ssd1306_SetDisplayOn(0);
-
-
     
-//     led_task_Init();
+    led_task_Init();
     
-//     usb_task_init();
+    usb_task_init();
 
-//     blink_init();
+    blink_init();
 
-// #ifdef DEBUG
-//     com_init();
-// #endif /* DEBUG */
+#ifdef DEBUG
+    com_init();
+#endif /* DEBUG */
 
-//     vTaskStartScheduler();
+    vTaskStartScheduler();
     
     while(1)
     {
