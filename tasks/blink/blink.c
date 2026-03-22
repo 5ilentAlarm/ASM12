@@ -12,9 +12,9 @@ static void blink_task(void *pvParameters)
 
     while(1)
     {
-        PORT_REGS->GROUP[0].PORT_OUT = 0x03;
+        PORT_REGS->GROUP[0].PORT_OUT |= (1 << 1);
         vTaskDelay(1000 / portTICK_PERIOD_MS);
-        PORT_REGS->GROUP[0].PORT_OUT = 0x00;
+        PORT_REGS->GROUP[0].PORT_OUT &= ~(1 << 1);
         vTaskDelay(1000 / portTICK_PERIOD_MS);
     }
 }

@@ -7,6 +7,7 @@
 #include "dma.h"
 #include "led_task.h"
 #include "led.h"
+#include "captouch.h"
 #include "ssd1306.h"
 #include "ssd1306_fonts.h"
 #include "i2c.h"
@@ -24,6 +25,7 @@ int main(void)
     Timer1_Init();
     DMA_Init();
     Timer2_Init();
+    Captouch_Init();
     I2C_Init();
     
     led_task_Init();
@@ -40,7 +42,6 @@ int main(void)
     
     while(1)
     {
-
     }
     return 0;
 }
