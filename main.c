@@ -24,12 +24,11 @@ int main(void)
     DMA_Init();
     Timer2_Init();
     I2C_Init();
-    // I2C_ForceStop();
-    I2C_Master_SendAddress(SSD1306_I2C_ADDR, I2C_READ);
-    uint8_t data = I2C_Master_Read();
-    // Nop_Delay(500); /* Allow power up to complete */
-    // I2C_ForceStop();
-    // I2C_ManualClock();
+    ssd1306_Init();
+    ssd1306_Fill(White);
+    ssd1306_UpdateScreen();
+
+
     
 //     led_task_Init();
     
