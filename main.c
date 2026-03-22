@@ -8,6 +8,7 @@
 #include "led_task.h"
 #include "led.h"
 #include "ssd1306.h"
+#include "ssd1306_fonts.h"
 #include "i2c.h"
 
 /** 
@@ -25,8 +26,12 @@ int main(void)
     Timer2_Init();
     I2C_Init();
     ssd1306_Init();
-    ssd1306_Fill(White);
+    // ssd1306_Fill(Black);
+    // ssd1306_UpdateScreen();
+    ssd1306_WriteChar('a', Font_16x26, White);
     ssd1306_UpdateScreen();
+    // Nop_Delay(24000);
+    // ssd1306_SetDisplayOn(0);
 
 
     

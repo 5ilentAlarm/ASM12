@@ -18,7 +18,7 @@ void ssd1306_WriteCommand(uint8_t byte) {
 
 // Send data
 void ssd1306_WriteData(uint8_t* buffer, size_t buff_size) {
-    I2C_Master_Write_Memory(SSD1306_I2C_ADDR, 0x00);
+    I2C_Master_Write_Memory(SSD1306_I2C_ADDR, 0x40);
     I2C_Master_Write(buffer, buff_size);
 }
 

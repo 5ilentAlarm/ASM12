@@ -51,6 +51,6 @@
 
 // The height can be changed as well if necessary.
 // It can be 32, 64 or 128. The default value is 64.
-#define SSD1306_HEIGHT          64
+#define SSD1306_HEIGHT          32
 
 #endif /* __SSD1306_CONF_H__ */
