@@ -8,6 +8,8 @@
 #include "led_task.h"
 #include "led.h"
 #include "captouch.h"
+#include "i2c.h"
+#include "oled.h"
 
 /** 
     @brief Main entry
@@ -23,12 +25,15 @@ int main(void)
     DMA_Init();
     Timer2_Init();
     Captouch_Init();
+    I2C_Init();
     
     led_task_Init();
     
     usb_task_init();
 
     blink_init();
+
+    oled_task_init();
 
 #ifdef DEBUG
     com_init();
