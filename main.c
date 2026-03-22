@@ -7,6 +7,7 @@
 #include "dma.h"
 #include "led_task.h"
 #include "led.h"
+#include "ssd1306.h"
 #include "i2c.h"
 
 /** 
@@ -23,7 +24,12 @@ int main(void)
     DMA_Init();
     Timer2_Init();
     I2C_Init();
-    I2C_Test();
+    // I2C_ForceStop();
+    I2C_Master_SendAddress(SSD1306_I2C_ADDR, I2C_READ);
+    uint8_t data = I2C_Master_Read();
+    // Nop_Delay(500); /* Allow power up to complete */
+    // I2C_ForceStop();
+    // I2C_ManualClock();
     
 //     led_task_Init();
     
