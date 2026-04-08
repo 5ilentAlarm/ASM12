@@ -5,7 +5,8 @@
 #include <stdint.h>
 
 #define RBG_BYTES 3u
-#define RESET_PULSE_LENGTH 50u
+#define RESET_PULSE_LENGTH 55u
+#define RESET_PULSE_WORKAROUND_LENGTH 10u
 #define MAX_INTENSITY 255u
 
 #define LED_0 0u

@@ -107,7 +107,7 @@ void Timer2_Init(void)
     /* 
         Configure the PWM Period 
         TOP = 49 using equation from 39.6.2.6.1, using frequency of 48Mhz
-        In Normal PWM, TOP is controlled by the period register
+        In Normal PWM, TOP is controlled by the period register (PER)
         CCx controls the duty cycle
         WO[x] is cleared between a compare and match between COUNT and CCx
     */

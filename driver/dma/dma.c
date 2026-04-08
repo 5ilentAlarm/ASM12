@@ -1,8 +1,9 @@
 #include "dma.h"
 #include "common.h"
+#include "led.h"
 
 uint8_t Data_Sent = 0u;
-uint8_t Pwm_Data[(24 * MAX_LED) + 5u + 50u];
+uint8_t Pwm_Data[(24 * MAX_LED) + RESET_PULSE_WORKAROUND_LENGTH + RESET_PULSE_LENGTH];
 
 void DMAC_0_Handler()
 {

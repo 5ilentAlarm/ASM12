@@ -24,7 +24,7 @@ void WS2812_Transmit(void)
 		{
 			if (color & (1<<j))
 			{
-				Pwm_Data[index] = 39;  /* 2/3 of TOP(PRE), Logic high for bit in 'color' */
+				Pwm_Data[index] = 40;  /* 2/3 of TOP(PRE), Logic high for bit in 'color' */
 			}
 			else 
             {
@@ -35,7 +35,7 @@ void WS2812_Transmit(void)
 	}
 
     /* Fix an issue where the reset pulse affect the last byte */
-    for (int i = 0; i < 5; i++)
+    for (int i = 0; i < RESET_PULSE_WORKAROUND_LENGTH; i++)
     {
         Pwm_Data[index] = 20;
         index++;
